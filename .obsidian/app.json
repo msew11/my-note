@@ -1,1 +1,8 @@
-{}
+{
+  "showLineNumber": false,
+  "livePreview": true,
+  "defaultViewMode": "preview",
+  "strictLineBreaks": false,
+  "readableLineLength": true,
+  "useTab": true
+}
