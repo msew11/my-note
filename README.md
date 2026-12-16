@@ -1,5 +1,8 @@
 # 个人知识库规范（my-note）
 
+> [!NOTE] 在线知识库
+> 通过 Quartz 自动部署：[https://msew11.github.io/my-note/](https://msew11.github.io/my-note/)
+
 ## 1. 仓库定位
 本仓库使用 Obsidian 管理，核心目标是**将“会用”的工具和知识，转化为“讲得清底层原理、能应对面试深挖”的系统化知识**。
 
