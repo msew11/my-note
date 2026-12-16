@@ -47,6 +47,8 @@ jobs:
           rm -rf quartz-site/content/*
           rsync -av --exclude='.git' --exclude='.github' --exclude='.obsidian' my-note/ quartz-site/content/
           cp my-note/README.md quartz-site/content/index.md
+          find quartz-site/content -type f -name "*.md" ! -name "*.excalidraw.md" -exec sed -i -E 's/!\[\[([^]]+)\.excalidraw(\.md)?\]\]/![[\1.excalidraw.svg]]/g' {} +
+          find quartz-site/content -type f -name "*.excalidraw.md" -delete
 
       - name: Build Quartz
         working-directory: quartz-site
