@@ -65,32 +65,17 @@ interview: true
 
 ## 常见面试追问与坑点
 
-### 1. 为什么需要两阶段提交（2PC）？
-为了保证 **Redo Log 和 Binlog 的逻辑一致性**。
-- **反例（先写 Redo Log 再写 Binlog）**：若 Redo Log 写完后宕机，Binlog 没写。主库重启后通过 Redo Log 恢复了该事务的数据，但从库因为没有收到 Binlog 而缺少这条数据，导致**主从不一致**。
-- **反例（先写 Binlog 再写 Redo Log）**：若 Binlog 写完后宕机，Redo Log 没写。主库重启后该事务无效（回滚），但从库同步了 Binlog 并执行了该事务，同样导致**主从不一致**。
-- **两阶段提交过程**：
-  1. **Prepare 阶段**：写入 Redo Log，并将其状态标记为 `PREPARE`。
-  2. **写 Binlog**：将事务的 Binlog 写入磁盘。
-  3. **Commit 阶段**：将 Redo Log 状态更新为 `COMMIT`（事务正式提交完成）。
-
-### 2. 两阶段提交过程中发生崩溃，MySQL 如何恢复？
-重启恢复时，InnoDB 会扫描 Redo Log：
-- 如果 Redo Log 状态是 `COMMIT`，直接提交。
-- 如果 Redo Log 状态是 `PREPARE`，则去检查对应的事务 XID 是否存在于 Binlog 中：
-  - **Binlog 中存在且完整**：说明 Binlog 已经落盘，直接提交该事务（将 Redo Log 转为 `COMMIT`）。
-  - **Binlog 中不存在或不完整**：说明 Binlog 还没写完就宕机了，直接回滚该事务（利用 Undo Log）。
-
-### 3. Redo Log 和 Binlog 都是记录修改，为什么不能只保留一个？
+### 1. Redo Log 和 Binlog 都是记录修改，为什么不能只保留一个？
 - **历史原因**：早期 MySQL 默认引擎是 MyISAM（不支持事务和崩溃恢复），因此 Server 层自带了 Binlog 用于归档和主从；InnoDB 作为第三方插件引入时，为了实现事务的持久性，自带了 Redo Log。
 - **机制差异**：
   - Redo Log 是**循环写**的物理日志，写满会覆盖，无法保存全量历史，因此不能用于主从复制和任意时间点恢复。
   - Binlog 是**追加写**的逻辑日志，没有 `checkpoint` 概念，无法区分哪些脏页已经刷盘、哪些没有刷盘，因此无法用于崩溃恢复。
 
-### 4. 什么是“双 1”配置？
+### 2. 什么是“双 1”配置？
 指生产环境高可靠性配置：`innodb_flush_log_at_trx_commit = 1` 且 `sync_binlog = 1`。
 - **作用**：每次事务提交都会强制将 Redo Log 和 Binlog 刷入磁盘，确保即使数据库或操作系统突然断电，也不会丢失任何已提交的事务数据。
 - **代价**：每次提交都需要两次磁盘 `fsync` 操作，IO 开销较大。高并发场景下可通过 **Group Commit（组提交）** 机制将多个事务的刷盘合并为一次 `fsync`，在保证“双 1”安全性的同时提升吞吐量。
 
 ## 相关笔记
 - [[00-MySQL 知识体系总览]]
+- [[14-WAL 机制与两阶段提交]]
