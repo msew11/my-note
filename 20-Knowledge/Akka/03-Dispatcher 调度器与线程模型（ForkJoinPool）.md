@@ -50,7 +50,7 @@ Akka 默认的 `default-dispatcher` 底层采用 **ForkJoinPool**（而非普通
 - **`CallingThreadDispatcher`**：不切换线程，直接在发送消息的当前线程上同步执行 `receive`。仅用于**单元测试**，方便确定性地复现和断言状态。
 
 ### 3. 为什么严禁在默认 Dispatcher 中执行阻塞操作？
-如果在默认 Dispatcher 的 Actor 里直接写 `Thread.sleep()`、同步 JDBC 查询或同步 HTTP 调用：
+如果在绑定了默认 Dispatcher 的 Actor 的消息处理方法（`receive`）里直接写 `Thread.sleep()`、同步 JDBC 查询或同步 HTTP 调用（即**直接在 Dispatcher 派发给该 Actor 的工作线程上阻塞**）：
 - **线程池饥饿（Starvation）**：ForkJoinPool 的线程数通常与 CPU 核数相当（如 8 核配 8~16 个线程）。一旦这几个线程全被 I/O 阻塞，其他完全健康的 Actor（包括 Akka 内部的心跳、集群 [[06-Akka Cluster 集群原理（Gossip 协议与分片 Sharding）|Gossip]] 通信）就再也分不到线程，导致整个 `ActorSystem` 假死甚至被集群踢出。
 - **正确做法**：将阻塞操作隔离到专用的阻塞调度器（如内置的 `akka.actor.default-blocking-io-dispatcher`），或者用异步非阻塞客户端 + `pipeTo` 模式把结果传回 Actor。
 
