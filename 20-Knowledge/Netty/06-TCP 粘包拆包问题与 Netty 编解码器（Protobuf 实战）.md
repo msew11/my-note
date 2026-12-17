@@ -46,12 +46,26 @@ TCP 是面向**无边界字节流**的协议，底层只管把字节按顺序送
 
 ## 工程实战
 
-1. **自定义长度帧解码 + 防恶意非法包攻击**
-   - 游戏网关通常采用自定义长度帧解码器切分二进制帧，配合 CRC 校验、加解密和 Protobuf 编解码完成协议入站；遇到超长帧或非法长度字段时直接丢弃并断连。
-   - **防异常栈打满 CPU**：解码/校验失败抛出的异常可设计为**无栈异常**（重写 `fillInStackTrace()` 返回 `this`），防止恶意客户端高频发送非法包时，JVM 反复填充异常调用栈耗尽 CPU。
-2. **连接级协议限流与 WebSocket 二进制帧演进**
-   - 网关在解码后、业务分发前加入**连接级协议限流**（按协议号/时间窗口限制频率），防止外挂或异常客户端刷包冲击后端逻辑服；
-   - 若网关对外统一采用 **WebSocket 二进制帧（`BinaryWebSocketFrame`）**，由于 WebSocket 协议本身自带帧边界、不存在裸 TCP 字节流的粘包拆包问题，Pipeline 前端接入 `WebSocketServerProtocolHandler` 和二进制帧转换器后，即可直接省去长度字段拆包器（`LengthFieldBasedFrameDecoder` / `LengthFieldPrepender`）。
+1. **无栈异常防恶意非法包打满 CPU**
+   - 网关解析长度帧或做 CRC 校验遇到非法包时，若直接抛普通异常，恶意客户端高频发包会导致 JVM 反复抓取异常堆栈耗尽 CPU。通常重写 `fillInStackTrace()` 构造轻量级无栈异常，仅记录关键标识并直接断连：
+   ```kotlin
+   class NoStackDecodeException(msg: String) : RuntimeException(msg) {
+       // 跳过代价高昂的堆栈填充，防止恶意非法包打满 CPU
+       override fun fillInStackTrace(): Throwable = this
+   }
+   ```
+2. **WebSocket 二进制帧省去长度拆包器 + 连接级协议限流**
+   - 若网关对外统一采用 **WebSocket 二进制帧（`BinaryWebSocketFrame`）**，由于 WebSocket 本身自带消息帧边界，接入握手和二进制帧转换 Handler 后即可省去 `LengthFieldBasedFrameDecoder` / `LengthFieldPrepender`；同时在业务分发前按协议号做滑动/计数限流防外挂刷包：
+   ```kotlin
+   // Pipeline 组装示意（WebSocket 二进制帧替代裸 TCP 长度帧拆包）
+   pipeline.addLast(HttpServerCodec(), HttpObjectAggregator(65536))
+   pipeline.addLast(WebSocketServerProtocolHandler("/ws", null, true))
+   pipeline.addLast(WebSocketToBinaryDecoder(), BinaryToWebSocketEncoder())
+   pipeline.addLast(IdleStateHandler(60, 0, 0), HeartBeatHandler())
+   pipeline.addLast(CrcDecoder(), CryptoDecoder(), ProtobufFrameDecoder())
+   pipeline.addLast(CrcEncoder(), ProtobufFrameEncoder())
+   pipeline.addLast(ProtocolRateLimitAndDispatchHandler())
+   ```
 
 ## 常见面试追问与坑点
 - **追问 1：`LengthFieldBasedFrameDecoder` 的 `maxFrameLength` 设得过大或过小会怎样？**

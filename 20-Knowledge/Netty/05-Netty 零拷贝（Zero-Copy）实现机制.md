@@ -44,10 +44,31 @@ Netty 的“零拷贝”包含两个层面：在**操作系统层面**通过 `Fi
 ## 工程实战
 
 1. **全服/频道广播的零拷贝与 `ByteBuf` 防泄漏**
-   - **痛点**：向成千上万个在线连接广播同一条消息（如跑马灯、聊天频道）时，如果逐个连接重新序列化 Protobuf、计算 CRC 校验码并拷贝字节，CPU 和内存开销极大；而如果直接把 `ByteBuf` 丢进后端 Actor 邮箱流转，一旦遇到死信或 Actor 停止，极易导致堆外内存泄漏。
-   - **做法**：在业务/Actor 邮箱层只共享一份由 JVM GC 管理的不可变字节（如 Protobuf `ByteString`，已预组装好消息头、包体和校验码）；真正写入每个连接的 Netty 出站 Pipeline 时，才调用 `Unpooled.wrappedBuffer(data.asReadOnlyByteBuffer())` 创建一个**独立 `readerIndex` 和独立引用计数的零拷贝只读视图**，由本次出站流程自动释放。
+   - **痛点**：向成千上万个在线连接广播同一条消息（如跑马灯、聊天频道）时，如果逐个连接重新序列化 Protobuf、计算 CRC 校验码并拷贝字节，CPU 和内存开销极大；而如果直接把同一个 `ByteBuf` 丢进后端 Actor 邮箱流转，一旦遇到死信或 Actor 停止，极易导致堆外内存泄漏且多个连接会踩踏同一个 `readerIndex`。
+   - **做法**：在业务/Actor 邮箱层只共享一份由 JVM GC 管理的不可变字节（如 Protobuf `ByteString`）；真正写入每个连接的 Netty 出站 Pipeline 时，才按需创建只读零拷贝视图，由本次出站流程自动释放：
+   ```kotlin
+   class BroadcastPacket(private val payload: ByteString) {
+       // 不拷贝底层字节，仅创建一个带独立 readerIndex 和引用计数的 ByteBuf 视图
+       fun toReadOnlyByteBuf(): ByteBuf =
+           Unpooled.wrappedBuffer(payload.asReadOnlyByteBuffer())
+   }
+
+   for (channel in onlineChannels) {
+       channel.writeAndFlush(packet.toReadOnlyByteBuf())
+   }
+   ```
 2. **出站原地追加校验码**
-   - 在出站编码器向数据包追加 CRC 等尾部校验字节时，先判断当前 `ByteBuf` 非 `CompositeByteBuf`、未被包装且剩余可写空间足够（`writableBytes() >= 2`），直接原地写入，避免重新分配缓冲区和数组拷贝。
+   - 在出站编码器向数据包末尾追加 2 字节 CRC 时，先检查当前 `ByteBuf` 非包装视图、非 `CompositeByteBuf` 且尾部有足够可写空间，满足条件即原地写入，省去新分配缓冲区和整包数组拷贝：
+   ```kotlin
+   if (msg.unwrap() == null && msg !is CompositeByteBuf && msg.writableBytes() >= 2) {
+       msg.writeShort(crc)
+       out.add(msg.retain())
+   } else {
+       val buf = ctx.alloc().buffer(msg.readableBytes() + 2)
+       buf.writeBytes(msg).writeShort(crc)
+       out.add(buf)
+   }
+   ```
 
 ## 常见面试追问与坑点
 - **追问 1：为什么 `FileRegion` 这么快，却不能用在需要加密（SSL/TLS）或压缩的场景？**
