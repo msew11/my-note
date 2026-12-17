@@ -45,6 +45,9 @@ interview: true
 2. **KCP 怎么和 Netty 结合？**
    - Netty 负责 UDP `NioDatagramChannel` 的收发与多线程事件循环，收到 `DatagramPacket` 后按 `conv` 路由到对应玩家/房间的 KCP 实例（或直接交给对应的 [[02-Akka Actor 生命周期、Mailbox 与消息传递|Actor]]）进行 `ikcp_input` 解包和定时 `ikcp_update` 驱动。
 
+> [!info] 趣味冷知识：KCP 名字的由来
+> KCP 由国内程序员**韦易笑（skywind3000）**开源，并没有什么严肃的学术全称。最主流的解释是对标 **TCP**，把首字母 `T` 换成汉语拼音 **“快（Kuai）”** 的首字母 **`K`**，意为“更快的类 TCP 协议”。
+
 ---
 
 ## 相关笔记
