@@ -46,6 +46,16 @@ Sharding 解决的是**“海量有状态 Actor 如何在集群中均匀分布�
 
 ---
 
+## 工程实战
+
+1. **Cluster Sharding 实体划分与 `remember-entities` 取舍**
+   - 游戏服务端通常将**玩家 Actor**、**世界 Actor** 等有状态实体全部纳入 Cluster Sharding 管理，并通过自定义 `MessageExtractor` 从协议中提取实体 ID 实现跨节点透明路由；而全服唯一视角的协调者（如全服联盟协调、选区导流协调）则使用 **Cluster Singleton（集群单例）**。
+   - 对玩家 Actor 通常保持 **`remember-entities = off`**（默认关闭）：节点宕机后不在存活节点立刻全量重建，避免几万个玩家同时拉起查库把数据库打死，而是等玩家下次发请求时再按需惰性拉起。
+2. **SBR `keep-majority` 的“奇数节点”原则**
+   - 生产环境开启 `SplitBrainResolverProvider` 并使用 `keep-majority`（保留多数派）策略时，集群节点数应尽量配成**奇数（如 3、5 台）**。若配成偶数（如 2 台），一旦对半脑裂（1 vs 1），`keep-majority` 遇到平局时会把**两侧全部 Down 掉**以保数据安全。
+
+---
+
 ## 常见面试追问与坑点
 
 1. **追问：集群发生网络分区（脑裂）时，如果不配置 SBR 会有什么严重后果？**
