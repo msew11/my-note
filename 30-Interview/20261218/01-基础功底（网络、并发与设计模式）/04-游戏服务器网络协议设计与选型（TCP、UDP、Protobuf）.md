@@ -54,6 +54,21 @@ interview: true
 
 ---
 
+## 工程实战
+
+### 非强实时动作类游戏（SLG / 策略 / 模拟经营）的分层协议选型
+在这类偏重状态同步与异步对战的游戏服务端中，通常不需要引入 UDP/KCP，而是按通信链路分为 3 层：
+1. **客户端 ↔ 网关：WebSocket 二进制帧（底层 TCP）+ CRC + 加密 + Protobuf**
+   - 相比裸 TCP，**WebSocket 原生自带消息帧边界（`BinaryWebSocketFrame`）**，切到 WebSocket 后可直接省去 `LengthFieldBasedFrameDecoder` / `LengthFieldPrepender` 等粘包拆包编解码器；
+   - 握手阶段通过 HTTP 头解析真实客户端 IP，握手完成后走二进制帧承载 `CRC 校验 + 加密 + Protobuf`，同时天然兼容 App 与小游戏/H5 多端接入。
+2. **登录服 / 后台管理接口：HTTP / HTTPS（REST + JSON）**
+   - 登录鉴权、支付回调、SDK 通知及运营后台接口走标准 HTTP/HTTPS，便于对接第三方渠道、网关负载均衡与防火墙穿透。
+3. **服务端内部进程间通信：gRPC + Actor 集群内部通信**
+   - 跨服务无状态调用（如后台/登录服调逻辑服、逻辑服调独立战斗服）使用 **gRPC（HTTP/2 + Protobuf）**；
+   - 有状态集群内部（如玩家 Actor 与世界 Actor 跨节点协作）则走框架自带的 **TCP + Protobuf** 集群消息通道。
+
+---
+
 ## 常见面试追问与坑点
 
 1. **一个游戏客户端通常会建立几条长连接？**

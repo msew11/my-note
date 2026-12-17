@@ -49,9 +49,9 @@ TCP 是面向**无边界字节流**的协议，底层只管把字节按顺序送
 1. **自定义长度帧解码 + 防恶意非法包攻击**
    - 游戏网关通常采用自定义长度帧解码器切分二进制帧，配合 CRC 校验、加解密和 Protobuf 编解码完成协议入站；遇到超长帧或非法长度字段时直接丢弃并断连。
    - **防异常栈打满 CPU**：解码/校验失败抛出的异常可设计为**无栈异常**（重写 `fillInStackTrace()` 返回 `this`），防止恶意客户端高频发送非法包时，JVM 反复填充异常调用栈耗尽 CPU。
-2. **连接级协议限流与多协议兼容**
+2. **连接级协议限流与 WebSocket 二进制帧演进**
    - 网关在解码后、业务分发前加入**连接级协议限流**（按协议号/时间窗口限制频率），防止外挂或异常客户端刷包冲击后端逻辑服；
-   - 通过在 Pipeline 前端插拔 WebSocket 二进制帧转换编解码器，让同一套后端 Protobuf 协议同时兼容原生 TCP 与 WebSocket 客户端。
+   - 若网关对外统一采用 **WebSocket 二进制帧（`BinaryWebSocketFrame`）**，由于 WebSocket 协议本身自带帧边界、不存在裸 TCP 字节流的粘包拆包问题，Pipeline 前端接入 `WebSocketServerProtocolHandler` 和二进制帧转换器后，即可直接省去长度字段拆包器（`LengthFieldBasedFrameDecoder` / `LengthFieldPrepender`）。
 
 ## 常见面试追问与坑点
 - **追问 1：`LengthFieldBasedFrameDecoder` 的 `maxFrameLength` 设得过大或过小会怎样？**
