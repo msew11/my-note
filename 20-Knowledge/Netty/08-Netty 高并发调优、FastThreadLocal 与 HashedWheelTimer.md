@@ -41,6 +41,13 @@ Netty 在高并发下的极致性能，离不开 **`FastThreadLocal`** 的 $O(1)
 | **`SO_KEEPALIVE`** | 建议设为 `true` 作为底层兜底，但核心保活仍依赖 [[07-Netty 心跳检测（IdleStateHandler）与断线重连机制\|IdleStateHandler]] |
 | **`ALLOCATOR`** | 显式指定 `PooledByteBufAllocator.DEFAULT`，开启池化堆外内存 |
 
+## 工程实战
+
+1. **Linux 生产环境显式启用 Epoll**
+   - 网关启动时按操作系统自动选择线程模型：Linux 下使用 `EpollIoHandler`（或 `EpollEventLoopGroup`）配合 `EpollServerSocketChannel`，相比 JDK NIO 减少系统调用开销并支持更细粒度的边缘触发与底层参数。
+2. **游戏实时连接必配参数**
+   - 在服务端 `childOption` 中显式开启 `ChannelOption.TCP_NODELAY = true` 禁用 Nagle 算法，避免游戏高频小包被内核合并等待，显著降低操作延迟抖动；同时合理配置 `SO_BACKLOG` 应对开服瞬间的连接洪峰。
+
 ## 常见面试追问与坑点
 - **追问 1：`FastThreadLocal` 在普通线程（非 `FastThreadLocalThread`）中使用会怎样？**
   - Netty 会自动降级（Fallback）到 JDK 原生的 `ThreadLocal` 去获取 `InternalThreadLocalMap`，功能依然正常，但会失去 $O(1)$ 数组直接寻址的性能优势。

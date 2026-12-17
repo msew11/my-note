@@ -44,6 +44,15 @@ TCP 是面向**无边界字节流**的协议，底层只管把字节按顺序送
 - **为什么游戏服务器首选 Protobuf + `LengthFieldBasedFrameDecoder`？**
   手游/弱网环境下，玩家流量敏感且延迟敏感。Protobuf 的 Varint 变长编码能把小整数压缩到 1~2 字节，配合 `LengthFieldBasedFrameDecoder` 精确切分二进制帧，既无分隔符转义开销，又能防恶意超大包攻击。
 
+## 工程实战
+
+1. **自定义长度帧解码 + 防恶意非法包攻击**
+   - 游戏网关通常采用自定义长度帧解码器切分二进制帧，配合 CRC 校验、加解密和 Protobuf 编解码完成协议入站；遇到超长帧或非法长度字段时直接丢弃并断连。
+   - **防异常栈打满 CPU**：解码/校验失败抛出的异常可设计为**无栈异常**（重写 `fillInStackTrace()` 返回 `this`），防止恶意客户端高频发送非法包时，JVM 反复填充异常调用栈耗尽 CPU。
+2. **连接级协议限流与多协议兼容**
+   - 网关在解码后、业务分发前加入**连接级协议限流**（按协议号/时间窗口限制频率），防止外挂或异常客户端刷包冲击后端逻辑服；
+   - 通过在 Pipeline 前端插拔 WebSocket 二进制帧转换编解码器，让同一套后端 Protobuf 协议同时兼容原生 TCP 与 WebSocket 客户端。
+
 ## 常见面试追问与坑点
 - **追问 1：`LengthFieldBasedFrameDecoder` 的 `maxFrameLength` 设得过大或过小会怎样？**
   - 设得过小：正常业务大包（如全服排行榜、背包全量数据）会直接触发 `TooLongFrameException` 断连。
