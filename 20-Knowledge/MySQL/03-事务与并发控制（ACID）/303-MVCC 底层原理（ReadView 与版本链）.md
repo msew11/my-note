@@ -5,10 +5,10 @@ status: 已整理
 interview: true
 ---
 
-# 09-MVCC 底层原理（ReadView 与版本链）
+# 303-MVCC 底层原理（ReadView 与版本链）
 
 ## 一句话讲清楚
-**MVCC（Multi-Version Concurrency Control，多版本并发控制）** 让 InnoDB 的普通 `SELECT`（快照读）无需加锁就能并发读取历史版本，底层由 **隐藏字段 + Undo Log 版本链 + ReadView** 三部分协同完成，是 [[08-四种事务隔离级别与并发问题|RC 和 RR 隔离级别]] 的核心基石。
+**MVCC（Multi-Version Concurrency Control，多版本并发控制）** 让 InnoDB 的普通 `SELECT`（快照读）无需加锁就能并发读取历史版本，底层由 **隐藏字段 + Undo Log 版本链 + ReadView** 三部分协同完成，是 [[302-四种事务隔离级别与并发问题|RC 和 RR 隔离级别]] 的核心基石。
 
 ---
 
@@ -17,7 +17,7 @@ interview: true
 ### 1. 三大核心组件
 1. **行记录隐藏字段**（每行数据自带）：
    - `DB_TRX_ID`（6 字节）：最近一次插入或修改该行的事务 ID。
-   - `DB_ROLL_PTR`（7 字节）：回滚指针，指向 [[13-Redo Log、Undo Log 与 Binlog 的区别与作用|Undo Log]] 中的上一个旧版本。
+   - `DB_ROLL_PTR`（7 字节）：回滚指针，指向 [[307-Redo Log、Undo Log 与 Binlog 的区别与作用|Undo Log]] 中的上一个旧版本。
    - `DB_ROW_ID`（6 字节）：隐藏自增主键（仅当表没有显式主键和唯一非空索引时生成）。
 2. **Undo Log 版本链**：
    - 每次 `UPDATE` 或 `DELETE` 时，InnoDB 先把旧值写入 Undo Log，再用 `DB_ROLL_PTR` 把新旧版本串成一条单向链表（链头最新，链尾最老）。
@@ -66,6 +66,6 @@ ReadView 的核心目标，是在**不加读锁**的前提下，用极低成本�
 
 ## 相关笔记
 - [[00-MySQL 知识体系总览]]
-- [[07-事务的 ACID 特性与实现机制]]
-- [[08-四种事务隔离级别与并发问题]]
-- [[13-Redo Log、Undo Log 与 Binlog 的区别与作用]]
+- [[301-事务的 ACID 特性与实现机制]]
+- [[302-四种事务隔离级别与并发问题]]
+- [[307-Redo Log、Undo Log 与 Binlog 的区别与作用]]

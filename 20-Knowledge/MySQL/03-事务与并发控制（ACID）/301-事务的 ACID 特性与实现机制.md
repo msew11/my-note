@@ -5,14 +5,14 @@ status: 已整理
 interview: true
 ---
 
-# 07-事务的 ACID 特性与实现机制
+# 301-事务的 ACID 特性与实现机制
 
 ## 一句话讲清楚
 事务是数据库操作的最小工作单元，**ACID** 是它的四大核心特性：通过 **Undo Log** 保证原子性（要么全做要么全不做），通过 **Redo Log + 刷盘机制** 保证持久性（提交后不丢），通过 **锁 + MVCC** 保证隔离性（并发互不干扰），最终共同服务于 **一致性**（数据从一个合法状态变到另一个合法状态）。
 
 ## 核心原理与底层机制
 
-![[07-事务与并发控制知识脉络.excalidraw.md]]
+![[301-事务与并发控制知识脉络.excalidraw.md]]
 
 ### 1. ACID 四大特性的本质与实现手段
 很多人容易把 ACID 当成四个并列的“技术模块”，其实在设计上，**A、I、D 是实现手段，C（一致性）才是最终目的**：
@@ -21,8 +21,8 @@ interview: true
 | :--- | :--- | :--- |
 | **A - 原子性 (Atomicity)** | 要么全部成功，要么全部回滚到初始状态，不存在“做了一半” | **Undo Log（回滚日志）**：记录每次修改前的旧值；事务失败或执行 `ROLLBACK` 时，按 Undo Log 逆向恢复数据 |
 | **C - 一致性 (Consistency)** | 事务前后，数据的业务约束与完整性不被破坏（如转账前后总金额不变） | **A + I + D 共同保障**，外加数据库自身的约束（主键、外键、唯一约束）以及应用层逻辑校验 |
-| **I - 隔离性 (Isolation)** | 多个并发事务同时读写时，彼此隔离、互不干扰 | **锁机制（行锁、Gap Lock、Next-Key Lock） + [[09-MVCC 底层原理（ReadView 与版本链）\|MVCC]]**：写写互斥靠锁，读写并发靠 MVCC |
-| **D - 持久性 (Durability)** | 事务一旦提交，修改结果就永久保存，哪怕数据库宕机也不丢 | **Redo Log + [[14-WAL 机制与两阶段提交\|WAL 机制]] + [[02a-InnoDB 核心内存与磁盘结构（Buffer Pool 等）\|Doublewrite Buffer]]**：先顺序写 Redo Log 并刷盘，再通过双写缓冲防半页写损坏，异步将脏页刷入磁盘 |
+| **I - 隔离性 (Isolation)** | 多个并发事务同时读写时，彼此隔离、互不干扰 | **锁机制（行锁、Gap Lock、Next-Key Lock） + [[303-MVCC 底层原理（ReadView 与版本链）\|MVCC]]**：写写互斥靠锁，读写并发靠 MVCC |
+| **D - 持久性 (Durability)** | 事务一旦提交，修改结果就永久保存，哪怕数据库宕机也不丢 | **Redo Log + [[308-WAL 机制与两阶段提交\|WAL 机制]] + [[103-InnoDB 核心内存与磁盘结构（Buffer Pool 等）\|Doublewrite Buffer]]**：先顺序写 Redo Log 并刷盘，再通过双写缓冲防半页写损坏，异步将脏页刷入磁盘 |
 
 > [!TIP] 趣味小知识：为什么不叫 AIDC？
 > 1983 年计算机科学家 Theo Härder 和 Andreas Reuter 在论文中正式命名这四个特性时，为了凑成一个好记、朗朗上口的英文单词 **ACID**（“酸”），刻意把 C 放在了第二位。实际理解和面试作答时，按 **A → I → D → C** 的因果顺序记会更顺畅。
@@ -37,8 +37,8 @@ interview: true
    - 修改内存中的 **Buffer Pool** 数据页（此时成为脏页）。
    - 将物理页的修改记录写入 **Redo Log Buffer**。
 3. **提交事务（`COMMIT`）**：
-   - 执行 **[[14-WAL 机制与两阶段提交\|两阶段提交]]**（保证 Redo Log 与 Binlog 一致），Redo Log 刷盘（受 `innodb_flush_log_at_trx_commit` 控制）。
-   - 释放事务持有的锁；Undo Log 不会立即删除，因为可能还有其他事务通过 [[09-MVCC 底层原理（ReadView 与版本链）\|MVCC]] 读取旧版本，后续由 Purge 线程异步清理。
+   - 执行 **[[308-WAL 机制与两阶段提交\|两阶段提交]]**（保证 Redo Log 与 Binlog 一致），Redo Log 刷盘（受 `innodb_flush_log_at_trx_commit` 控制）。
+   - 释放事务持有的锁；Undo Log 不会立即删除，因为可能还有其他事务通过 [[303-MVCC 底层原理（ReadView 与版本链）\|MVCC]] 读取旧版本，后续由 Purge 线程异步清理。
 
 ## 对比与选型
 
@@ -49,7 +49,7 @@ interview: true
 | **记录内容** | 物理日志：记录“某个表空间、某页、某偏移量做了什么修改” | 逻辑日志：记录“一条相反的操作”（如 INSERT 对应 DELETE，UPDATE 记录旧值） |
 | **生命周期** | 事务提交时刷盘，脏页刷盘后可被循环覆盖 | 事务回滚时使用；提交后需等无活跃 ReadView 引用时由 Purge 线程清理 |
 
-更多关于 Binlog 的对比见 [[13-Redo Log、Undo Log 与 Binlog 的区别与作用]]。
+更多关于 Binlog 的对比见 [[307-Redo Log、Undo Log 与 Binlog 的区别与作用]]。
 
 ## 常见面试追问与坑点
 
@@ -60,12 +60,12 @@ interview: true
    - `0`：每秒刷一次盘，宕机可能丢失最近 1 秒的事务。
    - `2`：每次 `COMMIT` 写入操作系统 Page Cache，由 OS 每秒刷盘；MySQL 挂了不丢，但服务器断电会丢 1 秒数据。
 3. **只有 `InnoDB` 支持事务吗？**
-   - MySQL 中常见的 `MyISAM` 和 `Memory` 引擎**不支持事务**，只有 `InnoDB`（以及极少用的 `NDB` 等）支持完整 ACID 事务。选型细节见 [[02-MySQL 常见存储引擎对比与选型]]。
+   - MySQL 中常见的 `MyISAM` 和 `Memory` 引擎**不支持事务**，只有 `InnoDB`（以及极少用的 `NDB` 等）支持完整 ACID 事务。选型细节见 [[102-MySQL 常见存储引擎对比与选型]]。
 
 ## 相关笔记
 - [[00-MySQL 知识体系总览]]
-- [[08-四种事务隔离级别与并发问题]]
-- [[09-MVCC 底层原理（ReadView 与版本链）]]
-- [[10-MySQL 锁分类：表锁、行锁与意向锁]]
-- [[13-Redo Log、Undo Log 与 Binlog 的区别与作用]]
-- [[14-WAL 机制与两阶段提交]]
+- [[302-四种事务隔离级别与并发问题]]
+- [[303-MVCC 底层原理（ReadView 与版本链）]]
+- [[304-MySQL 锁分类：表锁、行锁与意向锁]]
+- [[307-Redo Log、Undo Log 与 Binlog 的区别与作用]]
+- [[308-WAL 机制与两阶段提交]]

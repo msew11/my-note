@@ -5,7 +5,7 @@ status: 已完成
 interview: true
 ---
 
-# 13-Redo Log、Undo Log 与 Binlog 的区别与作用
+# 307-Redo Log、Undo Log 与 Binlog 的区别与作用
 
 ## 一句话讲清楚
 
@@ -78,4 +78,4 @@ interview: true
 
 ## 相关笔记
 - [[00-MySQL 知识体系总览]]
-- [[14-WAL 机制与两阶段提交]]
+- [[308-WAL 机制与两阶段提交]]

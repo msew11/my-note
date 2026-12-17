@@ -5,7 +5,7 @@ status: 已整理
 interview: true
 ---
 
-# 10-MySQL 锁分类：表锁、行锁与意向锁
+# 304-MySQL 锁分类：表锁、行锁与意向锁
 
 ## 一句话讲清楚
 按锁粒度从大到小，MySQL 主要有**全局锁、表级锁（表锁、元数据锁 MDL、意向锁、自增锁）和行级锁**；粒度越大并发越低、开销越小，InnoDB 通过**行锁**保证高并发，并用**意向锁**让表锁与行锁高效兼容。
@@ -17,7 +17,7 @@ interview: true
 ### 1. 全局锁（Global Lock）
 - **作用**：对整个数据库实例加只读锁（`FLUSH TABLES WITH READ LOCK`，简称 FTWRL），全库处于只读状态。
 - **典型用途**：全库逻辑备份（确保备份期间所有表处于同一时间点）。
-- **替代方案**：InnoDB 下可用 `mysqldump --single-transaction`，利用 [[09-MVCC 底层原理（ReadView 与版本链）|MVCC]] 开启一致性视图完成热备，无需锁全库。
+- **替代方案**：InnoDB 下可用 `mysqldump --single-transaction`，利用 [[303-MVCC 底层原理（ReadView 与版本链）|MVCC]] 开启一致性视图完成热备，无需锁全库。
 
 ### 2. 表级锁（Table-Level Lock）
 表级锁开销小、加锁快、不会死锁，但并发度最低，主要有 4 种：
@@ -31,11 +31,11 @@ interview: true
 4. **自增锁（AUTO-INC Lock）**：特殊的表级锁，用于保证 `AUTO_INCREMENT` 主键自增的并发安全（MySQL 5.1.22+ 通过轻量级互斥量优化，不再全程锁表）。
 
 ### 3. 行级锁（Row-Level Lock）
-- **特点**：InnoDB 支持（[[02-MySQL 常见存储引擎对比与选型|MyISAM 不支持]]），粒度最小、并发度最高，但开销大、可能发生[[12-死锁产生的原因与排查方法|死锁]]。
+- **特点**：InnoDB 支持（[[102-MySQL 常见存储引擎对比与选型|MyISAM 不支持]]），粒度最小、并发度最高，但开销大、可能发生[[306-死锁产生的原因与排查方法|死锁]]。
 - **基本类型**：
   - **共享锁（S 锁 / 读锁）**：`SELECT ... LOCK IN SHARE MODE`，允许其他事务再加 S 锁，阻塞 X 锁。
   - **排他锁（X 锁 / 写锁）**：`SELECT ... FOR UPDATE`、`UPDATE`、`DELETE`、`INSERT`，阻塞其他事务的 S 锁和 X 锁。
-- **底层实现**：InnoDB 行锁实际上是**加在索引记录上的**，具体分为 Record Lock、Gap Lock 和 Next-Key Lock（详见 [[11-InnoDB 行锁：Record Lock、Gap Lock 与 Next-Key Lock]]）。
+- **底层实现**：InnoDB 行锁实际上是**加在索引记录上的**，具体分为 Record Lock、Gap Lock 和 Next-Key Lock（详见 [[305-InnoDB 行锁：Record Lock、Gap Lock 与 Next-Key Lock]]）。
 
 > [!TIP] 趣味冷知识：S 锁与 X 锁的字母由来
 > - **`S`**：**Shared**（共享的）。
@@ -69,6 +69,6 @@ interview: true
 
 ## 相关笔记
 - [[00-MySQL 知识体系总览]]
-- [[02-MySQL 常见存储引擎对比与选型]]
-- [[11-InnoDB 行锁：Record Lock、Gap Lock 与 Next-Key Lock]]
-- [[12-死锁产生的原因与排查方法]]
+- [[102-MySQL 常见存储引擎对比与选型]]
+- [[305-InnoDB 行锁：Record Lock、Gap Lock 与 Next-Key Lock]]
+- [[306-死锁产生的原因与排查方法]]
