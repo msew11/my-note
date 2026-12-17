@@ -46,10 +46,38 @@ Actor 的运行由**生命周期钩子**管理生老病死，通过 **Mailbox（
 
 ---
 
+## 工程实战
+
+### 1. 游戏服务端 Mailbox 选型与自定义实践
+核心原则：**不裸奔，按“I/O 速度与积压风险”分级**，避免默认无界邮箱在下游故障时撑爆 JVM 内存（OOM）。
+
+1. **常规业务与快 I/O：`BoundedDequeBasedMailbox`（小容量，如 5 万）**
+   - **适用**：**玩家 Actor**、**世界 Actor** 的常规逻辑，以及挂载在其下的 **Redis I/O Worker**、计算 Worker。
+   - **原因**：内存计算与 Redis 极快，正常不积压；同时双端队列（Deque）原生支持 `stash()`，方便把“数据未加载完/状态未就绪”的消息先暂存，就绪后再放回队头优先处理。
+2. **慢 I/O 与突发洪峰：`BoundedDequeBasedMailbox`（大容量，如 1000 万）**
+   - **适用**：**DB 持久化 Worker**、**全服邮件分发 Actor**、**大规模战报保存 Actor**。
+   - **原因**：DB 写盘慢，且全服发邮件、大规模战报容易出现突发洪峰，必须给足缓冲容量防止丢消息。
+3. **日志/审计上报：专用有界邮箱（按内存上限反推容量）**
+   - **适用**：向 Kafka 等中间件异步刷日志的专用 Actor。
+   - **实操**：按“单条日志大小 × 允许占用的最大内存”反推容量（如单条 1KB、内存封顶 500MB → 容量 50 万），抗抖动同时严控内存上限。
+4. **高频可丢弃通知：`NonBlockingBoundedMailbox`（非阻塞有界）**
+   - **适用**：高频状态广播、非核心通知类 Actor。队列满时**绝不阻塞发送方**，新消息直接丢弃（进死信）。
+5. **监控与观测类组件：自定义 `MailboxType`（满时静默丢弃）**
+   - **原因**：监控组件通常订阅了系统的 `DeadLetters` 事件流。若使用官方自带的有界邮箱，一旦监控消息溢出，溢出消息又会投进 `DeadLetters`，从而触发**“溢出 → 进死信 → 触发监控 → 再溢出”的无限死循环**。
+   - **做法**：实现 `MailboxType` 与 `ProducesMessageQueue` 接口，底层用定长队列（如 `ArrayBlockingQueue`），`enqueue` 时调用非阻塞 `offer()` 满则静默丢弃，`cleanUp` 时直接 `clear()`，彻底切断向 `DeadLetters` 投递的路径。
+
+### 2. Actor 消息通信 vs 传统 RPC（如 gRPC）的工程取舍
+- **核心区别**：传统 RPC（gRPC/Dubbo）**面向无状态服务**，线程池并发处理，改状态需靠锁或 DB 事务；Akka/Pekko（`tell`/`ask`）**面向有状态实体**，按实体 ID 路由到唯一 Actor 串行处理内存状态，天然无锁。
+- **常见组合**：外部跨进程/后台网关入口用 **gRPC**（跨语言、服务治理成熟）；集群内部有状态实体协作（玩家 Actor、世界 Actor、全局协调器）用 **Actor 消息**，兼顾状态一致性与高并发性能。
+
+---
+
 ## 常见面试追问与坑点
 
-1. **消息发送给一个已经停止（Stopped）的 Actor 会怎样？**
+1. **消息发送给已停止（Stopped）的 Actor 或有界邮箱溢出时会怎样？（`DeadLetters` 机制）**
    - 不会报错崩溃，该消息会被转发到 Akka 内置的 **`DeadLetters`（死信邮箱）**，默认只打一条警告日志，不会阻塞发送方。
+   - **如何监听**：框架会通过全局广播总线 **`EventStream`** 派发 `DeadLetter` 事件；普通业务 Actor 不订阅它，只有监控/告警类 Actor 会显式订阅。
+   - **经典坑点**：订阅了 `DeadLetters` 的 Actor 若使用官方有界邮箱，会形成“自己溢出 → 产生死信 → `EventStream` 通知自己 → 再溢出”的自激死循环，虽不至于立刻 OOM，但会打满 CPU 与日志（解法见上文“自定义 `MailboxType`”）。
 2. **如何监听另一个 Actor 何时死亡？**
    - 使用 **`context.watch(targetActor)`**（DeathWatch 机制）。当目标 Actor 彻底停止（`postStop`）时，观察者会收到一条 **`Terminated(targetActor)`** 系统消息，从而做清理或兜底。
 
