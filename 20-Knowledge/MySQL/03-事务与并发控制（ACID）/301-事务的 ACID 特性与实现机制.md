@@ -27,9 +27,6 @@ interview: true
 > [!TIP] 趣味小知识：为什么不叫 AIDC？
 > 1983 年计算机科学家 Theo Härder 和 Andreas Reuter 在论文中正式命名这四个特性时，为了凑成一个好记、朗朗上口的英文单词 **ACID**（“酸”），刻意把 C 放在了第二位。实际理解和面试作答时，按 **A → I → D → C** 的因果顺序记会更顺畅。
 
-> [!TIP] 趣味小知识
-> **WAL（Write-Ahead Logging，预写日志）** 的核心思想就像“记账本”：每次修改数据页如果直接随机写磁盘太慢了，于是先在日志本（Redo Log）上顺序记一笔“某某页改成了啥”，记完就算提交成功；哪怕突然断电，重启后照着日志本重做一遍（Crash Recovery）就能恢复，既快又安全。
-
 ### 2. 事务的典型生命周期
 1. **开启事务**：`BEGIN` 或 `START TRANSACTION`（注意：MySQL 默认开启 `autocommit=1`，单条 SQL 自动成事务）。
 2. **执行 SQL**：
