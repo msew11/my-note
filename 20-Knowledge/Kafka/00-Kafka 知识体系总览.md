@@ -1,7 +1,7 @@
 ---
 domain: Kafka
 module: 总览
-status: 骨架已建
+status: 已整理
 interview: true
 ---
 
