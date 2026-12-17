@@ -9,8 +9,8 @@
 ## 目录结构
 - `00-Inbox/`：临时速记、灵感、未分类的面试题
 - `10-Daily/`：每日复盘与刷题流水账
-- `20-Knowledge/`：核心知识库，按领域划分目录（如 `MySQL/`、`Redis/`、`Akka/`）
-- `30-Projects/`：阶段性目标（如某次面试冲刺、项目复盘）
+- `20-Knowledge/`：核心知识库，按领域划分目录（如 `MySQL/`、`Redis/`、`Akka/`、`Netty/`）
+- `30-Interview/`：面试冲刺专库，按目标岗位/JD 维度组织
 - `40-Resources/`：外部资料、文章剪藏、原始文档
 - `90-Templates/`：统一模板库（如 [技术概念与面试模板.md](90-Templates/技术概念与面试模板.md)）
 - `99-Attachments/`：图片、PDF 等附件统一存放
