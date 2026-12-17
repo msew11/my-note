@@ -1,0 +1,52 @@
+---
+domain: Netty
+module: 内存管理与零拷贝
+status: 已整理
+interview: true
+---
+
+# Netty 零拷贝（Zero-Copy）实现机制
+
+## 一句话讲清楚
+Netty 的“零拷贝”包含两个层面：在**操作系统层面**通过 `FileRegion`（底层 `sendfile`）和 `DirectByteBuf` 减少内核态与用户态之间的 CPU 拷贝；在**应用层（JVM 内部）**通过 `CompositeByteBuf`、`slice()` 等视图机制避免字节数组的内存合并与拆分拷贝。
+
+## 核心原理与底层机制
+
+### 1. 操作系统层面的零拷贝
+1. **`DirectByteBuf`（堆外直接内存）**：
+   - 传统 JVM 堆内内存发送数据时，必须先从堆内拷贝到堆外（因为 GC 可能会移动堆内对象地址，OS 内核无法直接读取），再由内核发送到网卡。
+   - Netty 默认使用 `DirectByteBuf`，直接把数据放在堆外，省去了 **JVM 堆 → 堆外** 这一次 CPU 拷贝。
+2. **`FileRegion`（基于 `sendfile` 系统调用）**：
+   - 在传输大文件（如游戏资源热更包）时，Netty 提供 `DefaultFileRegion`，底层调用 JDK `FileChannel.transferTo()`，即 Linux 的 `sendfile()` 系统调用。
+   - 数据直接从 **磁盘 → 内核 PageCache → 网卡驱动缓冲区**（配合 DMA Gather Copy），**完全不经过用户态（JVM）**，CPU 拷贝次数降为 0。
+
+### 2. Netty 应用层（JVM 内部）的零拷贝
+1. **`CompositeByteBuf`（逻辑组合缓冲区）**：
+   - 场景：发送协议包时，通常需要将“协议头（Header）”和“协议体（Body）”合并。
+   - 传统做法是 `new` 一个大数组把两者 `System.arraycopy` 进去；而 `CompositeByteBuf` 内部维护一个组件数组，**在逻辑上将多个 `ByteBuf` 拼成一个整体**，对外提供统一的读写接口，**物理上零拷贝**。
+2. **`slice()` 与 `duplicate()`（切片与共享视图）**：
+   - 场景：拆包时，需要从完整的 `ByteBuf` 中截取包头或包体。
+   - `slice()` / `retainedSlice()` 会返回一个新的 `ByteBuf` 视图，拥有独立的 `readerIndex` 和 `writerIndex`，但**底层与原 `ByteBuf` 共享同一块内存区域**，不做任何字节拷贝。
+3. **`Unpooled.wrappedBuffer()`**：
+   - 将一个或多个已有的 `byte[]` 或 `ByteBuffer` 直接包装成 Netty 的 `ByteBuf` 对象，同样不发生内存拷贝。
+
+## 关键设计取舍与对比
+
+| 零拷贝技术 | 所属层面 | 解决的核心痛点 |
+| :--- | :--- | :--- |
+| **`DirectByteBuf`** | OS / JVM 边界 | 消除网络收发时 JVM 堆内与堆外之间的二次拷贝 |
+| **`FileRegion` (`sendfile`)** | 操作系统内核 | 消除大文件传输时内核态与用户态的上下文切换与拷贝 |
+| **`CompositeByteBuf` / `slice()`** | Netty 应用层 | 消除协议拼装（Header+Body）与拆包时的字节数组拷贝 |
+
+- **为什么 `slice()` 视图必须特别小心引用计数？**
+  因为 `slice()` 出来的子 `ByteBuf` 和原 `ByteBuf` 共享同一块底层内存。如果原 `ByteBuf` 被释放了（引用计数归零），子 `ByteBuf` 就会变成野指针。因此**最佳实践是优先使用 `retainedSlice()`**，它会自动给底层引用计数 `+1`，用完后各自独立 `release()` 即可。
+
+## 常见面试追问与坑点
+- **追问 1：为什么 `FileRegion` 这么快，却不能用在需要加密（SSL/TLS）或压缩的场景？**
+  - 因为 `sendfile` 的数据根本不进入用户态（JVM），应用层无法对文件内容做任何修改（如 TLS 加密、Gzip 压缩）。遇到需要加密或压缩的传输，只能退回到用户态读取并处理。
+- **追问 2：`mmap` 和 `sendfile` 有什么区别？Netty 用了哪个？**
+  - `mmap`（内存映射，如 RocketMQ 刷盘、Kafka 索引）将内核缓冲区映射到用户空间，适合**小块数据随机读写**（仍需 1 次 CPU 拷贝）；`sendfile`（Netty `FileRegion`）适合**大文件顺序网络发送**，数据不进用户态。
+
+## 相关笔记
+- [[00-Netty 知识体系总览]]
+- [[04-ByteBuf 结构设计与内存池原理（PooledByteBufAllocator）]]
