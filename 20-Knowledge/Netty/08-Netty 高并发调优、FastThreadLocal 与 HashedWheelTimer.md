@@ -43,10 +43,23 @@ Netty 在高并发下的极致性能，离不开 **`FastThreadLocal`** 的 $O(1)
 
 ## 工程实战
 
-1. **Linux 生产环境显式启用 Epoll**
-   - 网关启动时按操作系统自动选择线程模型：Linux 下使用 `EpollIoHandler`（或 `EpollEventLoopGroup`）配合 `EpollServerSocketChannel`，相比 JDK NIO 减少系统调用开销并支持更细粒度的边缘触发与底层参数。
+1. **按系统自动切换 Epoll（Linux）与 NIO（本地开发）**
+   - 网关启动时按操作系统判断 `Epoll.isAvailable()`：Linux 生产环境启用 `EpollIoHandler` + `EpollServerSocketChannel`（减少系统调用开销），Windows/macOS 本地开发回退到 `NioIoHandler` + `NioServerSocketChannel`。
 2. **游戏实时连接必配参数**
-   - 在服务端 `childOption` 中显式开启 `ChannelOption.TCP_NODELAY = true` 禁用 Nagle 算法，避免游戏高频小包被内核合并等待，显著降低操作延迟抖动；同时合理配置 `SO_BACKLOG` 应对开服瞬间的连接洪峰。
+   - 在服务端 `childOption` 中显式开启 `ChannelOption.TCP_NODELAY = true` 禁用 Nagle 算法，防止高频小包被内核攒批拖慢响应；同时配合 `SO_BACKLOG` 应对开服连接洪峰：
+   ```kotlin
+   val useEpoll = Epoll.isAvailable()
+   val factory = if (useEpoll) EpollIoHandler.newFactory() else NioIoHandler.newFactory()
+   val bossGroup = MultiThreadIoEventLoopGroup(1, factory)
+   val workerGroup = MultiThreadIoEventLoopGroup(factory)
+
+   ServerBootstrap()
+       .group(bossGroup, workerGroup)
+       .channel(if (useEpoll) EpollServerSocketChannel::class.java else NioServerSocketChannel::class.java)
+       .option(ChannelOption.SO_BACKLOG, 1024)         // 增大全连接队列应对开服洪峰
+       .childOption(ChannelOption.TCP_NODELAY, true)   // 禁用 Nagle，游戏低延迟必开
+       .childOption(ChannelOption.ALLOCATOR, PooledByteBufAllocator.DEFAULT)
+   ```
 
 ## 常见面试追问与坑点
 - **追问 1：`FastThreadLocal` 在普通线程（非 `FastThreadLocalThread`）中使用会怎样？**
