@@ -39,6 +39,30 @@ interview: true
 - **为什么 Netty 要把 `ChannelHandler` 和 `ChannelHandlerContext` 拆开？**
   `ChannelHandler` 是纯业务逻辑/编解码逻辑的载体，它可以被 `@Sharable` 复用到多个 `Channel` 上；而 `ChannelHandlerContext` 则保存了该 Handler 在**某一条特定 Pipeline** 中的上下文（前驱、后继指针、所属 Channel/EventLoop）。这种分离让逻辑复用与链式状态彻底解耦。
 
+## 工程实战
+
+### 游戏网关 Pipeline 分层编排与“Netty + 会话 Actor”桥接
+
+#### 1. Pipeline 四段式编排（为什么必须按这个顺序？）
+1. **HTTP / WebSocket 握手与二进制转换层**：
+   - `HttpServerCodec` → `HttpObjectAggregator`：把 TCP 字节流解析成完整的 HTTP 握手请求（`FullHttpRequest`），方便在升级成 WebSocket 前读取代理头里的真实客户端 IP 并存入 `Channel.attr`。
+   - `WebSocketServerProtocolHandler`：接管 WebSocket 握手升级与 Ping/Pong/Close 控制帧；握手成功后会向 Pipeline 发射 `HandshakeComplete` 用户事件。
+   - `WebSocketToBinaryDecoder` / `BinaryToWebSocketEncoder`：把入站的 `BinaryWebSocketFrame` 剥成纯 `ByteBuf` 交给下游，出站时再把 `ByteBuf` 重新封成 WebSocket 二进制帧。
+2. **心跳保活层**：
+   - `IdleStateHandler` + `HeartBeatHandler`：放在协议解码前，只要连接在规定时间内无读写事件，立刻触发 `IdleStateEvent` 清理僵尸连接，不让无效连接继续占用网关资源。
+3. **协议安全与序列化层**：
+   - **入站（Head → Tail）**：`CrcDecoder`（先验校验码，非法包直接丢弃断连）→ `CryptoDecoder`（解密）→ `ProtobufDecoder`（反序列化为强类型业务协议对象）。
+   - **出站（Tail → Head，注意 `addLast` 挂载顺序与执行顺序相反）**：从链尾发起写出后，先经过 `ProtobufEncoder`（将协议对象编码为 `ByteBuf`）→ 再向前传给 `CrcEncoder`（追加校验码；若为预编码广播包则跳过编码直接走零拷贝视图透传）→ 最后交给 `BinaryToWebSocketEncoder` 封成 WebSocket 帧写出。
+   - *注意*：若某个 Handler 内部存有连接级状态则每次 `initChannel()` 新建实例，无状态 Handler 才可标 `@Sharable` 复用。
+4. **唯一业务入口（`@Sharable` 单例）**：
+   - 链尾只挂 1 个标注了 `@Sharable` 的全局无状态业务转发 Handler，避免成千上万条连接重复创建业务路由对象，节省内存与 GC 开销。
+
+#### 2. Netty 与后端会话 Actor 的桥接编排（I/O 与业务彻底解耦）
+1. **`channelActive`（TCP 建连阶段）**：检查服务端是否处于维护态（维护中直接断连），记录对端基础 IP 到 `Channel.attr`。
+2. **`userEventTriggered`（`HandshakeComplete` 阶段）**：**等到 WebSocket 握手真正完成**后再创建专属的后端会话 Actor，并通过 `AttributeKey` 把 `ActorRef`、客户端 IP、会话密钥绑定到 `Channel` 上（避免恶意的未完成握手连接白白创建大量 Actor）。
+3. **`channelRead0`（收包阶段）**：Netty `EventLoop` I/O 线程拿到解码后的协议对象后，**绝不在 I/O 线程执行任何重业务逻辑或阻塞调用**，而是直接通过 `sessionActor.tell(msg)` 扔进会话 Actor 邮箱后立刻返回，让 `EventLoop` 迅速服务其他连接。
+4. **`channelInactive`（断连阶段）**：连接断开时向绑定的会话 Actor 发送离线通知，触发状态保存与资源释放。
+
 ## 常见面试追问与坑点
 - **追问 1：为什么在 `ChannelInitializer` 里添加 Handler 后，它自己会从 Pipeline 中移除？**
   - `ChannelInitializer` 本质上是一个特殊的 `ChannelInboundHandlerAdapter`。当连接注册完成触发 `channelRegistered` 并执行完 `initChannel()` 后，它会自动调用 `ctx.pipeline().remove(this)` 把自己摘掉，避免后续每次事件都要经过它。
