@@ -8,7 +8,10 @@ interview: true
 # Netty 零拷贝（Zero-Copy）实现机制
 
 ## 一句话讲清楚
-Netty 的“零拷贝”包含两个层面：在**操作系统层面**通过 `FileRegion`（底层 `sendfile`）和 `DirectByteBuf` 减少内核态与用户态之间的 CPU 拷贝；在**应用层（JVM 内部）**通过 `CompositeByteBuf`、`slice()` 等视图机制避免字节数组的内存合并与拆分拷贝。
+Netty 的“零拷贝”并不是数据完全不搬运，而是**消灭 CPU 亲自去抄字节的多余劳动**——在**操作系统层面**通过 `FileRegion`（底层 `sendfile`）和 `DirectByteBuf` 减少内核态与用户态之间的 CPU 拷贝；在**应用层（JVM 内部）**通过 `CompositeByteBuf`、`slice()`、`Unpooled.wrappedBuffer()` 等视图机制避免字节数组的合并与拆分拷贝。
+
+> [!info] 趣味冷知识：为什么叫“零拷贝”？
+> 发送磁盘文件到网卡时，硬件 DMA 搬运依然存在，但传统方式必须靠 **CPU 亲自把数据从内核拷到用户态、再拷回内核**；而 `sendfile` 让数据直接在内核流向网卡，**CPU 亲自参与的拷贝次数降为 0 次**，“零拷贝（Zero-Copy）”因此得名。
 
 ## 核心原理与底层机制
 
@@ -28,7 +31,8 @@ Netty 的“零拷贝”包含两个层面：在**操作系统层面**通过 `Fi
    - 场景：拆包时，需要从完整的 `ByteBuf` 中截取包头或包体。
    - `slice()` / `retainedSlice()` 会返回一个新的 `ByteBuf` 视图，拥有独立的 `readerIndex` 和 `writerIndex`，但**底层与原 `ByteBuf` 共享同一块内存区域**，不做任何字节拷贝。
 3. **`Unpooled.wrappedBuffer()`**：
-   - 将一个或多个已有的 `byte[]` 或 `ByteBuffer` 直接包装成 Netty 的 `ByteBuf` 对象，同样不发生内存拷贝。
+   - 将一个或多个已有的 `byte[]`、`ByteBuffer` 直接包装成 Netty 的 `ByteBuf` 对象，同样不发生底层字节拷贝。
+   - **本质就是“套壳”**：因为 Netty Pipeline 只认带读写指针（`readerIndex`）和引用计数（`refCnt`）的 `ByteBuf`，`wrappedBuffer` 只创建一个几十字节的轻量包装壳指向原内存；发完释放时拆掉的只是这层壳，底层原数据不受影响。
 
 ## 关键设计取舍与对比
 
