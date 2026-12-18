@@ -44,8 +44,11 @@ Netty 的“零拷贝”包含两个层面：在**操作系统层面**通过 `Fi
 ## 工程实战
 
 1. **全服/频道广播的零拷贝与 `ByteBuf` 防泄漏**
-   - **痛点**：向成千上万个在线连接广播同一条消息（如跑马灯、聊天频道）时，如果逐个连接重新序列化 Protobuf、计算 CRC 校验码并拷贝字节，CPU 和内存开销极大；而如果直接把同一个 `ByteBuf` 丢进后端 Actor 邮箱流转，一旦遇到死信或 Actor 停止，极易导致堆外内存泄漏且多个连接会踩踏同一个 `readerIndex`。
-   - **做法**：在业务/Actor 邮箱层只共享一份由 JVM GC 管理的不可变字节（如 Protobuf `ByteString`）；真正写入每个连接的 Netty 出站 Pipeline 时，才按需创建只读零拷贝视图，由本次出站流程自动释放：
+   - **架构背景**：网关内部通常用**进程内事件总线（Pub/Sub EventBus）**向订阅了同频道的成千上万个连接会话（Actor）群发广播消息，再由各会话通过 Netty `Channel` 写出。
+   - **痛点（为什么不能逐连接编码，也不能直接群发 `ByteBuf`？）**：
+     - 如果逐个连接重新序列化 Protobuf、算 CRC 并拷贝字节，CPU 和内存开销极大；
+     - 如果只编成 1 个 `ByteBuf` 直接丢进 EventBus 群发，多个连接会踩踏同一个 `readerIndex`，且一旦遇到无人订阅、断线或消息进死信，极难精确控制引用计数（`refCnt`）释放时机，极易导致**堆外内存泄漏**。
+   - **做法**：先编好 1 份协议包（协议头 + Protobuf + CRC）存为由 JVM GC 管理的不可变 `ByteString` 在 EventBus 与邮箱中共享（无需手动释放）；真正写入每个连接的 Netty 出站 Pipeline 时，才调用 `Unpooled.wrappedBuffer(payload.asReadOnlyByteBuffer())` 创建一个**带独立 `readerIndex` 和独立引用计数的零拷贝只读 `ByteBuf` 视图**，发完由 Netty 自动释放：
    ```kotlin
    class BroadcastPacket(private val payload: ByteString) {
        // 不拷贝底层字节，仅创建一个带独立 readerIndex 和引用计数的 ByteBuf 视图
