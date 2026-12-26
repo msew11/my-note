@@ -1,38 +1,36 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 555" width="900" height="555" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" class="excalidraw-svg">
 <defs><style>text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }</style></defs>
-<rect x="0" y="0" width="900" height="555" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="900" height="580" fill="#ffffff" rx="8"/>
+<polyline points="210,68 210,560" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<polyline points="690,68 690,560" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
 <rect x="80" y="20" width="260" height="48" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
 <text x="210.0" y="45.9" font-size="15" font-weight="600" fill="#1971c2" text-anchor="middle">执行器（Server 层）</text>
 <rect x="560" y="20" width="260" height="48" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
 <text x="690.0" y="45.9" font-size="15" font-weight="600" fill="#2f9e44" text-anchor="middle">InnoDB（存储引擎层）</text>
-<rect x="510" y="214" width="360" height="96" rx="10" ry="10" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
-<text x="690.0" y="244.8" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">③ 写 Undo Log（回滚与 MVCC）</text>
-<text x="690.0" y="263.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">④ 修改 Buffer Pool 内存页（变脏页）</text>
-<text x="690.0" y="282.5" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">⑤ 写 Redo Log 并标记为 PREPARE</text>
-<rect x="40" y="344" width="340" height="52" rx="10" ry="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
-<text x="210.0" y="371.6" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">⑥ 生成该事务 Binlog 并刷盘</text>
-<rect x="510" y="434" width="360" height="52" rx="10" ry="10" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
-<text x="690.0" y="461.6" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">⑧ 将 Redo Log 标记更新为 COMMIT</text>
-<line x1="210" y1="68" x2="210" y2="535" stroke="#adb5bd" stroke-width="2" stroke-dasharray="6,4"/>
-<polyline points="206.7,527.7 210.0,535.0 213.3,527.7" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="690" y1="68" x2="690" y2="535" stroke="#adb5bd" stroke-width="2" stroke-dasharray="6,4"/>
-<polyline points="686.7,527.7 690.0,535.0 693.3,527.7" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="210" y1="102" x2="690" y2="102" stroke="#1971c2" stroke-width="2"/>
-<polyline points="682.7,105.3 690.0,102.0 682.7,98.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="450.0" y="90.0" font-size="13" font-weight="500" fill="#1971c2" text-anchor="middle">① 按条件读取目标行（优先查 Buffer Pool，未命中读盘）</text>
-<line x1="690" y1="142" x2="210" y2="142" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6,4"/>
-<polyline points="217.3,138.7 210.0,142.0 217.3,145.3" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="450.0" y="130.0" font-size="13" font-weight="500" fill="#2f9e44" text-anchor="middle">返回目标行数据</text>
-<line x1="210" y1="186" x2="690" y2="186" stroke="#1971c2" stroke-width="2"/>
-<polyline points="682.7,189.3 690.0,186.0 682.7,182.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="450.0" y="174.0" font-size="13" font-weight="500" fill="#1971c2" text-anchor="middle">② 计算新值，调用引擎写入接口</text>
-<line x1="510" y1="326" x2="210" y2="326" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6,4"/>
-<polyline points="217.3,322.7 210.0,326.0 217.3,329.3" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="360.0" y="314.0" font-size="13" font-weight="500" fill="#2f9e44" text-anchor="middle">返回引擎写入完成（PREPARE 已就绪）</text>
-<line x1="210" y1="418" x2="690" y2="418" stroke="#1971c2" stroke-width="2"/>
-<polyline points="682.7,421.3 690.0,418.0 682.7,414.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="450.0" y="406.0" font-size="13" font-weight="500" fill="#1971c2" text-anchor="middle">⑦ 调用引擎提交事务接口</text>
-<line x1="510" y1="508" x2="210" y2="508" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6,4"/>
-<polyline points="217.3,504.7 210.0,508.0 217.3,511.3" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="360.0" y="496.0" font-size="13" font-weight="500" fill="#2f9e44" text-anchor="middle">返回事务提交成功</text>
+<rect x="510" y="216" width="360" height="98" rx="10" ry="10" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text x="690.0" y="247.8" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">3. 写 Undo Log（支撑回滚与 MVCC）</text>
+<text x="690.0" y="266.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">4. 更新 Buffer Pool 内存页（变脏页）</text>
+<text x="690.0" y="285.5" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">5. 写 Redo Log 并标记为 PREPARE</text>
+<rect x="40" y="362" width="340" height="52" rx="10" ry="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text x="210.0" y="389.6" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">6. 生成该事务 Binlog 并刷盘</text>
+<rect x="510" y="456" width="360" height="52" rx="10" ry="10" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text x="690.0" y="483.6" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">8. 将 Redo Log 标记更新为 COMMIT</text>
+<polyline points="210,108 690,108" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="682.7,111.3 690.0,108.0 682.7,104.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450.0" y="96" font-size="13" font-weight="500" fill="#1971c2" text-anchor="middle">1. 按条件读取目标行（优先查 Buffer Pool，未命中读盘）</text>
+<polyline points="690,150 210,150" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<polyline points="217.3,146.7 210.0,150.0 217.3,153.3" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450.0" y="138" font-size="13" font-weight="500" fill="#2f9e44" text-anchor="middle">返回目标行数据</text>
+<polyline points="210,192 690,192" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="682.7,195.3 690.0,192.0 682.7,188.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450.0" y="180" font-size="13" font-weight="500" fill="#1971c2" text-anchor="middle">2. 计算新值，调用引擎写入接口</text>
+<polyline points="690,340 210,340" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<polyline points="217.3,336.7 210.0,340.0 217.3,343.3" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450.0" y="328" font-size="13" font-weight="500" fill="#2f9e44" text-anchor="middle">返回引擎写入完成（PREPARE 已就绪）</text>
+<polyline points="210,438 690,438" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="682.7,441.3 690.0,438.0 682.7,434.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450.0" y="426" font-size="13" font-weight="500" fill="#1971c2" text-anchor="middle">7. 调用引擎提交事务接口</text>
+<polyline points="690,536 210,536" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<polyline points="217.3,532.7 210.0,536.0 217.3,539.3" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450.0" y="524" font-size="13" font-weight="500" fill="#2f9e44" text-anchor="middle">返回事务提交成功</text>
 </svg>

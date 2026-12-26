@@ -10,7 +10,7 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-① 业务写事务提交
+1. 业务写事务提交
 完成两阶段提交（2PC） ^t01
 
 Binlog（归档日志）
@@ -19,14 +19,14 @@ Server 层按 ROW 格式顺序追加 ^t02
 Binlog Dump 线程
 监听 Binlog 变更并推送给从库 ^t03
 
-② I/O 线程
-拉取主库 Binlog 事件（半同步返回 ACK） ^t04
+2. I/O 线程
+拉取主库 Binlog（半同步返回 ACK） ^t04
 
 Relay Log（中继日志）
 从库本地顺序落盘缓冲 ^t05
 
-③ SQL 线程（并行复制）
-按 LOGICAL_CLOCK / WRITESET 重放写入 ^t06
+3. SQL 线程（并行复制）
+按 LOGICAL_CLOCK / WRITESET 重放 ^t06
 
 主库（Master） ^t07
 
@@ -47,7 +47,7 @@ Relay Log（中继日志）
       "type": "rectangle",
       "x": 24,
       "y": 24,
-      "width": 380,
+      "width": 376,
       "height": 372,
       "angle": 0,
       "strokeColor": "#1971c2",
@@ -62,19 +62,19 @@ Relay Log（中继日志）
       "roundness": {
         "type": 3
       },
-      "seed": 4001,
+      "seed": 5001,
       "version": 1,
-      "versionNonce": 14001,
+      "versionNonce": 15001,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
     {
       "id": "r02",
       "type": "rectangle",
-      "x": 54,
+      "x": 52,
       "y": 72,
       "width": 320,
       "height": 66,
@@ -91,9 +91,9 @@ Relay Log（中继日志）
       "roundness": {
         "type": 3
       },
-      "seed": 4002,
+      "seed": 5002,
       "version": 1,
-      "versionNonce": 14002,
+      "versionNonce": 15002,
       "isDeleted": false,
       "boundElements": [
         {
@@ -101,14 +101,14 @@ Relay Log（中继日志）
           "id": "t01"
         }
       ],
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
     {
       "id": "t01",
       "type": "text",
-      "x": 62,
+      "x": 60,
       "y": 87.45,
       "width": 304,
       "height": 35.1,
@@ -123,28 +123,28 @@ Relay Log（中继日志）
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 4003,
+      "seed": 5003,
       "version": 1,
-      "versionNonce": 24003,
+      "versionNonce": 25003,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
-      "text": "① 业务写事务提交\n完成两阶段提交（2PC）",
+      "text": "1. 业务写事务提交\n完成两阶段提交（2PC）",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "r02",
-      "originalText": "① 业务写事务提交\n完成两阶段提交（2PC）",
+      "originalText": "1. 业务写事务提交\n完成两阶段提交（2PC）",
       "autoResize": true,
       "lineHeight": 1.35
     },
     {
       "id": "r03",
       "type": "rectangle",
-      "x": 54,
+      "x": 52,
       "y": 178,
       "width": 320,
       "height": 66,
@@ -161,9 +161,9 @@ Relay Log（中继日志）
       "roundness": {
         "type": 3
       },
-      "seed": 4004,
+      "seed": 5004,
       "version": 1,
-      "versionNonce": 14004,
+      "versionNonce": 15004,
       "isDeleted": false,
       "boundElements": [
         {
@@ -171,14 +171,14 @@ Relay Log（中继日志）
           "id": "t02"
         }
       ],
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
     {
       "id": "t02",
       "type": "text",
-      "x": 62,
+      "x": 60,
       "y": 193.45,
       "width": 304,
       "height": 35.1,
@@ -193,12 +193,12 @@ Relay Log（中继日志）
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 4005,
+      "seed": 5005,
       "version": 1,
-      "versionNonce": 24005,
+      "versionNonce": 25005,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "Binlog（归档日志）\nServer 层按 ROW 格式顺序追加",
@@ -214,7 +214,7 @@ Relay Log（中继日志）
     {
       "id": "r04",
       "type": "rectangle",
-      "x": 54,
+      "x": 52,
       "y": 284,
       "width": 320,
       "height": 66,
@@ -231,9 +231,9 @@ Relay Log（中继日志）
       "roundness": {
         "type": 3
       },
-      "seed": 4006,
+      "seed": 5006,
       "version": 1,
-      "versionNonce": 14006,
+      "versionNonce": 15006,
       "isDeleted": false,
       "boundElements": [
         {
@@ -241,14 +241,14 @@ Relay Log（中继日志）
           "id": "t03"
         }
       ],
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
     {
       "id": "t03",
       "type": "text",
-      "x": 62,
+      "x": 60,
       "y": 299.45,
       "width": 304,
       "height": 35.1,
@@ -263,12 +263,12 @@ Relay Log（中继日志）
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 4007,
+      "seed": 5007,
       "version": 1,
-      "versionNonce": 24007,
+      "versionNonce": 25007,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "Binlog Dump 线程\n监听 Binlog 变更并推送给从库",
@@ -284,9 +284,9 @@ Relay Log（中继日志）
     {
       "id": "r05",
       "type": "rectangle",
-      "x": 556,
+      "x": 580,
       "y": 24,
-      "width": 380,
+      "width": 376,
       "height": 372,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -301,19 +301,19 @@ Relay Log（中继日志）
       "roundness": {
         "type": 3
       },
-      "seed": 4008,
+      "seed": 5008,
       "version": 1,
-      "versionNonce": 14008,
+      "versionNonce": 15008,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
     {
       "id": "r06",
       "type": "rectangle",
-      "x": 586,
+      "x": 608,
       "y": 72,
       "width": 320,
       "height": 66,
@@ -330,9 +330,9 @@ Relay Log（中继日志）
       "roundness": {
         "type": 3
       },
-      "seed": 4009,
+      "seed": 5009,
       "version": 1,
-      "versionNonce": 14009,
+      "versionNonce": 15009,
       "isDeleted": false,
       "boundElements": [
         {
@@ -340,14 +340,14 @@ Relay Log（中继日志）
           "id": "t04"
         }
       ],
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
     {
       "id": "t04",
       "type": "text",
-      "x": 594,
+      "x": 616,
       "y": 87.45,
       "width": 304,
       "height": 35.1,
@@ -362,28 +362,28 @@ Relay Log（中继日志）
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 4010,
+      "seed": 5010,
       "version": 1,
-      "versionNonce": 24010,
+      "versionNonce": 25010,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
-      "text": "② I/O 线程\n拉取主库 Binlog 事件（半同步返回 ACK）",
+      "text": "2. I/O 线程\n拉取主库 Binlog（半同步返回 ACK）",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "r06",
-      "originalText": "② I/O 线程\n拉取主库 Binlog 事件（半同步返回 ACK）",
+      "originalText": "2. I/O 线程\n拉取主库 Binlog（半同步返回 ACK）",
       "autoResize": true,
       "lineHeight": 1.35
     },
     {
       "id": "r07",
       "type": "rectangle",
-      "x": 586,
+      "x": 608,
       "y": 178,
       "width": 320,
       "height": 66,
@@ -400,9 +400,9 @@ Relay Log（中继日志）
       "roundness": {
         "type": 3
       },
-      "seed": 4011,
+      "seed": 5011,
       "version": 1,
-      "versionNonce": 14011,
+      "versionNonce": 15011,
       "isDeleted": false,
       "boundElements": [
         {
@@ -410,14 +410,14 @@ Relay Log（中继日志）
           "id": "t05"
         }
       ],
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
     {
       "id": "t05",
       "type": "text",
-      "x": 594,
+      "x": 616,
       "y": 193.45,
       "width": 304,
       "height": 35.1,
@@ -432,12 +432,12 @@ Relay Log（中继日志）
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 4012,
+      "seed": 5012,
       "version": 1,
-      "versionNonce": 24012,
+      "versionNonce": 25012,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "Relay Log（中继日志）\n从库本地顺序落盘缓冲",
@@ -453,7 +453,7 @@ Relay Log（中继日志）
     {
       "id": "r08",
       "type": "rectangle",
-      "x": 586,
+      "x": 608,
       "y": 284,
       "width": 320,
       "height": 66,
@@ -470,9 +470,9 @@ Relay Log（中继日志）
       "roundness": {
         "type": 3
       },
-      "seed": 4013,
+      "seed": 5013,
       "version": 1,
-      "versionNonce": 14013,
+      "versionNonce": 15013,
       "isDeleted": false,
       "boundElements": [
         {
@@ -480,14 +480,14 @@ Relay Log（中继日志）
           "id": "t06"
         }
       ],
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
     {
       "id": "t06",
       "type": "text",
-      "x": 594,
+      "x": 616,
       "y": 299.45,
       "width": 304,
       "height": 35.1,
@@ -502,21 +502,21 @@ Relay Log（中继日志）
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 4014,
+      "seed": 5014,
       "version": 1,
-      "versionNonce": 24014,
+      "versionNonce": 25014,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
-      "text": "③ SQL 线程（并行复制）\n按 LOGICAL_CLOCK / WRITESET 重放写入",
+      "text": "3. SQL 线程（并行复制）\n按 LOGICAL_CLOCK / WRITESET 重放",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "r08",
-      "originalText": "③ SQL 线程（并行复制）\n按 LOGICAL_CLOCK / WRITESET 重放写入",
+      "originalText": "3. SQL 线程（并行复制）\n按 LOGICAL_CLOCK / WRITESET 重放",
       "autoResize": true,
       "lineHeight": 1.35
     },
@@ -538,12 +538,12 @@ Relay Log（中继日志）
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 4015,
+      "seed": 5015,
       "version": 1,
-      "versionNonce": 24015,
+      "versionNonce": 25015,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "主库（Master）",
@@ -559,7 +559,7 @@ Relay Log（中继日志）
     {
       "id": "t08",
       "type": "text",
-      "x": 576,
+      "x": 600,
       "y": 36,
       "width": 240,
       "height": 24,
@@ -574,12 +574,12 @@ Relay Log（中继日志）
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 4016,
+      "seed": 5016,
       "version": 1,
-      "versionNonce": 24016,
+      "versionNonce": 25016,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "从库（Slave）",
@@ -595,7 +595,7 @@ Relay Log（中继日志）
     {
       "id": "a01",
       "type": "arrow",
-      "x": 214,
+      "x": 212,
       "y": 138,
       "width": 0,
       "height": 40,
@@ -612,12 +612,12 @@ Relay Log（中继日志）
       "roundness": {
         "type": 2
       },
-      "seed": 4017,
+      "seed": 5017,
       "version": 1,
-      "versionNonce": 34017,
+      "versionNonce": 35017,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -639,7 +639,7 @@ Relay Log（中继日志）
     {
       "id": "a02",
       "type": "arrow",
-      "x": 214,
+      "x": 212,
       "y": 244,
       "width": 0,
       "height": 40,
@@ -656,12 +656,12 @@ Relay Log（中继日志）
       "roundness": {
         "type": 2
       },
-      "seed": 4018,
+      "seed": 5018,
       "version": 1,
-      "versionNonce": 34018,
+      "versionNonce": 35018,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -683,9 +683,9 @@ Relay Log（中继日志）
     {
       "id": "a03",
       "type": "arrow",
-      "x": 374,
+      "x": 372,
       "y": 317,
-      "width": 212,
+      "width": 236,
       "height": 212,
       "angle": 0,
       "strokeColor": "#e8590c",
@@ -697,15 +697,13 @@ Relay Log（中继日志）
       "opacity": 100,
       "groupIds": [],
       "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 4019,
+      "roundness": null,
+      "seed": 5019,
       "version": 1,
-      "versionNonce": 34019,
+      "versionNonce": 35019,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -714,7 +712,15 @@ Relay Log（中继日志）
           0
         ],
         [
-          212,
+          118,
+          0
+        ],
+        [
+          118,
+          -212
+        ],
+        [
+          236,
           -212
         ]
       ],
@@ -727,9 +733,9 @@ Relay Log（中继日志）
     {
       "id": "t09",
       "type": "text",
-      "x": 410.0,
-      "y": 183.0,
-      "width": 140,
+      "x": 418.5,
+      "y": 72,
+      "width": 143,
       "height": 20,
       "angle": 0,
       "strokeColor": "#e8590c",
@@ -742,12 +748,12 @@ Relay Log（中继日志）
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 4020,
+      "seed": 5020,
       "version": 1,
-      "versionNonce": 24020,
+      "versionNonce": 25020,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "网络传输 Binlog",
@@ -763,7 +769,7 @@ Relay Log（中继日志）
     {
       "id": "a04",
       "type": "arrow",
-      "x": 746,
+      "x": 768,
       "y": 138,
       "width": 0,
       "height": 40,
@@ -780,12 +786,12 @@ Relay Log（中继日志）
       "roundness": {
         "type": 2
       },
-      "seed": 4021,
+      "seed": 5021,
       "version": 1,
-      "versionNonce": 34021,
+      "versionNonce": 35021,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -807,7 +813,7 @@ Relay Log（中继日志）
     {
       "id": "a05",
       "type": "arrow",
-      "x": 746,
+      "x": 768,
       "y": 244,
       "width": 0,
       "height": 40,
@@ -824,12 +830,12 @@ Relay Log（中继日志）
       "roundness": {
         "type": 2
       },
-      "seed": 4022,
+      "seed": 5022,
       "version": 1,
-      "versionNonce": 34022,
+      "versionNonce": 35022,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735205000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [

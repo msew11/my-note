@@ -59,15 +59,16 @@ Gossip 通信 + MOVED / ASK 重定向 ^t16
 
 缓存架构与分布式实战 ^t17
 
-缓存异常防护
-穿透（布隆/空值）· 击穿（互斥/逻辑过期）· 雪崩 ^t18
-
-缓存与 DB 双写一致性
-Cache-Aside · 延迟双删 · Canal 订阅 Binlog ^t19
-
 分布式锁演进与 Redisson
 SET NX + Lua → 看门狗续期 & Hash 可重入
-主从丢锁风险（Redlock 争议 / ZK·etcd） ^t20
+主从丢锁风险（Redlock 争议 / ZK·etcd） ^t18
+
+缓存异常防护
+穿透（布隆/空值）· 击穿（互斥/逻辑过期）· 雪崩 ^t19
+
+缓存与 DB 双写一致性
+Cache-Aside · 延迟双删 · Canal 订阅 Binlog
+弱一致兜底 + 过期时间防脏数据 ^t20
 
 图例：实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（RDB 支撑主从全量同步 / 主从异步致锁丢失 / 高可用防雪崩 / 单线程防卡顿） ^t21
 
@@ -99,9 +100,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3001,
+      "seed": 5001,
       "version": 1,
-      "versionNonce": 13001,
+      "versionNonce": 15001,
       "isDeleted": false,
       "boundElements": [
         {
@@ -109,7 +110,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t01"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -131,12 +132,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3002,
+      "seed": 5002,
       "version": 1,
-      "versionNonce": 23002,
+      "versionNonce": 25002,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "Redis 核心基石：纯内存 + 单线程事件循环 + IO 多路复用\n（Redis 6.0+ 可选多线程网络 IO，命令执行仍单线程）",
@@ -169,9 +170,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3003,
+      "seed": 5003,
       "version": 1,
-      "versionNonce": 13003,
+      "versionNonce": 15003,
       "isDeleted": false,
       "boundElements": [
         {
@@ -179,7 +180,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t02"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -201,12 +202,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3004,
+      "seed": 5004,
       "version": 1,
-      "versionNonce": 23004,
+      "versionNonce": 25004,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "高效存储与原子执行",
@@ -239,9 +240,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3005,
+      "seed": 5005,
       "version": 1,
-      "versionNonce": 13005,
+      "versionNonce": 15005,
       "isDeleted": false,
       "boundElements": [
         {
@@ -249,7 +250,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t03"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -271,12 +272,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3006,
+      "seed": 5006,
       "version": 1,
-      "versionNonce": 23006,
+      "versionNonce": 25006,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "动态编码切换（省内存 → 保性能）\nredisObject · SDS · intset · listpack · quicklist",
@@ -309,9 +310,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3007,
+      "seed": 5007,
       "version": 1,
-      "versionNonce": 13007,
+      "versionNonce": 15007,
       "isDeleted": false,
       "boundElements": [
         {
@@ -319,7 +320,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t04"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -341,12 +342,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3008,
+      "seed": 5008,
       "version": 1,
-      "versionNonce": 23008,
+      "versionNonce": 25008,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "高性能检索与平滑扩容\n全局哈希表（渐进式 Rehash）· 跳表 SkipList",
@@ -379,9 +380,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3009,
+      "seed": 5009,
       "version": 1,
-      "versionNonce": 13009,
+      "versionNonce": 15009,
       "isDeleted": false,
       "boundElements": [
         {
@@ -389,7 +390,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t05"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -411,12 +412,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3010,
+      "seed": 5010,
       "version": 1,
-      "versionNonce": 23010,
+      "versionNonce": 25010,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "高压缩场景扩展结构\nBitmap · HyperLogLog · GEO · Stream",
@@ -449,9 +450,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3011,
+      "seed": 5011,
       "version": 1,
-      "versionNonce": 13011,
+      "versionNonce": 15011,
       "isDeleted": false,
       "boundElements": [
         {
@@ -459,7 +460,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t06"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -481,12 +482,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3012,
+      "seed": 5012,
       "version": 1,
-      "versionNonce": 23012,
+      "versionNonce": 25012,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "降低 RTT 与服务端原子执行\nPipeline · 事务（MULTI+WATCH）· Lua 脚本",
@@ -519,9 +520,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3013,
+      "seed": 5013,
       "version": 1,
-      "versionNonce": 13013,
+      "versionNonce": 15013,
       "isDeleted": false,
       "boundElements": [
         {
@@ -529,7 +530,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t07"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -551,12 +552,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3014,
+      "seed": 5014,
       "version": 1,
-      "versionNonce": 23014,
+      "versionNonce": 25014,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "持久化与内存治理",
@@ -589,9 +590,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3015,
+      "seed": 5015,
       "version": 1,
-      "versionNonce": 13015,
+      "versionNonce": 15015,
       "isDeleted": false,
       "boundElements": [
         {
@@ -599,7 +600,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t08"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -621,12 +622,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3016,
+      "seed": 5016,
       "version": 1,
-      "versionNonce": 23016,
+      "versionNonce": 25016,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "AOF 写命令日志\n刷盘策略 · 重写缓冲",
@@ -659,9 +660,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3017,
+      "seed": 5017,
       "version": 1,
-      "versionNonce": 13017,
+      "versionNonce": 15017,
       "isDeleted": false,
       "boundElements": [
         {
@@ -669,7 +670,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t09"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -691,12 +692,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3018,
+      "seed": 5018,
       "version": 1,
-      "versionNonce": 23018,
+      "versionNonce": 25018,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "RDB 内存快照\nBGSAVE · fork+COW",
@@ -729,9 +730,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3019,
+      "seed": 5019,
       "version": 1,
-      "versionNonce": 13019,
+      "versionNonce": 15019,
       "isDeleted": false,
       "boundElements": [
         {
@@ -739,7 +740,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t10"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -761,12 +762,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3020,
+      "seed": 5020,
       "version": 1,
-      "versionNonce": 23020,
+      "versionNonce": 25020,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "混合持久化\nRDB 二进制全量头 + AOF 增量写命令尾",
@@ -799,9 +800,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3021,
+      "seed": 5021,
       "version": 1,
-      "versionNonce": 13021,
+      "versionNonce": 15021,
       "isDeleted": false,
       "boundElements": [
         {
@@ -809,7 +810,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t11"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -831,12 +832,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3022,
+      "seed": 5022,
       "version": 1,
-      "versionNonce": 23022,
+      "versionNonce": 25022,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "过期清理与容量上限兜底\n惰性+定期删除 · 8种淘汰策略（LRU / LFU）",
@@ -869,9 +870,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3023,
+      "seed": 5023,
       "version": 1,
-      "versionNonce": 13023,
+      "versionNonce": 15023,
       "isDeleted": false,
       "boundElements": [
         {
@@ -879,7 +880,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t12"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -901,12 +902,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3024,
+      "seed": 5024,
       "version": 1,
-      "versionNonce": 23024,
+      "versionNonce": 25024,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "线上稳定性治理\n大 Key 拆分（UNLINK）· 热 Key 打散 · 延迟排查",
@@ -939,9 +940,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3025,
+      "seed": 5025,
       "version": 1,
-      "versionNonce": 13025,
+      "versionNonce": 15025,
       "isDeleted": false,
       "boundElements": [
         {
@@ -949,7 +950,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t13"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -971,12 +972,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3026,
+      "seed": 5026,
       "version": 1,
-      "versionNonce": 23026,
+      "versionNonce": 25026,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "高可用与水平扩展",
@@ -1009,9 +1010,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3027,
+      "seed": 5027,
       "version": 1,
-      "versionNonce": 13027,
+      "versionNonce": 15027,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1019,7 +1020,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t14"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -1041,12 +1042,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3028,
+      "seed": 5028,
       "version": 1,
-      "versionNonce": 23028,
+      "versionNonce": 25028,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "主从复制（读写分离与备份）\n全量 RDB 同步 + 增量续传\n（区分 replication buffer 与 backlog）",
@@ -1079,9 +1080,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3029,
+      "seed": 5029,
       "version": 1,
-      "versionNonce": 13029,
+      "versionNonce": 15029,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1089,7 +1090,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t15"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -1111,12 +1112,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3030,
+      "seed": 5030,
       "version": 1,
-      "versionNonce": 23030,
+      "versionNonce": 25030,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "哨兵（Sentinel）自动故障转移\nSDOWN → ODOWN → Raft 选主 · 防脑裂",
@@ -1149,9 +1150,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3031,
+      "seed": 5031,
       "version": 1,
-      "versionNonce": 13031,
+      "versionNonce": 15031,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1159,7 +1160,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t16"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -1181,12 +1182,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3032,
+      "seed": 5032,
       "version": 1,
-      "versionNonce": 23032,
+      "versionNonce": 25032,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "Redis Cluster 水平分片集群\n16384 哈希槽 + Hash Tag\nGossip 通信 + MOVED / ASK 重定向",
@@ -1219,9 +1220,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3033,
+      "seed": 5033,
       "version": 1,
-      "versionNonce": 13033,
+      "versionNonce": 15033,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1229,7 +1230,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t17"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -1251,12 +1252,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3034,
+      "seed": 5034,
       "version": 1,
-      "versionNonce": 23034,
+      "versionNonce": 25034,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "缓存架构与分布式实战",
@@ -1275,10 +1276,10 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "x": 1220,
       "y": 214,
       "width": 360,
-      "height": 76,
+      "height": 82,
       "angle": 0,
       "strokeColor": "#e8590c",
-      "backgroundColor": "#fff4e6",
+      "backgroundColor": "#ffe8cc",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -1289,9 +1290,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3035,
+      "seed": 5035,
       "version": 1,
-      "versionNonce": 13035,
+      "versionNonce": 15035,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1299,7 +1300,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t18"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -1307,9 +1308,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "id": "t18",
       "type": "text",
       "x": 1228,
-      "y": 234.45,
+      "y": 228.68,
       "width": 344,
-      "height": 35.1,
+      "height": 52.65,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1321,21 +1322,21 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3036,
+      "seed": 5036,
       "version": 1,
-      "versionNonce": 23036,
+      "versionNonce": 25036,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
-      "text": "缓存异常防护\n穿透（布隆/空值）· 击穿（互斥/逻辑过期）· 雪崩",
+      "text": "分布式锁演进与 Redisson\nSET NX + Lua → 看门狗续期 & Hash 可重入\n主从丢锁风险（Redlock 争议 / ZK·etcd）",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "r18",
-      "originalText": "缓存异常防护\n穿透（布隆/空值）· 击穿（互斥/逻辑过期）· 雪崩",
+      "originalText": "分布式锁演进与 Redisson\nSET NX + Lua → 看门狗续期 & Hash 可重入\n主从丢锁风险（Redlock 争议 / ZK·etcd）",
       "autoResize": true,
       "lineHeight": 1.35
     },
@@ -1359,9 +1360,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3037,
+      "seed": 5037,
       "version": 1,
-      "versionNonce": 13037,
+      "versionNonce": 15037,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1369,7 +1370,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t19"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -1391,21 +1392,21 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3038,
+      "seed": 5038,
       "version": 1,
-      "versionNonce": 23038,
+      "versionNonce": 25038,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
-      "text": "缓存与 DB 双写一致性\nCache-Aside · 延迟双删 · Canal 订阅 Binlog",
+      "text": "缓存异常防护\n穿透（布隆/空值）· 击穿（互斥/逻辑过期）· 雪崩",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "r19",
-      "originalText": "缓存与 DB 双写一致性\nCache-Aside · 延迟双删 · Canal 订阅 Binlog",
+      "originalText": "缓存异常防护\n穿透（布隆/空值）· 击穿（互斥/逻辑过期）· 雪崩",
       "autoResize": true,
       "lineHeight": 1.35
     },
@@ -1418,7 +1419,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "height": 82,
       "angle": 0,
       "strokeColor": "#e8590c",
-      "backgroundColor": "#ffe8cc",
+      "backgroundColor": "#fff4e6",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "solid",
@@ -1429,9 +1430,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3039,
+      "seed": 5039,
       "version": 1,
-      "versionNonce": 13039,
+      "versionNonce": 15039,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1439,7 +1440,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t20"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -1461,21 +1462,21 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3040,
+      "seed": 5040,
       "version": 1,
-      "versionNonce": 23040,
+      "versionNonce": 25040,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
-      "text": "分布式锁演进与 Redisson\nSET NX + Lua → 看门狗续期 & Hash 可重入\n主从丢锁风险（Redlock 争议 / ZK·etcd）",
+      "text": "缓存与 DB 双写一致性\nCache-Aside · 延迟双删 · Canal 订阅 Binlog\n弱一致兜底 + 过期时间防脏数据",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "r20",
-      "originalText": "分布式锁演进与 Redisson\nSET NX + Lua → 看门狗续期 & Hash 可重入\n主从丢锁风险（Redlock 争议 / ZK·etcd）",
+      "originalText": "缓存与 DB 双写一致性\nCache-Aside · 延迟双删 · Canal 订阅 Binlog\n弱一致兜底 + 过期时间防脏数据",
       "autoResize": true,
       "lineHeight": 1.35
     },
@@ -1499,9 +1500,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 3041,
+      "seed": 5041,
       "version": 1,
-      "versionNonce": 13041,
+      "versionNonce": 15041,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1509,7 +1510,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           "id": "t21"
         }
       ],
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false
     },
@@ -1531,12 +1532,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 3042,
+      "seed": 5042,
       "version": 1,
-      "versionNonce": 23042,
+      "versionNonce": 25042,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "text": "图例：实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（RDB 支撑主从全量同步 / 主从异步致锁丢失 / 高可用防雪崩 / 单线程防卡顿）",
@@ -1569,12 +1570,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3043,
+      "seed": 5043,
       "version": 1,
-      "versionNonce": 33043,
+      "versionNonce": 35043,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1613,12 +1614,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3044,
+      "seed": 5044,
       "version": 1,
-      "versionNonce": 33044,
+      "versionNonce": 35044,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1657,12 +1658,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3045,
+      "seed": 5045,
       "version": 1,
-      "versionNonce": 33045,
+      "versionNonce": 35045,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1701,12 +1702,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3046,
+      "seed": 5046,
       "version": 1,
-      "versionNonce": 33046,
+      "versionNonce": 35046,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1745,12 +1746,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3047,
+      "seed": 5047,
       "version": 1,
-      "versionNonce": 33047,
+      "versionNonce": 35047,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1789,12 +1790,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3048,
+      "seed": 5048,
       "version": 1,
-      "versionNonce": 33048,
+      "versionNonce": 35048,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1833,12 +1834,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3049,
+      "seed": 5049,
       "version": 1,
-      "versionNonce": 33049,
+      "versionNonce": 35049,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1877,12 +1878,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3050,
+      "seed": 5050,
       "version": 1,
-      "versionNonce": 33050,
+      "versionNonce": 35050,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1921,12 +1922,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3051,
+      "seed": 5051,
       "version": 1,
-      "versionNonce": 33051,
+      "versionNonce": 35051,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1965,12 +1966,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3052,
+      "seed": 5052,
       "version": 1,
-      "versionNonce": 33052,
+      "versionNonce": 35052,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2009,12 +2010,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3053,
+      "seed": 5053,
       "version": 1,
-      "versionNonce": 33053,
+      "versionNonce": 35053,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2053,12 +2054,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3054,
+      "seed": 5054,
       "version": 1,
-      "versionNonce": 33054,
+      "versionNonce": 35054,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2097,12 +2098,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3055,
+      "seed": 5055,
       "version": 1,
-      "versionNonce": 33055,
+      "versionNonce": 35055,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2141,12 +2142,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3056,
+      "seed": 5056,
       "version": 1,
-      "versionNonce": 33056,
+      "versionNonce": 35056,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2185,12 +2186,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3057,
+      "seed": 5057,
       "version": 1,
-      "versionNonce": 33057,
+      "versionNonce": 35057,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2229,12 +2230,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3058,
+      "seed": 5058,
       "version": 1,
-      "versionNonce": 33058,
+      "versionNonce": 35058,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2273,12 +2274,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3059,
+      "seed": 5059,
       "version": 1,
-      "versionNonce": 33059,
+      "versionNonce": 35059,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2317,12 +2318,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3060,
+      "seed": 5060,
       "version": 1,
-      "versionNonce": 33060,
+      "versionNonce": 35060,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2345,9 +2346,9 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "id": "a19",
       "type": "arrow",
       "x": 1400,
-      "y": 290,
+      "y": 296,
       "width": 0,
-      "height": 48,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
@@ -2361,12 +2362,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3061,
+      "seed": 5061,
       "version": 1,
-      "versionNonce": 33061,
+      "versionNonce": 35061,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2376,7 +2377,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
         ],
         [
           0,
-          48
+          42
         ]
       ],
       "lastCommittedPoint": null,
@@ -2405,12 +2406,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 3062,
+      "seed": 5062,
       "version": 1,
-      "versionNonce": 33062,
+      "versionNonce": 35062,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2443,18 +2444,18 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "strokeWidth": 2,
       "strokeStyle": "dashed",
       "roughness": 1,
-      "opacity": 90,
+      "opacity": 100,
       "groupIds": [],
       "frameId": null,
       "roundness": {
         "type": 2
       },
-      "seed": 3063,
+      "seed": 5063,
       "version": 1,
-      "versionNonce": 33063,
+      "versionNonce": 35063,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2487,18 +2488,18 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "strokeWidth": 2,
       "strokeStyle": "dashed",
       "roughness": 1,
-      "opacity": 90,
+      "opacity": 100,
       "groupIds": [],
       "frameId": null,
       "roundness": {
         "type": 2
       },
-      "seed": 3064,
+      "seed": 5064,
       "version": 1,
-      "versionNonce": 33064,
+      "versionNonce": 35064,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2521,28 +2522,28 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "id": "a23",
       "type": "arrow",
       "x": 1180,
-      "y": 376,
+      "y": 255,
       "width": 40,
-      "height": 124,
+      "height": 0,
       "angle": 0,
-      "strokeColor": "#6741d9",
+      "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "dashed",
       "roughness": 1,
-      "opacity": 90,
+      "opacity": 100,
       "groupIds": [],
       "frameId": null,
       "roundness": {
         "type": 2
       },
-      "seed": 3065,
+      "seed": 5065,
       "version": 1,
-      "versionNonce": 33065,
+      "versionNonce": 35065,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2552,7 +2553,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
         ],
         [
           40,
-          -124
+          0
         ]
       ],
       "lastCommittedPoint": null,
@@ -2565,28 +2566,28 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "id": "a24",
       "type": "arrow",
       "x": 1180,
-      "y": 270,
+      "y": 376,
       "width": 40,
-      "height": 227,
+      "height": 0,
       "angle": 0,
-      "strokeColor": "#e8590c",
+      "strokeColor": "#6741d9",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 2,
       "strokeStyle": "dashed",
       "roughness": 1,
-      "opacity": 90,
+      "opacity": 100,
       "groupIds": [],
       "frameId": null,
       "roundness": {
         "type": 2
       },
-      "seed": 3066,
+      "seed": 5066,
       "version": 1,
-      "versionNonce": 33066,
+      "versionNonce": 35066,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735200000000,
+      "updated": 1735210000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2596,7 +2597,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
         ],
         [
           40,
-          227
+          0
         ]
       ],
       "lastCommittedPoint": null,

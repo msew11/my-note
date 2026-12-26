@@ -29,7 +29,7 @@ Change Buffer（写缓冲）
 记录行锁与间隙锁状态 ^t06
 
 Log Buffer（日志缓冲，默认 16MB）
-暂存待刷盘的 Redo Log，按 innodb_flush_log_at_trx_commit 策略落盘 ^t07
+暂存待刷盘 Redo Log，按策略 fsync 落盘 ^t07
 
 磁盘表空间（.ibd）+ Doublewrite Buffer
 后台线程按 Checkpoint 异步刷脏页防页断裂 ^t08
@@ -47,91 +47,938 @@ Buffer Pool（缓冲池：占物理内存 60%~80%，冷热 LRU 淘汰） ^t11
 
 %%
 ## Drawing
-```compressed-json
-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
-
-y6ygEcdUVEOiHCAqRZYZoIAA
+```json
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
+  "elements": [
+    {
+      "id": "r01",
+      "type": "rectangle",
+      "x": 24,
+      "y": 20,
+      "width": 812,
+      "height": 332,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#f8fbff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5001,
+      "version": 1,
+      "versionNonce": 15001,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "r02",
+      "type": "rectangle",
+      "x": 48,
+      "y": 58,
+      "width": 764,
+      "height": 182,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5002,
+      "version": 1,
+      "versionNonce": 15002,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "r03",
+      "type": "rectangle",
+      "x": 72,
+      "y": 98,
+      "width": 224,
+      "height": 56,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5003,
+      "version": 1,
+      "versionNonce": 15003,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t01"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t01",
+      "type": "text",
+      "x": 80,
+      "y": 108.45,
+      "width": 208,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5004,
+      "version": 1,
+      "versionNonce": 25004,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "数据页（Data Page）\n缓存 16KB 表数据页",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r03",
+      "originalText": "数据页（Data Page）\n缓存 16KB 表数据页",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "r04",
+      "type": "rectangle",
+      "x": 318,
+      "y": 98,
+      "width": 224,
+      "height": 56,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5005,
+      "version": 1,
+      "versionNonce": 15005,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t02"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t02",
+      "type": "text",
+      "x": 326,
+      "y": 108.45,
+      "width": 208,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5006,
+      "version": 1,
+      "versionNonce": 25006,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "索引页（Index Page）\n缓存 B+ 树索引节点",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r04",
+      "originalText": "索引页（Index Page）\n缓存 B+ 树索引节点",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "r05",
+      "type": "rectangle",
+      "x": 564,
+      "y": 98,
+      "width": 224,
+      "height": 56,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5007,
+      "version": 1,
+      "versionNonce": 15007,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t03"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t03",
+      "type": "text",
+      "x": 572,
+      "y": 108.45,
+      "width": 208,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5008,
+      "version": 1,
+      "versionNonce": 25008,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "Undo 页\n支撑回滚与 MVCC 版本链",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r05",
+      "originalText": "Undo 页\n支撑回滚与 MVCC 版本链",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "r06",
+      "type": "rectangle",
+      "x": 72,
+      "y": 168,
+      "width": 224,
+      "height": 56,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5009,
+      "version": 1,
+      "versionNonce": 15009,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t04"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t04",
+      "type": "text",
+      "x": 80,
+      "y": 178.45,
+      "width": 208,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5010,
+      "version": 1,
+      "versionNonce": 25010,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "Change Buffer（写缓冲）\n合并非唯一二级索引写",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r06",
+      "originalText": "Change Buffer（写缓冲）\n合并非唯一二级索引写",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "r07",
+      "type": "rectangle",
+      "x": 318,
+      "y": 168,
+      "width": 224,
+      "height": 56,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5011,
+      "version": 1,
+      "versionNonce": 15011,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t05"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t05",
+      "type": "text",
+      "x": 326,
+      "y": 178.45,
+      "width": 208,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5012,
+      "version": 1,
+      "versionNonce": 25012,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "自适应哈希（AHI）\n热点等值查询 O(1) 旁路",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r07",
+      "originalText": "自适应哈希（AHI）\n热点等值查询 O(1) 旁路",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "r08",
+      "type": "rectangle",
+      "x": 564,
+      "y": 168,
+      "width": 224,
+      "height": 56,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5013,
+      "version": 1,
+      "versionNonce": 15013,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t06"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t06",
+      "type": "text",
+      "x": 572,
+      "y": 178.45,
+      "width": 208,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5014,
+      "version": 1,
+      "versionNonce": 25014,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "锁信息（Lock Info）\n记录行锁与间隙锁状态",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r08",
+      "originalText": "锁信息（Lock Info）\n记录行锁与间隙锁状态",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "r09",
+      "type": "rectangle",
+      "x": 452,
+      "y": 266,
+      "width": 360,
+      "height": 66,
+      "angle": 0,
+      "strokeColor": "#6741d9",
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5015,
+      "version": 1,
+      "versionNonce": 15015,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t07"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t07",
+      "type": "text",
+      "x": 460,
+      "y": 281.45,
+      "width": 344,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5016,
+      "version": 1,
+      "versionNonce": 25016,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "Log Buffer（日志缓冲，默认 16MB）\n暂存待刷盘 Redo Log，按策略 fsync 落盘",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r09",
+      "originalText": "Log Buffer（日志缓冲，默认 16MB）\n暂存待刷盘 Redo Log，按策略 fsync 落盘",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "r10",
+      "type": "rectangle",
+      "x": 48,
+      "y": 404,
+      "width": 360,
+      "height": 62,
+      "angle": 0,
+      "strokeColor": "#e8590c",
+      "backgroundColor": "#fff4e6",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5017,
+      "version": 1,
+      "versionNonce": 15017,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t08"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t08",
+      "type": "text",
+      "x": 56,
+      "y": 417.45,
+      "width": 344,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5018,
+      "version": 1,
+      "versionNonce": 25018,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "磁盘表空间（.ibd）+ Doublewrite Buffer\n后台线程按 Checkpoint 异步刷脏页防页断裂",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r10",
+      "originalText": "磁盘表空间（.ibd）+ Doublewrite Buffer\n后台线程按 Checkpoint 异步刷脏页防页断裂",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "r11",
+      "type": "rectangle",
+      "x": 452,
+      "y": 404,
+      "width": 360,
+      "height": 62,
+      "angle": 0,
+      "strokeColor": "#6741d9",
+      "backgroundColor": "#e5dbff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5019,
+      "version": 1,
+      "versionNonce": 15019,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t09"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t09",
+      "type": "text",
+      "x": 460,
+      "y": 417.45,
+      "width": 344,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5020,
+      "version": 1,
+      "versionNonce": 25020,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "磁盘 Redo Log 日志文件组\nWAL 顺序追加循环写，兜底崩溃恢复",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r11",
+      "originalText": "磁盘 Redo Log 日志文件组\nWAL 顺序追加循环写，兜底崩溃恢复",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "t10",
+      "type": "text",
+      "x": 42,
+      "y": 28,
+      "width": 340,
+      "height": 22,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5021,
+      "version": 1,
+      "versionNonce": 25021,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "InnoDB 内存区域（Memory Structures）",
+      "fontSize": 14,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "InnoDB 内存区域（Memory Structures）",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "t11",
+      "type": "text",
+      "x": 68,
+      "y": 66,
+      "width": 460,
+      "height": 22,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5022,
+      "version": 1,
+      "versionNonce": 25022,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "Buffer Pool（缓冲池：占物理内存 60%~80%，冷热 LRU 淘汰）",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Buffer Pool（缓冲池：占物理内存 60%~80%，冷热 LRU 淘汰）",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "a01",
+      "type": "arrow",
+      "x": 228,
+      "y": 240,
+      "width": 0,
+      "height": 164,
+      "angle": 0,
+      "strokeColor": "#e8590c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 5023,
+      "version": 1,
+      "versionNonce": 35023,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          164
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "t12",
+      "type": "text",
+      "x": 205.5,
+      "y": 306,
+      "width": 221,
+      "height": 20,
+      "angle": 0,
+      "strokeColor": "#e8590c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5024,
+      "version": 1,
+      "versionNonce": 25024,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "异步刷脏页（Checkpoint）",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "异步刷脏页（Checkpoint）",
+      "autoResize": true,
+      "lineHeight": 1.3
+    },
+    {
+      "id": "a02",
+      "type": "arrow",
+      "x": 632,
+      "y": 332,
+      "width": 0,
+      "height": 72,
+      "angle": 0,
+      "strokeColor": "#6741d9",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 5025,
+      "version": 1,
+      "versionNonce": 35025,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          72
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "t13",
+      "type": "text",
+      "x": 632.5,
+      "y": 358,
+      "width": 143,
+      "height": 20,
+      "angle": 0,
+      "strokeColor": "#6741d9",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5026,
+      "version": 1,
+      "versionNonce": 25026,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "顺序 fsync 刷盘",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "顺序 fsync 刷盘",
+      "autoResize": true,
+      "lineHeight": 1.3
+    }
+  ],
+  "appState": {
+    "gridSize": null,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
 ```
 %%

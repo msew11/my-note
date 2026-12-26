@@ -14,7 +14,7 @@ Young 区（热区，约占 5/8）
 真正的热点业务数据页，淘汰优先级最低 ^t01
 
 Old 区（冷区，约占 3/8）
-全表扫描/预读页快速从此区尾部淘汰 ^t02
+全表扫描 / 预读页快速从此区尾部淘汰 ^t02
 
 新从磁盘读入的数据页（先放 Old 区头部） ^t03
 
@@ -22,63 +22,516 @@ LRU 链表头部（最热） ^t04
 
 LRU 链表尾部（最先淘汰） ^t05
 
-midpoint ^t06
+midpoint（5:3） ^t06
 
 停留 > 1s 后再次访问 → 晋升至 Young 区头部 ^t07
 
 %%
 ## Drawing
-```compressed-json
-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
-
-KI4QO4dYJoQAA===
+```json
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
+  "elements": [
+    {
+      "id": "a01",
+      "type": "line",
+      "x": 498,
+      "y": 92,
+      "width": 0,
+      "height": 114,
+      "angle": 0,
+      "strokeColor": "#868e96",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 5001,
+      "version": 1,
+      "versionNonce": 35001,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          114
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null
+    },
+    {
+      "id": "r01",
+      "type": "rectangle",
+      "x": 30,
+      "y": 106,
+      "width": 456,
+      "height": 78,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "#d0ebff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5002,
+      "version": 1,
+      "versionNonce": 15002,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t01"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t01",
+      "type": "text",
+      "x": 38,
+      "y": 127.45,
+      "width": 440,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5003,
+      "version": 1,
+      "versionNonce": 25003,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "Young 区（热区，约占 5/8）\n真正的热点业务数据页，淘汰优先级最低",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r01",
+      "originalText": "Young 区（热区，约占 5/8）\n真正的热点业务数据页，淘汰优先级最低",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "r02",
+      "type": "rectangle",
+      "x": 510,
+      "y": 106,
+      "width": 340,
+      "height": 78,
+      "angle": 0,
+      "strokeColor": "#e8590c",
+      "backgroundColor": "#fff4e6",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5004,
+      "version": 1,
+      "versionNonce": 15004,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t02"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t02",
+      "type": "text",
+      "x": 518,
+      "y": 127.45,
+      "width": 324,
+      "height": 35.1,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5005,
+      "version": 1,
+      "versionNonce": 25005,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "Old 区（冷区，约占 3/8）\n全表扫描 / 预读页快速从此区尾部淘汰",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r02",
+      "originalText": "Old 区（冷区，约占 3/8）\n全表扫描 / 预读页快速从此区尾部淘汰",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "r03",
+      "type": "rectangle",
+      "x": 520,
+      "y": 232,
+      "width": 310,
+      "height": 48,
+      "angle": 0,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 5006,
+      "version": 1,
+      "versionNonce": 15006,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "t03"
+        }
+      ],
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "t03",
+      "type": "text",
+      "x": 528,
+      "y": 247.22,
+      "width": 294,
+      "height": 17.55,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5007,
+      "version": 1,
+      "versionNonce": 25007,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "新从磁盘读入的数据页（先放 Old 区头部）",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "r03",
+      "originalText": "新从磁盘读入的数据页（先放 Old 区头部）",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "t04",
+      "type": "text",
+      "x": 30,
+      "y": 76,
+      "width": 160,
+      "height": 22,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5008,
+      "version": 1,
+      "versionNonce": 25008,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "LRU 链表头部（最热）",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "LRU 链表头部（最热）",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "t05",
+      "type": "text",
+      "x": 690,
+      "y": 76,
+      "width": 160,
+      "height": 22,
+      "angle": 0,
+      "strokeColor": "#e8590c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5009,
+      "version": 1,
+      "versionNonce": 25009,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "LRU 链表尾部（最先淘汰）",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "right",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "LRU 链表尾部（最先淘汰）",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "t06",
+      "type": "text",
+      "x": 448,
+      "y": 210,
+      "width": 100,
+      "height": 22,
+      "angle": 0,
+      "strokeColor": "#495057",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5010,
+      "version": 1,
+      "versionNonce": 25010,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "midpoint（5:3）",
+      "fontSize": 12,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "midpoint（5:3）",
+      "autoResize": true,
+      "lineHeight": 1.35
+    },
+    {
+      "id": "a02",
+      "type": "arrow",
+      "x": 610,
+      "y": 106,
+      "width": 385,
+      "height": 56,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5011,
+      "version": 1,
+      "versionNonce": 35011,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -56
+        ],
+        [
+          -385,
+          -56
+        ],
+        [
+          -385,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "t07",
+      "type": "text",
+      "x": 229.5,
+      "y": 18,
+      "width": 377,
+      "height": 20,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 5012,
+      "version": 1,
+      "versionNonce": 25012,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "text": "停留 > 1s 后再次访问 → 晋升至 Young 区头部",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "停留 > 1s 后再次访问 → 晋升至 Young 区头部",
+      "autoResize": true,
+      "lineHeight": 1.3
+    },
+    {
+      "id": "a03",
+      "type": "arrow",
+      "x": 610,
+      "y": 232,
+      "width": 60,
+      "height": 48,
+      "angle": 0,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 5013,
+      "version": 1,
+      "versionNonce": 35013,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735210000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -60,
+          -48
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    }
+  ],
+  "appState": {
+    "gridSize": null,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
 ```
 %%
