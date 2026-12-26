@@ -28,9 +28,9 @@ interview: true
 
 ## 关键设计取舍与对比
 
-| 维度 | 平台线程（Platform Thread） | 虚拟线程（Virtual Thread） | [[01-Actor 模型核心思想（为什么能无锁高并发）\|Actor 模型（Akka）]] |
+| 维度 | 平台线程（Platform Thread） | 虚拟线程（Virtual Thread） | Actor 模型（Akka） |
 | :--- | :--- | :--- | :--- |
-| **调度方** | 操作系统内核 | JVM（ForkJoinPool 载体） | 框架调度器（[[03-Dispatcher 调度器与线程模型（ForkJoinPool）\|Dispatcher]]） |
+| **调度方** | 操作系统内核 | JVM（ForkJoinPool 载体） | 框架调度器（Dispatcher） |
 | **单实例内存** | ~1 MB | 几百字节 ~ 几 KB | ~300 字节 |
 | **适用场景** | CPU 密集型计算 | **高并发阻塞 IO 型**（DB/RPC） | **有状态高并发、分布式容错** |
 | **编程心智** | 需小心共享内存与死锁 | 同步阻塞写法即可 | 异步消息驱动，天然无锁 |
@@ -59,5 +59,3 @@ interview: true
 
 ## 相关笔记
 - [[00-面试冲刺总览]]
-- [[01-Actor 模型核心思想（为什么能无锁高并发）]]
-- [[03-Dispatcher 调度器与线程模型（ForkJoinPool）]]

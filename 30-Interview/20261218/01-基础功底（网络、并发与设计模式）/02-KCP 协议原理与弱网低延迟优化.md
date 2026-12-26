@@ -41,9 +41,9 @@ interview: true
 ## 常见面试追问与坑点
 
 1. **KCP 是传输层协议吗？它需要自己解决粘包拆包吗？**
-   - KCP 本质上是**应用层协议**（跑在 UDP 之上），但它原生支持**消息模式（Message Mode）**与流模式，内部通过 `conv`（会话 ID）+ `sn`（序号）+ `frg`（分片）管理数据包，应用层通常直接按完整消息收发，配合 [[06-TCP 粘包拆包问题与 Netty 编解码器（Protobuf 实战）|Protobuf]] 序列化即可。
+   - KCP 本质上是**应用层协议**（跑在 UDP 之上），但它原生支持**消息模式（Message Mode）**与流模式，内部通过 `conv`（会话 ID）+ `sn`（序号）+ `frg`（分片）管理数据包，应用层通常直接按完整消息收发，配合 Protobuf 序列化即可。
 2. **KCP 怎么和 Netty 结合？**
-   - Netty 负责 UDP `NioDatagramChannel` 的收发与多线程事件循环，收到 `DatagramPacket` 后按 `conv` 路由到对应玩家/房间的 KCP 实例（或直接交给对应的 [[02-Akka Actor 生命周期、Mailbox 与消息传递|Actor]]）进行 `ikcp_input` 解包和定时 `ikcp_update` 驱动。
+   - Netty 负责 UDP `NioDatagramChannel` 的收发与多线程事件循环，收到 `DatagramPacket` 后按 `conv` 路由到对应玩家/房间的 KCP 实例（或直接交给对应的 Actor）进行 `ikcp_input` 解包和定时 `ikcp_update` 驱动。
 
 > [!info] 趣味冷知识：KCP 名字的由来
 > KCP 由国内程序员**韦易笑（skywind3000）**开源，并没有什么严肃的学术全称。最主流的解释是对标 **TCP**，把首字母 `T` 换成汉语拼音 **“快（Kuai）”** 的首字母 **`K`**，意为“更快的类 TCP 协议”。
@@ -52,5 +52,4 @@ interview: true
 
 ## 相关笔记
 - [[00-面试冲刺总览]]
-- [[06-TCP 粘包拆包问题与 Netty 编解码器（Protobuf 实战）]]
 - [[01-帧同步 vs 状态同步（游戏战斗核心）]]

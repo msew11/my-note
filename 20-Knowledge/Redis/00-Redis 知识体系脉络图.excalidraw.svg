@@ -1,0 +1,112 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1475 622" width="1475" height="622" class="excalidraw-svg">
+<defs><style>text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }</style></defs>
+<rect x="0" y="0" width="1475" height="622" fill="#ffffff" rx="8"/>
+<rect x="440" y="20" width="580" height="62" rx="10" ry="10" fill="#fff3bf" stroke="#d9480f" stroke-width="2"/>
+<text x="730.0" y="45.8" font-size="15" font-weight="600" fill="#1e1e1e" text-anchor="middle">Redis 核心基石：纯内存 + 单线程事件循环 + IO 多路复用</text>
+<text x="730.0" y="66.8" font-size="15" font-weight="600" fill="#1e1e1e" text-anchor="middle">（Redis 6.0+ 可选多线程网络 IO，命令执行仍单线程）</text>
+<rect x="20" y="130" width="320" height="44" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="180.0" y="157.2" font-size="15" font-weight="600" fill="#1971c2" text-anchor="middle">高效存储与原子执行</text>
+<rect x="20" y="205" width="320" height="56" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="180.0" y="228.5" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">动态编码切换（省内存 → 保性能）</text>
+<text x="180.0" y="246.7" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">redisObject / SDS / intset / listpack / quicklist</text>
+<rect x="20" y="295" width="320" height="56" rx="10" ry="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text x="180.0" y="318.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">高性能检索与平滑扩容</text>
+<text x="180.0" y="336.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">全局哈希表（渐进式 Rehash） / 跳表 SkipList</text>
+<rect x="20" y="385" width="320" height="52" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="180.0" y="406.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">高压缩场景扩展结构</text>
+<text x="180.0" y="424.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Bitmap / HyperLogLog / GEO / Stream</text>
+<rect x="20" y="470" width="320" height="56" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="180.0" y="493.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">降低 RTT 与服务端原子执行</text>
+<text x="180.0" y="511.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Pipeline / 事务（MULTI+WATCH） / Lua 脚本</text>
+<rect x="380" y="130" width="330" height="44" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="545.0" y="157.2" font-size="15" font-weight="600" fill="#2f9e44" text-anchor="middle">持久化与内存治理</text>
+<rect x="380" y="205" width="155" height="56" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="457.5" y="228.5" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">AOF 写命令日志</text>
+<text x="457.5" y="246.7" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">刷盘策略 / 重写缓冲</text>
+<rect x="555" y="205" width="155" height="56" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="632.5" y="228.5" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">RDB 内存快照</text>
+<text x="632.5" y="246.7" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">BGSAVE / fork+COW</text>
+<rect x="380" y="295" width="330" height="48" rx="10" ry="10" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text x="545.0" y="323.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">混合持久化（RDB 全量头 + AOF 增量尾）</text>
+<rect x="380" y="385" width="330" height="56" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="545.0" y="408.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">过期清理与容量上限兜底</text>
+<text x="545.0" y="426.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">惰性+定期删除 / 8种淘汰策略（近似 LRU·LFU）</text>
+<rect x="380" y="470" width="330" height="56" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="545.0" y="493.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">线上稳定性治理</text>
+<text x="545.0" y="511.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">大 Key 拆分（UNLINK） / 热 Key 打散 / 延迟排查</text>
+<rect x="750" y="130" width="330" height="44" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
+<text x="915.0" y="157.2" font-size="15" font-weight="600" fill="#6741d9" text-anchor="middle">高可用与水平扩展</text>
+<rect x="750" y="205" width="330" height="62" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
+<text x="915.0" y="222.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">主从复制（读写分离与备份）</text>
+<text x="915.0" y="240.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">全量 RDB 同步 + 增量续传</text>
+<text x="915.0" y="258.8" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">（区分 replication buffer 与 backlog）</text>
+<rect x="750" y="305" width="330" height="56" rx="10" ry="10" fill="#e5dbff" stroke="#6741d9" stroke-width="2"/>
+<text x="915.0" y="328.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">哨兵（Sentinel）自动故障转移</text>
+<text x="915.0" y="346.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">SDOWN → ODOWN → Raft 选主 / 防脑裂</text>
+<rect x="750" y="395" width="330" height="62" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
+<text x="915.0" y="412.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Redis Cluster 水平分片集群</text>
+<text x="915.0" y="430.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">16384 哈希槽 + Hash Tag</text>
+<text x="915.0" y="448.8" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Gossip 通信 + MOVED / ASK 重定向</text>
+<rect x="1120" y="130" width="335" height="44" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+<text x="1287.5" y="157.2" font-size="15" font-weight="600" fill="#e8590c" text-anchor="middle">缓存架构与分布式实战</text>
+<rect x="1120" y="205" width="335" height="58" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+<text x="1287.5" y="229.5" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">缓存异常防护</text>
+<text x="1287.5" y="247.7" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">穿透（布隆/空值）·击穿（互斥/逻辑过期）·雪崩</text>
+<rect x="1120" y="300" width="335" height="58" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+<text x="1287.5" y="324.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">缓存与 DB 双写一致性</text>
+<text x="1287.5" y="342.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Cache-Aside / 延迟双删 / Canal 订阅 Binlog</text>
+<rect x="1120" y="395" width="335" height="62" rx="10" ry="10" fill="#ffe8cc" stroke="#e8590c" stroke-width="2"/>
+<text x="1287.5" y="412.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">分布式锁演进与 Redisson</text>
+<text x="1287.5" y="430.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">SET NX + Lua → 看门狗续期 &amp; Hash 可重入</text>
+<text x="1287.5" y="448.8" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">主从丢锁风险（Redlock 争议 / ZK·etcd 替代）</text>
+<rect x="20" y="558" width="1435" height="44" rx="10" ry="10" fill="#f8f9fa" stroke="#868e96" stroke-width="2" stroke-dasharray="7,5"/>
+<text x="737.5" y="584.5" font-size="13" font-weight="400" fill="#495057" text-anchor="middle">图例： 实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（RDB 支撑主从全量同步 / 主从异步复制引发分布式锁丢锁 / 高可用防雪崩 / 单线程防卡顿约束）</text>
+<line x1="560" y1="82" x2="180" y2="130" stroke="#1971c2" stroke-width="2"/>
+<polyline points="186.8,125.8 180.0,130.0 187.7,132.3" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="670" y1="82" x2="545" y2="130" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="550.6,124.3 545.0,130.0 553.0,130.4" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="790" y1="82" x2="915" y2="130" stroke="#6741d9" stroke-width="2"/>
+<polyline points="907.0,130.4 915.0,130.0 909.4,124.3" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="900" y1="82" x2="1287" y2="130" stroke="#e8590c" stroke-width="2"/>
+<polyline points="1279.3,132.3 1287.0,130.0 1280.2,125.9" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="180" y1="174" x2="180" y2="205" stroke="#1971c2" stroke-width="2"/>
+<polyline points="176.7,197.7 180.0,205.0 183.3,197.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="180" y1="261" x2="180" y2="295" stroke="#1971c2" stroke-width="2"/>
+<polyline points="176.7,287.7 180.0,295.0 183.3,287.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="180" y1="351" x2="180" y2="385" stroke="#1971c2" stroke-width="2"/>
+<polyline points="176.7,377.7 180.0,385.0 183.3,377.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="180" y1="437" x2="180" y2="470" stroke="#1971c2" stroke-width="2"/>
+<polyline points="176.7,462.7 180.0,470.0 183.3,462.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="495" y1="174" x2="457" y2="205" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="460.6,197.9 457.0,205.0 464.7,202.9" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="595" y1="174" x2="632" y2="205" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="624.3,202.8 632.0,205.0 628.5,197.8" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="457" y1="261" x2="495" y2="295" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="487.4,292.6 495.0,295.0 491.7,287.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="632" y1="261" x2="595" y2="295" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="598.2,287.7 595.0,295.0 602.6,292.5" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="545" y1="343" x2="545" y2="385" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="541.7,377.7 545.0,385.0 548.3,377.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="545" y1="441" x2="545" y2="470" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="541.7,462.7 545.0,470.0 548.3,462.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="915" y1="174" x2="915" y2="205" stroke="#6741d9" stroke-width="2"/>
+<polyline points="911.7,197.7 915.0,205.0 918.3,197.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="915" y1="267" x2="915" y2="305" stroke="#6741d9" stroke-width="2"/>
+<polyline points="911.7,297.7 915.0,305.0 918.3,297.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="915" y1="361" x2="915" y2="395" stroke="#6741d9" stroke-width="2"/>
+<polyline points="911.7,387.7 915.0,395.0 918.3,387.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1287" y1="174" x2="1287" y2="205" stroke="#e8590c" stroke-width="2"/>
+<polyline points="1283.7,197.7 1287.0,205.0 1290.3,197.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1287" y1="263" x2="1287" y2="300" stroke="#e8590c" stroke-width="2"/>
+<polyline points="1283.7,292.7 1287.0,300.0 1290.3,292.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1287" y1="358" x2="1287" y2="395" stroke="#e8590c" stroke-width="2"/>
+<polyline points="1283.7,387.7 1287.0,395.0 1290.3,387.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="340" y1="323" x2="380" y2="495" stroke="#1971c2" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
+<polyline points="375.2,488.6 380.0,495.0 381.5,487.1" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="710" y1="233" x2="750" y2="233" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
+<polyline points="742.7,236.3 750.0,233.0 742.7,229.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1080" y1="322" x2="1120" y2="245" stroke="#6741d9" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
+<polyline points="1119.5,253.0 1120.0,245.0 1113.7,250.0" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1080" y1="250" x2="1120" y2="415" stroke="#e8590c" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
+<polyline points="1115.1,408.7 1120.0,415.0 1121.4,407.1" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

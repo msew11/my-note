@@ -16,9 +16,9 @@ interview: true
 
 ### 1. 一次 RPC 调用的完整链路
 1. **客户端代理**：调用方拿到目标接口的动态代理对象，把方法名、参数列表封装成 `RpcRequest`。
-2. **服务发现与路由**：从注册中心（Nacos / ZooKeeper / etcd，或 [[06-Akka Cluster 集群原理（Gossip 协议与分片 Sharding）|Akka Cluster Gossip]]）拉取可用节点列表，通过**负载均衡**选出 1 台机器。
+2. **服务发现与路由**：从注册中心（Nacos / ZooKeeper / etcd，或 Akka Cluster Gossip）拉取可用节点列表，通过**负载均衡**选出 1 台机器。
 3. **序列化与编码**：用 **Protobuf**（体积小、跨语言、解析快）将请求对象转为字节流，加上魔数、长度头解决粘包拆包。
-4. **网络传输**：通过 [[02-Netty Reactor 线程模型（EventLoopGroup 与单线程无锁化）|Netty 长连接]]发往服务端，服务端反射/MethodHandle 执行后原路回包。
+4. **网络传输**：通过 Netty 长连接发往服务端，服务端反射/MethodHandle 执行后原路回包。
 
 ### 2. 常见负载均衡策略
 - **随机 / 轮询（Round Robin）**：无状态服务最常用，可加**权重**适配不同配置机器。
@@ -58,5 +58,3 @@ interview: true
 
 ## 相关笔记
 - [[00-面试冲刺总览]]
-- [[06-TCP 粘包拆包问题与 Netty 编解码器（Protobuf 实战）]]
-- [[06-Akka Cluster 集群原理（Gossip 协议与分片 Sharding）]]
