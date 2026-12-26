@@ -1,5 +1,8 @@
 {
   "showRibbon": true,
   "theme": "moonstone",
-  "nativeMenus": false
+  "nativeMenus": false,
+  "enabledCssSnippets": [
+    "hide-images"
+  ]
 }

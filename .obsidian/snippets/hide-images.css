@@ -1,0 +1,17 @@
+/* 隐藏左侧文件导航中的 Excalidraw 文件（源画板与 SVG 导出图） */
+.nav-file:has(> .nav-file-title[data-path$=".excalidraw.md" i]),
+.nav-file:has(> .nav-file-title[data-path$=".excalidraw.svg" i]) {
+  display: none;
+}
+
+/* 隐藏左侧文件导航中的常见图片文件 */
+.nav-file:has(> .nav-file-title[data-path$=".png" i]),
+.nav-file:has(> .nav-file-title[data-path$=".jpg" i]),
+.nav-file:has(> .nav-file-title[data-path$=".jpeg" i]),
+.nav-file:has(> .nav-file-title[data-path$=".gif" i]),
+.nav-file:has(> .nav-file-title[data-path$=".webp" i]),
+.nav-file:has(> .nav-file-title[data-path$=".svg" i]),
+.nav-file:has(> .nav-file-title[data-path$=".bmp" i]),
+.nav-file:has(> .nav-file-title[data-path$=".avif" i]) {
+  display: none;
+}
