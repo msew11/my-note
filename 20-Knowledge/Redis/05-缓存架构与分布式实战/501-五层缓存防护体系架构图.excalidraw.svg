@@ -1,0 +1,27 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 645 474" width="645" height="474" class="excalidraw-svg">
+<defs>
+<style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
+<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
+</marker>
+</defs>
+<rect x="16" y="-4" width="645" height="474" fill="#ffffff" />
+<text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">高并发系统五层缓存防护体系</text>
+<rect x="240" y="60" width="200" height="41" rx="8" ry="8" fill="#f1f5f9" fill-opacity="1.0" stroke="#475569" stroke-width="2" />
+<text x="340.0" y="83.0" font-size="15" fill="#0f172a" text-anchor="middle" class="excalidraw-text">用户请求</text>
+<rect x="60" y="130" width="577" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="72" y="154.5" font-size="14" fill="#1e3a8a" text-anchor="start" class="excalidraw-text">[第 1 层] 网关/接口层：参数合法性校验 + 限流熔断（防恶意穿透 &amp; 雪崩保库）</text>
+<line x1="340" y1="101" x2="340" y2="130" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="60" y="198" width="560" height="44" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
+<text x="72" y="222.5" font-size="14" fill="#164e63" text-anchor="start" class="excalidraw-text">[第 2 层] 前置过滤器：布隆过滤器（拦截 100% 不存在的 Key，防穿透）</text>
+<line x1="340" y1="174" x2="340" y2="198" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="60" y="266" width="569" height="44" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
+<text x="72" y="290.5" font-size="14" fill="#14532d" text-anchor="start" class="excalidraw-text">[第 3 层] 应用本地缓存（Caffeine）：挡住超高频热 Key 与 Redis 宕机冲击</text>
+<line x1="340" y1="242" x2="340" y2="266" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="60" y="334" width="576" height="44" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="72" y="358.5" font-size="14" fill="#78350f" text-anchor="start" class="excalidraw-text">[第 4 层] Redis 高可用集群（随机 TTL + 空值缓存 + 逻辑过期/互斥锁重建）</text>
+<line x1="340" y1="310" x2="340" y2="334" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="60" y="402" width="560" height="44" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="72" y="426.5" font-size="14" fill="#7f1d1d" text-anchor="start" class="excalidraw-text">[第 5 层] 关系型数据库（受严格连接池与回源并发上限保护）</text>
+<line x1="340" y1="378" x2="340" y2="402" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+</svg>

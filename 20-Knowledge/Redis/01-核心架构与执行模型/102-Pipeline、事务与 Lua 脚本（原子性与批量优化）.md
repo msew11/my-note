@@ -23,10 +23,7 @@ interview: true
 ### 工作原理
 Pipeline 本质是**客户端优化**：客户端把多条命令在本地缓冲区打包，一次 TCP 写入发给 Redis，服务端按顺序逐条执行并把结果排好队一次性返回。
 
-```text
-普通模式（N 次 RTT）：  Cmd1 ──► Resp1 ──► Cmd2 ──► Resp2 ──► Cmd3 ──► Resp3
-Pipeline（1 次 RTT）： [Cmd1, Cmd2, Cmd3] ═══════════════► [Resp1, Resp2, Resp3]
-```
+![[102-Pipeline与普通模式RTT对比图.excalidraw.md]]
 
 ### 关键特性与使用边界
 - **不保证原子性**：服务端逐条执行管道里的命令，**中间完全可能穿插其他客户端的命令**。

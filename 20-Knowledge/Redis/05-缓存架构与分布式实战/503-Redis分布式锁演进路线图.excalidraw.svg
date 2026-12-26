@@ -1,0 +1,24 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 688 446" width="688" height="446" class="excalidraw-svg">
+<defs>
+<style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
+<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
+</marker>
+</defs>
+<rect x="16" y="-4" width="688" height="446" fill="#ffffff" />
+<text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">Redis 分布式锁五代演进路线</text>
+<rect x="60" y="70" width="520" height="48" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="72" y="96.5" font-size="14" fill="#7f1d1d" text-anchor="start" class="excalidraw-text">1. SETNX + EXPIRE（存在死锁漏洞）</text>
+<rect x="85" y="145" width="520" height="48" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="97" y="171.5" font-size="14" fill="#78350f" text-anchor="start" class="excalidraw-text">2. SET key val NX EX（原子加锁，但可能误删别人锁）</text>
+<line x1="100" y1="118" x2="125" y2="145" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="110" y="220" width="520" height="48" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="122" y="246.5" font-size="14" fill="#1e3a8a" text-anchor="start" class="excalidraw-text">3. Value 唯一标识 + Lua（原子校验解锁，但业务超时会提前释放）</text>
+<line x1="125" y1="193" x2="150" y2="220" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="135" y="295" width="520" height="48" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
+<text x="147" y="321.5" font-size="14" fill="#14532d" text-anchor="start" class="excalidraw-text">4. Redisson（Watchdog 自动续期 + Hash 可重入 + Pub/Sub）</text>
+<line x1="150" y1="268" x2="175" y2="295" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="160" y="370" width="520" height="48" rx="8" ry="8" fill="#f3e8ff" fill-opacity="1.0" stroke="#9333ea" stroke-width="2" />
+<text x="172" y="396.5" font-size="14" fill="#581c87" text-anchor="start" class="excalidraw-text">5. 主从异步复制丢锁难题（Redlock 争议 / 强一致改用 ZK·etcd）</text>
+<line x1="175" y1="343" x2="200" y2="370" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+</svg>

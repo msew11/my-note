@@ -1,0 +1,31 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 788 358" width="788" height="358" class="excalidraw-svg">
+<defs>
+<style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
+<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
+</marker>
+</defs>
+<rect x="16" y="-4" width="788" height="358" fill="#ffffff" />
+<text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">哨兵脑裂导致的数据丢失过程</text>
+<rect x="40" y="65" width="740" height="165" rx="8" ry="8" fill="#fee2e2" fill-opacity="0.45" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4" />
+<text x="52" y="87.0" font-size="14" fill="#7f1d1d" text-anchor="start" class="excalidraw-text">阶段 1：网络分区发生（旧主库被孤立，哨兵选出新主库）</text>
+<rect x="70" y="105" width="130" height="44" rx="8" ry="8" fill="#f1f5f9" fill-opacity="1.0" stroke="#475569" stroke-width="2" />
+<text x="135.0" y="129.5" font-size="14" fill="#0f172a" text-anchor="middle" class="excalidraw-text">客户端</text>
+<rect x="340" y="105" width="220" height="44" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="450.0" y="129.5" font-size="14" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">旧主库（自以为还是主）</text>
+<line x1="200" y1="127.0" x2="340" y2="127.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="239.5" y="120.0" font-size="13" fill="#dc2626" text-anchor="start" class="excalidraw-text">持续写入</text>
+<rect x="70" y="168" width="130" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="135.0" y="192.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">哨兵集群</text>
+<rect x="340" y="168" width="140" height="44" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
+<text x="410.0" y="192.5" font-size="14" fill="#14532d" text-anchor="middle" class="excalidraw-text">新主库</text>
+<rect x="560" y="168" width="140" height="44" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
+<text x="630.0" y="192.5" font-size="14" fill="#164e63" text-anchor="middle" class="excalidraw-text">其他从库</text>
+<line x1="200" y1="190.0" x2="340" y2="190.0" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="239.5" y="183.0" font-size="13" fill="#16a34a" text-anchor="start" class="excalidraw-text">选出新主</text>
+<line x1="560" y1="190.0" x2="480" y2="190.0" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="420" y="163.0" font-size="13" fill="#dc2626" text-anchor="start" class="excalidraw-text">✕ 网络不通</text>
+<rect x="40" y="250" width="740" height="80" rx="8" ry="8" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4" />
+<text x="52" y="272.0" font-size="14" fill="#78350f" text-anchor="start" class="excalidraw-text">阶段 2：网络恢复后</text>
+<text x="65" y="296.0" font-size="14" fill="#78350f" text-anchor="start" class="excalidraw-text">旧主库被哨兵强制降级为从库，清空自身数据并向新主全量同步 → 分区期间写入旧主库的数据全部丢失！</text>
+</svg>

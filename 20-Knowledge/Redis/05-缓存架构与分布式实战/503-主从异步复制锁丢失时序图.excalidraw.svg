@@ -1,0 +1,21 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 718 360" width="718" height="360" class="excalidraw-svg">
+<defs>
+<style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
+<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
+</marker>
+</defs>
+<rect x="16" y="-4" width="718" height="360" fill="#ffffff" />
+<text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">主从异步复制导致分布式锁丢失时序</text>
+<rect x="50" y="70" width="660" height="46" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="62" y="95.5" font-size="14" fill="#1e3a8a" text-anchor="start" class="excalidraw-text">1. 线程 A 在 Master 加锁成功，Master 立刻返回 OK</text>
+<rect x="50" y="142" width="660" height="46" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="62" y="167.5" font-size="14" fill="#7f1d1d" text-anchor="start" class="excalidraw-text">2. Master 尚未将该锁异步同步给 Replica，突然断电宕机</text>
+<line x1="380" y1="116" x2="380" y2="142" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="50" y="214" width="660" height="46" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="62" y="239.5" font-size="14" fill="#78350f" text-anchor="start" class="excalidraw-text">3. Sentinel / Cluster 迅速将 Replica 提拔为新 Master（此时新 Master 无此锁）</text>
+<line x1="380" y1="188" x2="380" y2="214" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="50" y="286" width="660" height="46" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="62" y="311.5" font-size="14" fill="#7f1d1d" text-anchor="start" class="excalidraw-text">4. 线程 B 来新 Master 加锁同样成功 → A 与 B 同时持锁，互斥性被击穿！</text>
+<line x1="380" y1="260" x2="380" y2="286" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+</svg>

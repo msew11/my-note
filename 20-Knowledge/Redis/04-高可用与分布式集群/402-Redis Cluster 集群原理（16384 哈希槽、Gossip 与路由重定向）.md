@@ -67,15 +67,7 @@ Redis Cluster **不需要额外搭哨兵或 ZooKeeper**，所有节点地位平�
 
 智能客户端（如 Lettuce、JedisCluster、Redisson）启动时会拉取并缓存一份完整的槽位路由表，平时直接算出槽位一步直连目标节点；只有当集群发生过切主或扩缩容导致本地路由表过时，才会触发服务端的**重定向指令**：
 
-```text
-1. MOVED（槽位已永久搬家）
-   客户端 ── GET k ──► 节点 A ── 返回 MOVED <slot> <节点B>
-   客户端 [更新本地路由表：slot -> 节点B] ──► 重发 GET k 给节点 B
-
-2. ASK（槽位正在迁移途中，还没搬完）
-   客户端 ── GET k ──► 节点 A（槽位迁出中，且 k 已迁走）── 返回 ASK <slot> <节点B>
-   客户端 [不改本地路由表！] ── 先发 ASKING，再发 GET k ──► 节点 B
-```
+![[402-Cluster路由重定向MOVED与ASK对比图.excalidraw.md]]
 
 | 对比维度 | `MOVED` 重定向 | `ASK` 重定向 |
 | :--- | :--- | :--- |
