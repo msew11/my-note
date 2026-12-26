@@ -1,0 +1,14 @@
+/* 笔记正文内嵌入的 Excalidraw 图片：横图铺满正文栏宽，竖图限制最大高度 70vh 并保持宽高比 */
+/* 排除 .excalidraw-embed-preview-modal 浮窗预览容器，避免影响 excalidraw-preview-float.css */
+.markdown-preview-view .excalidraw-embedded-img,
+.markdown-source-view .excalidraw-embedded-img,
+.markdown-preview-view img.excalidraw-svg,
+.markdown-source-view img.excalidraw-svg,
+.markdown-preview-view svg.excalidraw-svg,
+.markdown-source-view svg.excalidraw-svg {
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}

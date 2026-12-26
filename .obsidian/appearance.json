@@ -4,6 +4,7 @@
   "nativeMenus": false,
   "enabledCssSnippets": [
     "hide-images",
-    "excalidraw-preview-float"
+    "excalidraw-preview-float",
+    "excalidraw-embed-size"
   ]
 }
