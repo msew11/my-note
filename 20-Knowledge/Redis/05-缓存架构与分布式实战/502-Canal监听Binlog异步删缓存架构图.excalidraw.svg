@@ -1,20 +1,20 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 470 336" width="470" height="336" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 474 336" width="474" height="336" class="excalidraw-svg">
 <defs>
 <style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
 <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
 <polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
 </marker>
 </defs>
-<rect x="16" y="-4" width="470" height="336" fill="#ffffff" />
+<rect x="16" y="-4" width="474" height="336" fill="#ffffff" />
 <text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">基于 Canal + MQ 的异步缓存最终一致架构</text>
-<rect x="60" y="70" width="336" height="48" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="228.0" y="96.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">业务服务 → 只管更新 MySQL（代码零侵入）</text>
-<rect x="60" y="165" width="355" height="48" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
-<text x="237.5" y="191.5" font-size="14" fill="#164e63" text-anchor="middle" class="excalidraw-text">Canal（伪装成 MySQL 从库实时拉取 Binlog）</text>
-<rect x="60" y="260" width="402" height="48" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
-<text x="261.0" y="286.5" font-size="14" fill="#14532d" text-anchor="middle" class="excalidraw-text">缓存同步消费者 → 执行 DEL key（失败重试至 ACK）</text>
-<line x1="228.0" y1="118" x2="237.5" y2="165" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="261.25" y="144.5" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">产生 Binlog 日志</text>
-<line x1="237.5" y1="213" x2="261.0" y2="260" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="280.75" y="239.5" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">投递变更事件到 MQ</text>
+<rect x="60" y="70" width="406" height="48" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="263.0" y="96.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">业务服务 → 只管更新 MySQL（代码零侵入）</text>
+<rect x="60" y="165" width="406" height="48" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
+<text x="263.0" y="191.5" font-size="14" fill="#164e63" text-anchor="middle" class="excalidraw-text">Canal（伪装成 MySQL 从库实时拉取 Binlog）</text>
+<rect x="60" y="260" width="406" height="48" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
+<text x="263.0" y="286.5" font-size="14" fill="#14532d" text-anchor="middle" class="excalidraw-text">缓存同步消费者 → 执行 DEL key（失败重试至 ACK）</text>
+<line x1="263.0" y1="118" x2="263.0" y2="165" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="279.0" y="144.5" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">产生 Binlog 日志</text>
+<line x1="263.0" y1="213" x2="263.0" y2="260" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="279.0" y="239.5" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">投递变更事件到 MQ</text>
 </svg>

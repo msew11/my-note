@@ -70,7 +70,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "type": "rectangle",
       "x": 60,
       "y": 70,
-      "width": 336,
+      "width": 406,
       "height": 48,
       "angle": 0,
       "strokeColor": "#2563eb",
@@ -102,7 +102,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
     {
       "id": "btxt0003",
       "type": "text",
-      "x": 72.0,
+      "x": 107.0,
       "y": 82.5,
       "width": 312,
       "height": 23,
@@ -140,7 +140,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "type": "rectangle",
       "x": 60,
       "y": 165,
-      "width": 355,
+      "width": 406,
       "height": 48,
       "angle": 0,
       "strokeColor": "#0891b2",
@@ -172,7 +172,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
     {
       "id": "btxt0005",
       "type": "text",
-      "x": 72.0,
+      "x": 97.5,
       "y": 177.5,
       "width": 331,
       "height": 23,
@@ -210,7 +210,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "type": "rectangle",
       "x": 60,
       "y": 260,
-      "width": 402,
+      "width": 406,
       "height": 48,
       "angle": 0,
       "strokeColor": "#16a34a",
@@ -242,7 +242,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
     {
       "id": "btxt0007",
       "type": "text",
-      "x": 72.0,
+      "x": 74.0,
       "y": 272.5,
       "width": 378,
       "height": 23,
@@ -278,9 +278,9 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
     {
       "id": "arr0008",
       "type": "arrow",
-      "x": 228.0,
+      "x": 263.0,
       "y": 118,
-      "width": 9.5,
+      "width": 0.0,
       "height": 47,
       "angle": 0,
       "strokeColor": "#334155",
@@ -309,7 +309,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
           0
         ],
         [
-          9.5,
+          0.0,
           47
         ]
       ],
@@ -322,7 +322,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
     {
       "id": "txt0009",
       "type": "text",
-      "x": 261.25,
+      "x": 279.0,
       "y": 131.5,
       "width": 123,
       "height": 22,
@@ -358,9 +358,9 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
     {
       "id": "arr0010",
       "type": "arrow",
-      "x": 237.5,
+      "x": 263.0,
       "y": 213,
-      "width": 23.5,
+      "width": 0.0,
       "height": 47,
       "angle": 0,
       "strokeColor": "#334155",
@@ -389,7 +389,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
           0
         ],
         [
-          23.5,
+          0.0,
           47
         ]
       ],
@@ -402,7 +402,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
     {
       "id": "txt0011",
       "type": "text",
-      "x": 280.75,
+      "x": 279.0,
       "y": 226.5,
       "width": 127,
       "height": 22,

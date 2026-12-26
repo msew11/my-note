@@ -1,25 +1,25 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 804 251" width="804" height="251" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 1056 261" width="1056" height="261" class="excalidraw-svg">
 <defs>
 <style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
 <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
 <polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
 </marker>
 </defs>
-<rect x="16" y="-4" width="804" height="251" fill="#ffffff" />
+<rect x="16" y="-4" width="1056" height="261" fill="#ffffff" />
 <text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">先删缓存再更新 DB：高概率出现长期脏缓存</text>
 <rect x="40" y="70" width="122" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
 <text x="101.0" y="94.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">线程 A（写）</text>
-<rect x="40" y="135" width="122" height="44" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="101.0" y="159.5" font-size="14" fill="#78350f" text-anchor="middle" class="excalidraw-text">线程 B（读）</text>
-<rect x="180" y="70" width="140" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="250.0" y="94.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">(1) 删除缓存</text>
-<rect x="600" y="70" width="196" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="698.0" y="94.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">(4) 更新 DB 为新值 20</text>
-<rect x="280" y="135" width="254" height="44" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="407.0" y="159.0" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">(2) 读缓存未命中 → 查 DB 得 10</text>
-<rect x="520" y="135" width="190" height="44" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
-<text x="615.0" y="159.0" font-size="13" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">(3) 回写缓存为旧值 10</text>
-<line x1="320" y1="92" x2="600" y2="92" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowhead)" />
-<line x1="500" y1="157" x2="520" y2="157" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="40" y="214.0" font-size="14" fill="#dc2626" text-anchor="start" class="excalidraw-text">最终结果：DB = 20，缓存 = 10（只要写 DB 耗时稍长，极高概率出现长期脏缓存！）</text>
+<rect x="40" y="140" width="122" height="44" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="101.0" y="164.5" font-size="14" fill="#78350f" text-anchor="middle" class="excalidraw-text">线程 B（读）</text>
+<rect x="192" y="70" width="122" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="253.0" y="94.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">(1) 删除缓存</text>
+<rect x="334" y="140" width="254" height="44" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="461.0" y="164.0" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">(2) 读缓存未命中 → 查 DB 得 10</text>
+<rect x="643" y="140" width="179" height="44" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="732.5" y="164.0" font-size="13" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">(3) 回写缓存为旧值 10</text>
+<rect x="852" y="70" width="196" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="950.0" y="94.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">(4) 更新 DB 为新值 20</text>
+<line x1="314" y1="92.0" x2="852" y2="92.0" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowhead)" />
+<line x1="588" y1="162.0" x2="643" y2="162.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="40" y="224.0" font-size="14" fill="#dc2626" text-anchor="start" class="excalidraw-text">最终结果：DB = 20，缓存 = 10（只要写 DB 耗时稍长，极高概率出现长期脏缓存！）</text>
 </svg>

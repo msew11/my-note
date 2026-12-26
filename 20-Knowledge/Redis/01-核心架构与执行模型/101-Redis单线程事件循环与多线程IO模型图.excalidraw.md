@@ -13,7 +13,7 @@ Redis 单线程事件循环与 6.0+ 多线程 IO 协同模型 ^txt0001
 
 客户端 Socket ^btxt0003
 
-IO 多路复用器（epoll / kqueue） 单线程监听上万连接，仅唤醒就绪 Socket ^btxt0005
+IO 多路复用器（epoll / kqueue） 单线程监听上万连接，只唤醒就绪 Socket ^btxt0005
 
 主线程命令执行器 纯内存访问 + 高效底层结构 + 串行无锁执行 ^btxt0007
 
@@ -199,13 +199,13 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "IO 多路复用器（epoll / kqueue）\n单线程监听上万连接，仅唤醒就绪 Socket",
+      "text": "IO 多路复用器（epoll / kqueue）\n单线程监听上万连接，只唤醒就绪 Socket",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "box0004",
-      "originalText": "IO 多路复用器（epoll / kqueue）\n单线程监听上万连接，仅唤醒就绪 Socket",
+      "originalText": "IO 多路复用器（epoll / kqueue）\n单线程监听上万连接，只唤醒就绪 Socket",
       "lineHeight": 1.35,
       "baseline": 13
     },
@@ -396,7 +396,7 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
     {
       "id": "txt0011",
       "type": "text",
-      "x": 360.5,
+      "x": 358.0,
       "y": 140.5,
       "width": 229,
       "height": 22,
@@ -476,7 +476,7 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
     {
       "id": "txt0013",
       "type": "text",
-      "x": 340.0,
+      "x": 358.0,
       "y": 258.0,
       "width": 370,
       "height": 22,
@@ -556,7 +556,7 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
     {
       "id": "txt0015",
       "type": "text",
-      "x": 362.5,
+      "x": 358.0,
       "y": 378.0,
       "width": 255,
       "height": 22,
