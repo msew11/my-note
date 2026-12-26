@@ -9,27 +9,27 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-ziplist vs listpack 节点结构对比 ^txt0001
+ziplist vs listpack 节点结构对比 ^tx000001
 
-ziplist 节点（依赖前驱长度 → 存在连锁更新风险） ^txt0003
+ziplist 节点（依赖前驱长度 → 存在连锁更新风险） ^tx000003
 
-prevlen（前节点长） ^btxt0005
+prevlen（前节点长） ^bt000005
 
-encoding ^btxt0007
+encoding ^bt000007
 
-data ^btxt0009
+data ^bt000009
 
-← 前节点变长可能引发级联重分配 ^txt0010
+← 前节点变长可能引发级联重分配 ^tx000010
 
-listpack 节点（仅记录自身长度 → 彻底免疫连锁更新） ^txt0012
+listpack 节点（仅记录自身长度 → 彻底免疫连锁更新） ^tx000012
 
-encoding + len ^btxt0014
+encoding + len ^bt000014
 
-data ^btxt0016
+data ^bt000016
 
-backlen（自身长） ^btxt0018
+backlen（自身长） ^bt000018
 
-← 仅记录自身长度，互不影响 ^txt0019
+← 仅记录自身长度，互不影响 ^tx000019
 
 %%
 ## Drawing
@@ -40,7 +40,7 @@ backlen（自身长） ^btxt0018
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "txt0001",
+      "id": "tx000001",
       "type": "text",
       "x": 40,
       "y": 20,
@@ -78,7 +78,7 @@ backlen（自身长） ^btxt0018
       "baseline": 16
     },
     {
-      "id": "zone0002",
+      "id": "zo000002",
       "type": "rectangle",
       "x": 40,
       "y": 65,
@@ -107,7 +107,7 @@ backlen（自身长） ^btxt0018
       "locked": false
     },
     {
-      "id": "txt0003",
+      "id": "tx000003",
       "type": "text",
       "x": 54,
       "y": 73,
@@ -145,7 +145,7 @@ backlen（自身长） ^btxt0018
       "baseline": 12
     },
     {
-      "id": "box0004",
+      "id": "bo000004",
       "type": "rectangle",
       "x": 60,
       "y": 102,
@@ -170,7 +170,7 @@ backlen（自身长） ^btxt0018
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0005",
+          "id": "bt000005",
           "type": "text"
         }
       ],
@@ -179,7 +179,7 @@ backlen（自身长） ^btxt0018
       "locked": false
     },
     {
-      "id": "btxt0005",
+      "id": "bt000005",
       "type": "text",
       "x": 78.0,
       "y": 113.0,
@@ -212,12 +212,12 @@ backlen（自身长） ^btxt0018
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0004",
+      "containerId": "bo000004",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0006",
+      "id": "bo000006",
       "type": "rectangle",
       "x": 240,
       "y": 102,
@@ -242,7 +242,7 @@ backlen（自身长） ^btxt0018
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0007",
+          "id": "bt000007",
           "type": "text"
         }
       ],
@@ -251,7 +251,7 @@ backlen（自身长） ^btxt0018
       "locked": false
     },
     {
-      "id": "btxt0007",
+      "id": "bt000007",
       "type": "text",
       "x": 269.5,
       "y": 113.0,
@@ -284,12 +284,12 @@ backlen（自身长） ^btxt0018
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0006",
+      "containerId": "bo000006",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0008",
+      "id": "bo000008",
       "type": "rectangle",
       "x": 380,
       "y": 102,
@@ -314,7 +314,7 @@ backlen（自身长） ^btxt0018
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0009",
+          "id": "bt000009",
           "type": "text"
         }
       ],
@@ -323,7 +323,7 @@ backlen（自身长） ^btxt0018
       "locked": false
     },
     {
-      "id": "btxt0009",
+      "id": "bt000009",
       "type": "text",
       "x": 427.5,
       "y": 113.0,
@@ -356,12 +356,12 @@ backlen（自身长） ^btxt0018
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0008",
+      "containerId": "bo000008",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "txt0010",
+      "id": "tx000010",
       "type": "text",
       "x": 540,
       "y": 114,
@@ -399,7 +399,7 @@ backlen（自身长） ^btxt0018
       "baseline": 11
     },
     {
-      "id": "zone0011",
+      "id": "zo000011",
       "type": "rectangle",
       "x": 40,
       "y": 185,
@@ -428,7 +428,7 @@ backlen（自身长） ^btxt0018
       "locked": false
     },
     {
-      "id": "txt0012",
+      "id": "tx000012",
       "type": "text",
       "x": 54,
       "y": 193,
@@ -466,7 +466,7 @@ backlen（自身长） ^btxt0018
       "baseline": 12
     },
     {
-      "id": "box0013",
+      "id": "bo000013",
       "type": "rectangle",
       "x": 60,
       "y": 222,
@@ -491,7 +491,7 @@ backlen（自身长） ^btxt0018
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0014",
+          "id": "bt000014",
           "type": "text"
         }
       ],
@@ -500,7 +500,7 @@ backlen（自身长） ^btxt0018
       "locked": false
     },
     {
-      "id": "btxt0014",
+      "id": "bt000014",
       "type": "text",
       "x": 78.0,
       "y": 233.0,
@@ -533,12 +533,12 @@ backlen（自身长） ^btxt0018
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0013",
+      "containerId": "bo000013",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0015",
+      "id": "bo000015",
       "type": "rectangle",
       "x": 210,
       "y": 222,
@@ -563,7 +563,7 @@ backlen（自身长） ^btxt0018
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0016",
+          "id": "bt000016",
           "type": "text"
         }
       ],
@@ -572,7 +572,7 @@ backlen（自身长） ^btxt0018
       "locked": false
     },
     {
-      "id": "btxt0016",
+      "id": "bt000016",
       "type": "text",
       "x": 257.5,
       "y": 233.0,
@@ -605,12 +605,12 @@ backlen（自身长） ^btxt0018
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0015",
+      "containerId": "bo000015",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0017",
+      "id": "bo000017",
       "type": "rectangle",
       "x": 350,
       "y": 222,
@@ -635,7 +635,7 @@ backlen（自身长） ^btxt0018
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0018",
+          "id": "bt000018",
           "type": "text"
         }
       ],
@@ -644,7 +644,7 @@ backlen（自身长） ^btxt0018
       "locked": false
     },
     {
-      "id": "btxt0018",
+      "id": "bt000018",
       "type": "text",
       "x": 368.0,
       "y": 233.0,
@@ -677,12 +677,12 @@ backlen（自身长） ^btxt0018
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0017",
+      "containerId": "bo000017",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "txt0019",
+      "id": "tx000019",
       "type": "text",
       "x": 540,
       "y": 234,

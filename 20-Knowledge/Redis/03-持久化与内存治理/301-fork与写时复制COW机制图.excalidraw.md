@@ -9,27 +9,27 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
+fork() 与写时复制（Copy-On-Write）内存页共享机制 ^tx000001
 
-阶段 1：fork() 瞬间（仅拷贝页表，几乎不占额外内存） ^txt0003
+阶段 1：fork() 瞬间（仅拷贝页表，几乎不占额外内存） ^tx000003
 
-主线程页表 ^btxt0005
+主线程页表 ^bt000005
 
-子进程页表 ^btxt0007
+子进程页表 ^bt000007
 
-共享同一份物理内存页（标记为只读） ^btxt0009
+共享同一份物理内存页（标记为只读） ^bt000009
 
-阶段 2：主线程修改页 B（触发缺页中断，仅复制被修改页） ^txt0013
+阶段 2：主线程修改页 B（触发缺页中断，仅复制被修改页） ^tx000013
 
-主线程页表 ^btxt0015
+主线程页表 ^bt000015
 
-子进程页表 ^btxt0017
+子进程页表 ^bt000017
 
-物理页 A（共享） ^btxt0019
+物理页 A（共享） ^bt000019
 
-物理页 B'（新拷贝，主线程写入） ^btxt0021
+物理页 B'（新拷贝，主线程写入） ^bt000021
 
-物理页 B（原快照，子进程落盘） ^btxt0023
+物理页 B（原快照，子进程落盘） ^bt000023
 
 %%
 ## Drawing
@@ -40,7 +40,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "txt0001",
+      "id": "tx000001",
       "type": "text",
       "x": 40,
       "y": 20,
@@ -78,7 +78,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "baseline": 16
     },
     {
-      "id": "zone0002",
+      "id": "zo000002",
       "type": "rectangle",
       "x": 40,
       "y": 65,
@@ -107,7 +107,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "locked": false
     },
     {
-      "id": "txt0003",
+      "id": "tx000003",
       "type": "text",
       "x": 54,
       "y": 73,
@@ -145,7 +145,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "baseline": 12
     },
     {
-      "id": "box0004",
+      "id": "bo000004",
       "type": "rectangle",
       "x": 70,
       "y": 100,
@@ -170,7 +170,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0005",
+          "id": "bt000005",
           "type": "text"
         }
       ],
@@ -179,7 +179,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "locked": false
     },
     {
-      "id": "btxt0005",
+      "id": "bt000005",
       "type": "text",
       "x": 101.5,
       "y": 110.0,
@@ -212,12 +212,12 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0004",
+      "containerId": "bo000004",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0006",
+      "id": "bo000006",
       "type": "rectangle",
       "x": 70,
       "y": 148,
@@ -242,7 +242,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0007",
+          "id": "bt000007",
           "type": "text"
         }
       ],
@@ -251,7 +251,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "locked": false
     },
     {
-      "id": "btxt0007",
+      "id": "bt000007",
       "type": "text",
       "x": 101.5,
       "y": 158.0,
@@ -284,12 +284,12 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0006",
+      "containerId": "bo000006",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0008",
+      "id": "bo000008",
       "type": "rectangle",
       "x": 360,
       "y": 118,
@@ -314,7 +314,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0009",
+          "id": "bt000009",
           "type": "text"
         }
       ],
@@ -323,7 +323,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "locked": false
     },
     {
-      "id": "btxt0009",
+      "id": "bt000009",
       "type": "text",
       "x": 402.5,
       "y": 131.0,
@@ -356,12 +356,12 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0008",
+      "containerId": "bo000008",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0010",
+      "id": "ar000010",
       "type": "arrow",
       "x": 220,
       "y": 121.0,
@@ -405,7 +405,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "endArrowhead": "arrow"
     },
     {
-      "id": "arr0011",
+      "id": "ar000011",
       "type": "arrow",
       "x": 220,
       "y": 169.0,
@@ -449,7 +449,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "endArrowhead": "arrow"
     },
     {
-      "id": "zone0012",
+      "id": "zo000012",
       "type": "rectangle",
       "x": 40,
       "y": 215,
@@ -478,7 +478,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "locked": false
     },
     {
-      "id": "txt0013",
+      "id": "tx000013",
       "type": "text",
       "x": 54,
       "y": 223,
@@ -516,7 +516,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "baseline": 12
     },
     {
-      "id": "box0014",
+      "id": "bo000014",
       "type": "rectangle",
       "x": 70,
       "y": 255,
@@ -541,7 +541,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0015",
+          "id": "bt000015",
           "type": "text"
         }
       ],
@@ -550,7 +550,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "locked": false
     },
     {
-      "id": "btxt0015",
+      "id": "bt000015",
       "type": "text",
       "x": 101.5,
       "y": 265.0,
@@ -583,12 +583,12 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0014",
+      "containerId": "bo000014",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0016",
+      "id": "bo000016",
       "type": "rectangle",
       "x": 70,
       "y": 310,
@@ -613,7 +613,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0017",
+          "id": "bt000017",
           "type": "text"
         }
       ],
@@ -622,7 +622,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "locked": false
     },
     {
-      "id": "btxt0017",
+      "id": "bt000017",
       "type": "text",
       "x": 101.5,
       "y": 320.0,
@@ -655,12 +655,12 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0016",
+      "containerId": "bo000016",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0018",
+      "id": "bo000018",
       "type": "rectangle",
       "x": 340,
       "y": 282,
@@ -685,7 +685,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0019",
+          "id": "bt000019",
           "type": "text"
         }
       ],
@@ -694,7 +694,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "locked": false
     },
     {
-      "id": "btxt0019",
+      "id": "bt000019",
       "type": "text",
       "x": 358.0,
       "y": 293.5,
@@ -727,12 +727,12 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0018",
+      "containerId": "bo000018",
       "lineHeight": 1.25,
       "baseline": 11
     },
     {
-      "id": "box0020",
+      "id": "bo000020",
       "type": "rectangle",
       "x": 510,
       "y": 252,
@@ -757,7 +757,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0021",
+          "id": "bt000021",
           "type": "text"
         }
       ],
@@ -766,7 +766,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "locked": false
     },
     {
-      "id": "btxt0021",
+      "id": "bt000021",
       "type": "text",
       "x": 528.0,
       "y": 262.5,
@@ -799,12 +799,12 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0020",
+      "containerId": "bo000020",
       "lineHeight": 1.25,
       "baseline": 11
     },
     {
-      "id": "box0022",
+      "id": "bo000022",
       "type": "rectangle",
       "x": 510,
       "y": 308,
@@ -829,7 +829,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0023",
+          "id": "bt000023",
           "type": "text"
         }
       ],
@@ -838,7 +838,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "locked": false
     },
     {
-      "id": "btxt0023",
+      "id": "bt000023",
       "type": "text",
       "x": 528.0,
       "y": 318.5,
@@ -871,12 +871,12 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0022",
+      "containerId": "bo000022",
       "lineHeight": 1.25,
       "baseline": 11
     },
     {
-      "id": "arr0024",
+      "id": "ar000024",
       "type": "arrow",
       "x": 220,
       "y": 276.0,
@@ -920,7 +920,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "endArrowhead": "arrow"
     },
     {
-      "id": "arr0025",
+      "id": "ar000025",
       "type": "arrow",
       "x": 220,
       "y": 276.0,
@@ -964,7 +964,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "endArrowhead": "arrow"
     },
     {
-      "id": "arr0026",
+      "id": "ar000026",
       "type": "arrow",
       "x": 220,
       "y": 331.0,
@@ -1008,7 +1008,7 @@ fork() 与写时复制（Copy-On-Write）内存页共享机制 ^txt0001
       "endArrowhead": "arrow"
     },
     {
-      "id": "arr0027",
+      "id": "ar000027",
       "type": "arrow",
       "x": 220,
       "y": 331.0,

@@ -9,25 +9,25 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt0001
+Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^tx000001
 
-1. SETNX + EXPIRE ^btxt0003
+1. SETNX + EXPIRE ^bt000003
 
-痛点：非原子操作，宕机死锁 ^btxt0005
+痛点：非原子操作，宕机死锁 ^bt000005
 
-2. SET key val NX EX ^btxt0008
+2. SET key val NX EX ^bt000008
 
-痛点：可能误删他人锁 ^btxt0011
+痛点：可能误删他人锁 ^bt000011
 
-3. 唯一标识 + Lua 解锁 ^btxt0014
+3. 唯一标识 + Lua 解锁 ^bt000014
 
-痛点：业务超时提前释放 ^btxt0017
+痛点：业务超时提前释放 ^bt000017
 
-4. Redisson（Watchdog + 可重入） ^btxt0020
+4. Redisson（Watchdog + 可重入） ^bt000020
 
-痛点：主从异步复制丢锁 ^btxt0023
+痛点：主从异步复制丢锁 ^bt000023
 
-5. Redlock 争议 / 强一致改用 ZK·etcd ^btxt0026
+5. Redlock 争议 / 强一致改用 ZK·etcd ^bt000026
 
 %%
 ## Drawing
@@ -38,7 +38,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "txt0001",
+      "id": "tx000001",
       "type": "text",
       "x": 40,
       "y": 20,
@@ -76,7 +76,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "baseline": 16
     },
     {
-      "id": "box0002",
+      "id": "bo000002",
       "type": "rectangle",
       "x": 40,
       "y": 70,
@@ -101,7 +101,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0003",
+          "id": "bt000003",
           "type": "text"
         }
       ],
@@ -110,7 +110,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "locked": false
     },
     {
-      "id": "btxt0003",
+      "id": "bt000003",
       "type": "text",
       "x": 133.0,
       "y": 83.0,
@@ -143,12 +143,12 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0002",
+      "containerId": "bo000002",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0004",
+      "id": "bo000004",
       "type": "rectangle",
       "x": 460,
       "y": 70,
@@ -173,7 +173,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0005",
+          "id": "bt000005",
           "type": "text"
         }
       ],
@@ -182,7 +182,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "locked": false
     },
     {
-      "id": "btxt0005",
+      "id": "bt000005",
       "type": "text",
       "x": 501.0,
       "y": 83.5,
@@ -215,12 +215,12 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0004",
+      "containerId": "bo000004",
       "lineHeight": 1.25,
       "baseline": 11
     },
     {
-      "id": "arr0006",
+      "id": "ar000006",
       "type": "arrow",
       "x": 400,
       "y": 94.0,
@@ -264,7 +264,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0007",
+      "id": "bo000007",
       "type": "rectangle",
       "x": 40,
       "y": 152,
@@ -289,7 +289,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0008",
+          "id": "bt000008",
           "type": "text"
         }
       ],
@@ -298,7 +298,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "locked": false
     },
     {
-      "id": "btxt0008",
+      "id": "bt000008",
       "type": "text",
       "x": 121.5,
       "y": 165.0,
@@ -331,12 +331,12 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0007",
+      "containerId": "bo000007",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0009",
+      "id": "ar000009",
       "type": "arrow",
       "x": 220,
       "y": 118,
@@ -380,7 +380,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0010",
+      "id": "bo000010",
       "type": "rectangle",
       "x": 460,
       "y": 152,
@@ -405,7 +405,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0011",
+          "id": "bt000011",
           "type": "text"
         }
       ],
@@ -414,7 +414,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "locked": false
     },
     {
-      "id": "btxt0011",
+      "id": "bt000011",
       "type": "text",
       "x": 523.0,
       "y": 165.5,
@@ -447,12 +447,12 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0010",
+      "containerId": "bo000010",
       "lineHeight": 1.25,
       "baseline": 11
     },
     {
-      "id": "arr0012",
+      "id": "ar000012",
       "type": "arrow",
       "x": 400,
       "y": 176.0,
@@ -496,7 +496,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0013",
+      "id": "bo000013",
       "type": "rectangle",
       "x": 40,
       "y": 234,
@@ -521,7 +521,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0014",
+          "id": "bt000014",
           "type": "text"
         }
       ],
@@ -530,7 +530,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "locked": false
     },
     {
-      "id": "btxt0014",
+      "id": "bt000014",
       "type": "text",
       "x": 122.5,
       "y": 247.0,
@@ -563,12 +563,12 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0013",
+      "containerId": "bo000013",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0015",
+      "id": "ar000015",
       "type": "arrow",
       "x": 220,
       "y": 200,
@@ -612,7 +612,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0016",
+      "id": "bo000016",
       "type": "rectangle",
       "x": 460,
       "y": 234,
@@ -637,7 +637,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0017",
+          "id": "bt000017",
           "type": "text"
         }
       ],
@@ -646,7 +646,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "locked": false
     },
     {
-      "id": "btxt0017",
+      "id": "bt000017",
       "type": "text",
       "x": 515.5,
       "y": 247.5,
@@ -679,12 +679,12 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0016",
+      "containerId": "bo000016",
       "lineHeight": 1.25,
       "baseline": 11
     },
     {
-      "id": "arr0018",
+      "id": "ar000018",
       "type": "arrow",
       "x": 400,
       "y": 258.0,
@@ -728,7 +728,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0019",
+      "id": "bo000019",
       "type": "rectangle",
       "x": 40,
       "y": 316,
@@ -753,7 +753,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0020",
+          "id": "bt000020",
           "type": "text"
         }
       ],
@@ -762,7 +762,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "locked": false
     },
     {
-      "id": "btxt0020",
+      "id": "bt000020",
       "type": "text",
       "x": 75.5,
       "y": 329.0,
@@ -795,12 +795,12 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0019",
+      "containerId": "bo000019",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0021",
+      "id": "ar000021",
       "type": "arrow",
       "x": 220,
       "y": 282,
@@ -844,7 +844,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0022",
+      "id": "bo000022",
       "type": "rectangle",
       "x": 460,
       "y": 316,
@@ -869,7 +869,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0023",
+          "id": "bt000023",
           "type": "text"
         }
       ],
@@ -878,7 +878,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "locked": false
     },
     {
-      "id": "btxt0023",
+      "id": "bt000023",
       "type": "text",
       "x": 515.5,
       "y": 329.5,
@@ -911,12 +911,12 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0022",
+      "containerId": "bo000022",
       "lineHeight": 1.25,
       "baseline": 11
     },
     {
-      "id": "arr0024",
+      "id": "ar000024",
       "type": "arrow",
       "x": 400,
       "y": 340.0,
@@ -960,7 +960,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0025",
+      "id": "bo000025",
       "type": "rectangle",
       "x": 40,
       "y": 398,
@@ -985,7 +985,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0026",
+          "id": "bt000026",
           "type": "text"
         }
       ],
@@ -994,7 +994,7 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "locked": false
     },
     {
-      "id": "btxt0026",
+      "id": "bt000026",
       "type": "text",
       "x": 58.0,
       "y": 411.0,
@@ -1027,12 +1027,12 @@ Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代） ^txt00
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0025",
+      "containerId": "bo000025",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0027",
+      "id": "ar000027",
       "type": "arrow",
       "x": 220,
       "y": 364,

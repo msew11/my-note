@@ -9,13 +9,13 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-LFU 模式下 redisObject.lru（24 bit）字段划分 ^txt0001
+LFU 模式下 redisObject.lru（24 bit）字段划分 ^tx000001
 
 高 16 bit：ldt
-（分钟级上次衰减时间戳） ^btxt0003
+（分钟级上次衰减时间戳） ^bt000003
 
 低 8 bit：logc
-（0~255 概率对数计数器） ^btxt0005
+（0~255 概率对数计数器） ^bt000005
 
 %%
 ## Drawing
@@ -26,7 +26,7 @@ LFU 模式下 redisObject.lru（24 bit）字段划分 ^txt0001
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "txt0001",
+      "id": "tx000001",
       "type": "text",
       "x": 40,
       "y": 20,
@@ -64,7 +64,7 @@ LFU 模式下 redisObject.lru（24 bit）字段划分 ^txt0001
       "baseline": 16
     },
     {
-      "id": "box0002",
+      "id": "bo000002",
       "type": "rectangle",
       "x": 40,
       "y": 70,
@@ -89,7 +89,7 @@ LFU 模式下 redisObject.lru（24 bit）字段划分 ^txt0001
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0003",
+          "id": "bt000003",
           "type": "text"
         }
       ],
@@ -98,7 +98,7 @@ LFU 模式下 redisObject.lru（24 bit）字段划分 ^txt0001
       "locked": false
     },
     {
-      "id": "btxt0003",
+      "id": "bt000003",
       "type": "text",
       "x": 125.0,
       "y": 82.0,
@@ -131,12 +131,12 @@ LFU 模式下 redisObject.lru（24 bit）字段划分 ^txt0001
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0002",
+      "containerId": "bo000002",
       "lineHeight": 1.25,
       "baseline": 13
     },
     {
-      "id": "box0004",
+      "id": "bo000004",
       "type": "rectangle",
       "x": 420,
       "y": 70,
@@ -161,7 +161,7 @@ LFU 模式下 redisObject.lru（24 bit）字段划分 ^txt0001
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0005",
+          "id": "bt000005",
           "type": "text"
         }
       ],
@@ -170,7 +170,7 @@ LFU 模式下 redisObject.lru（24 bit）字段划分 ^txt0001
       "locked": false
     },
     {
-      "id": "btxt0005",
+      "id": "bt000005",
       "type": "text",
       "x": 471.0,
       "y": 82.0,
@@ -203,7 +203,7 @@ LFU 模式下 redisObject.lru（24 bit）字段划分 ^txt0001
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0004",
+      "containerId": "bo000004",
       "lineHeight": 1.25,
       "baseline": 13
     }

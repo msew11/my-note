@@ -9,24 +9,24 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-Redis 单线程事件循环与 6.0+ 多线程 IO 协同模型 ^txt0001
+Redis 单线程事件循环与 6.0+ 多线程 IO 协同模型 ^tx000001
 
-客户端 Socket ^btxt0003
+客户端 Socket ^bt000003
 
 IO 多路复用器（epoll / kqueue）
-单线程监听上万连接，只唤醒就绪 Socket ^btxt0005
+单线程监听上万连接，只唤醒就绪 Socket ^bt000005
 
 主线程命令执行器
-纯内存访问 + 高效底层结构 + 串行无锁执行 ^btxt0007
+纯内存访问 + 高效底层结构 + 串行无锁执行 ^bt000007
 
 IO 多路复用器 → 回写响应给客户端
-（Redis 6.0+ 可选多线程并行写回） ^btxt0009
+（Redis 6.0+ 可选多线程并行写回） ^bt000009
 
-(1) 网络包到达网卡 → 内核缓冲区 ^txt0011
+(1) 网络包到达网卡 → 内核缓冲区 ^tx000011
 
-(2) 读取字节流并按 RESP 解析（6.0+ 可选多线程并行） ^txt0013
+(2) 读取字节流并按 RESP 解析（6.0+ 可选多线程并行） ^tx000013
 
-(3) 结果写入输出缓冲区，注册可写事件 ^txt0015
+(3) 结果写入输出缓冲区，注册可写事件 ^tx000015
 
 %%
 ## Drawing
@@ -37,7 +37,7 @@ IO 多路复用器 → 回写响应给客户端
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "txt0001",
+      "id": "tx000001",
       "type": "text",
       "x": 40,
       "y": 20,
@@ -75,7 +75,7 @@ IO 多路复用器 → 回写响应给客户端
       "baseline": 16
     },
     {
-      "id": "box0002",
+      "id": "bo000002",
       "type": "rectangle",
       "x": 80,
       "y": 70,
@@ -100,7 +100,7 @@ IO 多路复用器 → 回写响应给客户端
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0003",
+          "id": "bt000003",
           "type": "text"
         }
       ],
@@ -109,7 +109,7 @@ IO 多路复用器 → 回写响应给客户端
       "locked": false
     },
     {
-      "id": "btxt0003",
+      "id": "bt000003",
       "type": "text",
       "x": 276.0,
       "y": 86.5,
@@ -142,12 +142,12 @@ IO 多路复用器 → 回写响应给客户端
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0002",
+      "containerId": "bo000002",
       "lineHeight": 1.25,
       "baseline": 13
     },
     {
-      "id": "box0004",
+      "id": "bo000004",
       "type": "rectangle",
       "x": 80,
       "y": 175,
@@ -172,7 +172,7 @@ IO 多路复用器 → 回写响应给客户端
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0005",
+          "id": "bt000005",
           "type": "text"
         }
       ],
@@ -181,7 +181,7 @@ IO 多路复用器 → 回写响应给客户端
       "locked": false
     },
     {
-      "id": "btxt0005",
+      "id": "bt000005",
       "type": "text",
       "x": 175.0,
       "y": 187.0,
@@ -214,12 +214,12 @@ IO 多路复用器 → 回写响应给客户端
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0004",
+      "containerId": "bo000004",
       "lineHeight": 1.25,
       "baseline": 13
     },
     {
-      "id": "box0006",
+      "id": "bo000006",
       "type": "rectangle",
       "x": 80,
       "y": 295,
@@ -244,7 +244,7 @@ IO 多路复用器 → 回写响应给客户端
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0007",
+          "id": "bt000007",
           "type": "text"
         }
       ],
@@ -253,7 +253,7 @@ IO 多路复用器 → 回写响应给客户端
       "locked": false
     },
     {
-      "id": "btxt0007",
+      "id": "bt000007",
       "type": "text",
       "x": 163.5,
       "y": 307.0,
@@ -286,12 +286,12 @@ IO 多路复用器 → 回写响应给客户端
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0006",
+      "containerId": "bo000006",
       "lineHeight": 1.25,
       "baseline": 13
     },
     {
-      "id": "box0008",
+      "id": "bo000008",
       "type": "rectangle",
       "x": 80,
       "y": 415,
@@ -316,7 +316,7 @@ IO 多路复用器 → 回写响应给客户端
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0009",
+          "id": "bt000009",
           "type": "text"
         }
       ],
@@ -325,7 +325,7 @@ IO 多路复用器 → 回写响应给客户端
       "locked": false
     },
     {
-      "id": "btxt0009",
+      "id": "bt000009",
       "type": "text",
       "x": 189.0,
       "y": 427.0,
@@ -358,12 +358,12 @@ IO 多路复用器 → 回写响应给客户端
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0008",
+      "containerId": "bo000008",
       "lineHeight": 1.25,
       "baseline": 13
     },
     {
-      "id": "arr0010",
+      "id": "ar000010",
       "type": "arrow",
       "x": 340.0,
       "y": 126,
@@ -407,7 +407,7 @@ IO 多路复用器 → 回写响应给客户端
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0011",
+      "id": "tx000011",
       "type": "text",
       "x": 358.0,
       "y": 140.5,
@@ -445,7 +445,7 @@ IO 多路复用器 → 回写响应给客户端
       "baseline": 11
     },
     {
-      "id": "arr0012",
+      "id": "ar000012",
       "type": "arrow",
       "x": 340.0,
       "y": 241,
@@ -489,7 +489,7 @@ IO 多路复用器 → 回写响应给客户端
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0013",
+      "id": "tx000013",
       "type": "text",
       "x": 358.0,
       "y": 258.0,
@@ -527,7 +527,7 @@ IO 多路复用器 → 回写响应给客户端
       "baseline": 11
     },
     {
-      "id": "arr0014",
+      "id": "ar000014",
       "type": "arrow",
       "x": 340.0,
       "y": 361,
@@ -571,7 +571,7 @@ IO 多路复用器 → 回写响应给客户端
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0015",
+      "id": "tx000015",
       "type": "text",
       "x": 358.0,
       "y": 378.0,

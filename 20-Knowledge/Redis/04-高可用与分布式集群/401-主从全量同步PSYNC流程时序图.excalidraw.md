@@ -9,24 +9,24 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-主从全量同步（PSYNC）核心交互时序 ^txt0001
+主从全量同步（PSYNC）核心交互时序 ^tx000001
 
-从库 (Replica) ^btxt0003
+从库 (Replica) ^bt000003
 
-主库 (Master) ^btxt0005
+主库 (Master) ^bt000005
 
-(1) PSYNC ? -1（首次连接，未知 replid） ^txt0009
+(1) PSYNC ? -1（首次连接，未知 replid） ^tx000009
 
-(2) FULLRESYNC <replid> <offset> ^txt0011
+(2) FULLRESYNC <replid> <offset> ^tx000011
 
 (3) 主库 BGSAVE 生成 RDB
-新写命令记入 replication buffer ^btxt0013
+新写命令记入 replication buffer ^bt000013
 
-(4) 发送 RDB 文件（支持无盘复制直发网络） ^txt0015
+(4) 发送 RDB 文件（支持无盘复制直发网络） ^tx000015
 
-(5) 从库清空旧数据，加载 RDB ^btxt0017
+(5) 从库清空旧数据，加载 RDB ^bt000017
 
-(6) 发送 replication buffer 增量命令追平 ^txt0019
+(6) 发送 replication buffer 增量命令追平 ^tx000019
 
 %%
 ## Drawing
@@ -37,7 +37,7 @@ tags: [excalidraw]
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "txt0001",
+      "id": "tx000001",
       "type": "text",
       "x": 40,
       "y": 20,
@@ -75,7 +75,7 @@ tags: [excalidraw]
       "baseline": 16
     },
     {
-      "id": "box0002",
+      "id": "bo000002",
       "type": "rectangle",
       "x": 80,
       "y": 65,
@@ -100,7 +100,7 @@ tags: [excalidraw]
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0003",
+          "id": "bt000003",
           "type": "text"
         }
       ],
@@ -109,7 +109,7 @@ tags: [excalidraw]
       "locked": false
     },
     {
-      "id": "btxt0003",
+      "id": "bt000003",
       "type": "text",
       "x": 98.0,
       "y": 75.0,
@@ -142,12 +142,12 @@ tags: [excalidraw]
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0002",
+      "containerId": "bo000002",
       "lineHeight": 1.25,
       "baseline": 13
     },
     {
-      "id": "box0004",
+      "id": "bo000004",
       "type": "rectangle",
       "x": 540,
       "y": 65,
@@ -172,7 +172,7 @@ tags: [excalidraw]
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0005",
+          "id": "bt000005",
           "type": "text"
         }
       ],
@@ -181,7 +181,7 @@ tags: [excalidraw]
       "locked": false
     },
     {
-      "id": "btxt0005",
+      "id": "bt000005",
       "type": "text",
       "x": 558.0,
       "y": 75.0,
@@ -214,12 +214,12 @@ tags: [excalidraw]
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0004",
+      "containerId": "bo000004",
       "lineHeight": 1.25,
       "baseline": 13
     },
     {
-      "id": "lin0006",
+      "id": "li000006",
       "type": "line",
       "x": 150,
       "y": 107,
@@ -261,7 +261,7 @@ tags: [excalidraw]
       "endArrowhead": null
     },
     {
-      "id": "lin0007",
+      "id": "li000007",
       "type": "line",
       "x": 610,
       "y": 107,
@@ -303,7 +303,7 @@ tags: [excalidraw]
       "endArrowhead": null
     },
     {
-      "id": "arr0008",
+      "id": "ar000008",
       "type": "arrow",
       "x": 150,
       "y": 140,
@@ -347,7 +347,7 @@ tags: [excalidraw]
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0009",
+      "id": "tx000009",
       "type": "text",
       "x": 219.0,
       "y": 120.0,
@@ -385,7 +385,7 @@ tags: [excalidraw]
       "baseline": 11
     },
     {
-      "id": "arr0010",
+      "id": "ar000010",
       "type": "arrow",
       "x": 610,
       "y": 190,
@@ -429,7 +429,7 @@ tags: [excalidraw]
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0011",
+      "id": "tx000011",
       "type": "text",
       "x": 236.0,
       "y": 170.0,
@@ -467,7 +467,7 @@ tags: [excalidraw]
       "baseline": 11
     },
     {
-      "id": "box0012",
+      "id": "bo000012",
       "type": "rectangle",
       "x": 470,
       "y": 215,
@@ -492,7 +492,7 @@ tags: [excalidraw]
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0013",
+          "id": "bt000013",
           "type": "text"
         }
       ],
@@ -501,7 +501,7 @@ tags: [excalidraw]
       "locked": false
     },
     {
-      "id": "btxt0013",
+      "id": "bt000013",
       "type": "text",
       "x": 488.0,
       "y": 225.0,
@@ -534,12 +534,12 @@ tags: [excalidraw]
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0012",
+      "containerId": "bo000012",
       "lineHeight": 1.25,
       "baseline": 11
     },
     {
-      "id": "arr0014",
+      "id": "ar000014",
       "type": "arrow",
       "x": 610,
       "y": 295,
@@ -583,7 +583,7 @@ tags: [excalidraw]
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0015",
+      "id": "tx000015",
       "type": "text",
       "x": 220.0,
       "y": 275.0,
@@ -621,7 +621,7 @@ tags: [excalidraw]
       "baseline": 11
     },
     {
-      "id": "box0016",
+      "id": "bo000016",
       "type": "rectangle",
       "x": 40,
       "y": 320,
@@ -646,7 +646,7 @@ tags: [excalidraw]
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0017",
+          "id": "bt000017",
           "type": "text"
         }
       ],
@@ -655,7 +655,7 @@ tags: [excalidraw]
       "locked": false
     },
     {
-      "id": "btxt0017",
+      "id": "bt000017",
       "type": "text",
       "x": 58.0,
       "y": 331.5,
@@ -688,12 +688,12 @@ tags: [excalidraw]
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0016",
+      "containerId": "bo000016",
       "lineHeight": 1.25,
       "baseline": 11
     },
     {
-      "id": "arr0018",
+      "id": "ar000018",
       "type": "arrow",
       "x": 610,
       "y": 395,
@@ -737,7 +737,7 @@ tags: [excalidraw]
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0019",
+      "id": "tx000019",
       "type": "text",
       "x": 216.0,
       "y": 375.0,

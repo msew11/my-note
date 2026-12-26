@@ -9,17 +9,17 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-基于 Canal + MQ 的异步缓存最终一致架构 ^txt0001
+基于 Canal + MQ 的异步缓存最终一致架构 ^tx000001
 
-业务服务 → 只管更新 MySQL（代码零侵入） ^btxt0003
+业务服务 → 只管更新 MySQL（代码零侵入） ^bt000003
 
-Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
+Canal（伪装成 MySQL 从库实时拉取 Binlog） ^bt000005
 
-缓存同步消费者 → 执行 DEL key（失败重试至 ACK） ^btxt0007
+缓存同步消费者 → 执行 DEL key（失败重试至 ACK） ^bt000007
 
-产生 Binlog 日志 ^txt0009
+产生 Binlog 日志 ^tx000009
 
-投递变更事件到 MQ ^txt0011
+投递变更事件到 MQ ^tx000011
 
 %%
 ## Drawing
@@ -30,7 +30,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "txt0001",
+      "id": "tx000001",
       "type": "text",
       "x": 40,
       "y": 20,
@@ -68,7 +68,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "baseline": 16
     },
     {
-      "id": "box0002",
+      "id": "bo000002",
       "type": "rectangle",
       "x": 60,
       "y": 70,
@@ -93,7 +93,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0003",
+          "id": "bt000003",
           "type": "text"
         }
       ],
@@ -102,7 +102,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "locked": false
     },
     {
-      "id": "btxt0003",
+      "id": "bt000003",
       "type": "text",
       "x": 110.0,
       "y": 83.0,
@@ -135,12 +135,12 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0002",
+      "containerId": "bo000002",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0004",
+      "id": "bo000004",
       "type": "rectangle",
       "x": 60,
       "y": 165,
@@ -165,7 +165,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0005",
+          "id": "bt000005",
           "type": "text"
         }
       ],
@@ -174,7 +174,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "locked": false
     },
     {
-      "id": "btxt0005",
+      "id": "bt000005",
       "type": "text",
       "x": 98.0,
       "y": 178.0,
@@ -207,12 +207,12 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0004",
+      "containerId": "bo000004",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0006",
+      "id": "bo000006",
       "type": "rectangle",
       "x": 60,
       "y": 260,
@@ -237,7 +237,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0007",
+          "id": "bt000007",
           "type": "text"
         }
       ],
@@ -246,7 +246,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "locked": false
     },
     {
-      "id": "btxt0007",
+      "id": "bt000007",
       "type": "text",
       "x": 78.0,
       "y": 273.0,
@@ -279,12 +279,12 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0006",
+      "containerId": "bo000006",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0008",
+      "id": "ar000008",
       "type": "arrow",
       "x": 278.0,
       "y": 118,
@@ -328,7 +328,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0009",
+      "id": "tx000009",
       "type": "text",
       "x": 294.0,
       "y": 131.5,
@@ -366,7 +366,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "baseline": 11
     },
     {
-      "id": "arr0010",
+      "id": "ar000010",
       "type": "arrow",
       "x": 278.0,
       "y": 213,
@@ -410,7 +410,7 @@ Canal（伪装成 MySQL 从库实时拉取 Binlog） ^btxt0005
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0011",
+      "id": "tx000011",
       "type": "text",
       "x": 294.0,
       "y": 226.5,

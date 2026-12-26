@@ -9,29 +9,29 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-普通模式（N 次 RTT）vs Pipeline（1 次 RTT） ^txt0001
+普通模式（N 次 RTT）vs Pipeline（1 次 RTT） ^tx000001
 
-普通模式（N 次网络往返 RTT） ^txt0003
+普通模式（N 次网络往返 RTT） ^tx000003
 
-Cmd1 ^btxt0005
+Cmd1 ^bt000005
 
-Resp1 ^btxt0008
+Resp1 ^bt000008
 
-Cmd2 ^btxt0011
+Cmd2 ^bt000011
 
-Resp2 ^btxt0014
+Resp2 ^bt000014
 
-Cmd3 ^btxt0017
+Cmd3 ^bt000017
 
-Resp3 ^btxt0020
+Resp3 ^bt000020
 
-Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
+Pipeline 批量模式（1 次网络往返 RTT） ^tx000022
 
-[Cmd1, Cmd2, Cmd3] ^btxt0024
+[Cmd1, Cmd2, Cmd3] ^bt000024
 
-[Resp1, Resp2, Resp3] ^btxt0026
+[Resp1, Resp2, Resp3] ^bt000026
 
-仅 1 次 RTT 批量发送与返回 ^txt0028
+仅 1 次 RTT 批量发送与返回 ^tx000028
 
 %%
 ## Drawing
@@ -42,7 +42,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "txt0001",
+      "id": "tx000001",
       "type": "text",
       "x": 40,
       "y": 20,
@@ -80,7 +80,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "baseline": 16
     },
     {
-      "id": "zone0002",
+      "id": "zo000002",
       "type": "rectangle",
       "x": 40,
       "y": 65,
@@ -109,7 +109,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "locked": false
     },
     {
-      "id": "txt0003",
+      "id": "tx000003",
       "type": "text",
       "x": 54,
       "y": 73,
@@ -147,7 +147,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "baseline": 12
     },
     {
-      "id": "box0004",
+      "id": "bo000004",
       "type": "rectangle",
       "x": 70,
       "y": 100,
@@ -172,7 +172,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0005",
+          "id": "bt000005",
           "type": "text"
         }
       ],
@@ -181,7 +181,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "locked": false
     },
     {
-      "id": "btxt0005",
+      "id": "bt000005",
       "type": "text",
       "x": 88.0,
       "y": 110.0,
@@ -214,12 +214,12 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0004",
+      "containerId": "bo000004",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0006",
+      "id": "ar000006",
       "type": "arrow",
       "x": 152,
       "y": 121.0,
@@ -263,7 +263,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0007",
+      "id": "bo000007",
       "type": "rectangle",
       "x": 188,
       "y": 100,
@@ -288,7 +288,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0008",
+          "id": "bt000008",
           "type": "text"
         }
       ],
@@ -297,7 +297,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "locked": false
     },
     {
-      "id": "btxt0008",
+      "id": "bt000008",
       "type": "text",
       "x": 206.0,
       "y": 110.0,
@@ -330,12 +330,12 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0007",
+      "containerId": "bo000007",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0009",
+      "id": "ar000009",
       "type": "arrow",
       "x": 279,
       "y": 121.0,
@@ -379,7 +379,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0010",
+      "id": "bo000010",
       "type": "rectangle",
       "x": 306,
       "y": 100,
@@ -404,7 +404,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0011",
+          "id": "bt000011",
           "type": "text"
         }
       ],
@@ -413,7 +413,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "locked": false
     },
     {
-      "id": "btxt0011",
+      "id": "bt000011",
       "type": "text",
       "x": 324.0,
       "y": 110.0,
@@ -446,12 +446,12 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0010",
+      "containerId": "bo000010",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0012",
+      "id": "ar000012",
       "type": "arrow",
       "x": 388,
       "y": 121.0,
@@ -495,7 +495,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0013",
+      "id": "bo000013",
       "type": "rectangle",
       "x": 424,
       "y": 100,
@@ -520,7 +520,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0014",
+          "id": "bt000014",
           "type": "text"
         }
       ],
@@ -529,7 +529,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "locked": false
     },
     {
-      "id": "btxt0014",
+      "id": "bt000014",
       "type": "text",
       "x": 442.0,
       "y": 110.0,
@@ -562,12 +562,12 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0013",
+      "containerId": "bo000013",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0015",
+      "id": "ar000015",
       "type": "arrow",
       "x": 515,
       "y": 121.0,
@@ -611,7 +611,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0016",
+      "id": "bo000016",
       "type": "rectangle",
       "x": 542,
       "y": 100,
@@ -636,7 +636,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0017",
+          "id": "bt000017",
           "type": "text"
         }
       ],
@@ -645,7 +645,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "locked": false
     },
     {
-      "id": "btxt0017",
+      "id": "bt000017",
       "type": "text",
       "x": 560.0,
       "y": 110.0,
@@ -678,12 +678,12 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0016",
+      "containerId": "bo000016",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0018",
+      "id": "ar000018",
       "type": "arrow",
       "x": 624,
       "y": 121.0,
@@ -727,7 +727,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "endArrowhead": "arrow"
     },
     {
-      "id": "box0019",
+      "id": "bo000019",
       "type": "rectangle",
       "x": 660,
       "y": 100,
@@ -752,7 +752,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0020",
+          "id": "bt000020",
           "type": "text"
         }
       ],
@@ -761,7 +761,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "locked": false
     },
     {
-      "id": "btxt0020",
+      "id": "bt000020",
       "type": "text",
       "x": 678.0,
       "y": 110.0,
@@ -794,12 +794,12 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0019",
+      "containerId": "bo000019",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "zone0021",
+      "id": "zo000021",
       "type": "rectangle",
       "x": 40,
       "y": 185,
@@ -828,7 +828,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "locked": false
     },
     {
-      "id": "txt0022",
+      "id": "tx000022",
       "type": "text",
       "x": 54,
       "y": 193,
@@ -866,7 +866,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "baseline": 12
     },
     {
-      "id": "box0023",
+      "id": "bo000023",
       "type": "rectangle",
       "x": 70,
       "y": 220,
@@ -891,7 +891,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0024",
+          "id": "bt000024",
           "type": "text"
         }
       ],
@@ -900,7 +900,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "locked": false
     },
     {
-      "id": "btxt0024",
+      "id": "bt000024",
       "type": "text",
       "x": 88.0,
       "y": 230.5,
@@ -933,12 +933,12 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0023",
+      "containerId": "bo000023",
       "lineHeight": 1.25,
       "baseline": 13
     },
     {
-      "id": "box0025",
+      "id": "bo000025",
       "type": "rectangle",
       "x": 530,
       "y": 220,
@@ -963,7 +963,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0026",
+          "id": "bt000026",
           "type": "text"
         }
       ],
@@ -972,7 +972,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "locked": false
     },
     {
-      "id": "btxt0026",
+      "id": "bt000026",
       "type": "text",
       "x": 548.0,
       "y": 230.5,
@@ -1005,12 +1005,12 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0025",
+      "containerId": "bo000025",
       "lineHeight": 1.25,
       "baseline": 13
     },
     {
-      "id": "arr0027",
+      "id": "ar000027",
       "type": "arrow",
       "x": 293,
       "y": 242.0,
@@ -1054,7 +1054,7 @@ Pipeline 批量模式（1 次网络往返 RTT） ^txt0022
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0028",
+      "id": "tx000028",
       "type": "text",
       "x": 306.5,
       "y": 220.0,

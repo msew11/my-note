@@ -9,35 +9,35 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-Redis Cluster 路由重定向：MOVED vs ASK ^txt0001
+Redis Cluster 路由重定向：MOVED vs ASK ^tx000001
 
-1. MOVED（槽位已永久搬家） ^txt0003
+1. MOVED（槽位已永久搬家） ^tx000003
 
-客户端 ^btxt0005
+客户端 ^bt000005
 
-节点 A ^btxt0007
+节点 A ^bt000007
 
-节点 B ^btxt0009
+节点 B ^bt000009
 
-GET k ^txt0011
+GET k ^tx000011
 
-MOVED <slot> <节点B> ^txt0013
+MOVED <slot> <节点B> ^tx000013
 
-更新本地路由表后重发 GET k ^txt0015
+更新本地路由表后重发 GET k ^tx000015
 
-2. ASK（槽位正在迁移途中，尚未搬完） ^txt0017
+2. ASK（槽位正在迁移途中，尚未搬完） ^tx000017
 
-客户端 ^btxt0019
+客户端 ^bt000019
 
-节点 A（迁出中） ^btxt0021
+节点 A（迁出中） ^bt000021
 
-节点 B ^btxt0023
+节点 B ^bt000023
 
-GET k ^txt0025
+GET k ^tx000025
 
-ASK <slot> <节点B> ^txt0027
+ASK <slot> <节点B> ^tx000027
 
-不改路由表！先发 ASKING 再发 GET k ^txt0029
+不改路由表！先发 ASKING 再发 GET k ^tx000029
 
 %%
 ## Drawing
@@ -48,7 +48,7 @@ ASK <slot> <节点B> ^txt0027
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "txt0001",
+      "id": "tx000001",
       "type": "text",
       "x": 40,
       "y": 20,
@@ -86,7 +86,7 @@ ASK <slot> <节点B> ^txt0027
       "baseline": 16
     },
     {
-      "id": "zone0002",
+      "id": "zo000002",
       "type": "rectangle",
       "x": 40,
       "y": 65,
@@ -115,7 +115,7 @@ ASK <slot> <节点B> ^txt0027
       "locked": false
     },
     {
-      "id": "txt0003",
+      "id": "tx000003",
       "type": "text",
       "x": 54,
       "y": 73,
@@ -153,7 +153,7 @@ ASK <slot> <节点B> ^txt0027
       "baseline": 12
     },
     {
-      "id": "box0004",
+      "id": "bo000004",
       "type": "rectangle",
       "x": 70,
       "y": 108,
@@ -178,7 +178,7 @@ ASK <slot> <节点B> ^txt0027
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0005",
+          "id": "bt000005",
           "type": "text"
         }
       ],
@@ -187,7 +187,7 @@ ASK <slot> <节点B> ^txt0027
       "locked": false
     },
     {
-      "id": "btxt0005",
+      "id": "bt000005",
       "type": "text",
       "x": 107.0,
       "y": 123.0,
@@ -220,12 +220,12 @@ ASK <slot> <节点B> ^txt0027
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0004",
+      "containerId": "bo000004",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0006",
+      "id": "bo000006",
       "type": "rectangle",
       "x": 385,
       "y": 108,
@@ -250,7 +250,7 @@ ASK <slot> <节点B> ^txt0027
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0007",
+          "id": "bt000007",
           "type": "text"
         }
       ],
@@ -259,7 +259,7 @@ ASK <slot> <节点B> ^txt0027
       "locked": false
     },
     {
-      "id": "btxt0007",
+      "id": "bt000007",
       "type": "text",
       "x": 430.5,
       "y": 123.0,
@@ -292,12 +292,12 @@ ASK <slot> <节点B> ^txt0027
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0006",
+      "containerId": "bo000006",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0008",
+      "id": "bo000008",
       "type": "rectangle",
       "x": 670,
       "y": 108,
@@ -322,7 +322,7 @@ ASK <slot> <节点B> ^txt0027
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0009",
+          "id": "bt000009",
           "type": "text"
         }
       ],
@@ -331,7 +331,7 @@ ASK <slot> <节点B> ^txt0027
       "locked": false
     },
     {
-      "id": "btxt0009",
+      "id": "bt000009",
       "type": "text",
       "x": 715.5,
       "y": 123.0,
@@ -364,12 +364,12 @@ ASK <slot> <节点B> ^txt0027
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0008",
+      "containerId": "bo000008",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0010",
+      "id": "ar000010",
       "type": "arrow",
       "x": 200,
       "y": 124,
@@ -413,7 +413,7 @@ ASK <slot> <节点B> ^txt0027
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0011",
+      "id": "tx000011",
       "type": "text",
       "x": 266.0,
       "y": 106.0,
@@ -451,7 +451,7 @@ ASK <slot> <节点B> ^txt0027
       "baseline": 11
     },
     {
-      "id": "arr0012",
+      "id": "ar000012",
       "type": "arrow",
       "x": 385,
       "y": 146,
@@ -495,7 +495,7 @@ ASK <slot> <节点B> ^txt0027
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0013",
+      "id": "tx000013",
       "type": "text",
       "x": 203.5,
       "y": 156.0,
@@ -533,7 +533,7 @@ ASK <slot> <节点B> ^txt0027
       "baseline": 11
     },
     {
-      "id": "arr0014",
+      "id": "ar000014",
       "type": "arrow",
       "x": 135.0,
       "y": 160,
@@ -583,7 +583,7 @@ ASK <slot> <节点B> ^txt0027
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0015",
+      "id": "tx000015",
       "type": "text",
       "x": 336.0,
       "y": 211,
@@ -621,7 +621,7 @@ ASK <slot> <节点B> ^txt0027
       "baseline": 11
     },
     {
-      "id": "zone0016",
+      "id": "zo000016",
       "type": "rectangle",
       "x": 40,
       "y": 260,
@@ -650,7 +650,7 @@ ASK <slot> <节点B> ^txt0027
       "locked": false
     },
     {
-      "id": "txt0017",
+      "id": "tx000017",
       "type": "text",
       "x": 54,
       "y": 268,
@@ -688,7 +688,7 @@ ASK <slot> <节点B> ^txt0027
       "baseline": 12
     },
     {
-      "id": "box0018",
+      "id": "bo000018",
       "type": "rectangle",
       "x": 70,
       "y": 303,
@@ -713,7 +713,7 @@ ASK <slot> <节点B> ^txt0027
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0019",
+          "id": "bt000019",
           "type": "text"
         }
       ],
@@ -722,7 +722,7 @@ ASK <slot> <节点B> ^txt0027
       "locked": false
     },
     {
-      "id": "btxt0019",
+      "id": "bt000019",
       "type": "text",
       "x": 107.0,
       "y": 318.0,
@@ -755,12 +755,12 @@ ASK <slot> <节点B> ^txt0027
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0018",
+      "containerId": "bo000018",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0020",
+      "id": "bo000020",
       "type": "rectangle",
       "x": 385,
       "y": 303,
@@ -785,7 +785,7 @@ ASK <slot> <节点B> ^txt0027
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0021",
+          "id": "bt000021",
           "type": "text"
         }
       ],
@@ -794,7 +794,7 @@ ASK <slot> <节点B> ^txt0027
       "locked": false
     },
     {
-      "id": "btxt0021",
+      "id": "bt000021",
       "type": "text",
       "x": 403.0,
       "y": 318.0,
@@ -827,12 +827,12 @@ ASK <slot> <节点B> ^txt0027
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0020",
+      "containerId": "bo000020",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "box0022",
+      "id": "bo000022",
       "type": "rectangle",
       "x": 670,
       "y": 303,
@@ -857,7 +857,7 @@ ASK <slot> <节点B> ^txt0027
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0023",
+          "id": "bt000023",
           "type": "text"
         }
       ],
@@ -866,7 +866,7 @@ ASK <slot> <节点B> ^txt0027
       "locked": false
     },
     {
-      "id": "btxt0023",
+      "id": "bt000023",
       "type": "text",
       "x": 715.5,
       "y": 318.0,
@@ -899,12 +899,12 @@ ASK <slot> <节点B> ^txt0027
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0022",
+      "containerId": "bo000022",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "arr0024",
+      "id": "ar000024",
       "type": "arrow",
       "x": 200,
       "y": 319,
@@ -948,7 +948,7 @@ ASK <slot> <节点B> ^txt0027
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0025",
+      "id": "tx000025",
       "type": "text",
       "x": 266.0,
       "y": 301.0,
@@ -986,7 +986,7 @@ ASK <slot> <节点B> ^txt0027
       "baseline": 11
     },
     {
-      "id": "arr0026",
+      "id": "ar000026",
       "type": "arrow",
       "x": 385,
       "y": 341,
@@ -1030,7 +1030,7 @@ ASK <slot> <节点B> ^txt0027
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0027",
+      "id": "tx000027",
       "type": "text",
       "x": 212.5,
       "y": 351.0,
@@ -1068,7 +1068,7 @@ ASK <slot> <节点B> ^txt0027
       "baseline": 11
     },
     {
-      "id": "arr0028",
+      "id": "ar000028",
       "type": "arrow",
       "x": 135.0,
       "y": 355,
@@ -1118,7 +1118,7 @@ ASK <slot> <节点B> ^txt0027
       "endArrowhead": "arrow"
     },
     {
-      "id": "txt0029",
+      "id": "tx000029",
       "type": "text",
       "x": 299.5,
       "y": 406,

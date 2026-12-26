@@ -9,32 +9,32 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-redisObject 对象头内存布局（16 字节） ^txt0001
+redisObject 对象头内存布局（16 字节） ^tx000001
 
-type (4 bit) ^btxt0003
+type (4 bit) ^bt000003
 
 对外类型
-(String/List/Hash...) ^txt0004
+(String/List/Hash...) ^tx000004
 
-encoding (4 bit) ^btxt0006
+encoding (4 bit) ^bt000006
 
 当前底层编码
-(embstr/listpack...) ^txt0007
+(embstr/listpack...) ^tx000007
 
-lru (24 bit) ^btxt0009
+lru (24 bit) ^bt000009
 
 LRU 时间戳 /
-LFU 访问计数 ^txt0010
+LFU 访问计数 ^tx000010
 
-refcount (32 bit) ^btxt0012
+refcount (32 bit) ^bt000012
 
 引用计数
-(内存回收/共享) ^txt0013
+(内存回收/共享) ^tx000013
 
-*ptr (64 bit) ^btxt0015
+*ptr (64 bit) ^bt000015
 
 指针
-指向实际底层数据 ^txt0016
+指向实际底层数据 ^tx000016
 
 %%
 ## Drawing
@@ -45,7 +45,7 @@ refcount (32 bit) ^btxt0012
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "txt0001",
+      "id": "tx000001",
       "type": "text",
       "x": 40,
       "y": 20,
@@ -83,7 +83,7 @@ refcount (32 bit) ^btxt0012
       "baseline": 16
     },
     {
-      "id": "box0002",
+      "id": "bo000002",
       "type": "rectangle",
       "x": 40,
       "y": 70,
@@ -108,7 +108,7 @@ refcount (32 bit) ^btxt0012
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0003",
+          "id": "bt000003",
           "type": "text"
         }
       ],
@@ -117,7 +117,7 @@ refcount (32 bit) ^btxt0012
       "locked": false
     },
     {
-      "id": "btxt0003",
+      "id": "bt000003",
       "type": "text",
       "x": 68.5,
       "y": 84.0,
@@ -150,12 +150,12 @@ refcount (32 bit) ^btxt0012
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0002",
+      "containerId": "bo000002",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "txt0004",
+      "id": "tx000004",
       "type": "text",
       "x": 52,
       "y": 134,
@@ -193,7 +193,7 @@ refcount (32 bit) ^btxt0012
       "baseline": 11
     },
     {
-      "id": "box0005",
+      "id": "bo000005",
       "type": "rectangle",
       "x": 215,
       "y": 70,
@@ -218,7 +218,7 @@ refcount (32 bit) ^btxt0012
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0006",
+          "id": "bt000006",
           "type": "text"
         }
       ],
@@ -227,7 +227,7 @@ refcount (32 bit) ^btxt0012
       "locked": false
     },
     {
-      "id": "btxt0006",
+      "id": "bt000006",
       "type": "text",
       "x": 233.0,
       "y": 84.0,
@@ -260,12 +260,12 @@ refcount (32 bit) ^btxt0012
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0005",
+      "containerId": "bo000005",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "txt0007",
+      "id": "tx000007",
       "type": "text",
       "x": 227,
       "y": 134,
@@ -303,7 +303,7 @@ refcount (32 bit) ^btxt0012
       "baseline": 11
     },
     {
-      "id": "box0008",
+      "id": "bo000008",
       "type": "rectangle",
       "x": 405,
       "y": 70,
@@ -328,7 +328,7 @@ refcount (32 bit) ^btxt0012
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0009",
+          "id": "bt000009",
           "type": "text"
         }
       ],
@@ -337,7 +337,7 @@ refcount (32 bit) ^btxt0012
       "locked": false
     },
     {
-      "id": "btxt0009",
+      "id": "bt000009",
       "type": "text",
       "x": 433.5,
       "y": 84.0,
@@ -370,12 +370,12 @@ refcount (32 bit) ^btxt0012
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0008",
+      "containerId": "bo000008",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "txt0010",
+      "id": "tx000010",
       "type": "text",
       "x": 417,
       "y": 134,
@@ -413,7 +413,7 @@ refcount (32 bit) ^btxt0012
       "baseline": 11
     },
     {
-      "id": "box0011",
+      "id": "bo000011",
       "type": "rectangle",
       "x": 580,
       "y": 70,
@@ -438,7 +438,7 @@ refcount (32 bit) ^btxt0012
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0012",
+          "id": "bt000012",
           "type": "text"
         }
       ],
@@ -447,7 +447,7 @@ refcount (32 bit) ^btxt0012
       "locked": false
     },
     {
-      "id": "btxt0012",
+      "id": "bt000012",
       "type": "text",
       "x": 598.0,
       "y": 84.0,
@@ -480,12 +480,12 @@ refcount (32 bit) ^btxt0012
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0011",
+      "containerId": "bo000011",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "txt0013",
+      "id": "tx000013",
       "type": "text",
       "x": 592,
       "y": 134,
@@ -523,7 +523,7 @@ refcount (32 bit) ^btxt0012
       "baseline": 11
     },
     {
-      "id": "box0014",
+      "id": "bo000014",
       "type": "rectangle",
       "x": 779,
       "y": 70,
@@ -548,7 +548,7 @@ refcount (32 bit) ^btxt0012
       "isDeleted": false,
       "boundElements": [
         {
-          "id": "btxt0015",
+          "id": "bt000015",
           "type": "text"
         }
       ],
@@ -557,7 +557,7 @@ refcount (32 bit) ^btxt0012
       "locked": false
     },
     {
-      "id": "btxt0015",
+      "id": "bt000015",
       "type": "text",
       "x": 803.0,
       "y": 84.0,
@@ -590,12 +590,12 @@ refcount (32 bit) ^btxt0012
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "box0014",
+      "containerId": "bo000014",
       "lineHeight": 1.25,
       "baseline": 12
     },
     {
-      "id": "txt0016",
+      "id": "tx000016",
       "type": "text",
       "x": 791,
       "y": 134,
