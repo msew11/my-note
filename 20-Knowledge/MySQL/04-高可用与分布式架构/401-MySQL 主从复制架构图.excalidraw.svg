@@ -1,0 +1,37 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" class="excalidraw-svg">
+<defs><style>text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }</style></defs>
+<rect x="0" y="0" width="960" height="420" fill="#ffffff" rx="8"/>
+<rect x="24" y="24" width="380" height="372" rx="10" ry="10" fill="#f8fbff" stroke="#1971c2" stroke-width="2"/>
+<rect x="54" y="72" width="320" height="66" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="214.0" y="97.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">① 业务写事务提交</text>
+<text x="214.0" y="116.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">完成两阶段提交（2PC）</text>
+<rect x="54" y="178" width="320" height="66" rx="10" ry="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text x="214.0" y="203.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Binlog（归档日志）</text>
+<text x="214.0" y="222.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Server 层按 ROW 格式顺序追加</text>
+<rect x="54" y="284" width="320" height="66" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="214.0" y="309.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Binlog Dump 线程</text>
+<text x="214.0" y="328.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">监听 Binlog 变更并推送给从库</text>
+<rect x="556" y="24" width="380" height="372" rx="10" ry="10" fill="#f6fdf7" stroke="#2f9e44" stroke-width="2"/>
+<rect x="586" y="72" width="320" height="66" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="746.0" y="97.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">② I/O 线程</text>
+<text x="746.0" y="116.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">拉取主库 Binlog 事件（半同步返回 ACK）</text>
+<rect x="586" y="178" width="320" height="66" rx="10" ry="10" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text x="746.0" y="203.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Relay Log（中继日志）</text>
+<text x="746.0" y="222.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">从库本地顺序落盘缓冲</text>
+<rect x="586" y="284" width="320" height="66" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="746.0" y="309.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">③ SQL 线程（并行复制）</text>
+<text x="746.0" y="328.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">按 LOGICAL_CLOCK / WRITESET 重放写入</text>
+<text x="44.0" y="50.2" font-size="15" font-weight="600" fill="#1971c2" text-anchor="start">主库（Master）</text>
+<text x="576.0" y="50.2" font-size="15" font-weight="600" fill="#2f9e44" text-anchor="start">从库（Slave）</text>
+<line x1="214" y1="138" x2="214" y2="178" stroke="#1971c2" stroke-width="2"/>
+<polyline points="210.7,170.7 214.0,178.0 217.3,170.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="214" y1="244" x2="214" y2="284" stroke="#1971c2" stroke-width="2"/>
+<polyline points="210.7,276.7 214.0,284.0 217.3,276.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="374" y1="317" x2="586" y2="105" stroke="#e8590c" stroke-width="2"/>
+<polyline points="583.1,112.5 586.0,105.0 578.5,107.9" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480.0" y="197.0" font-size="13" font-weight="500" fill="#e8590c" text-anchor="middle">网络传输 Binlog</text>
+<line x1="746" y1="138" x2="746" y2="178" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="742.7,170.7 746.0,178.0 749.3,170.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="746" y1="244" x2="746" y2="284" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="742.7,276.7 746.0,284.0 749.3,276.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

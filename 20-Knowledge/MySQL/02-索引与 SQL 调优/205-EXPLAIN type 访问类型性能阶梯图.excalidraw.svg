@@ -1,0 +1,40 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 204" width="960" height="204" class="excalidraw-svg">
+<defs><style>text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }</style></defs>
+<rect x="0" y="0" width="960" height="204" fill="#ffffff" rx="8"/>
+<rect x="22" y="66" width="114" height="74" rx="10" ry="10" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="79.0" y="95.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">system</text>
+<text x="79.0" y="114.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">单行系统表</text>
+<rect x="156" y="66" width="114" height="74" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="213.0" y="95.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">const</text>
+<text x="213.0" y="114.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">主键/唯一等值</text>
+<rect x="290" y="66" width="114" height="74" rx="10" ry="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text x="347.0" y="95.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">eq_ref</text>
+<text x="347.0" y="114.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">JOIN 唯一关联</text>
+<rect x="424" y="66" width="114" height="74" rx="10" ry="10" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="481.0" y="95.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">ref</text>
+<text x="481.0" y="114.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">普通索引等值</text>
+<rect x="558" y="66" width="114" height="74" rx="10" ry="10" fill="#fff3bf" stroke="#f08c00" stroke-width="2"/>
+<text x="615.0" y="95.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">range</text>
+<text x="615.0" y="114.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">索引范围扫描</text>
+<rect x="692" y="66" width="114" height="74" rx="10" ry="10" fill="#ffe8cc" stroke="#e8590c" stroke-width="2"/>
+<text x="749.0" y="95.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">index</text>
+<text x="749.0" y="114.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">全索引树扫描</text>
+<rect x="826" y="66" width="114" height="74" rx="10" ry="10" fill="#ffe3e3" stroke="#c92a2a" stroke-width="2"/>
+<text x="883.0" y="95.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">ALL</text>
+<text x="883.0" y="114.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">全表扫描（禁）</text>
+<text x="480.0" y="38.2" font-size="15" font-weight="600" fill="#1e1e1e" text-anchor="middle">EXPLAIN type 访问类型性能排序（从左到右由优到劣）</text>
+<text x="22.0" y="172.3" font-size="13" font-weight="600" fill="#2b8a3e" text-anchor="start">◀── 生产达标线：核心查询至少达到 range，理想为 ref / const</text>
+<text x="938.0" y="172.3" font-size="13" font-weight="600" fill="#c92a2a" text-anchor="end">大表需重点治理（避免全索引/全表）──▶</text>
+<line x1="136" y1="103" x2="156" y2="103" stroke="#868e96" stroke-width="2"/>
+<polyline points="148.7,106.3 156.0,103.0 148.7,99.7" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="270" y1="103" x2="290" y2="103" stroke="#868e96" stroke-width="2"/>
+<polyline points="282.7,106.3 290.0,103.0 282.7,99.7" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="404" y1="103" x2="424" y2="103" stroke="#868e96" stroke-width="2"/>
+<polyline points="416.7,106.3 424.0,103.0 416.7,99.7" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="538" y1="103" x2="558" y2="103" stroke="#868e96" stroke-width="2"/>
+<polyline points="550.7,106.3 558.0,103.0 550.7,99.7" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="672" y1="103" x2="692" y2="103" stroke="#868e96" stroke-width="2"/>
+<polyline points="684.7,106.3 692.0,103.0 684.7,99.7" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="806" y1="103" x2="826" y2="103" stroke="#868e96" stroke-width="2"/>
+<polyline points="818.7,106.3 826.0,103.0 818.7,99.7" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

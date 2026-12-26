@@ -21,15 +21,7 @@ MVCC 并非某个单独模块，而是由**行记录隐藏字段 + Undo Log 版�
    - `DB_ROW_ID`（6 字节）：隐藏自增主键（仅当表没有显式主键和唯一非空索引时生成）。
 2. **Undo Log 版本链**：
    - 每次执行 `UPDATE` 或 `DELETE` 时，InnoDB 先把修改前的旧记录写入 Undo Log，再更新当前行的 `DB_TRX_ID` 并将 `DB_ROLL_PTR` 指向该旧版本，日积月累串成一条**头新尾旧的单向链表**：
-   ```text
-   聚簇索引当前行：[ name="王五", DB_TRX_ID=103, DB_ROLL_PTR ]
-                                                      │
-                                                      ▼
-   Undo Log 旧版本：[ name="李四", DB_TRX_ID=102, DB_ROLL_PTR ]
-                                                      │
-                                                      ▼
-   Undo Log 更旧版：[ name="张三", DB_TRX_ID=100, DB_ROLL_PTR = NULL ]
-   ```
+   ![[303-Undo Log 版本链示意图.excalidraw.md]]
 3. **ReadView（读视图）**：
    - 事务执行快照读时在内存中拍下的一张“活跃事务快照”，只保存 4 个轻量字段：
      - `m_ids`：生成 ReadView 这一瞬间，系统里**所有活跃（已开启但未提交）的事务 ID 列表**；
@@ -47,12 +39,7 @@ MVCC 并非某个单独模块，而是由**行记录隐藏字段 + Undo Log 版�
 
 遍历版本链时，依次取出每个版本节点的 `DB_TRX_ID`（记为 `trx_id`），按以下 **4 条判定规则**逐一比对，用极低成本判断是否可见：
 
-```text
-事务 ID 时间轴：
-──────┼──────────┼─────────────────┼──────────┼──────►
-    已提交区      min_trx_id      并发交错区    max_trx_id   未来事务区
-  (全部可见)                      (查 m_ids)               (全部不可见)
-```
+![[303-ReadView 可见性判定区间图.excalidraw.md]]
 
 1. **`trx_id == creator_trx_id` → 可见**：这是当前事务自己刚改的数据，哪怕尚未 `COMMIT`，自己也必须能读到。
 2. **`trx_id < min_trx_id` → 可见**：比当前所有未提交事务的最小 ID 还要小，说明它在拍快照前**肯定早就提交了**，连查 `m_ids` 都省了，$O(1)$ 直接放行。

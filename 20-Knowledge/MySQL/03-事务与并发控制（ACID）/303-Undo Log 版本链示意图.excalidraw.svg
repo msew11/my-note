@@ -1,0 +1,19 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" width="760" height="346" class="excalidraw-svg">
+<defs><style>text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }</style></defs>
+<rect x="0" y="0" width="760" height="346" fill="#ffffff" rx="8"/>
+<rect x="110" y="24" width="540" height="66" rx="10" ry="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text x="380.0" y="49.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">聚簇索引当前行（最新版本）</text>
+<text x="380.0" y="68.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">name = "王五"  |  DB_TRX_ID = 103  |  DB_ROLL_PTR ──► 指向旧版</text>
+<rect x="110" y="140" width="540" height="66" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="380.0" y="165.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Undo Log 历史版本 1</text>
+<text x="380.0" y="184.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">name = "李四"  |  DB_TRX_ID = 102  |  DB_ROLL_PTR ──► 指向更旧版</text>
+<rect x="110" y="256" width="540" height="66" rx="10" ry="10" fill="#f8f9fa" stroke="#868e96" stroke-width="2"/>
+<text x="380.0" y="281.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Undo Log 历史版本 2（链尾）</text>
+<text x="380.0" y="300.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">name = "张三"  |  DB_TRX_ID = 100  |  DB_ROLL_PTR = NULL</text>
+<line x1="380" y1="90" x2="380" y2="140" stroke="#1971c2" stroke-width="2"/>
+<polyline points="376.7,132.7 380.0,140.0 383.3,132.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="472.0" y="119.0" font-size="13" font-weight="500" fill="#1971c2" text-anchor="middle">DB_ROLL_PTR 回滚指针</text>
+<line x1="380" y1="206" x2="380" y2="256" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="376.7,248.7 380.0,256.0 383.3,248.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="472.0" y="235.0" font-size="13" font-weight="500" fill="#2f9e44" text-anchor="middle">DB_ROLL_PTR 回滚指针</text>
+</svg>

@@ -28,10 +28,7 @@ interview: true
 ## `type` 访问类型与 `Extra` 关键信号解读
 
 ### 1. `type` 性能排序（从最优到最差）
-```text
-system  >  const  >  eq_ref  >  ref  >  range  >  index  >  ALL
-  └──── 主键/唯一等值 ────┘    普通等值   范围扫描    全索引扫   全表扫描(禁)
-```
+![[205-EXPLAIN type 访问类型性能阶梯图.excalidraw.md]]
 - **`system` / `const`**：主键或唯一索引等值匹配（如 `WHERE id = 1`），最多命中 1 行，性能天花板。
 - **`eq_ref`**：多表 `JOIN` 时，被驱动表通过主键或唯一非空索引关联，每条驱动行只匹配 1 行。
 - **`ref`**：普通非唯一索引等值查询（可能返回多行）。

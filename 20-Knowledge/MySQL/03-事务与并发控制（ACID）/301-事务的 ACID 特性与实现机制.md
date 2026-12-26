@@ -33,23 +33,7 @@ interview: true
 
 MySQL 默认开启 `autocommit = 1`（单条 SQL 自动封装为一个事务）；显式多语句事务通过 `BEGIN` / `START TRANSACTION` 开启，整个过程串联了内存、锁和三份日志：
 
-```text
-BEGIN（开启事务）
-  │
-  ▼
-执行读写 SQL
-  ├─ 写操作加行锁（并先在表级挂意向锁 IX）
-  ├─ 写 Undo Log（记录旧值，用于回滚与 MVCC 版本链）
-  ├─ 修改 Buffer Pool 内存页（标记为脏页）
-  └─ 写 Redo Log Buffer（记录物理页增量补丁）
-  │
-  ├── 异常 / ROLLBACK ──► 按 Undo Log 逆向回滚 → 释放行锁
-  │
-  └── COMMIT（提交）
-        ├─ 执行两阶段提交（Redo Log PREPARE → 写 Binlog → Redo Log COMMIT）
-        ├─ 按“双 1”策略刷盘，保证崩溃不丢
-        └─ 释放持有的行锁（Undo Log 不立即删，待无活跃 ReadView 引用后由 Purge 线程清理）
-```
+![[301-事务生命周期流程图.excalidraw.md]]
 
 ---
 

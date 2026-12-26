@@ -13,18 +13,7 @@ interview: true
 
 ## MySQL 三层锁体系全景
 
-```text
-MySQL 锁体系（按粒度从大到小）
- ├── 全局锁：FTWRL（整库只读，早期全库备份用；InnoDB 已被 --single-transaction 替代）
- ├── 表级锁
- │    ├── 显式表锁：LOCK TABLES ... READ/WRITE（MyISAM 主力，InnoDB 极少手动用）
- │    ├── 元数据锁（MDL）：自动加，防读写时表结构被 DDL 改乱（线上极易踩坑！）
- │    ├── 意向锁（IS / IX）：InnoDB 表级预告牌，让表锁 O(1) 感知行锁冲突
- │    └── 自增锁（AUTO-INC Lock）：保障自增主键并发分配安全
- └── 行级锁（InnoDB 特有，加在索引记录上）
-      ├── 按读写类型：共享锁（S 锁） / 排他锁（X 锁）
-      └── 按锁定区间：Record Lock / Gap Lock / Next-Key Lock（详见 305）
-```
+![[304-MySQL 三层锁体系全景图.excalidraw.md]]
 
 **全局锁（`FLUSH TABLES WITH READ LOCK`，FTWRL）补充**：会让整个实例陷入只读状态，阻塞所有写操作和 DDL，仅在不支持事务的引擎做全库逻辑备份时使用。对于 InnoDB，直接使用 `mysqldump --single-transaction` 利用 MVCC 开启一致性视图即可完成在线热备，完全无需加全局锁。
 

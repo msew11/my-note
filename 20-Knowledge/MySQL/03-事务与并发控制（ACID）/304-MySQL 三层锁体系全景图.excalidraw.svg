@@ -1,0 +1,48 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 436" width="940" height="436" class="excalidraw-svg">
+<defs><style>text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }</style></defs>
+<rect x="0" y="0" width="940" height="436" fill="#ffffff" rx="8"/>
+<rect x="290" y="20" width="360" height="50" rx="10" ry="10" fill="#fff3bf" stroke="#d9480f" stroke-width="2"/>
+<text x="470.0" y="46.9" font-size="15" font-weight="600" fill="#1e1e1e" text-anchor="middle">MySQL 三层锁体系（粒度由大到小）</text>
+<rect x="24" y="120" width="260" height="52" rx="10" ry="10" fill="#ffe3e3" stroke="#c92a2a" stroke-width="2"/>
+<text x="154.0" y="147.8" font-size="14" font-weight="600" fill="#c92a2a" text-anchor="middle">全局锁（整库只读）</text>
+<rect x="24" y="204" width="260" height="96" rx="10" ry="10" fill="#fff5f5" stroke="#c92a2a" stroke-width="2"/>
+<text x="154.0" y="225.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">FTWRL</text>
+<text x="154.0" y="244.2" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">早期逻辑备份锁全库</text>
+<text x="154.0" y="263.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">InnoDB 已用 --single-transaction</text>
+<text x="154.0" y="281.9" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">借 MVCC 无锁热备替代</text>
+<rect x="316" y="120" width="300" height="52" rx="10" ry="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text x="466.0" y="147.8" font-size="14" font-weight="600" fill="#1971c2" text-anchor="middle">表级锁（4 种）</text>
+<rect x="316" y="198" width="300" height="48" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="466.0" y="223.5" font-size="12" font-weight="400" fill="#1e1e1e" text-anchor="middle">显式表锁：LOCK TABLES（MyISAM 主力）</text>
+<rect x="316" y="258" width="300" height="48" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="466.0" y="283.5" font-size="12" font-weight="400" fill="#1e1e1e" text-anchor="middle">元数据锁 MDL：自动加，防 DDL 撞读写</text>
+<rect x="316" y="318" width="300" height="48" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="466.0" y="343.5" font-size="12" font-weight="400" fill="#1e1e1e" text-anchor="middle">意向锁 IS / IX：表锁 O(1) 感知行锁</text>
+<rect x="316" y="378" width="300" height="40" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="466.0" y="399.5" font-size="12" font-weight="400" fill="#1e1e1e" text-anchor="middle">自增锁：保障 AUTO_INCREMENT 并发安全</text>
+<rect x="648" y="120" width="268" height="52" rx="10" ry="10" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text x="782.0" y="147.8" font-size="14" font-weight="600" fill="#2f9e44" text-anchor="middle">行级锁（InnoDB 特有）</text>
+<rect x="648" y="204" width="268" height="84" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="782.0" y="228.8" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">按读写权限划分</text>
+<text x="782.0" y="247.6" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">• 共享锁 S（FOR SHARE）</text>
+<text x="782.0" y="266.5" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">• 排他锁 X（FOR UPDATE / DML）</text>
+<rect x="648" y="314" width="268" height="96" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="782.0" y="335.4" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">按索引锁定区间划分</text>
+<text x="782.0" y="354.2" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">• Record Lock（记录锁）</text>
+<text x="782.0" y="373.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">• Gap Lock（间隙锁）</text>
+<text x="782.0" y="391.9" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">• Next-Key Lock（临键锁）</text>
+<line x1="380" y1="70" x2="154" y2="120" stroke="#c92a2a" stroke-width="2"/>
+<polyline points="160.4,115.2 154.0,120.0 161.8,121.6" fill="none" stroke="#c92a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="470" y1="70" x2="466" y2="120" stroke="#1971c2" stroke-width="2"/>
+<polyline points="463.3,112.5 466.0,120.0 469.8,113.0" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="560" y1="70" x2="782" y2="120" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="774.2,121.6 782.0,120.0 775.6,115.2" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="154" y1="172" x2="154" y2="204" stroke="#c92a2a" stroke-width="2"/>
+<polyline points="150.7,196.7 154.0,204.0 157.3,196.7" fill="none" stroke="#c92a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="466" y1="172" x2="466" y2="198" stroke="#1971c2" stroke-width="2"/>
+<polyline points="462.7,190.7 466.0,198.0 469.3,190.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="782" y1="172" x2="782" y2="204" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="778.7,196.7 782.0,204.0 785.3,196.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="782" y1="288" x2="782" y2="314" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="778.7,306.7 782.0,314.0 785.3,306.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
