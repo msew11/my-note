@@ -1,24 +1,23 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 1056 212" width="1056" height="212" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 1187 212" width="1187" height="212" class="excalidraw-svg"><!-- svg-source:excalidraw -->
 <defs>
 <style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
-<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
-</marker>
 </defs>
-<rect x="16" y="-4" width="1056" height="212" fill="#ffffff" />
+<rect x="16" y="-4" width="1187" height="212" fill="#ffffff" />
 <text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">先更新 DB 再删缓存：极端并发场景（前提：缓存刚好失效）</text>
-<rect x="40" y="70" width="122" height="44" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="101.0" y="94.5" font-size="14" fill="#78350f" text-anchor="middle" class="excalidraw-text">线程 A（读）</text>
-<rect x="40" y="140" width="122" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="101.0" y="164.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">线程 B（写）</text>
-<rect x="192" y="70" width="254" height="44" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="319.0" y="94.0" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">(1) 读缓存未命中 → 查 DB 得 10</text>
-<rect x="466" y="140" width="196" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="564.0" y="164.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">(2) 更新 DB 为新值 20</text>
-<rect x="717" y="140" width="122" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="778.0" y="164.5" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">(3) 删除缓存</text>
-<rect x="869" y="70" width="179" height="44" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
-<text x="958.5" y="94.0" font-size="13" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">(4) 回写缓存为旧值 10</text>
-<line x1="446" y1="92.0" x2="869" y2="92.0" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowhead)" />
-<line x1="662" y1="162.0" x2="717" y2="162.0" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="40" y="70" width="142" height="44" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="111.0" y="95.0" font-size="14" fill="#78350f" text-anchor="middle" class="excalidraw-text">线程 A（读）</text>
+<rect x="40" y="140" width="142" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="111.0" y="165.0" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">线程 B（写）</text>
+<rect x="212" y="70" width="287" height="44" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="355.5" y="94.5" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">(1) 读缓存未命中 → 查 DB 得 10</text>
+<rect x="519" y="140" width="225" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="631.5" y="165.0" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">(2) 更新 DB 为新值 20</text>
+<rect x="799" y="140" width="144" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="871.0" y="165.0" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">(3) 删除缓存</text>
+<rect x="973" y="70" width="206" height="44" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="1076.0" y="94.5" font-size="13" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">(4) 回写缓存为旧值 10</text>
+<line x1="499" y1="92.0" x2="965.0" y2="92.0" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" />
+<polygon points="973,92.0 963.0,96.2 963.0,87.8" fill="#334155" />
+<line x1="744" y1="162.0" x2="791.0" y2="162.0" stroke="#2563eb" stroke-width="2" />
+<polygon points="799,162.0 789.0,166.2 789.0,157.8" fill="#2563eb" />
 </svg>

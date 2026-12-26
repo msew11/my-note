@@ -1,29 +1,30 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 758 458" width="758" height="458" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 770 458" width="770" height="458" class="excalidraw-svg"><!-- svg-source:excalidraw -->
 <defs>
 <style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
-<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
-</marker>
 </defs>
-<rect x="16" y="-4" width="758" height="458" fill="#ffffff" />
+<rect x="16" y="-4" width="770" height="458" fill="#ffffff" />
 <text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">主从全量同步（PSYNC）核心交互时序</text>
-<rect x="80" y="65" width="151" height="42" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
-<text x="155.5" y="88.5" font-size="15" fill="#164e63" text-anchor="middle" class="excalidraw-text">从库 (Replica)</text>
-<rect x="540" y="65" width="142" height="42" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="611.0" y="88.5" font-size="15" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">主库 (Master)</text>
+<rect x="80" y="65" width="177" height="43" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
+<text x="168.5" y="90.0" font-size="15" fill="#164e63" text-anchor="middle" class="excalidraw-text">从库 (Replica)</text>
+<rect x="540" y="65" width="167" height="43" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="623.5" y="90.0" font-size="15" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">主库 (Master)</text>
 <line x1="150" y1="107" x2="150" y2="430" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4" />
 <line x1="610" y1="107" x2="610" y2="430" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4" />
-<line x1="150" y1="140" x2="610" y2="140" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="233.0" y="133.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">(1) PSYNC ? -1（首次连接，未知 replid）</text>
-<line x1="610" y1="190" x2="150" y2="190" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowhead)" />
-<text x="249.5" y="183.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">(2) FULLRESYNC &lt;replid&gt; &lt;offset&gt;</text>
-<rect x="470" y="215" width="280" height="56" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="610.0" y="236.0" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">(3) 主库 BGSAVE 生成 RDB</text>
-<text x="610.0" y="253.55" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">新写命令记入 replication buffer</text>
-<line x1="610" y1="295" x2="150" y2="295" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="231.5" y="288.0" font-size="13" fill="#16a34a" text-anchor="start" class="excalidraw-text">(4) 发送 RDB 文件（支持无盘复制直发网络）</text>
-<rect x="40" y="320" width="231" height="44" rx="8" ry="8" fill="#f1f5f9" fill-opacity="1.0" stroke="#475569" stroke-width="2" />
-<text x="155.5" y="344.0" font-size="13" fill="#0f172a" text-anchor="middle" class="excalidraw-text">(5) 从库清空旧数据，加载 RDB</text>
-<line x1="610" y1="395" x2="150" y2="395" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="231.5" y="388.0" font-size="13" fill="#2563eb" text-anchor="start" class="excalidraw-text">(6) 发送 replication buffer 增量命令追平</text>
+<line x1="150" y1="140" x2="602.0" y2="140.0" stroke="#334155" stroke-width="2" />
+<polygon points="610,140 600.0,144.2 600.0,135.8" fill="#334155" />
+<text x="219.0" y="133.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">(1) PSYNC ? -1（首次连接，未知 replid）</text>
+<line x1="610" y1="190" x2="158.0" y2="190.0" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" />
+<polygon points="150,190 160.0,185.8 160.0,194.2" fill="#334155" />
+<text x="236.0" y="183.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">(2) FULLRESYNC &lt;replid&gt; &lt;offset&gt;</text>
+<rect x="470" y="215" width="292" height="57" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="616.0" y="238.0" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">(3) 主库 BGSAVE 生成 RDB</text>
+<text x="616.0" y="254.25" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">新写命令记入 replication buffer</text>
+<line x1="610" y1="295" x2="158.0" y2="295.0" stroke="#16a34a" stroke-width="2" />
+<polygon points="150,295 160.0,290.8 160.0,299.2" fill="#16a34a" />
+<text x="220.0" y="288.0" font-size="13" fill="#16a34a" text-anchor="start" class="excalidraw-text">(4) 发送 RDB 文件（支持无盘复制直发网络）</text>
+<rect x="40" y="320" width="260" height="44" rx="8" ry="8" fill="#f1f5f9" fill-opacity="1.0" stroke="#475569" stroke-width="2" />
+<text x="170.0" y="344.5" font-size="13" fill="#0f172a" text-anchor="middle" class="excalidraw-text">(5) 从库清空旧数据，加载 RDB</text>
+<line x1="610" y1="395" x2="158.0" y2="395.0" stroke="#2563eb" stroke-width="2" />
+<polygon points="150,395 160.0,390.8 160.0,399.2" fill="#2563eb" />
+<text x="216.0" y="388.0" font-size="13" fill="#2563eb" text-anchor="start" class="excalidraw-text">(6) 发送 replication buffer 增量命令追平</text>
 </svg>

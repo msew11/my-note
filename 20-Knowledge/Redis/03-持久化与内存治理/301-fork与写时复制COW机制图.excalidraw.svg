@@ -1,36 +1,39 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 788 398" width="788" height="398" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 793 398" width="793" height="398" class="excalidraw-svg"><!-- svg-source:excalidraw -->
 <defs>
 <style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
-<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
-</marker>
 </defs>
-<rect x="16" y="-4" width="788" height="398" fill="#ffffff" />
+<rect x="16" y="-4" width="793" height="398" fill="#ffffff" />
 <text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">fork() 与写时复制（Copy-On-Write）内存页共享机制</text>
-<rect x="40" y="65" width="740" height="130" rx="8" ry="8" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4" />
-<text x="52" y="87.0" font-size="14" fill="#1e3a8a" text-anchor="start" class="excalidraw-text">阶段 1：fork() 瞬间（仅拷贝页表，几乎不占额外内存）</text>
-<rect x="70" y="100" width="150" height="39" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="145.0" y="122.0" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">主线程页表</text>
-<rect x="70" y="148" width="150" height="39" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
-<text x="145.0" y="170.0" font-size="14" fill="#164e63" text-anchor="middle" class="excalidraw-text">子进程页表</text>
+<rect x="40" y="65" width="740" height="130" rx="8" ry="8" fill="#eff6ff" fill-opacity="1.0" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4" />
+<text x="54" y="87.0" font-size="14" fill="#1e3a8a" text-anchor="start" class="excalidraw-text">阶段 1：fork() 瞬间（仅拷贝页表，几乎不占额外内存）</text>
+<rect x="70" y="100" width="150" height="42" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="145.0" y="124.0" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">主线程页表</text>
+<rect x="70" y="148" width="150" height="42" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
+<text x="145.0" y="172.0" font-size="14" fill="#164e63" text-anchor="middle" class="excalidraw-text">子进程页表</text>
 <rect x="360" y="118" width="360" height="48" rx="8" ry="8" fill="#f1f5f9" fill-opacity="1.0" stroke="#475569" stroke-width="2" />
-<text x="540.0" y="144.5" font-size="14" fill="#0f172a" text-anchor="middle" class="excalidraw-text">共享同一份物理内存页（标记为只读）</text>
-<line x1="220" y1="119.5" x2="360" y2="132.0" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<line x1="220" y1="167.5" x2="360" y2="152.0" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<rect x="40" y="215" width="740" height="155" rx="8" ry="8" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4" />
-<text x="52" y="237.0" font-size="14" fill="#78350f" text-anchor="start" class="excalidraw-text">阶段 2：主线程修改页 B（触发缺页中断，仅复制被修改页）</text>
-<rect x="70" y="255" width="150" height="39" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="145.0" y="277.0" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">主线程页表</text>
-<rect x="70" y="310" width="150" height="39" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
-<text x="145.0" y="332.0" font-size="14" fill="#164e63" text-anchor="middle" class="excalidraw-text">子进程页表</text>
-<rect x="340" y="282" width="142" height="44" rx="8" ry="8" fill="#f1f5f9" fill-opacity="1.0" stroke="#475569" stroke-width="2" />
-<text x="411.0" y="306.0" font-size="13" fill="#0f172a" text-anchor="middle" class="excalidraw-text">物理页 A（共享）</text>
-<rect x="510" y="252" width="246" height="42" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="633.0" y="275.0" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">物理页 B'（新拷贝，主线程写入）</text>
-<rect x="510" y="308" width="240" height="42" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
-<text x="630.0" y="331.0" font-size="13" fill="#14532d" text-anchor="middle" class="excalidraw-text">物理页 B（原快照，子进程落盘）</text>
-<line x1="220" y1="274.5" x2="340" y2="294.0" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<line x1="220" y1="274.5" x2="510" y2="273.0" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<line x1="220" y1="329.5" x2="340" y2="314.0" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<line x1="220" y1="329.5" x2="510" y2="329.0" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<text x="540.0" y="145.0" font-size="14" fill="#0f172a" text-anchor="middle" class="excalidraw-text">共享同一份物理内存页（标记为只读）</text>
+<line x1="220" y1="121.0" x2="352.02" y2="131.37" stroke="#334155" stroke-width="2" />
+<polygon points="360,132.0 349.7,135.4 350.36,127.03" fill="#334155" />
+<line x1="220" y1="169.0" x2="352.06" y2="152.96" stroke="#334155" stroke-width="2" />
+<polygon points="360,152.0 350.58,157.37 349.57,149.04" fill="#334155" />
+<rect x="40" y="215" width="740" height="155" rx="8" ry="8" fill="#fffbeb" fill-opacity="1.0" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4" />
+<text x="54" y="237.0" font-size="14" fill="#78350f" text-anchor="start" class="excalidraw-text">阶段 2：主线程修改页 B（触发缺页中断，仅复制被修改页）</text>
+<rect x="70" y="255" width="150" height="42" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="145.0" y="279.0" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">主线程页表</text>
+<rect x="70" y="310" width="150" height="42" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
+<text x="145.0" y="334.0" font-size="14" fill="#164e63" text-anchor="middle" class="excalidraw-text">子进程页表</text>
+<rect x="340" y="282" width="164" height="44" rx="8" ry="8" fill="#f1f5f9" fill-opacity="1.0" stroke="#475569" stroke-width="2" />
+<text x="422.0" y="306.5" font-size="13" fill="#0f172a" text-anchor="middle" class="excalidraw-text">物理页 A（共享）</text>
+<rect x="510" y="252" width="275" height="42" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="647.5" y="275.5" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">物理页 B'（新拷贝，主线程写入）</text>
+<rect x="510" y="308" width="266" height="42" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
+<text x="643.0" y="331.5" font-size="13" fill="#14532d" text-anchor="middle" class="excalidraw-text">物理页 B（原快照，子进程落盘）</text>
+<line x1="220" y1="276.0" x2="332.09" y2="292.81" stroke="#334155" stroke-width="2" />
+<polygon points="340,294.0 329.49,296.67 330.73,288.36" fill="#334155" />
+<line x1="220" y1="276.0" x2="502.0" y2="273.08" stroke="#334155" stroke-width="2" />
+<polygon points="510,273.0 500.04,277.3 499.96,268.9" fill="#334155" />
+<line x1="220" y1="331.0" x2="332.08" y2="315.12" stroke="#334155" stroke-width="2" />
+<polygon points="340,314.0 330.69,319.56 329.51,311.24" fill="#334155" />
+<line x1="220" y1="331.0" x2="502.0" y2="329.06" stroke="#334155" stroke-width="2" />
+<polygon points="510,329.0 500.03,333.27 499.97,324.87" fill="#334155" />
 </svg>

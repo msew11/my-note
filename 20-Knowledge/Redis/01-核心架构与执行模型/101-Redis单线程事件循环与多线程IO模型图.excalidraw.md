@@ -4,7 +4,7 @@ excalidraw-plugin: parsed
 tags: [excalidraw]
 
 ---
-==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== You can decompress Drawing data with a command palette EDITED: Compressed to save space.
+==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠==
 
 # Excalidraw Data
 
@@ -13,11 +13,14 @@ Redis 单线程事件循环与 6.0+ 多线程 IO 协同模型 ^txt0001
 
 客户端 Socket ^btxt0003
 
-IO 多路复用器（epoll / kqueue） 单线程监听上万连接，只唤醒就绪 Socket ^btxt0005
+IO 多路复用器（epoll / kqueue）
+单线程监听上万连接，只唤醒就绪 Socket ^btxt0005
 
-主线程命令执行器 纯内存访问 + 高效底层结构 + 串行无锁执行 ^btxt0007
+主线程命令执行器
+纯内存访问 + 高效底层结构 + 串行无锁执行 ^btxt0007
 
-IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并行写回） ^btxt0009
+IO 多路复用器 → 回写响应给客户端
+（Redis 6.0+ 可选多线程并行写回） ^btxt0009
 
 (1) 网络包到达网卡 → 内核缓冲区 ^txt0011
 
@@ -38,8 +41,8 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "type": "text",
       "x": 40,
       "y": 20,
-      "width": 462,
-      "height": 29,
+      "width": 502,
+      "height": 27,
       "angle": 0,
       "strokeColor": "#0f172a",
       "backgroundColor": "transparent",
@@ -60,13 +63,15 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "link": null,
       "locked": false,
       "text": "Redis 单线程事件循环与 6.0+ 多线程 IO 协同模型",
+      "rawText": "Redis 单线程事件循环与 6.0+ 多线程 IO 协同模型",
+      "originalText": "Redis 单线程事件循环与 6.0+ 多线程 IO 协同模型",
+      "autoResize": true,
       "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "Redis 单线程事件循环与 6.0+ 多线程 IO 协同模型",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 16
     },
     {
@@ -106,10 +111,10 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
     {
       "id": "btxt0003",
       "type": "text",
-      "x": 282.0,
-      "y": 85.5,
-      "width": 116,
-      "height": 25,
+      "x": 276.0,
+      "y": 86.5,
+      "width": 128,
+      "height": 23,
       "angle": 0,
       "strokeColor": "#0f172a",
       "backgroundColor": "transparent",
@@ -130,13 +135,15 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "link": null,
       "locked": false,
       "text": "客户端 Socket",
+      "rawText": "客户端 Socket",
+      "originalText": "客户端 Socket",
+      "autoResize": true,
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "box0002",
-      "originalText": "客户端 Socket",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 13
     },
     {
@@ -176,10 +183,10 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
     {
       "id": "btxt0005",
       "type": "text",
-      "x": 187.5,
-      "y": 185.5,
-      "width": 305,
-      "height": 45,
+      "x": 175.0,
+      "y": 187.0,
+      "width": 330,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#1e3a8a",
       "backgroundColor": "transparent",
@@ -200,13 +207,15 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "link": null,
       "locked": false,
       "text": "IO 多路复用器（epoll / kqueue）\n单线程监听上万连接，只唤醒就绪 Socket",
+      "rawText": "IO 多路复用器（epoll / kqueue）\n单线程监听上万连接，只唤醒就绪 Socket",
+      "originalText": "IO 多路复用器（epoll / kqueue）\n单线程监听上万连接，只唤醒就绪 Socket",
+      "autoResize": true,
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "box0004",
-      "originalText": "IO 多路复用器（epoll / kqueue）\n单线程监听上万连接，只唤醒就绪 Socket",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 13
     },
     {
@@ -246,10 +255,10 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
     {
       "id": "btxt0007",
       "type": "text",
-      "x": 177.0,
-      "y": 305.5,
-      "width": 326,
-      "height": 45,
+      "x": 163.5,
+      "y": 307.0,
+      "width": 353,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#14532d",
       "backgroundColor": "transparent",
@@ -270,13 +279,15 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "link": null,
       "locked": false,
       "text": "主线程命令执行器\n纯内存访问 + 高效底层结构 + 串行无锁执行",
+      "rawText": "主线程命令执行器\n纯内存访问 + 高效底层结构 + 串行无锁执行",
+      "originalText": "主线程命令执行器\n纯内存访问 + 高效底层结构 + 串行无锁执行",
+      "autoResize": true,
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "box0006",
-      "originalText": "主线程命令执行器\n纯内存访问 + 高效底层结构 + 串行无锁执行",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 13
     },
     {
@@ -316,10 +327,10 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
     {
       "id": "btxt0009",
       "type": "text",
-      "x": 201.5,
-      "y": 425.5,
-      "width": 277,
-      "height": 45,
+      "x": 189.0,
+      "y": 427.0,
+      "width": 302,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#164e63",
       "backgroundColor": "transparent",
@@ -340,13 +351,15 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "link": null,
       "locked": false,
       "text": "IO 多路复用器 → 回写响应给客户端\n（Redis 6.0+ 可选多线程并行写回）",
+      "rawText": "IO 多路复用器 → 回写响应给客户端\n（Redis 6.0+ 可选多线程并行写回）",
+      "originalText": "IO 多路复用器 → 回写响应给客户端\n（Redis 6.0+ 可选多线程并行写回）",
+      "autoResize": true,
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "box0008",
-      "originalText": "IO 多路复用器 → 回写响应给客户端\n（Redis 6.0+ 可选多线程并行写回）",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 13
     },
     {
@@ -398,8 +411,8 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "type": "text",
       "x": 358.0,
       "y": 140.5,
-      "width": 229,
-      "height": 22,
+      "width": 248,
+      "height": 21,
       "angle": 0,
       "strokeColor": "#334155",
       "backgroundColor": "transparent",
@@ -420,13 +433,15 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "link": null,
       "locked": false,
       "text": "(1) 网络包到达网卡 → 内核缓冲区",
+      "rawText": "(1) 网络包到达网卡 → 内核缓冲区",
+      "originalText": "(1) 网络包到达网卡 → 内核缓冲区",
+      "autoResize": true,
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "(1) 网络包到达网卡 → 内核缓冲区",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 11
     },
     {
@@ -478,8 +493,8 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "type": "text",
       "x": 358.0,
       "y": 258.0,
-      "width": 370,
-      "height": 22,
+      "width": 401,
+      "height": 21,
       "angle": 0,
       "strokeColor": "#334155",
       "backgroundColor": "transparent",
@@ -500,13 +515,15 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "link": null,
       "locked": false,
       "text": "(2) 读取字节流并按 RESP 解析（6.0+ 可选多线程并行）",
+      "rawText": "(2) 读取字节流并按 RESP 解析（6.0+ 可选多线程并行）",
+      "originalText": "(2) 读取字节流并按 RESP 解析（6.0+ 可选多线程并行）",
+      "autoResize": true,
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "(2) 读取字节流并按 RESP 解析（6.0+ 可选多线程并行）",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 11
     },
     {
@@ -558,8 +575,8 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "type": "text",
       "x": 358.0,
       "y": 378.0,
-      "width": 255,
-      "height": 22,
+      "width": 275,
+      "height": 21,
       "angle": 0,
       "strokeColor": "#334155",
       "backgroundColor": "transparent",
@@ -580,13 +597,15 @@ IO 多路复用器 → 回写响应给客户端 （Redis 6.0+ 可选多线程并
       "link": null,
       "locked": false,
       "text": "(3) 结果写入输出缓冲区，注册可写事件",
+      "rawText": "(3) 结果写入输出缓冲区，注册可写事件",
+      "originalText": "(3) 结果写入输出缓冲区，注册可写事件",
+      "autoResize": true,
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "(3) 结果写入输出缓冲区，注册可写事件",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 11
     }
   ],

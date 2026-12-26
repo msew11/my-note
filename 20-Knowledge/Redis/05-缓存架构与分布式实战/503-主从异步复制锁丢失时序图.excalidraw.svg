@@ -1,21 +1,36 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 718 360" width="718" height="360" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 857 519" width="857" height="519" class="excalidraw-svg"><!-- svg-source:excalidraw -->
 <defs>
 <style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
-<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
-</marker>
 </defs>
-<rect x="16" y="-4" width="718" height="360" fill="#ffffff" />
-<text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">主从异步复制导致分布式锁丢失时序</text>
-<rect x="50" y="70" width="660" height="46" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="62" y="95.5" font-size="14" fill="#1e3a8a" text-anchor="start" class="excalidraw-text">1. 线程 A 在 Master 加锁成功，Master 立刻返回 OK</text>
-<rect x="50" y="142" width="660" height="46" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
-<text x="62" y="167.5" font-size="14" fill="#7f1d1d" text-anchor="start" class="excalidraw-text">2. Master 尚未将该锁异步同步给 Replica，突然断电宕机</text>
-<line x1="380" y1="116" x2="380" y2="142" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<rect x="50" y="214" width="660" height="46" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="62" y="239.5" font-size="14" fill="#78350f" text-anchor="start" class="excalidraw-text">3. Sentinel / Cluster 迅速将 Replica 提拔为新 Master（此时新 Master 无此锁）</text>
-<line x1="380" y1="188" x2="380" y2="214" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<rect x="50" y="286" width="660" height="46" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
-<text x="62" y="311.5" font-size="14" fill="#7f1d1d" text-anchor="start" class="excalidraw-text">4. 线程 B 来新 Master 加锁同样成功 → A 与 B 同时持锁，互斥性被击穿！</text>
-<line x1="380" y1="260" x2="380" y2="286" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="16" y="-4" width="857" height="519" fill="#ffffff" />
+<text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">主从异步复制导致分布式锁丢失（4 泳道时序图）</text>
+<rect x="40" y="65" width="130" height="44" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="105.0" y="90.0" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">线程 A</text>
+<line x1="105.0" y1="109" x2="105.0" y2="430" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4" />
+<rect x="240" y="65" width="130" height="44" rx="8" ry="8" fill="#f1f5f9" fill-opacity="1.0" stroke="#475569" stroke-width="2" />
+<text x="305.0" y="90.0" font-size="14" fill="#0f172a" text-anchor="middle" class="excalidraw-text">旧 Master</text>
+<line x1="305.0" y1="109" x2="305.0" y2="430" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4" />
+<rect x="460" y="65" width="237" height="44" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
+<text x="578.5" y="90.0" font-size="14" fill="#164e63" text-anchor="middle" class="excalidraw-text">Replica（→新 Master）</text>
+<line x1="578.5" y1="109" x2="578.5" y2="430" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4" />
+<rect x="710" y="65" width="130" height="44" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
+<text x="775.0" y="90.0" font-size="14" fill="#14532d" text-anchor="middle" class="excalidraw-text">线程 B</text>
+<line x1="775.0" y1="109" x2="775.0" y2="430" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4" />
+<line x1="105.0" y1="140" x2="297.0" y2="140.0" stroke="#2563eb" stroke-width="2" />
+<polygon points="305.0,140 295.0,144.2 295.0,135.8" fill="#2563eb" />
+<text x="91.5" y="133.0" font-size="13" fill="#2563eb" text-anchor="start" class="excalidraw-text">(1) SET lock:k A NX EX 30</text>
+<line x1="305.0" y1="185" x2="113.0" y2="185.0" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4" />
+<polygon points="105.0,185 115.0,180.8 115.0,189.2" fill="#16a34a" />
+<text x="103.0" y="178.0" font-size="13" fill="#16a34a" text-anchor="start" class="excalidraw-text">(2) 返回 OK（A 加锁成功）</text>
+<rect x="170.0" y="212" width="270" height="57" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="305.0" y="235.0" font-size="13" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">(3) 锁尚未异步同步给 Replica</text>
+<text x="305.0" y="251.25" font-size="13" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">旧 Master 突然宕机 ✕</text>
+<rect x="433.5" y="280" width="324" height="57" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="595.5" y="303.0" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">(4) Sentinel / Cluster 将 Replica</text>
+<text x="595.5" y="319.25" font-size="13" fill="#78350f" text-anchor="middle" class="excalidraw-text">提拔为新 Master（无此锁）</text>
+<line x1="775.0" y1="360" x2="586.5" y2="360.0" stroke="#dc2626" stroke-width="2" />
+<polygon points="578.5,360 588.5,355.8 588.5,364.2" fill="#dc2626" />
+<text x="504.75" y="353.0" font-size="13" fill="#dc2626" text-anchor="start" class="excalidraw-text">(5) SET lock:k B NX EX 30 → 也返回 OK！</text>
+<rect x="40" y="445" width="800" height="46" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="440.0" y="471.0" font-size="14" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">结果：线程 A 与线程 B 同时持锁，分布式锁互斥性被击穿！</text>
 </svg>

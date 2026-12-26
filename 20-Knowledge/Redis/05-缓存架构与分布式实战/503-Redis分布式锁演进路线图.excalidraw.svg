@@ -1,24 +1,41 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 688 446" width="688" height="446" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 748 474" width="748" height="474" class="excalidraw-svg"><!-- svg-source:excalidraw -->
 <defs>
 <style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
-<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
-</marker>
 </defs>
-<rect x="16" y="-4" width="688" height="446" fill="#ffffff" />
-<text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">Redis 分布式锁五代演进路线</text>
-<rect x="60" y="70" width="520" height="48" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
-<text x="72" y="96.5" font-size="14" fill="#7f1d1d" text-anchor="start" class="excalidraw-text">1. SETNX + EXPIRE（存在死锁漏洞）</text>
-<rect x="85" y="145" width="520" height="48" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="97" y="171.5" font-size="14" fill="#78350f" text-anchor="start" class="excalidraw-text">2. SET key val NX EX（原子加锁，但可能误删别人锁）</text>
-<line x1="100" y1="118" x2="125" y2="145" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<rect x="110" y="220" width="520" height="48" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="122" y="246.5" font-size="14" fill="#1e3a8a" text-anchor="start" class="excalidraw-text">3. Value 唯一标识 + Lua（原子校验解锁，但业务超时会提前释放）</text>
-<line x1="125" y1="193" x2="150" y2="220" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<rect x="135" y="295" width="520" height="48" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
-<text x="147" y="321.5" font-size="14" fill="#14532d" text-anchor="start" class="excalidraw-text">4. Redisson（Watchdog 自动续期 + Hash 可重入 + Pub/Sub）</text>
-<line x1="150" y1="268" x2="175" y2="295" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<rect x="160" y="370" width="520" height="48" rx="8" ry="8" fill="#f3e8ff" fill-opacity="1.0" stroke="#9333ea" stroke-width="2" />
-<text x="172" y="396.5" font-size="14" fill="#581c87" text-anchor="start" class="excalidraw-text">5. 主从异步复制丢锁难题（Redlock 争议 / 强一致改用 ZK·etcd）</text>
-<line x1="175" y1="343" x2="200" y2="370" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
+<rect x="16" y="-4" width="748" height="474" fill="#ffffff" />
+<text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">Redis 分布式锁五代演进路线（机制 → 痛点 → 下一代）</text>
+<rect x="40" y="70" width="360" height="48" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
+<text x="220.0" y="97.0" font-size="14" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">1. SETNX + EXPIRE</text>
+<rect x="460" y="70" width="280" height="48" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="600.0" y="96.5" font-size="13" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">痛点：非原子操作，宕机死锁</text>
+<line x1="400" y1="94.0" x2="452.0" y2="94.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+<polygon points="460,94.0 450.0,98.2 450.0,89.8" fill="#dc2626" />
+<rect x="40" y="152" width="360" height="48" rx="8" ry="8" fill="#cffafe" fill-opacity="1.0" stroke="#0891b2" stroke-width="2" />
+<text x="220.0" y="179.0" font-size="14" fill="#164e63" text-anchor="middle" class="excalidraw-text">2. SET key val NX EX</text>
+<line x1="220" y1="118" x2="220.0" y2="144.0" stroke="#334155" stroke-width="2" />
+<polygon points="220,152 215.8,142.0 224.2,142.0" fill="#334155" />
+<rect x="460" y="152" width="280" height="48" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="600.0" y="178.5" font-size="13" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">痛点：可能误删他人锁</text>
+<line x1="400" y1="176.0" x2="452.0" y2="176.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+<polygon points="460,176.0 450.0,180.2 450.0,171.8" fill="#dc2626" />
+<rect x="40" y="234" width="360" height="48" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
+<text x="220.0" y="261.0" font-size="14" fill="#14532d" text-anchor="middle" class="excalidraw-text">3. 唯一标识 + Lua 解锁</text>
+<line x1="220" y1="200" x2="220.0" y2="226.0" stroke="#334155" stroke-width="2" />
+<polygon points="220,234 215.8,224.0 224.2,224.0" fill="#334155" />
+<rect x="460" y="234" width="280" height="48" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="600.0" y="260.5" font-size="13" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">痛点：业务超时提前释放</text>
+<line x1="400" y1="258.0" x2="452.0" y2="258.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+<polygon points="460,258.0 450.0,262.2 450.0,253.8" fill="#dc2626" />
+<rect x="40" y="316" width="360" height="48" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="220.0" y="343.0" font-size="14" fill="#78350f" text-anchor="middle" class="excalidraw-text">4. Redisson（Watchdog + 可重入）</text>
+<line x1="220" y1="282" x2="220.0" y2="308.0" stroke="#334155" stroke-width="2" />
+<polygon points="220,316 215.8,306.0 224.2,306.0" fill="#334155" />
+<rect x="460" y="316" width="280" height="48" rx="8" ry="8" fill="#fee2e2" fill-opacity="1.0" stroke="#dc2626" stroke-width="2" />
+<text x="600.0" y="342.5" font-size="13" fill="#7f1d1d" text-anchor="middle" class="excalidraw-text">痛点：主从异步复制丢锁</text>
+<line x1="400" y1="340.0" x2="452.0" y2="340.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+<polygon points="460,340.0 450.0,344.2 450.0,335.8" fill="#dc2626" />
+<rect x="40" y="398" width="364" height="48" rx="8" ry="8" fill="#f3e8ff" fill-opacity="1.0" stroke="#9333ea" stroke-width="2" />
+<text x="222.0" y="425.0" font-size="14" fill="#581c87" text-anchor="middle" class="excalidraw-text">5. Redlock 争议 / 强一致改用 ZK·etcd</text>
+<line x1="220" y1="364" x2="220.0" y2="390.0" stroke="#334155" stroke-width="2" />
+<polygon points="220,398 215.8,388.0 224.2,388.0" fill="#334155" />
 </svg>

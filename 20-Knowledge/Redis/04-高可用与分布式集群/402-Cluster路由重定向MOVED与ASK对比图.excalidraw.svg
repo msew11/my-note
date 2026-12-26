@@ -1,38 +1,41 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 868 463" width="868" height="463" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 868 463" width="868" height="463" class="excalidraw-svg"><!-- svg-source:excalidraw -->
 <defs>
 <style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
-<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
-</marker>
 </defs>
 <rect x="16" y="-4" width="868" height="463" fill="#ffffff" />
 <text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">Redis Cluster 路由重定向：MOVED vs ASK</text>
-<rect x="40" y="65" width="820" height="175" rx="8" ry="8" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4" />
-<text x="52" y="87.0" font-size="14" fill="#1e3a8a" text-anchor="start" class="excalidraw-text">1. MOVED（槽位已永久搬家）</text>
+<rect x="40" y="65" width="820" height="175" rx="8" ry="8" fill="#eff6ff" fill-opacity="1.0" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4" />
+<text x="54" y="87.0" font-size="14" fill="#1e3a8a" text-anchor="start" class="excalidraw-text">1. MOVED（槽位已永久搬家）</text>
 <rect x="70" y="108" width="130" height="52" rx="8" ry="8" fill="#f1f5f9" fill-opacity="1.0" stroke="#475569" stroke-width="2" />
-<text x="135.0" y="136.5" font-size="14" fill="#0f172a" text-anchor="middle" class="excalidraw-text">客户端</text>
+<text x="135.0" y="137.0" font-size="14" fill="#0f172a" text-anchor="middle" class="excalidraw-text">客户端</text>
 <rect x="385" y="108" width="150" height="52" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="460.0" y="136.5" font-size="14" fill="#78350f" text-anchor="middle" class="excalidraw-text">节点 A</text>
+<text x="460.0" y="137.0" font-size="14" fill="#78350f" text-anchor="middle" class="excalidraw-text">节点 A</text>
 <rect x="670" y="108" width="150" height="52" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
-<text x="745.0" y="136.5" font-size="14" fill="#14532d" text-anchor="middle" class="excalidraw-text">节点 B</text>
-<line x1="200" y1="124" x2="385" y2="124" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="268.5" y="119.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">GET k</text>
-<line x1="385" y1="146" x2="200" y2="146" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowhead)" />
-<text x="211.5" y="169.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">MOVED &lt;slot&gt; &lt;节点B&gt;</text>
-<polyline points="135.0,160 135.0,205 745.0,205 745.0,160" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="344.0" y="224.0" font-size="13" fill="#16a34a" text-anchor="start" class="excalidraw-text">更新本地路由表后重发 GET k</text>
-<rect x="40" y="260" width="820" height="175" rx="8" ry="8" fill="#f3e8ff" fill-opacity="0.45" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="6 4" />
-<text x="52" y="282.0" font-size="14" fill="#581c87" text-anchor="start" class="excalidraw-text">2. ASK（槽位正在迁移途中，尚未搬完）</text>
+<text x="745.0" y="137.0" font-size="14" fill="#14532d" text-anchor="middle" class="excalidraw-text">节点 B</text>
+<line x1="200" y1="124" x2="377.0" y2="124.0" stroke="#334155" stroke-width="2" />
+<polygon points="385,124 375.0,128.2 375.0,119.8" fill="#334155" />
+<text x="266.0" y="119.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">GET k</text>
+<line x1="385" y1="146" x2="208.0" y2="146.0" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" />
+<polygon points="200,146 210.0,141.8 210.0,150.2" fill="#334155" />
+<text x="203.5" y="169.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">MOVED &lt;slot&gt; &lt;节点B&gt;</text>
+<polyline points="135.0,160 135.0,205 745.0,205 745.0,168.0" fill="none" stroke="#16a34a" stroke-width="2" />
+<polygon points="745.0,160 749.2,170.0 740.8,170.0" fill="#16a34a" />
+<text x="336.0" y="224.0" font-size="13" fill="#16a34a" text-anchor="start" class="excalidraw-text">更新本地路由表后重发 GET k</text>
+<rect x="40" y="260" width="820" height="175" rx="8" ry="8" fill="#faf5ff" fill-opacity="1.0" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="6 4" />
+<text x="54" y="282.0" font-size="14" fill="#581c87" text-anchor="start" class="excalidraw-text">2. ASK（槽位正在迁移途中，尚未搬完）</text>
 <rect x="70" y="303" width="130" height="52" rx="8" ry="8" fill="#f1f5f9" fill-opacity="1.0" stroke="#475569" stroke-width="2" />
-<text x="135.0" y="331.5" font-size="14" fill="#0f172a" text-anchor="middle" class="excalidraw-text">客户端</text>
-<rect x="385" y="303" width="151" height="52" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="460.5" y="331.5" font-size="14" fill="#78350f" text-anchor="middle" class="excalidraw-text">节点 A（迁出中）</text>
+<text x="135.0" y="332.0" font-size="14" fill="#0f172a" text-anchor="middle" class="excalidraw-text">客户端</text>
+<rect x="385" y="303" width="173" height="52" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
+<text x="471.5" y="332.0" font-size="14" fill="#78350f" text-anchor="middle" class="excalidraw-text">节点 A（迁出中）</text>
 <rect x="670" y="303" width="150" height="52" rx="8" ry="8" fill="#dcfce7" fill-opacity="1.0" stroke="#16a34a" stroke-width="2" />
-<text x="745.0" y="331.5" font-size="14" fill="#14532d" text-anchor="middle" class="excalidraw-text">节点 B</text>
-<line x1="200" y1="319" x2="385" y2="319" stroke="#334155" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="268.5" y="314.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">GET k</text>
-<line x1="385" y1="341" x2="200" y2="341" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowhead)" />
-<text x="220.0" y="364.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">ASK &lt;slot&gt; &lt;节点B&gt;</text>
-<polyline points="135.0,355 135.0,400 745.0,400 745.0,355" fill="none" stroke="#9333ea" stroke-width="2" marker-end="url(#arrowhead)" />
-<text x="310.0" y="419.0" font-size="13" fill="#9333ea" text-anchor="start" class="excalidraw-text">不改路由表！先发 ASKING 再发 GET k</text>
+<text x="745.0" y="332.0" font-size="14" fill="#14532d" text-anchor="middle" class="excalidraw-text">节点 B</text>
+<line x1="200" y1="319" x2="377.0" y2="319.0" stroke="#334155" stroke-width="2" />
+<polygon points="385,319 375.0,323.2 375.0,314.8" fill="#334155" />
+<text x="266.0" y="314.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">GET k</text>
+<line x1="385" y1="341" x2="208.0" y2="341.0" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" />
+<polygon points="200,341 210.0,336.8 210.0,345.2" fill="#334155" />
+<text x="212.5" y="364.0" font-size="13" fill="#334155" text-anchor="start" class="excalidraw-text">ASK &lt;slot&gt; &lt;节点B&gt;</text>
+<polyline points="135.0,355 135.0,400 745.0,400 745.0,363.0" fill="none" stroke="#9333ea" stroke-width="2" />
+<polygon points="745.0,355 749.2,365.0 740.8,365.0" fill="#9333ea" />
+<text x="299.5" y="419.0" font-size="13" fill="#9333ea" text-anchor="start" class="excalidraw-text">不改路由表！先发 ASKING 再发 GET k</text>
 </svg>

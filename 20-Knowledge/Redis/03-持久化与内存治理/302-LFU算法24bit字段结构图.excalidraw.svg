@@ -1,16 +1,13 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 748 164" width="748" height="164" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 748 164" width="748" height="164" class="excalidraw-svg"><!-- svg-source:excalidraw -->
 <defs>
 <style>.excalidraw-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }</style>
-<marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-<polygon points="0 0, 10 3.5, 0 7" fill="context-stroke" />
-</marker>
 </defs>
 <rect x="16" y="-4" width="748" height="164" fill="#ffffff" />
 <text x="40" y="38.0" font-size="18" fill="#0f172a" text-anchor="start" class="excalidraw-text">LFU 模式下 redisObject.lru（24 bit）字段划分</text>
 <rect x="40" y="70" width="380" height="66" rx="8" ry="8" fill="#dbeafe" fill-opacity="1.0" stroke="#2563eb" stroke-width="2" />
-<text x="230.0" y="95.5" font-size="15" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">高 16 bit：ldt</text>
+<text x="230.0" y="97.0" font-size="15" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">高 16 bit：ldt</text>
 <text x="230.0" y="115.75" font-size="15" fill="#1e3a8a" text-anchor="middle" class="excalidraw-text">（分钟级上次衰减时间戳）</text>
 <rect x="420" y="70" width="320" height="66" rx="8" ry="8" fill="#fef3c7" fill-opacity="1.0" stroke="#d97706" stroke-width="2" />
-<text x="580.0" y="95.5" font-size="15" fill="#78350f" text-anchor="middle" class="excalidraw-text">低 8 bit：logc</text>
+<text x="580.0" y="97.0" font-size="15" fill="#78350f" text-anchor="middle" class="excalidraw-text">低 8 bit：logc</text>
 <text x="580.0" y="115.75" font-size="15" fill="#78350f" text-anchor="middle" class="excalidraw-text">（0~255 概率对数计数器）</text>
 </svg>

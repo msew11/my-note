@@ -4,7 +4,7 @@ excalidraw-plugin: parsed
 tags: [excalidraw]
 
 ---
-==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== You can decompress Drawing data with a command palette EDITED: Compressed to save space.
+==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠==
 
 # Excalidraw Data
 
@@ -13,23 +13,28 @@ redisObject 对象头内存布局（16 字节） ^txt0001
 
 type (4 bit) ^btxt0003
 
-对外类型 (String/List/Hash...) ^txt0004
+对外类型
+(String/List/Hash...) ^txt0004
 
 encoding (4 bit) ^btxt0006
 
-当前底层编码 (embstr/listpack...) ^txt0007
+当前底层编码
+(embstr/listpack...) ^txt0007
 
 lru (24 bit) ^btxt0009
 
-LRU 时间戳 / LFU 访问计数 ^txt0010
+LRU 时间戳 /
+LFU 访问计数 ^txt0010
 
 refcount (32 bit) ^btxt0012
 
-引用计数 (内存回收/共享) ^txt0013
+引用计数
+(内存回收/共享) ^txt0013
 
 *ptr (64 bit) ^btxt0015
 
-指针 指向实际底层数据 ^txt0016
+指针
+指向实际底层数据 ^txt0016
 
 %%
 ## Drawing
@@ -44,8 +49,8 @@ refcount (32 bit) ^btxt0012
       "type": "text",
       "x": 40,
       "y": 20,
-      "width": 373,
-      "height": 29,
+      "width": 407,
+      "height": 27,
       "angle": 0,
       "strokeColor": "#0f172a",
       "backgroundColor": "transparent",
@@ -66,13 +71,15 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "redisObject 对象头内存布局（16 字节）",
+      "rawText": "redisObject 对象头内存布局（16 字节）",
+      "originalText": "redisObject 对象头内存布局（16 字节）",
+      "autoResize": true,
       "fontSize": 18,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "redisObject 对象头内存布局（16 字节）",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 16
     },
     {
@@ -80,7 +87,7 @@ refcount (32 bit) ^btxt0012
       "type": "rectangle",
       "x": 40,
       "y": 70,
-      "width": 130,
+      "width": 175,
       "height": 50,
       "angle": 0,
       "strokeColor": "#2563eb",
@@ -112,10 +119,10 @@ refcount (32 bit) ^btxt0012
     {
       "id": "btxt0003",
       "type": "text",
-      "x": 53.0,
-      "y": 83.5,
-      "width": 104,
-      "height": 23,
+      "x": 68.5,
+      "y": 84.0,
+      "width": 118,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#1e3a8a",
       "backgroundColor": "transparent",
@@ -136,22 +143,24 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "type (4 bit)",
+      "rawText": "type (4 bit)",
+      "originalText": "type (4 bit)",
+      "autoResize": true,
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "box0002",
-      "originalText": "type (4 bit)",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 12
     },
     {
       "id": "txt0004",
       "type": "text",
-      "x": 48,
-      "y": 132,
-      "width": 169,
-      "height": 40,
+      "x": 52,
+      "y": 134,
+      "width": 189,
+      "height": 37,
       "angle": 0,
       "strokeColor": "#475569",
       "backgroundColor": "transparent",
@@ -172,21 +181,23 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "对外类型\n(String/List/Hash...)",
+      "rawText": "对外类型\n(String/List/Hash...)",
+      "originalText": "对外类型\n(String/List/Hash...)",
+      "autoResize": true,
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "对外类型\n(String/List/Hash...)",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 11
     },
     {
       "id": "box0005",
       "type": "rectangle",
-      "x": 170,
+      "x": 215,
       "y": 70,
-      "width": 160,
+      "width": 190,
       "height": 50,
       "angle": 0,
       "strokeColor": "#0891b2",
@@ -218,10 +229,10 @@ refcount (32 bit) ^btxt0012
     {
       "id": "btxt0006",
       "type": "text",
-      "x": 182.0,
-      "y": 83.5,
-      "width": 136,
-      "height": 23,
+      "x": 233.0,
+      "y": 84.0,
+      "width": 154,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#164e63",
       "backgroundColor": "transparent",
@@ -242,22 +253,24 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "encoding (4 bit)",
+      "rawText": "encoding (4 bit)",
+      "originalText": "encoding (4 bit)",
+      "autoResize": true,
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "box0005",
-      "originalText": "encoding (4 bit)",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 12
     },
     {
       "id": "txt0007",
       "type": "text",
-      "x": 178,
-      "y": 132,
-      "width": 157,
-      "height": 40,
+      "x": 227,
+      "y": 134,
+      "width": 177,
+      "height": 37,
       "angle": 0,
       "strokeColor": "#475569",
       "backgroundColor": "transparent",
@@ -278,21 +291,23 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "当前底层编码\n(embstr/listpack...)",
+      "rawText": "当前底层编码\n(embstr/listpack...)",
+      "originalText": "当前底层编码\n(embstr/listpack...)",
+      "autoResize": true,
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "当前底层编码\n(embstr/listpack...)",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 11
     },
     {
       "id": "box0008",
       "type": "rectangle",
-      "x": 320,
+      "x": 405,
       "y": 70,
-      "width": 150,
+      "width": 175,
       "height": 50,
       "angle": 0,
       "strokeColor": "#d97706",
@@ -324,10 +339,10 @@ refcount (32 bit) ^btxt0012
     {
       "id": "btxt0009",
       "type": "text",
-      "x": 343.0,
-      "y": 83.5,
-      "width": 104,
-      "height": 23,
+      "x": 433.5,
+      "y": 84.0,
+      "width": 118,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#78350f",
       "backgroundColor": "transparent",
@@ -348,22 +363,24 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "lru (24 bit)",
+      "rawText": "lru (24 bit)",
+      "originalText": "lru (24 bit)",
+      "autoResize": true,
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "box0008",
-      "originalText": "lru (24 bit)",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 12
     },
     {
       "id": "txt0010",
       "type": "text",
-      "x": 328,
-      "y": 132,
-      "width": 97,
-      "height": 40,
+      "x": 417,
+      "y": 134,
+      "width": 106,
+      "height": 37,
       "angle": 0,
       "strokeColor": "#475569",
       "backgroundColor": "transparent",
@@ -384,21 +401,23 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "LRU 时间戳 /\nLFU 访问计数",
+      "rawText": "LRU 时间戳 /\nLFU 访问计数",
+      "originalText": "LRU 时间戳 /\nLFU 访问计数",
+      "autoResize": true,
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "LRU 时间戳 /\nLFU 访问计数",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 11
     },
     {
       "id": "box0011",
       "type": "rectangle",
-      "x": 470,
+      "x": 580,
       "y": 70,
-      "width": 169,
+      "width": 199,
       "height": 50,
       "angle": 0,
       "strokeColor": "#9333ea",
@@ -430,10 +449,10 @@ refcount (32 bit) ^btxt0012
     {
       "id": "btxt0012",
       "type": "text",
-      "x": 482.0,
-      "y": 83.5,
-      "width": 145,
-      "height": 23,
+      "x": 598.0,
+      "y": 84.0,
+      "width": 163,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#581c87",
       "backgroundColor": "transparent",
@@ -454,22 +473,24 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "refcount (32 bit)",
+      "rawText": "refcount (32 bit)",
+      "originalText": "refcount (32 bit)",
+      "autoResize": true,
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "box0011",
-      "originalText": "refcount (32 bit)",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 12
     },
     {
       "id": "txt0013",
       "type": "text",
-      "x": 478,
-      "y": 132,
-      "width": 111,
-      "height": 40,
+      "x": 592,
+      "y": 134,
+      "width": 121,
+      "height": 37,
       "angle": 0,
       "strokeColor": "#475569",
       "backgroundColor": "transparent",
@@ -490,21 +511,23 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "引用计数\n(内存回收/共享)",
+      "rawText": "引用计数\n(内存回收/共享)",
+      "originalText": "引用计数\n(内存回收/共享)",
+      "autoResize": true,
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "引用计数\n(内存回收/共享)",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 11
     },
     {
       "id": "box0014",
       "type": "rectangle",
-      "x": 620,
+      "x": 779,
       "y": 70,
-      "width": 150,
+      "width": 175,
       "height": 50,
       "angle": 0,
       "strokeColor": "#16a34a",
@@ -536,10 +559,10 @@ refcount (32 bit) ^btxt0012
     {
       "id": "btxt0015",
       "type": "text",
-      "x": 639.0,
-      "y": 83.5,
-      "width": 112,
-      "height": 23,
+      "x": 803.0,
+      "y": 84.0,
+      "width": 127,
+      "height": 22,
       "angle": 0,
       "strokeColor": "#14532d",
       "backgroundColor": "transparent",
@@ -560,22 +583,24 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "*ptr (64 bit)",
+      "rawText": "*ptr (64 bit)",
+      "originalText": "*ptr (64 bit)",
+      "autoResize": true,
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": "box0014",
-      "originalText": "*ptr (64 bit)",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 12
     },
     {
       "id": "txt0016",
       "type": "text",
-      "x": 628,
-      "y": 132,
-      "width": 116,
-      "height": 40,
+      "x": 791,
+      "y": 134,
+      "width": 125,
+      "height": 37,
       "angle": 0,
       "strokeColor": "#475569",
       "backgroundColor": "transparent",
@@ -596,13 +621,15 @@ refcount (32 bit) ^btxt0012
       "link": null,
       "locked": false,
       "text": "指针\n指向实际底层数据",
+      "rawText": "指针\n指向实际底层数据",
+      "originalText": "指针\n指向实际底层数据",
+      "autoResize": true,
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "指针\n指向实际底层数据",
-      "lineHeight": 1.35,
+      "lineHeight": 1.25,
       "baseline": 11
     }
   ],
