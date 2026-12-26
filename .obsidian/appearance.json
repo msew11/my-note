@@ -3,6 +3,7 @@
   "theme": "moonstone",
   "nativeMenus": false,
   "enabledCssSnippets": [
-    "hide-images"
+    "hide-images",
+    "excalidraw-preview-float"
   ]
 }

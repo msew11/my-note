@@ -1,0 +1,11 @@
+/* Excalidraw 绘图预览默认以居中浮窗打开，避免右上角关闭按钮被窗口标题栏遮挡 */
+body .excalidraw-embed-preview-container .modal.excalidraw-embed-preview-modal {
+  width: 85vw;
+  height: 85vh;
+  left: var(--excalidraw-preview-left, 7.5vw);
+  top: var(--excalidraw-preview-top, 7.5vh);
+  max-width: calc(100vw - var(--excalidraw-preview-left, 7.5vw));
+  max-height: calc(100vh - var(--excalidraw-preview-top, 7.5vh));
+  border-radius: var(--radius-l, 12px);
+  box-shadow: var(--shadow-l);
+}
