@@ -10,69 +10,69 @@ tags: [excalidraw]
 # Excalidraw Data
 
 ## Text Elements
-MySQL 核心基石：Server 层 + InnoDB 插件式引擎（磁盘 16KB 页 + 内存缓冲）
-核心矛盾：磁盘随机 I/O 极慢 vs 高并发读写与强一致持久化 ^t_root
+MySQL 核心基石：Server 层 + InnoDB 引擎（16KB 页 + 内存缓冲）
+核心矛盾：磁盘随机 I/O 极慢 vs 高并发读写与强一致持久化 ^t01
 
-存储架构与索引调优 ^t_c1_grp
+存储架构与索引调优 ^t02
 
 内存缓冲与刷盘防损
-Buffer Pool 冷热 LRU · Change Buffer · Doublewrite ^t_c1_mem
+Buffer Pool 冷热 LRU · Change Buffer · 双写缓冲 ^t03
 
 B+ 树与聚簇索引
-3~4 层高扇出 · 页分裂 · 聚簇 vs 二级索引 ^t_c1_bt
+3~4 层高扇出 · 页分裂 · 聚簇 vs 二级索引 ^t04
 
 回表消除与最左前缀
-索引覆盖 · 索引下推 ICP · 联合索引排序 ^t_c1_opt
+索引覆盖 · 索引下推 ICP · 联合索引排序 ^t05
 
 执行计划与慢 SQL 治理
-EXPLAIN（type/key_len/Extra）· 深分页优化 ^t_c1_sql
+EXPLAIN 关键字段 · 深分页（游标 / 延迟关联） ^t06
 
-事务并发与锁机制 ^t_c2_grp
+事务并发与锁机制 ^t07
 
 ACID 事务与隔离级别
-A+I+D → C · RU / RC / RR（默认）/ Serializable ^t_c2_acid
+A+I+D → C · RU / RC / RR（默认）/ Serializable ^t08
 
 无锁快照读：MVCC
-隐藏列 + Undo 版本链 + ReadView 可见性 ^t_c2_mvcc
+隐藏列 + Undo 版本链 + ReadView 可见性 ^t09
 
 写写互斥：多粒度锁体系
-MDL 锁 · 意向锁（IS/IX）· Record/Gap/Next-Key ^t_c2_lock
+MDL 锁 · 意向锁 · Record / Gap / Next-Key 锁 ^t10
 
 死锁检测与并发治理
-等待图 vs 超时 · Gap Lock 死锁 · INNODB STATUS ^t_c2_dead
+等待图 vs 超时 · Gap 死锁 · INNODB STATUS ^t11
 
-日志系统与高可用架构 ^t_c3_grp
+日志系统与高可用架构 ^t12
 
 Redo Log（WAL）
-物理循环写 · 崩溃恢复 ^t_c3_redo
+物理循环写 · 崩溃恢复 ^t13
 
 Binlog（归档）
-ROW 追加写 · 主从复制 ^t_c3_bin
+ROW 追加写 · 主从复制 ^t14
 
 两阶段提交（2PC）+ Group Commit
-保证双日志一致 · 撑起“双 1”高吞吐 ^t_c3_2pc
+保证双日志一致 · 撑起“双 1”高吞吐 ^t15
 
 主从复制与并行回放
-Dump/IO/SQL 三线程 · 半同步 AFTER_SYNC · GTID ^t_c3_repl
+Dump / IO / SQL 三线程 · 半同步 · GTID ^t16
 
 自动选主与水平分片
-Orchestrator / MGR（Paxos）· 读写分离 · 分库分表 ^t_c3_ha
+Orchestrator / MGR · 读写分离 · 分库分表 ^t17
 
-工程实战与线上治理 ^t_c4_grp
+工程实战与线上治理 ^t18
 
 表结构与主键设计
-紧凑字段 · utf8mb4 · 大字段拆分 · 自增 vs 雪花 ID ^t_c4_sch
+紧凑类型 · utf8mb4 · 大字段拆分 · 自增 vs 雪花 ^t19
 
 线上偶发抖动根因
-Redo 写满 · Buffer Pool 刷脏 · io_capacity 调优 ^t_c4_jit
+Redo 写满 · Buffer Pool 刷脏 · io_capacity 调优 ^t20
 
 Online DDL 无锁改表
-COPY / INPLACE / INSTANT · gh-ost 防 MDL 雪崩 ^t_c4_ddl
+COPY / INPLACE / INSTANT · gh-ost 防 MDL 雪崩 ^t21
 
 高频故障急救链路
-MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
+MDL 阻塞 · 长事务 Undo 膨胀 · CPU 与连接排查 ^t22
 
-图例： 实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（B+ 树索引承载行锁 / ACID 持久性依赖 Redo+2PC / Redo 写满触发刷脏抖动 / Binlog 支撑 gh-ost 无锁改表） ^t_legend
+图例：实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块因果（B+ 树承载行锁 / ACID 依赖 Redo+2PC / Redo 写满致抖动 / Binlog 支撑 gh-ost） ^t23
 
 %%
 ## Drawing
@@ -83,12 +83,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "root",
+      "id": "r01",
       "type": "rectangle",
-      "x": 410,
+      "x": 430,
       "y": 20,
-      "width": 695,
-      "height": 62,
+      "width": 740,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#d9480f",
       "backgroundColor": "#fff3bf",
@@ -102,26 +102,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2001,
+      "seed": 3001,
       "version": 1,
-      "versionNonce": 12001,
+      "versionNonce": 13001,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_root"
+          "id": "t01"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_root",
+      "id": "t01",
       "type": "text",
-      "x": 420,
-      "y": 30.75,
-      "width": 675,
+      "x": 438,
+      "y": 34.75,
+      "width": 724,
       "height": 40.5,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -134,30 +134,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2002,
+      "seed": 3002,
       "version": 1,
-      "versionNonce": 22002,
+      "versionNonce": 23002,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "MySQL 核心基石：Server 层 + InnoDB 插件式引擎（磁盘 16KB 页 + 内存缓冲）\n核心矛盾：磁盘随机 I/O 极慢 vs 高并发读写与强一致持久化",
+      "text": "MySQL 核心基石：Server 层 + InnoDB 引擎（16KB 页 + 内存缓冲）\n核心矛盾：磁盘随机 I/O 极慢 vs 高并发读写与强一致持久化",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "root",
-      "originalText": "MySQL 核心基石：Server 层 + InnoDB 插件式引擎（磁盘 16KB 页 + 内存缓冲）\n核心矛盾：磁盘随机 I/O 极慢 vs 高并发读写与强一致持久化",
+      "containerId": "r01",
+      "originalText": "MySQL 核心基石：Server 层 + InnoDB 引擎（16KB 页 + 内存缓冲）\n核心矛盾：磁盘随机 I/O 极慢 vs 高并发读写与强一致持久化",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c1_grp",
+      "id": "r02",
       "type": "rectangle",
       "x": 20,
-      "y": 130,
-      "width": 330,
-      "height": 44,
+      "y": 132,
+      "width": 360,
+      "height": 46,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "#e7f5ff",
@@ -171,26 +172,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2003,
+      "seed": 3003,
       "version": 1,
-      "versionNonce": 12003,
+      "versionNonce": 13003,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c1_grp"
+          "id": "t02"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c1_grp",
+      "id": "t02",
       "type": "text",
-      "x": 30,
-      "y": 141.875,
-      "width": 310,
+      "x": 28,
+      "y": 144.88,
+      "width": 344,
       "height": 20.25,
       "angle": 0,
       "strokeColor": "#1971c2",
@@ -203,30 +204,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2004,
+      "seed": 3004,
       "version": 1,
-      "versionNonce": 22004,
+      "versionNonce": 23004,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "存储架构与索引调优",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c1_grp",
+      "containerId": "r02",
       "originalText": "存储架构与索引调优",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c1_mem",
+      "id": "r03",
       "type": "rectangle",
       "x": 20,
-      "y": 205,
-      "width": 330,
-      "height": 58,
+      "y": 214,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "#e7f5ff",
@@ -240,26 +242,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2005,
+      "seed": 3005,
       "version": 1,
-      "versionNonce": 12005,
+      "versionNonce": 13005,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c1_mem"
+          "id": "t03"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c1_mem",
+      "id": "t03",
       "type": "text",
-      "x": 30,
-      "y": 216.45,
-      "width": 310,
+      "x": 28,
+      "y": 231.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -272,30 +274,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2006,
+      "seed": 3006,
       "version": 1,
-      "versionNonce": 22006,
+      "versionNonce": 23006,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "内存缓冲与刷盘防损\nBuffer Pool 冷热 LRU · Change Buffer · Doublewrite",
+      "text": "内存缓冲与刷盘防损\nBuffer Pool 冷热 LRU · Change Buffer · 双写缓冲",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c1_mem",
-      "originalText": "内存缓冲与刷盘防损\nBuffer Pool 冷热 LRU · Change Buffer · Doublewrite",
+      "containerId": "r03",
+      "originalText": "内存缓冲与刷盘防损\nBuffer Pool 冷热 LRU · Change Buffer · 双写缓冲",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c1_bt",
+      "id": "r04",
       "type": "rectangle",
       "x": 20,
-      "y": 295,
-      "width": 330,
-      "height": 58,
+      "y": 320,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "#d0ebff",
@@ -309,26 +312,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2007,
+      "seed": 3007,
       "version": 1,
-      "versionNonce": 12007,
+      "versionNonce": 13007,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c1_bt"
+          "id": "t04"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c1_bt",
+      "id": "t04",
       "type": "text",
-      "x": 30,
-      "y": 306.45,
-      "width": 310,
+      "x": 28,
+      "y": 337.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -341,30 +344,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2008,
+      "seed": 3008,
       "version": 1,
-      "versionNonce": 22008,
+      "versionNonce": 23008,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "B+ 树与聚簇索引\n3~4 层高扇出 · 页分裂 · 聚簇 vs 二级索引",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c1_bt",
+      "containerId": "r04",
       "originalText": "B+ 树与聚簇索引\n3~4 层高扇出 · 页分裂 · 聚簇 vs 二级索引",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c1_opt",
+      "id": "r05",
       "type": "rectangle",
       "x": 20,
-      "y": 385,
-      "width": 330,
-      "height": 58,
+      "y": 426,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "#e7f5ff",
@@ -378,26 +382,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2009,
+      "seed": 3009,
       "version": 1,
-      "versionNonce": 12009,
+      "versionNonce": 13009,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c1_opt"
+          "id": "t05"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c1_opt",
+      "id": "t05",
       "type": "text",
-      "x": 30,
-      "y": 396.45,
-      "width": 310,
+      "x": 28,
+      "y": 443.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -410,30 +414,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2010,
+      "seed": 3010,
       "version": 1,
-      "versionNonce": 22010,
+      "versionNonce": 23010,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "回表消除与最左前缀\n索引覆盖 · 索引下推 ICP · 联合索引排序",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c1_opt",
+      "containerId": "r05",
       "originalText": "回表消除与最左前缀\n索引覆盖 · 索引下推 ICP · 联合索引排序",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c1_sql",
+      "id": "r06",
       "type": "rectangle",
       "x": 20,
-      "y": 475,
-      "width": 330,
-      "height": 58,
+      "y": 532,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "#e7f5ff",
@@ -447,26 +452,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2011,
+      "seed": 3011,
       "version": 1,
-      "versionNonce": 12011,
+      "versionNonce": 13011,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c1_sql"
+          "id": "t06"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c1_sql",
+      "id": "t06",
       "type": "text",
-      "x": 30,
-      "y": 486.45,
-      "width": 310,
+      "x": 28,
+      "y": 549.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -479,30 +484,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2012,
+      "seed": 3012,
       "version": 1,
-      "versionNonce": 22012,
+      "versionNonce": 23012,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "执行计划与慢 SQL 治理\nEXPLAIN（type/key_len/Extra）· 深分页优化",
+      "text": "执行计划与慢 SQL 治理\nEXPLAIN 关键字段 · 深分页（游标 / 延迟关联）",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c1_sql",
-      "originalText": "执行计划与慢 SQL 治理\nEXPLAIN（type/key_len/Extra）· 深分页优化",
+      "containerId": "r06",
+      "originalText": "执行计划与慢 SQL 治理\nEXPLAIN 关键字段 · 深分页（游标 / 延迟关联）",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_grp",
+      "id": "r07",
       "type": "rectangle",
-      "x": 390,
-      "y": 130,
-      "width": 335,
-      "height": 44,
+      "x": 420,
+      "y": 132,
+      "width": 360,
+      "height": 46,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#ebfbee",
@@ -516,26 +522,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2013,
+      "seed": 3013,
       "version": 1,
-      "versionNonce": 12013,
+      "versionNonce": 13013,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_grp"
+          "id": "t07"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_grp",
+      "id": "t07",
       "type": "text",
-      "x": 400,
-      "y": 141.875,
-      "width": 315,
+      "x": 428,
+      "y": 144.88,
+      "width": 344,
       "height": 20.25,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -548,30 +554,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2014,
+      "seed": 3014,
       "version": 1,
-      "versionNonce": 22014,
+      "versionNonce": 23014,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "事务并发与锁机制",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_grp",
+      "containerId": "r07",
       "originalText": "事务并发与锁机制",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_acid",
+      "id": "r08",
       "type": "rectangle",
-      "x": 390,
-      "y": 205,
-      "width": 335,
-      "height": 58,
+      "x": 420,
+      "y": 214,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#ebfbee",
@@ -585,26 +592,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2015,
+      "seed": 3015,
       "version": 1,
-      "versionNonce": 12015,
+      "versionNonce": 13015,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_acid"
+          "id": "t08"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_acid",
+      "id": "t08",
       "type": "text",
-      "x": 400,
-      "y": 216.45,
-      "width": 315,
+      "x": 428,
+      "y": 231.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -617,30 +624,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2016,
+      "seed": 3016,
       "version": 1,
-      "versionNonce": 22016,
+      "versionNonce": 23016,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "ACID 事务与隔离级别\nA+I+D → C · RU / RC / RR（默认）/ Serializable",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_acid",
+      "containerId": "r08",
       "originalText": "ACID 事务与隔离级别\nA+I+D → C · RU / RC / RR（默认）/ Serializable",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_mvcc",
+      "id": "r09",
       "type": "rectangle",
-      "x": 390,
-      "y": 295,
-      "width": 335,
-      "height": 58,
+      "x": 420,
+      "y": 320,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#d3f9d8",
@@ -654,26 +662,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2017,
+      "seed": 3017,
       "version": 1,
-      "versionNonce": 12017,
+      "versionNonce": 13017,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_mvcc"
+          "id": "t09"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_mvcc",
+      "id": "t09",
       "type": "text",
-      "x": 400,
-      "y": 306.45,
-      "width": 315,
+      "x": 428,
+      "y": 337.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -686,30 +694,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2018,
+      "seed": 3018,
       "version": 1,
-      "versionNonce": 22018,
+      "versionNonce": 23018,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "无锁快照读：MVCC\n隐藏列 + Undo 版本链 + ReadView 可见性",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_mvcc",
+      "containerId": "r09",
       "originalText": "无锁快照读：MVCC\n隐藏列 + Undo 版本链 + ReadView 可见性",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_lock",
+      "id": "r10",
       "type": "rectangle",
-      "x": 390,
-      "y": 385,
-      "width": 335,
-      "height": 58,
+      "x": 420,
+      "y": 426,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#ebfbee",
@@ -723,26 +732,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2019,
+      "seed": 3019,
       "version": 1,
-      "versionNonce": 12019,
+      "versionNonce": 13019,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_lock"
+          "id": "t10"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_lock",
+      "id": "t10",
       "type": "text",
-      "x": 400,
-      "y": 396.45,
-      "width": 315,
+      "x": 428,
+      "y": 443.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -755,30 +764,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2020,
+      "seed": 3020,
       "version": 1,
-      "versionNonce": 22020,
+      "versionNonce": 23020,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "写写互斥：多粒度锁体系\nMDL 锁 · 意向锁（IS/IX）· Record/Gap/Next-Key",
+      "text": "写写互斥：多粒度锁体系\nMDL 锁 · 意向锁 · Record / Gap / Next-Key 锁",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_lock",
-      "originalText": "写写互斥：多粒度锁体系\nMDL 锁 · 意向锁（IS/IX）· Record/Gap/Next-Key",
+      "containerId": "r10",
+      "originalText": "写写互斥：多粒度锁体系\nMDL 锁 · 意向锁 · Record / Gap / Next-Key 锁",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_dead",
+      "id": "r11",
       "type": "rectangle",
-      "x": 390,
-      "y": 475,
-      "width": 335,
-      "height": 58,
+      "x": 420,
+      "y": 532,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#ebfbee",
@@ -792,26 +802,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2021,
+      "seed": 3021,
       "version": 1,
-      "versionNonce": 12021,
+      "versionNonce": 13021,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_dead"
+          "id": "t11"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_dead",
+      "id": "t11",
       "type": "text",
-      "x": 400,
-      "y": 486.45,
-      "width": 315,
+      "x": 428,
+      "y": 549.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -824,30 +834,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2022,
+      "seed": 3022,
       "version": 1,
-      "versionNonce": 22022,
+      "versionNonce": 23022,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "死锁检测与并发治理\n等待图 vs 超时 · Gap Lock 死锁 · INNODB STATUS",
+      "text": "死锁检测与并发治理\n等待图 vs 超时 · Gap 死锁 · INNODB STATUS",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_dead",
-      "originalText": "死锁检测与并发治理\n等待图 vs 超时 · Gap Lock 死锁 · INNODB STATUS",
+      "containerId": "r11",
+      "originalText": "死锁检测与并发治理\n等待图 vs 超时 · Gap 死锁 · INNODB STATUS",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c3_grp",
+      "id": "r12",
       "type": "rectangle",
-      "x": 765,
-      "y": 130,
-      "width": 345,
-      "height": 44,
+      "x": 820,
+      "y": 132,
+      "width": 360,
+      "height": 46,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "#f3f0ff",
@@ -861,26 +872,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2023,
+      "seed": 3023,
       "version": 1,
-      "versionNonce": 12023,
+      "versionNonce": 13023,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c3_grp"
+          "id": "t12"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c3_grp",
+      "id": "t12",
       "type": "text",
-      "x": 775,
-      "y": 141.875,
-      "width": 325,
+      "x": 828,
+      "y": 144.88,
+      "width": 344,
       "height": 20.25,
       "angle": 0,
       "strokeColor": "#6741d9",
@@ -893,30 +904,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2024,
+      "seed": 3024,
       "version": 1,
-      "versionNonce": 22024,
+      "versionNonce": 23024,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "日志系统与高可用架构",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c3_grp",
+      "containerId": "r12",
       "originalText": "日志系统与高可用架构",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c3_redo",
+      "id": "r13",
       "type": "rectangle",
-      "x": 765,
-      "y": 205,
-      "width": 165,
-      "height": 58,
+      "x": 820,
+      "y": 214,
+      "width": 174,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "#f3f0ff",
@@ -930,26 +942,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2025,
+      "seed": 3025,
       "version": 1,
-      "versionNonce": 12025,
+      "versionNonce": 13025,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c3_redo"
+          "id": "t13"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c3_redo",
+      "id": "t13",
       "type": "text",
-      "x": 775,
-      "y": 216.45,
-      "width": 145,
+      "x": 828,
+      "y": 231.45,
+      "width": 158,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -962,30 +974,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2026,
+      "seed": 3026,
       "version": 1,
-      "versionNonce": 22026,
+      "versionNonce": 23026,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "Redo Log（WAL）\n物理循环写 · 崩溃恢复",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c3_redo",
+      "containerId": "r13",
       "originalText": "Redo Log（WAL）\n物理循环写 · 崩溃恢复",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c3_bin",
+      "id": "r14",
       "type": "rectangle",
-      "x": 945,
-      "y": 205,
-      "width": 165,
-      "height": 58,
+      "x": 1006,
+      "y": 214,
+      "width": 174,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "#f3f0ff",
@@ -999,26 +1012,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2027,
+      "seed": 3027,
       "version": 1,
-      "versionNonce": 12027,
+      "versionNonce": 13027,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c3_bin"
+          "id": "t14"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c3_bin",
+      "id": "t14",
       "type": "text",
-      "x": 955,
-      "y": 216.45,
-      "width": 145,
+      "x": 1014,
+      "y": 231.45,
+      "width": 158,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1031,30 +1044,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2028,
+      "seed": 3028,
       "version": 1,
-      "versionNonce": 22028,
+      "versionNonce": 23028,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "Binlog（归档）\nROW 追加写 · 主从复制",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c3_bin",
+      "containerId": "r14",
       "originalText": "Binlog（归档）\nROW 追加写 · 主从复制",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c3_2pc",
+      "id": "r15",
       "type": "rectangle",
-      "x": 765,
-      "y": 295,
-      "width": 345,
-      "height": 58,
+      "x": 820,
+      "y": 320,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "#e5dbff",
@@ -1068,26 +1082,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2029,
+      "seed": 3029,
       "version": 1,
-      "versionNonce": 12029,
+      "versionNonce": 13029,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c3_2pc"
+          "id": "t15"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c3_2pc",
+      "id": "t15",
       "type": "text",
-      "x": 775,
-      "y": 306.45,
-      "width": 325,
+      "x": 828,
+      "y": 337.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1100,30 +1114,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2030,
+      "seed": 3030,
       "version": 1,
-      "versionNonce": 22030,
+      "versionNonce": 23030,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "两阶段提交（2PC）+ Group Commit\n保证双日志一致 · 撑起“双 1”高吞吐",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c3_2pc",
+      "containerId": "r15",
       "originalText": "两阶段提交（2PC）+ Group Commit\n保证双日志一致 · 撑起“双 1”高吞吐",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c3_repl",
+      "id": "r16",
       "type": "rectangle",
-      "x": 765,
-      "y": 385,
-      "width": 345,
-      "height": 58,
+      "x": 820,
+      "y": 426,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "#f3f0ff",
@@ -1137,26 +1152,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2031,
+      "seed": 3031,
       "version": 1,
-      "versionNonce": 12031,
+      "versionNonce": 13031,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c3_repl"
+          "id": "t16"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c3_repl",
+      "id": "t16",
       "type": "text",
-      "x": 775,
-      "y": 396.45,
-      "width": 325,
+      "x": 828,
+      "y": 443.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1169,30 +1184,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2032,
+      "seed": 3032,
       "version": 1,
-      "versionNonce": 22032,
+      "versionNonce": 23032,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "主从复制与并行回放\nDump/IO/SQL 三线程 · 半同步 AFTER_SYNC · GTID",
+      "text": "主从复制与并行回放\nDump / IO / SQL 三线程 · 半同步 · GTID",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c3_repl",
-      "originalText": "主从复制与并行回放\nDump/IO/SQL 三线程 · 半同步 AFTER_SYNC · GTID",
+      "containerId": "r16",
+      "originalText": "主从复制与并行回放\nDump / IO / SQL 三线程 · 半同步 · GTID",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c3_ha",
+      "id": "r17",
       "type": "rectangle",
-      "x": 765,
-      "y": 475,
-      "width": 345,
-      "height": 58,
+      "x": 820,
+      "y": 532,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "#f3f0ff",
@@ -1206,26 +1222,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2033,
+      "seed": 3033,
       "version": 1,
-      "versionNonce": 12033,
+      "versionNonce": 13033,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c3_ha"
+          "id": "t17"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c3_ha",
+      "id": "t17",
       "type": "text",
-      "x": 775,
-      "y": 486.45,
-      "width": 325,
+      "x": 828,
+      "y": 549.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1238,30 +1254,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2034,
+      "seed": 3034,
       "version": 1,
-      "versionNonce": 22034,
+      "versionNonce": 23034,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "自动选主与水平分片\nOrchestrator / MGR（Paxos）· 读写分离 · 分库分表",
+      "text": "自动选主与水平分片\nOrchestrator / MGR · 读写分离 · 分库分表",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c3_ha",
-      "originalText": "自动选主与水平分片\nOrchestrator / MGR（Paxos）· 读写分离 · 分库分表",
+      "containerId": "r17",
+      "originalText": "自动选主与水平分片\nOrchestrator / MGR · 读写分离 · 分库分表",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c4_grp",
+      "id": "r18",
       "type": "rectangle",
-      "x": 1150,
-      "y": 130,
-      "width": 345,
-      "height": 44,
+      "x": 1220,
+      "y": 132,
+      "width": 360,
+      "height": 46,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "#fff4e6",
@@ -1275,26 +1292,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2035,
+      "seed": 3035,
       "version": 1,
-      "versionNonce": 12035,
+      "versionNonce": 13035,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c4_grp"
+          "id": "t18"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c4_grp",
+      "id": "t18",
       "type": "text",
-      "x": 1160,
-      "y": 141.875,
-      "width": 325,
+      "x": 1228,
+      "y": 144.88,
+      "width": 344,
       "height": 20.25,
       "angle": 0,
       "strokeColor": "#e8590c",
@@ -1307,30 +1324,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2036,
+      "seed": 3036,
       "version": 1,
-      "versionNonce": 22036,
+      "versionNonce": 23036,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "工程实战与线上治理",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c4_grp",
+      "containerId": "r18",
       "originalText": "工程实战与线上治理",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c4_sch",
+      "id": "r19",
       "type": "rectangle",
-      "x": 1150,
-      "y": 205,
-      "width": 345,
-      "height": 58,
+      "x": 1220,
+      "y": 214,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "#fff4e6",
@@ -1344,26 +1362,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2037,
+      "seed": 3037,
       "version": 1,
-      "versionNonce": 12037,
+      "versionNonce": 13037,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c4_sch"
+          "id": "t19"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c4_sch",
+      "id": "t19",
       "type": "text",
-      "x": 1160,
-      "y": 216.45,
-      "width": 325,
+      "x": 1228,
+      "y": 231.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1376,30 +1394,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2038,
+      "seed": 3038,
       "version": 1,
-      "versionNonce": 22038,
+      "versionNonce": 23038,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "表结构与主键设计\n紧凑字段 · utf8mb4 · 大字段拆分 · 自增 vs 雪花 ID",
+      "text": "表结构与主键设计\n紧凑类型 · utf8mb4 · 大字段拆分 · 自增 vs 雪花",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c4_sch",
-      "originalText": "表结构与主键设计\n紧凑字段 · utf8mb4 · 大字段拆分 · 自增 vs 雪花 ID",
+      "containerId": "r19",
+      "originalText": "表结构与主键设计\n紧凑类型 · utf8mb4 · 大字段拆分 · 自增 vs 雪花",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c4_jit",
+      "id": "r20",
       "type": "rectangle",
-      "x": 1150,
-      "y": 295,
-      "width": 345,
-      "height": 58,
+      "x": 1220,
+      "y": 320,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "#ffe8cc",
@@ -1413,26 +1432,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2039,
+      "seed": 3039,
       "version": 1,
-      "versionNonce": 12039,
+      "versionNonce": 13039,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c4_jit"
+          "id": "t20"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c4_jit",
+      "id": "t20",
       "type": "text",
-      "x": 1160,
-      "y": 306.45,
-      "width": 325,
+      "x": 1228,
+      "y": 337.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1445,30 +1464,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2040,
+      "seed": 3040,
       "version": 1,
-      "versionNonce": 22040,
+      "versionNonce": 23040,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "线上偶发抖动根因\nRedo 写满 · Buffer Pool 刷脏 · io_capacity 调优",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c4_jit",
+      "containerId": "r20",
       "originalText": "线上偶发抖动根因\nRedo 写满 · Buffer Pool 刷脏 · io_capacity 调优",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c4_ddl",
+      "id": "r21",
       "type": "rectangle",
-      "x": 1150,
-      "y": 385,
-      "width": 345,
-      "height": 58,
+      "x": 1220,
+      "y": 426,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "#fff4e6",
@@ -1482,26 +1502,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2041,
+      "seed": 3041,
       "version": 1,
-      "versionNonce": 12041,
+      "versionNonce": 13041,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c4_ddl"
+          "id": "t21"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c4_ddl",
+      "id": "t21",
       "type": "text",
-      "x": 1160,
-      "y": 396.45,
-      "width": 325,
+      "x": 1228,
+      "y": 443.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1514,30 +1534,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2042,
+      "seed": 3042,
       "version": 1,
-      "versionNonce": 22042,
+      "versionNonce": 23042,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "Online DDL 无锁改表\nCOPY / INPLACE / INSTANT · gh-ost 防 MDL 雪崩",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c4_ddl",
+      "containerId": "r21",
       "originalText": "Online DDL 无锁改表\nCOPY / INPLACE / INSTANT · gh-ost 防 MDL 雪崩",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c4_ops",
+      "id": "r22",
       "type": "rectangle",
-      "x": 1150,
-      "y": 475,
-      "width": 345,
-      "height": 58,
+      "x": 1220,
+      "y": 532,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "#fff4e6",
@@ -1551,26 +1572,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2043,
+      "seed": 3043,
       "version": 1,
-      "versionNonce": 12043,
+      "versionNonce": 13043,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c4_ops"
+          "id": "t22"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c4_ops",
+      "id": "t22",
       "type": "text",
-      "x": 1160,
-      "y": 486.45,
-      "width": 325,
+      "x": 1228,
+      "y": 549.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1583,30 +1604,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2044,
+      "seed": 3044,
       "version": 1,
-      "versionNonce": 22044,
+      "versionNonce": 23044,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "高频故障急救链路\nMDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满",
+      "text": "高频故障急救链路\nMDL 阻塞 · 长事务 Undo 膨胀 · CPU 与连接排查",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c4_ops",
-      "originalText": "高频故障急救链路\nMDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满",
+      "containerId": "r22",
+      "originalText": "高频故障急救链路\nMDL 阻塞 · 长事务 Undo 膨胀 · CPU 与连接排查",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "legend",
+      "id": "r23",
       "type": "rectangle",
       "x": 20,
-      "y": 566,
-      "width": 1475,
-      "height": 44,
+      "y": 636,
+      "width": 1560,
+      "height": 46,
       "angle": 0,
       "strokeColor": "#868e96",
       "backgroundColor": "#f8f9fa",
@@ -1620,26 +1642,26 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 3
       },
-      "seed": 2045,
+      "seed": 3045,
       "version": 1,
-      "versionNonce": 12045,
+      "versionNonce": 13045,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_legend"
+          "id": "t23"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_legend",
+      "id": "t23",
       "type": "text",
-      "x": 30,
-      "y": 579.225,
-      "width": 1455,
+      "x": 28,
+      "y": 650.23,
+      "width": 1544,
       "height": 17.55,
       "angle": 0,
       "strokeColor": "#495057",
@@ -1652,30 +1674,31 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 2046,
+      "seed": 3046,
       "version": 1,
-      "versionNonce": 22046,
+      "versionNonce": 23046,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "图例： 实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（B+ 树索引承载行锁 / ACID 持久性依赖 Redo+2PC / Redo 写满触发刷脏抖动 / Binlog 支撑 gh-ost 无锁改表）",
+      "text": "图例：实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块因果（B+ 树承载行锁 / ACID 依赖 Redo+2PC / Redo 写满致抖动 / Binlog 支撑 gh-ost）",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "legend",
-      "originalText": "图例： 实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（B+ 树索引承载行锁 / ACID 持久性依赖 Redo+2PC / Redo 写满触发刷脏抖动 / Binlog 支撑 gh-ost 无锁改表）",
+      "containerId": "r23",
+      "originalText": "图例：实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块因果（B+ 树承载行锁 / ACID 依赖 Redo+2PC / Redo 写满致抖动 / Binlog 支撑 gh-ost）",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "e_r1",
+      "id": "a01",
       "type": "arrow",
-      "x": 560,
-      "y": 82,
-      "width": 375,
-      "height": 48,
+      "x": 590,
+      "y": 90,
+      "width": 390,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "transparent",
@@ -1689,12 +1712,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2047,
+      "seed": 3047,
       "version": 1,
-      "versionNonce": 32047,
+      "versionNonce": 33047,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1703,8 +1726,8 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
           0
         ],
         [
-          -375,
-          48
+          -390,
+          42
         ]
       ],
       "lastCommittedPoint": null,
@@ -1714,12 +1737,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_r2",
+      "id": "a02",
       "type": "arrow",
-      "x": 690,
-      "y": 82,
-      "width": 133,
-      "height": 48,
+      "x": 730,
+      "y": 90,
+      "width": 130,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "transparent",
@@ -1733,12 +1756,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2048,
+      "seed": 3048,
       "version": 1,
-      "versionNonce": 32048,
+      "versionNonce": 33048,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1747,8 +1770,8 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
           0
         ],
         [
-          -133,
-          48
+          -130,
+          42
         ]
       ],
       "lastCommittedPoint": null,
@@ -1758,12 +1781,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_r3",
+      "id": "a03",
       "type": "arrow",
-      "x": 825,
-      "y": 82,
-      "width": 112,
-      "height": 48,
+      "x": 870,
+      "y": 90,
+      "width": 130,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "transparent",
@@ -1777,12 +1800,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2049,
+      "seed": 3049,
       "version": 1,
-      "versionNonce": 32049,
+      "versionNonce": 33049,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1791,8 +1814,8 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
           0
         ],
         [
-          112,
-          48
+          130,
+          42
         ]
       ],
       "lastCommittedPoint": null,
@@ -1802,12 +1825,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_r4",
+      "id": "a04",
       "type": "arrow",
-      "x": 955,
-      "y": 82,
-      "width": 367,
-      "height": 48,
+      "x": 1010,
+      "y": 90,
+      "width": 390,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
@@ -1821,12 +1844,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2050,
+      "seed": 3050,
       "version": 1,
-      "versionNonce": 32050,
+      "versionNonce": 33050,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1835,8 +1858,8 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
           0
         ],
         [
-          367,
-          48
+          390,
+          42
         ]
       ],
       "lastCommittedPoint": null,
@@ -1846,12 +1869,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_11",
+      "id": "a05",
       "type": "arrow",
-      "x": 185,
-      "y": 174,
+      "x": 200,
+      "y": 178,
       "width": 0,
-      "height": 31,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "transparent",
@@ -1865,12 +1888,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2051,
+      "seed": 3051,
       "version": 1,
-      "versionNonce": 32051,
+      "versionNonce": 33051,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1880,7 +1903,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          31
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -1890,12 +1913,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_12",
+      "id": "a06",
       "type": "arrow",
-      "x": 185,
-      "y": 263,
+      "x": 200,
+      "y": 284,
       "width": 0,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "transparent",
@@ -1909,12 +1932,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2052,
+      "seed": 3052,
       "version": 1,
-      "versionNonce": 32052,
+      "versionNonce": 33052,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1924,7 +1947,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -1934,12 +1957,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_13",
+      "id": "a07",
       "type": "arrow",
-      "x": 185,
-      "y": 353,
+      "x": 200,
+      "y": 390,
       "width": 0,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "transparent",
@@ -1953,12 +1976,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2053,
+      "seed": 3053,
       "version": 1,
-      "versionNonce": 32053,
+      "versionNonce": 33053,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1968,7 +1991,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -1978,12 +2001,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_14",
+      "id": "a08",
       "type": "arrow",
-      "x": 185,
-      "y": 443,
+      "x": 200,
+      "y": 496,
       "width": 0,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "transparent",
@@ -1997,12 +2020,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2054,
+      "seed": 3054,
       "version": 1,
-      "versionNonce": 32054,
+      "versionNonce": 33054,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2012,7 +2035,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2022,12 +2045,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_21",
+      "id": "a09",
       "type": "arrow",
-      "x": 557,
-      "y": 174,
+      "x": 600,
+      "y": 178,
       "width": 0,
-      "height": 31,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "transparent",
@@ -2041,12 +2064,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2055,
+      "seed": 3055,
       "version": 1,
-      "versionNonce": 32055,
+      "versionNonce": 33055,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2056,7 +2079,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          31
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2066,12 +2089,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_22",
+      "id": "a10",
       "type": "arrow",
-      "x": 557,
-      "y": 263,
+      "x": 600,
+      "y": 284,
       "width": 0,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "transparent",
@@ -2085,12 +2108,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2056,
+      "seed": 3056,
       "version": 1,
-      "versionNonce": 32056,
+      "versionNonce": 33056,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2100,7 +2123,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2110,12 +2133,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_23",
+      "id": "a11",
       "type": "arrow",
-      "x": 557,
-      "y": 353,
+      "x": 600,
+      "y": 390,
       "width": 0,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "transparent",
@@ -2129,12 +2152,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2057,
+      "seed": 3057,
       "version": 1,
-      "versionNonce": 32057,
+      "versionNonce": 33057,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2144,7 +2167,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2154,12 +2177,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_24",
+      "id": "a12",
       "type": "arrow",
-      "x": 557,
-      "y": 443,
+      "x": 600,
+      "y": 496,
       "width": 0,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "transparent",
@@ -2173,12 +2196,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2058,
+      "seed": 3058,
       "version": 1,
-      "versionNonce": 32058,
+      "versionNonce": 33058,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2188,7 +2211,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2198,12 +2221,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_31a",
+      "id": "a13",
       "type": "arrow",
-      "x": 885,
-      "y": 174,
+      "x": 945,
+      "y": 178,
       "width": 38,
-      "height": 31,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "transparent",
@@ -2217,12 +2240,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2059,
+      "seed": 3059,
       "version": 1,
-      "versionNonce": 32059,
+      "versionNonce": 33059,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2232,7 +2255,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           -38,
-          31
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2242,56 +2265,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_31b",
+      "id": "a14",
       "type": "arrow",
-      "x": 990,
-      "y": 174,
-      "width": 37,
-      "height": 31,
-      "angle": 0,
-      "strokeColor": "#6741d9",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 2060,
-      "version": 1,
-      "versionNonce": 32060,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          37,
-          31
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_32a",
-      "type": "arrow",
-      "x": 847,
-      "y": 263,
+      "x": 1055,
+      "y": 178,
       "width": 38,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "transparent",
@@ -2305,12 +2284,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2061,
+      "seed": 3060,
       "version": 1,
-      "versionNonce": 32061,
+      "versionNonce": 33060,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2320,7 +2299,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           38,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2330,12 +2309,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_32b",
+      "id": "a15",
       "type": "arrow",
-      "x": 1027,
-      "y": 263,
-      "width": 37,
-      "height": 32,
+      "x": 907,
+      "y": 284,
+      "width": 38,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "transparent",
@@ -2349,12 +2328,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2062,
+      "seed": 3061,
       "version": 1,
-      "versionNonce": 32062,
+      "versionNonce": 33061,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2363,8 +2342,8 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
           0
         ],
         [
-          -37,
-          32
+          38,
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2374,12 +2353,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_33",
+      "id": "a16",
       "type": "arrow",
-      "x": 937,
-      "y": 353,
-      "width": 0,
-      "height": 32,
+      "x": 1093,
+      "y": 284,
+      "width": 38,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "transparent",
@@ -2393,12 +2372,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2063,
+      "seed": 3062,
       "version": 1,
-      "versionNonce": 32063,
+      "versionNonce": 33062,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2407,8 +2386,8 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
           0
         ],
         [
-          0,
-          32
+          -38,
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2418,12 +2397,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_34",
+      "id": "a17",
       "type": "arrow",
-      "x": 937,
-      "y": 443,
+      "x": 1000,
+      "y": 390,
       "width": 0,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "transparent",
@@ -2437,12 +2416,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2064,
+      "seed": 3063,
       "version": 1,
-      "versionNonce": 32064,
+      "versionNonce": 33063,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2452,7 +2431,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2462,12 +2441,56 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_41",
+      "id": "a18",
       "type": "arrow",
-      "x": 1322,
-      "y": 174,
+      "x": 1000,
+      "y": 496,
       "width": 0,
-      "height": 31,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#6741d9",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3064,
+      "version": 1,
+      "versionNonce": 33064,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a19",
+      "type": "arrow",
+      "x": 1400,
+      "y": 178,
+      "width": 0,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
@@ -2481,12 +2504,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2065,
+      "seed": 3065,
       "version": 1,
-      "versionNonce": 32065,
+      "versionNonce": 33065,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2496,7 +2519,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          31
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2506,12 +2529,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_42",
+      "id": "a20",
       "type": "arrow",
-      "x": 1322,
-      "y": 263,
+      "x": 1400,
+      "y": 284,
       "width": 0,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
@@ -2525,12 +2548,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2066,
+      "seed": 3066,
       "version": 1,
-      "versionNonce": 32066,
+      "versionNonce": 33066,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2540,7 +2563,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2550,12 +2573,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_43",
+      "id": "a21",
       "type": "arrow",
-      "x": 1322,
-      "y": 353,
+      "x": 1400,
+      "y": 390,
       "width": 0,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
@@ -2569,12 +2592,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2067,
+      "seed": 3067,
       "version": 1,
-      "versionNonce": 32067,
+      "versionNonce": 33067,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2584,7 +2607,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2594,12 +2617,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_44",
+      "id": "a22",
       "type": "arrow",
-      "x": 1322,
-      "y": 443,
+      "x": 1400,
+      "y": 496,
       "width": 0,
-      "height": 32,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
@@ -2613,12 +2636,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2068,
+      "seed": 3068,
       "version": 1,
-      "versionNonce": 32068,
+      "versionNonce": 33068,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2628,7 +2651,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           0,
-          32
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2638,12 +2661,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_x1",
+      "id": "a23",
       "type": "arrow",
-      "x": 350,
-      "y": 324,
+      "x": 380,
+      "y": 355,
       "width": 40,
-      "height": 90,
+      "height": 106,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "transparent",
@@ -2657,12 +2680,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2069,
+      "seed": 3069,
       "version": 1,
-      "versionNonce": 32069,
+      "versionNonce": 33069,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2672,7 +2695,7 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
         ],
         [
           40,
-          90
+          106
         ]
       ],
       "lastCommittedPoint": null,
@@ -2682,10 +2705,10 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_x2",
+      "id": "a24",
       "type": "arrow",
-      "x": 725,
-      "y": 234,
+      "x": 780,
+      "y": 249,
       "width": 40,
       "height": 0,
       "angle": 0,
@@ -2701,12 +2724,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2070,
+      "seed": 3070,
       "version": 1,
-      "versionNonce": 32070,
+      "versionNonce": 33070,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2726,10 +2749,10 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_x3",
+      "id": "a25",
       "type": "arrow",
-      "x": 1110,
-      "y": 324,
+      "x": 1180,
+      "y": 355,
       "width": 40,
       "height": 0,
       "angle": 0,
@@ -2745,12 +2768,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2071,
+      "seed": 3071,
       "version": 1,
-      "versionNonce": 32071,
+      "versionNonce": 33071,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2770,10 +2793,10 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_x4",
+      "id": "a26",
       "type": "arrow",
-      "x": 1110,
-      "y": 414,
+      "x": 1180,
+      "y": 461,
       "width": 40,
       "height": 0,
       "angle": 0,
@@ -2789,12 +2812,12 @@ MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满 ^t_c4_ops
       "roundness": {
         "type": 2
       },
-      "seed": 2072,
+      "seed": 3072,
       "version": 1,
-      "versionNonce": 32072,
+      "versionNonce": 33072,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [

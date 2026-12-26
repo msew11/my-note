@@ -1,120 +1,120 @@
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1515 630" width="1515" height="630" class="excalidraw-svg">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 702" width="1600" height="702" class="excalidraw-svg">
 <defs><style>text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }</style></defs>
-<rect x="0" y="0" width="1515" height="630" fill="#ffffff" rx="8"/>
-<rect x="410" y="20" width="695" height="62" rx="10" ry="10" fill="#fff3bf" stroke="#d9480f" stroke-width="2"/>
-<text x="757.5" y="42.8" font-size="15" font-weight="600" fill="#1e1e1e" text-anchor="middle">MySQL 核心基石：Server 层 + InnoDB 插件式引擎（磁盘 16KB 页 + 内存缓冲）</text>
-<text x="757.5" y="63.8" font-size="15" font-weight="600" fill="#1e1e1e" text-anchor="middle">核心矛盾：磁盘随机 I/O 极慢 vs 高并发读写与强一致持久化</text>
-<rect x="20" y="130" width="330" height="44" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
-<text x="185.0" y="154.2" font-size="15" font-weight="600" fill="#1971c2" text-anchor="middle">存储架构与索引调优</text>
-<rect x="20" y="205" width="330" height="58" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
-<text x="185.0" y="226.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">内存缓冲与刷盘防损</text>
-<text x="185.0" y="245.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Buffer Pool 冷热 LRU · Change Buffer · Doublewrite</text>
-<rect x="20" y="295" width="330" height="58" rx="10" ry="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
-<text x="185.0" y="316.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">B+ 树与聚簇索引</text>
-<text x="185.0" y="335.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">3~4 层高扇出 · 页分裂 · 聚簇 vs 二级索引</text>
-<rect x="20" y="385" width="330" height="58" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
-<text x="185.0" y="406.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">回表消除与最左前缀</text>
-<text x="185.0" y="425.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">索引覆盖 · 索引下推 ICP · 联合索引排序</text>
-<rect x="20" y="475" width="330" height="58" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
-<text x="185.0" y="496.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">执行计划与慢 SQL 治理</text>
-<text x="185.0" y="515.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">EXPLAIN（type/key_len/Extra）· 深分页优化</text>
-<rect x="390" y="130" width="335" height="44" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
-<text x="557.5" y="154.2" font-size="15" font-weight="600" fill="#2f9e44" text-anchor="middle">事务并发与锁机制</text>
-<rect x="390" y="205" width="335" height="58" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
-<text x="557.5" y="226.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">ACID 事务与隔离级别</text>
-<text x="557.5" y="245.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">A+I+D → C · RU / RC / RR（默认）/ Serializable</text>
-<rect x="390" y="295" width="335" height="58" rx="10" ry="10" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
-<text x="557.5" y="316.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">无锁快照读：MVCC</text>
-<text x="557.5" y="335.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">隐藏列 + Undo 版本链 + ReadView 可见性</text>
-<rect x="390" y="385" width="335" height="58" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
-<text x="557.5" y="406.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">写写互斥：多粒度锁体系</text>
-<text x="557.5" y="425.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">MDL 锁 · 意向锁（IS/IX）· Record/Gap/Next-Key</text>
-<rect x="390" y="475" width="335" height="58" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
-<text x="557.5" y="496.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">死锁检测与并发治理</text>
-<text x="557.5" y="515.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">等待图 vs 超时 · Gap Lock 死锁 · INNODB STATUS</text>
-<rect x="765" y="130" width="345" height="44" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
-<text x="937.5" y="154.2" font-size="15" font-weight="600" fill="#6741d9" text-anchor="middle">日志系统与高可用架构</text>
-<rect x="765" y="205" width="165" height="58" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
-<text x="847.5" y="226.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Redo Log（WAL）</text>
-<text x="847.5" y="245.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">物理循环写 · 崩溃恢复</text>
-<rect x="945" y="205" width="165" height="58" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
-<text x="1027.5" y="226.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Binlog（归档）</text>
-<text x="1027.5" y="245.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">ROW 追加写 · 主从复制</text>
-<rect x="765" y="295" width="345" height="58" rx="10" ry="10" fill="#e5dbff" stroke="#6741d9" stroke-width="2"/>
-<text x="937.5" y="316.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">两阶段提交（2PC）+ Group Commit</text>
-<text x="937.5" y="335.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">保证双日志一致 · 撑起“双 1”高吞吐</text>
-<rect x="765" y="385" width="345" height="58" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
-<text x="937.5" y="406.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">主从复制与并行回放</text>
-<text x="937.5" y="425.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Dump/IO/SQL 三线程 · 半同步 AFTER_SYNC · GTID</text>
-<rect x="765" y="475" width="345" height="58" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
-<text x="937.5" y="496.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">自动选主与水平分片</text>
-<text x="937.5" y="515.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Orchestrator / MGR（Paxos）· 读写分离 · 分库分表</text>
-<rect x="1150" y="130" width="345" height="44" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
-<text x="1322.5" y="154.2" font-size="15" font-weight="600" fill="#e8590c" text-anchor="middle">工程实战与线上治理</text>
-<rect x="1150" y="205" width="345" height="58" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
-<text x="1322.5" y="226.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">表结构与主键设计</text>
-<text x="1322.5" y="245.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">紧凑字段 · utf8mb4 · 大字段拆分 · 自增 vs 雪花 ID</text>
-<rect x="1150" y="295" width="345" height="58" rx="10" ry="10" fill="#ffe8cc" stroke="#e8590c" stroke-width="2"/>
-<text x="1322.5" y="316.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">线上偶发抖动根因</text>
-<text x="1322.5" y="335.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Redo 写满 · Buffer Pool 刷脏 · io_capacity 调优</text>
-<rect x="1150" y="385" width="345" height="58" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
-<text x="1322.5" y="406.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Online DDL 无锁改表</text>
-<text x="1322.5" y="425.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">COPY / INPLACE / INSTANT · gh-ost 防 MDL 雪崩</text>
-<rect x="1150" y="475" width="345" height="58" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
-<text x="1322.5" y="496.9" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">高频故障急救链路</text>
-<text x="1322.5" y="515.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">MDL 阻塞 · 长事务 Undo 膨胀 · CPU 飙升与连接打满</text>
-<rect x="20" y="566" width="1475" height="44" rx="10" ry="10" fill="#f8f9fa" stroke="#868e96" stroke-width="2" stroke-dasharray="7,5"/>
-<text x="757.5" y="589.9" font-size="13" font-weight="400" fill="#495057" text-anchor="middle">图例： 实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（B+ 树索引承载行锁 / ACID 持久性依赖 Redo+2PC / Redo 写满触发刷脏抖动 / Binlog 支撑 gh-ost 无锁改表）</text>
-<line x1="560" y1="82" x2="185" y2="130" stroke="#1971c2" stroke-width="2"/>
-<polyline points="191.8,125.8 185.0,130.0 192.7,132.3" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="690" y1="82" x2="557" y2="130" stroke="#2f9e44" stroke-width="2"/>
-<polyline points="562.8,124.5 557.0,130.0 565.0,130.6" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="825" y1="82" x2="937" y2="130" stroke="#6741d9" stroke-width="2"/>
-<polyline points="929.0,130.1 937.0,130.0 931.6,124.1" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="955" y1="82" x2="1322" y2="130" stroke="#e8590c" stroke-width="2"/>
-<polyline points="1314.3,132.3 1322.0,130.0 1315.2,125.8" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="185" y1="174" x2="185" y2="205" stroke="#1971c2" stroke-width="2"/>
-<polyline points="181.7,197.7 185.0,205.0 188.3,197.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="185" y1="263" x2="185" y2="295" stroke="#1971c2" stroke-width="2"/>
-<polyline points="181.7,287.7 185.0,295.0 188.3,287.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="185" y1="353" x2="185" y2="385" stroke="#1971c2" stroke-width="2"/>
-<polyline points="181.7,377.7 185.0,385.0 188.3,377.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="185" y1="443" x2="185" y2="475" stroke="#1971c2" stroke-width="2"/>
-<polyline points="181.7,467.7 185.0,475.0 188.3,467.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="557" y1="174" x2="557" y2="205" stroke="#2f9e44" stroke-width="2"/>
-<polyline points="553.7,197.7 557.0,205.0 560.3,197.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="557" y1="263" x2="557" y2="295" stroke="#2f9e44" stroke-width="2"/>
-<polyline points="553.7,287.7 557.0,295.0 560.3,287.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="557" y1="353" x2="557" y2="385" stroke="#2f9e44" stroke-width="2"/>
-<polyline points="553.7,377.7 557.0,385.0 560.3,377.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="557" y1="443" x2="557" y2="475" stroke="#2f9e44" stroke-width="2"/>
-<polyline points="553.7,467.7 557.0,475.0 560.3,467.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="885" y1="174" x2="847" y2="205" stroke="#6741d9" stroke-width="2"/>
-<polyline points="850.6,197.9 847.0,205.0 854.7,202.9" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="990" y1="174" x2="1027" y2="205" stroke="#6741d9" stroke-width="2"/>
-<polyline points="1019.3,202.8 1027.0,205.0 1023.5,197.8" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="847" y1="263" x2="885" y2="295" stroke="#6741d9" stroke-width="2"/>
-<polyline points="877.3,292.8 885.0,295.0 881.5,287.8" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="1027" y1="263" x2="990" y2="295" stroke="#6741d9" stroke-width="2"/>
-<polyline points="993.4,287.8 990.0,295.0 997.7,292.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="937" y1="353" x2="937" y2="385" stroke="#6741d9" stroke-width="2"/>
-<polyline points="933.7,377.7 937.0,385.0 940.3,377.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="937" y1="443" x2="937" y2="475" stroke="#6741d9" stroke-width="2"/>
-<polyline points="933.7,467.7 937.0,475.0 940.3,467.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="1322" y1="174" x2="1322" y2="205" stroke="#e8590c" stroke-width="2"/>
-<polyline points="1318.7,197.7 1322.0,205.0 1325.3,197.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="1322" y1="263" x2="1322" y2="295" stroke="#e8590c" stroke-width="2"/>
-<polyline points="1318.7,287.7 1322.0,295.0 1325.3,287.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="1322" y1="353" x2="1322" y2="385" stroke="#e8590c" stroke-width="2"/>
-<polyline points="1318.7,377.7 1322.0,385.0 1325.3,377.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="1322" y1="443" x2="1322" y2="475" stroke="#e8590c" stroke-width="2"/>
-<polyline points="1318.7,467.7 1322.0,475.0 1325.3,467.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="350" y1="324" x2="390" y2="414" stroke="#1971c2" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
-<polyline points="384.1,408.6 390.0,414.0 390.0,406.0" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="725" y1="234" x2="765" y2="234" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
-<polyline points="757.7,237.3 765.0,234.0 757.7,230.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="1110" y1="324" x2="1150" y2="324" stroke="#6741d9" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
-<polyline points="1142.7,327.3 1150.0,324.0 1142.7,320.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="1110" y1="414" x2="1150" y2="414" stroke="#e8590c" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
-<polyline points="1142.7,417.3 1150.0,414.0 1142.7,410.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="0" width="1600" height="702" fill="#ffffff" rx="8"/>
+<rect x="430" y="20" width="740" height="70" rx="10" ry="10" fill="#fff3bf" stroke="#d9480f" stroke-width="2"/>
+<text x="800.0" y="46.0" font-size="15" font-weight="600" fill="#1e1e1e" text-anchor="middle">MySQL 核心基石：Server 层 + InnoDB 引擎（16KB 页 + 内存缓冲）</text>
+<text x="800.0" y="67.8" font-size="15" font-weight="600" fill="#1e1e1e" text-anchor="middle">核心矛盾：磁盘随机 I/O 极慢 vs 高并发读写与强一致持久化</text>
+<rect x="20" y="132" width="360" height="46" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="200.0" y="156.9" font-size="15" font-weight="600" fill="#1971c2" text-anchor="middle">存储架构与索引调优</text>
+<rect x="20" y="214" width="360" height="70" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="200.0" y="241.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">内存缓冲与刷盘防损</text>
+<text x="200.0" y="260.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Buffer Pool 冷热 LRU · Change Buffer · 双写缓冲</text>
+<rect x="20" y="320" width="360" height="70" rx="10" ry="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<text x="200.0" y="347.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">B+ 树与聚簇索引</text>
+<text x="200.0" y="366.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">3~4 层高扇出 · 页分裂 · 聚簇 vs 二级索引</text>
+<rect x="20" y="426" width="360" height="70" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="200.0" y="453.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">回表消除与最左前缀</text>
+<text x="200.0" y="472.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">索引覆盖 · 索引下推 ICP · 联合索引排序</text>
+<rect x="20" y="532" width="360" height="70" rx="10" ry="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="200.0" y="559.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">执行计划与慢 SQL 治理</text>
+<text x="200.0" y="578.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">EXPLAIN 关键字段 · 深分页（游标 / 延迟关联）</text>
+<rect x="420" y="132" width="360" height="46" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="600.0" y="156.9" font-size="15" font-weight="600" fill="#2f9e44" text-anchor="middle">事务并发与锁机制</text>
+<rect x="420" y="214" width="360" height="70" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="600.0" y="241.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">ACID 事务与隔离级别</text>
+<text x="600.0" y="260.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">A+I+D → C · RU / RC / RR（默认）/ Serializable</text>
+<rect x="420" y="320" width="360" height="70" rx="10" ry="10" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>
+<text x="600.0" y="347.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">无锁快照读：MVCC</text>
+<text x="600.0" y="366.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">隐藏列 + Undo 版本链 + ReadView 可见性</text>
+<rect x="420" y="426" width="360" height="70" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="600.0" y="453.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">写写互斥：多粒度锁体系</text>
+<text x="600.0" y="472.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">MDL 锁 · 意向锁 · Record / Gap / Next-Key 锁</text>
+<rect x="420" y="532" width="360" height="70" rx="10" ry="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="600.0" y="559.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">死锁检测与并发治理</text>
+<text x="600.0" y="578.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">等待图 vs 超时 · Gap 死锁 · INNODB STATUS</text>
+<rect x="820" y="132" width="360" height="46" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
+<text x="1000.0" y="156.9" font-size="15" font-weight="600" fill="#6741d9" text-anchor="middle">日志系统与高可用架构</text>
+<rect x="820" y="214" width="174" height="70" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
+<text x="907.0" y="241.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Redo Log（WAL）</text>
+<text x="907.0" y="260.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">物理循环写 · 崩溃恢复</text>
+<rect x="1006" y="214" width="174" height="70" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
+<text x="1093.0" y="241.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Binlog（归档）</text>
+<text x="1093.0" y="260.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">ROW 追加写 · 主从复制</text>
+<rect x="820" y="320" width="360" height="70" rx="10" ry="10" fill="#e5dbff" stroke="#6741d9" stroke-width="2"/>
+<text x="1000.0" y="347.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">两阶段提交（2PC）+ Group Commit</text>
+<text x="1000.0" y="366.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">保证双日志一致 · 撑起“双 1”高吞吐</text>
+<rect x="820" y="426" width="360" height="70" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
+<text x="1000.0" y="453.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">主从复制与并行回放</text>
+<text x="1000.0" y="472.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Dump / IO / SQL 三线程 · 半同步 · GTID</text>
+<rect x="820" y="532" width="360" height="70" rx="10" ry="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="2"/>
+<text x="1000.0" y="559.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">自动选主与水平分片</text>
+<text x="1000.0" y="578.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Orchestrator / MGR · 读写分离 · 分库分表</text>
+<rect x="1220" y="132" width="360" height="46" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+<text x="1400.0" y="156.9" font-size="15" font-weight="600" fill="#e8590c" text-anchor="middle">工程实战与线上治理</text>
+<rect x="1220" y="214" width="360" height="70" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+<text x="1400.0" y="241.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">表结构与主键设计</text>
+<text x="1400.0" y="260.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">紧凑类型 · utf8mb4 · 大字段拆分 · 自增 vs 雪花</text>
+<rect x="1220" y="320" width="360" height="70" rx="10" ry="10" fill="#ffe8cc" stroke="#e8590c" stroke-width="2"/>
+<text x="1400.0" y="347.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">线上偶发抖动根因</text>
+<text x="1400.0" y="366.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">Redo 写满 · Buffer Pool 刷脏 · io_capacity 调优</text>
+<rect x="1220" y="426" width="360" height="70" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+<text x="1400.0" y="453.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">Online DDL 无锁改表</text>
+<text x="1400.0" y="472.1" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">COPY / INPLACE / INSTANT · gh-ost 防 MDL 雪崩</text>
+<rect x="1220" y="532" width="360" height="70" rx="10" ry="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+<text x="1400.0" y="559.2" font-size="13" font-weight="600" fill="#1e1e1e" text-anchor="middle">高频故障急救链路</text>
+<text x="1400.0" y="578.0" font-size="13" font-weight="400" fill="#1e1e1e" text-anchor="middle">MDL 阻塞 · 长事务 Undo 膨胀 · CPU 与连接排查</text>
+<rect x="20" y="636" width="1560" height="46" rx="10" ry="10" fill="#f8f9fa" stroke="#868e96" stroke-width="2" stroke-dasharray="7,5"/>
+<text x="800.0" y="660.6" font-size="13" font-weight="400" fill="#495057" text-anchor="middle">图例：实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块因果（B+ 树承载行锁 / ACID 依赖 Redo+2PC / Redo 写满致抖动 / Binlog 支撑 gh-ost）</text>
+<line x1="590" y1="90" x2="200" y2="132" stroke="#1971c2" stroke-width="2"/>
+<polyline points="206.9,128.0 200.0,132.0 207.6,134.5" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="730" y1="90" x2="600" y2="132" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="605.9,126.7 600.0,132.0 608.0,132.9" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="870" y1="90" x2="1000" y2="132" stroke="#6741d9" stroke-width="2"/>
+<polyline points="992.0,132.9 1000.0,132.0 994.1,126.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1010" y1="90" x2="1400" y2="132" stroke="#e8590c" stroke-width="2"/>
+<polyline points="1392.4,134.5 1400.0,132.0 1393.1,128.0" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="200" y1="178" x2="200" y2="214" stroke="#1971c2" stroke-width="2"/>
+<polyline points="196.7,206.7 200.0,214.0 203.3,206.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="200" y1="284" x2="200" y2="320" stroke="#1971c2" stroke-width="2"/>
+<polyline points="196.7,312.7 200.0,320.0 203.3,312.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="200" y1="390" x2="200" y2="426" stroke="#1971c2" stroke-width="2"/>
+<polyline points="196.7,418.7 200.0,426.0 203.3,418.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="200" y1="496" x2="200" y2="532" stroke="#1971c2" stroke-width="2"/>
+<polyline points="196.7,524.7 200.0,532.0 203.3,524.7" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="600" y1="178" x2="600" y2="214" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="596.7,206.7 600.0,214.0 603.3,206.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="600" y1="284" x2="600" y2="320" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="596.7,312.7 600.0,320.0 603.3,312.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="600" y1="390" x2="600" y2="426" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="596.7,418.7 600.0,426.0 603.3,418.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="600" y1="496" x2="600" y2="532" stroke="#2f9e44" stroke-width="2"/>
+<polyline points="596.7,524.7 600.0,532.0 603.3,524.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="945" y1="178" x2="907" y2="214" stroke="#6741d9" stroke-width="2"/>
+<polyline points="910.1,206.6 907.0,214.0 914.5,211.3" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1055" y1="178" x2="1093" y2="214" stroke="#6741d9" stroke-width="2"/>
+<polyline points="1085.5,211.3 1093.0,214.0 1089.9,206.6" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="907" y1="284" x2="945" y2="320" stroke="#6741d9" stroke-width="2"/>
+<polyline points="937.5,317.3 945.0,320.0 941.9,312.6" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1093" y1="284" x2="1055" y2="320" stroke="#6741d9" stroke-width="2"/>
+<polyline points="1058.1,312.6 1055.0,320.0 1062.5,317.3" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1000" y1="390" x2="1000" y2="426" stroke="#6741d9" stroke-width="2"/>
+<polyline points="996.7,418.7 1000.0,426.0 1003.3,418.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1000" y1="496" x2="1000" y2="532" stroke="#6741d9" stroke-width="2"/>
+<polyline points="996.7,524.7 1000.0,532.0 1003.3,524.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1400" y1="178" x2="1400" y2="214" stroke="#e8590c" stroke-width="2"/>
+<polyline points="1396.7,206.7 1400.0,214.0 1403.3,206.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1400" y1="284" x2="1400" y2="320" stroke="#e8590c" stroke-width="2"/>
+<polyline points="1396.7,312.7 1400.0,320.0 1403.3,312.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1400" y1="390" x2="1400" y2="426" stroke="#e8590c" stroke-width="2"/>
+<polyline points="1396.7,418.7 1400.0,426.0 1403.3,418.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1400" y1="496" x2="1400" y2="532" stroke="#e8590c" stroke-width="2"/>
+<polyline points="1396.7,524.7 1400.0,532.0 1403.3,524.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="380" y1="355" x2="420" y2="461" stroke="#1971c2" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
+<polyline points="414.4,455.3 420.0,461.0 420.5,453.0" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="780" y1="249" x2="820" y2="249" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
+<polyline points="812.7,252.3 820.0,249.0 812.7,245.7" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1180" y1="355" x2="1220" y2="355" stroke="#6741d9" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
+<polyline points="1212.7,358.3 1220.0,355.0 1212.7,351.7" fill="none" stroke="#6741d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1180" y1="461" x2="1220" y2="461" stroke="#e8590c" stroke-width="2" stroke-dasharray="6,4" opacity="0.85"/>
+<polyline points="1212.7,464.3 1220.0,461.0 1212.7,457.7" fill="none" stroke="#e8590c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -11,64 +11,65 @@ tags: [excalidraw]
 
 ## Text Elements
 Redis 核心基石：纯内存 + 单线程事件循环 + IO 多路复用
-（Redis 6.0+ 可选多线程网络 IO，命令执行仍单线程） ^t_root
+（Redis 6.0+ 可选多线程网络 IO，命令执行仍单线程） ^t01
 
-高效存储与原子执行 ^t_c1_grp
+高效存储与原子执行 ^t02
 
 动态编码切换（省内存 → 保性能）
-redisObject / SDS / intset / listpack / quicklist ^t_c1_enc
+redisObject · SDS · intset · listpack · quicklist ^t03
 
 高性能检索与平滑扩容
-全局哈希表（渐进式 Rehash） / 跳表 SkipList ^t_c1_idx
+全局哈希表（渐进式 Rehash）· 跳表 SkipList ^t04
 
 高压缩场景扩展结构
-Bitmap / HyperLogLog / GEO / Stream ^t_c1_ext
+Bitmap · HyperLogLog · GEO · Stream ^t05
 
 降低 RTT 与服务端原子执行
-Pipeline / 事务（MULTI+WATCH） / Lua 脚本 ^t_c1_atom
+Pipeline · 事务（MULTI+WATCH）· Lua 脚本 ^t06
 
-持久化与内存治理 ^t_c2_grp
+持久化与内存治理 ^t07
 
 AOF 写命令日志
-刷盘策略 / 重写缓冲 ^t_c2_aof
+刷盘策略 · 重写缓冲 ^t08
 
 RDB 内存快照
-BGSAVE / fork+COW ^t_c2_rdb
+BGSAVE · fork+COW ^t09
 
-混合持久化（RDB 全量头 + AOF 增量尾） ^t_c2_mix
+混合持久化
+RDB 二进制全量头 + AOF 增量写命令尾 ^t10
 
 过期清理与容量上限兜底
-惰性+定期删除 / 8种淘汰策略（近似 LRU·LFU） ^t_c2_exp
+惰性+定期删除 · 8种淘汰策略（LRU / LFU） ^t11
 
 线上稳定性治理
-大 Key 拆分（UNLINK） / 热 Key 打散 / 延迟排查 ^t_c2_big
+大 Key 拆分（UNLINK）· 热 Key 打散 · 延迟排查 ^t12
 
-高可用与水平扩展 ^t_c3_grp
+高可用与水平扩展 ^t13
 
 主从复制（读写分离与备份）
 全量 RDB 同步 + 增量续传
-（区分 replication buffer 与 backlog） ^t_c3_repl
+（区分 replication buffer 与 backlog） ^t14
 
 哨兵（Sentinel）自动故障转移
-SDOWN → ODOWN → Raft 选主 / 防脑裂 ^t_c3_sent
+SDOWN → ODOWN → Raft 选主 · 防脑裂 ^t15
 
 Redis Cluster 水平分片集群
 16384 哈希槽 + Hash Tag
-Gossip 通信 + MOVED / ASK 重定向 ^t_c3_clus
+Gossip 通信 + MOVED / ASK 重定向 ^t16
 
-缓存架构与分布式实战 ^t_c4_grp
+缓存架构与分布式实战 ^t17
 
 缓存异常防护
-穿透（布隆/空值）·击穿（互斥/逻辑过期）·雪崩 ^t_c4_err
+穿透（布隆/空值）· 击穿（互斥/逻辑过期）· 雪崩 ^t18
 
 缓存与 DB 双写一致性
-Cache-Aside / 延迟双删 / Canal 订阅 Binlog ^t_c4_cons
+Cache-Aside · 延迟双删 · Canal 订阅 Binlog ^t19
 
 分布式锁演进与 Redisson
 SET NX + Lua → 看门狗续期 & Hash 可重入
-主从丢锁风险（Redlock 争议 / ZK·etcd 替代） ^t_c4_lock
+主从丢锁风险（Redlock 争议 / ZK·etcd） ^t20
 
-图例： 实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（RDB 支撑主从全量同步 / 主从异步复制引发分布式锁丢锁 / 高可用防雪崩 / 单线程防卡顿约束） ^t_legend
+图例：实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（RDB 支撑主从全量同步 / 主从异步致锁丢失 / 高可用防雪崩 / 单线程防卡顿） ^t21
 
 %%
 ## Drawing
@@ -79,12 +80,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
   "elements": [
     {
-      "id": "root",
+      "id": "r01",
       "type": "rectangle",
-      "x": 440,
+      "x": 430,
       "y": 20,
-      "width": 580,
-      "height": 62,
+      "width": 740,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#d9480f",
       "backgroundColor": "#fff3bf",
@@ -98,26 +99,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1001,
+      "seed": 3001,
       "version": 1,
-      "versionNonce": 11001,
+      "versionNonce": 13001,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_root"
+          "id": "t01"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_root",
+      "id": "t01",
       "type": "text",
-      "x": 450,
-      "y": 30.75,
-      "width": 560,
+      "x": 438,
+      "y": 34.75,
+      "width": 724,
       "height": 40.5,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -130,30 +131,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1002,
+      "seed": 3002,
       "version": 1,
-      "versionNonce": 21002,
+      "versionNonce": 23002,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "Redis 核心基石：纯内存 + 单线程事件循环 + IO 多路复用\n（Redis 6.0+ 可选多线程网络 IO，命令执行仍单线程）",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "root",
+      "containerId": "r01",
       "originalText": "Redis 核心基石：纯内存 + 单线程事件循环 + IO 多路复用\n（Redis 6.0+ 可选多线程网络 IO，命令执行仍单线程）",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c1_grp",
+      "id": "r02",
       "type": "rectangle",
       "x": 20,
-      "y": 130,
-      "width": 320,
-      "height": 44,
+      "y": 132,
+      "width": 360,
+      "height": 46,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "#e7f5ff",
@@ -167,26 +169,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1003,
+      "seed": 3003,
       "version": 1,
-      "versionNonce": 11003,
+      "versionNonce": 13003,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c1_grp"
+          "id": "t02"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c1_grp",
+      "id": "t02",
       "type": "text",
-      "x": 30,
-      "y": 141.875,
-      "width": 300,
+      "x": 28,
+      "y": 144.88,
+      "width": 344,
       "height": 20.25,
       "angle": 0,
       "strokeColor": "#1971c2",
@@ -199,30 +201,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1004,
+      "seed": 3004,
       "version": 1,
-      "versionNonce": 21004,
+      "versionNonce": 23004,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "高效存储与原子执行",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c1_grp",
+      "containerId": "r02",
       "originalText": "高效存储与原子执行",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c1_enc",
+      "id": "r03",
       "type": "rectangle",
       "x": 20,
-      "y": 205,
-      "width": 320,
-      "height": 56,
+      "y": 214,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "#e7f5ff",
@@ -236,26 +239,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1005,
+      "seed": 3005,
       "version": 1,
-      "versionNonce": 11005,
+      "versionNonce": 13005,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c1_enc"
+          "id": "t03"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c1_enc",
+      "id": "t03",
       "type": "text",
-      "x": 30,
-      "y": 215.45,
-      "width": 300,
+      "x": 28,
+      "y": 231.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -268,30 +271,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1006,
+      "seed": 3006,
       "version": 1,
-      "versionNonce": 21006,
+      "versionNonce": 23006,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "动态编码切换（省内存 → 保性能）\nredisObject / SDS / intset / listpack / quicklist",
+      "text": "动态编码切换（省内存 → 保性能）\nredisObject · SDS · intset · listpack · quicklist",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c1_enc",
-      "originalText": "动态编码切换（省内存 → 保性能）\nredisObject / SDS / intset / listpack / quicklist",
+      "containerId": "r03",
+      "originalText": "动态编码切换（省内存 → 保性能）\nredisObject · SDS · intset · listpack · quicklist",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c1_idx",
+      "id": "r04",
       "type": "rectangle",
       "x": 20,
-      "y": 295,
-      "width": 320,
-      "height": 56,
+      "y": 320,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "#d0ebff",
@@ -305,26 +309,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1007,
+      "seed": 3007,
       "version": 1,
-      "versionNonce": 11007,
+      "versionNonce": 13007,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c1_idx"
+          "id": "t04"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c1_idx",
+      "id": "t04",
       "type": "text",
-      "x": 30,
-      "y": 305.45,
-      "width": 300,
+      "x": 28,
+      "y": 337.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -337,30 +341,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1008,
+      "seed": 3008,
       "version": 1,
-      "versionNonce": 21008,
+      "versionNonce": 23008,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "高性能检索与平滑扩容\n全局哈希表（渐进式 Rehash） / 跳表 SkipList",
+      "text": "高性能检索与平滑扩容\n全局哈希表（渐进式 Rehash）· 跳表 SkipList",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c1_idx",
-      "originalText": "高性能检索与平滑扩容\n全局哈希表（渐进式 Rehash） / 跳表 SkipList",
+      "containerId": "r04",
+      "originalText": "高性能检索与平滑扩容\n全局哈希表（渐进式 Rehash）· 跳表 SkipList",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c1_ext",
+      "id": "r05",
       "type": "rectangle",
       "x": 20,
-      "y": 385,
-      "width": 320,
-      "height": 52,
+      "y": 426,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "#e7f5ff",
@@ -374,26 +379,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1009,
+      "seed": 3009,
       "version": 1,
-      "versionNonce": 11009,
+      "versionNonce": 13009,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c1_ext"
+          "id": "t05"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c1_ext",
+      "id": "t05",
       "type": "text",
-      "x": 30,
-      "y": 393.45,
-      "width": 300,
+      "x": 28,
+      "y": 443.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -406,30 +411,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1010,
+      "seed": 3010,
       "version": 1,
-      "versionNonce": 21010,
+      "versionNonce": 23010,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "高压缩场景扩展结构\nBitmap / HyperLogLog / GEO / Stream",
+      "text": "高压缩场景扩展结构\nBitmap · HyperLogLog · GEO · Stream",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c1_ext",
-      "originalText": "高压缩场景扩展结构\nBitmap / HyperLogLog / GEO / Stream",
+      "containerId": "r05",
+      "originalText": "高压缩场景扩展结构\nBitmap · HyperLogLog · GEO · Stream",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c1_atom",
+      "id": "r06",
       "type": "rectangle",
       "x": 20,
-      "y": 470,
-      "width": 320,
-      "height": 56,
+      "y": 532,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "#e7f5ff",
@@ -443,26 +449,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1011,
+      "seed": 3011,
       "version": 1,
-      "versionNonce": 11011,
+      "versionNonce": 13011,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c1_atom"
+          "id": "t06"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c1_atom",
+      "id": "t06",
       "type": "text",
-      "x": 30,
-      "y": 480.45,
-      "width": 300,
+      "x": 28,
+      "y": 549.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -475,30 +481,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1012,
+      "seed": 3012,
       "version": 1,
-      "versionNonce": 21012,
+      "versionNonce": 23012,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "降低 RTT 与服务端原子执行\nPipeline / 事务（MULTI+WATCH） / Lua 脚本",
+      "text": "降低 RTT 与服务端原子执行\nPipeline · 事务（MULTI+WATCH）· Lua 脚本",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c1_atom",
-      "originalText": "降低 RTT 与服务端原子执行\nPipeline / 事务（MULTI+WATCH） / Lua 脚本",
+      "containerId": "r06",
+      "originalText": "降低 RTT 与服务端原子执行\nPipeline · 事务（MULTI+WATCH）· Lua 脚本",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_grp",
+      "id": "r07",
       "type": "rectangle",
-      "x": 380,
-      "y": 130,
-      "width": 330,
-      "height": 44,
+      "x": 420,
+      "y": 132,
+      "width": 360,
+      "height": 46,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#ebfbee",
@@ -512,26 +519,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1013,
+      "seed": 3013,
       "version": 1,
-      "versionNonce": 11013,
+      "versionNonce": 13013,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_grp"
+          "id": "t07"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_grp",
+      "id": "t07",
       "type": "text",
-      "x": 390,
-      "y": 141.875,
-      "width": 310,
+      "x": 428,
+      "y": 144.88,
+      "width": 344,
       "height": 20.25,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -544,30 +551,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1014,
+      "seed": 3014,
       "version": 1,
-      "versionNonce": 21014,
+      "versionNonce": 23014,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "持久化与内存治理",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_grp",
+      "containerId": "r07",
       "originalText": "持久化与内存治理",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_aof",
+      "id": "r08",
       "type": "rectangle",
-      "x": 380,
-      "y": 205,
-      "width": 155,
-      "height": 56,
+      "x": 420,
+      "y": 214,
+      "width": 174,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#ebfbee",
@@ -581,26 +589,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1015,
+      "seed": 3015,
       "version": 1,
-      "versionNonce": 11015,
+      "versionNonce": 13015,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_aof"
+          "id": "t08"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_aof",
+      "id": "t08",
       "type": "text",
-      "x": 390,
-      "y": 215.45,
-      "width": 135,
+      "x": 428,
+      "y": 231.45,
+      "width": 158,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -613,30 +621,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1016,
+      "seed": 3016,
       "version": 1,
-      "versionNonce": 21016,
+      "versionNonce": 23016,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "AOF 写命令日志\n刷盘策略 / 重写缓冲",
+      "text": "AOF 写命令日志\n刷盘策略 · 重写缓冲",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_aof",
-      "originalText": "AOF 写命令日志\n刷盘策略 / 重写缓冲",
+      "containerId": "r08",
+      "originalText": "AOF 写命令日志\n刷盘策略 · 重写缓冲",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_rdb",
+      "id": "r09",
       "type": "rectangle",
-      "x": 555,
-      "y": 205,
-      "width": 155,
-      "height": 56,
+      "x": 606,
+      "y": 214,
+      "width": 174,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#ebfbee",
@@ -650,26 +659,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1017,
+      "seed": 3017,
       "version": 1,
-      "versionNonce": 11017,
+      "versionNonce": 13017,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_rdb"
+          "id": "t09"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_rdb",
+      "id": "t09",
       "type": "text",
-      "x": 565,
-      "y": 215.45,
-      "width": 135,
+      "x": 614,
+      "y": 231.45,
+      "width": 158,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -682,30 +691,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1018,
+      "seed": 3018,
       "version": 1,
-      "versionNonce": 21018,
+      "versionNonce": 23018,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "RDB 内存快照\nBGSAVE / fork+COW",
+      "text": "RDB 内存快照\nBGSAVE · fork+COW",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_rdb",
-      "originalText": "RDB 内存快照\nBGSAVE / fork+COW",
+      "containerId": "r09",
+      "originalText": "RDB 内存快照\nBGSAVE · fork+COW",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_mix",
+      "id": "r10",
       "type": "rectangle",
-      "x": 380,
-      "y": 295,
-      "width": 330,
-      "height": 48,
+      "x": 420,
+      "y": 320,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#d3f9d8",
@@ -719,27 +729,27 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1019,
+      "seed": 3019,
       "version": 1,
-      "versionNonce": 11019,
+      "versionNonce": 13019,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_mix"
+          "id": "t10"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_mix",
+      "id": "t10",
       "type": "text",
-      "x": 390,
-      "y": 310.225,
-      "width": 310,
-      "height": 17.55,
+      "x": 428,
+      "y": 337.45,
+      "width": 344,
+      "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -751,30 +761,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1020,
+      "seed": 3020,
       "version": 1,
-      "versionNonce": 21020,
+      "versionNonce": 23020,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "混合持久化（RDB 全量头 + AOF 增量尾）",
+      "text": "混合持久化\nRDB 二进制全量头 + AOF 增量写命令尾",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_mix",
-      "originalText": "混合持久化（RDB 全量头 + AOF 增量尾）",
+      "containerId": "r10",
+      "originalText": "混合持久化\nRDB 二进制全量头 + AOF 增量写命令尾",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_exp",
+      "id": "r11",
       "type": "rectangle",
-      "x": 380,
-      "y": 385,
-      "width": 330,
-      "height": 56,
+      "x": 420,
+      "y": 426,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#ebfbee",
@@ -788,26 +799,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1021,
+      "seed": 3021,
       "version": 1,
-      "versionNonce": 11021,
+      "versionNonce": 13021,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_exp"
+          "id": "t11"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_exp",
+      "id": "t11",
       "type": "text",
-      "x": 390,
-      "y": 395.45,
-      "width": 310,
+      "x": 428,
+      "y": 443.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -820,30 +831,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1022,
+      "seed": 3022,
       "version": 1,
-      "versionNonce": 21022,
+      "versionNonce": 23022,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "过期清理与容量上限兜底\n惰性+定期删除 / 8种淘汰策略（近似 LRU·LFU）",
+      "text": "过期清理与容量上限兜底\n惰性+定期删除 · 8种淘汰策略（LRU / LFU）",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_exp",
-      "originalText": "过期清理与容量上限兜底\n惰性+定期删除 / 8种淘汰策略（近似 LRU·LFU）",
+      "containerId": "r11",
+      "originalText": "过期清理与容量上限兜底\n惰性+定期删除 · 8种淘汰策略（LRU / LFU）",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c2_big",
+      "id": "r12",
       "type": "rectangle",
-      "x": 380,
-      "y": 470,
-      "width": 330,
-      "height": 56,
+      "x": 420,
+      "y": 532,
+      "width": 360,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "#ebfbee",
@@ -857,26 +869,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1023,
+      "seed": 3023,
       "version": 1,
-      "versionNonce": 11023,
+      "versionNonce": 13023,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c2_big"
+          "id": "t12"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c2_big",
+      "id": "t12",
       "type": "text",
-      "x": 390,
-      "y": 480.45,
-      "width": 310,
+      "x": 428,
+      "y": 549.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -889,30 +901,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1024,
+      "seed": 3024,
       "version": 1,
-      "versionNonce": 21024,
+      "versionNonce": 23024,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "线上稳定性治理\n大 Key 拆分（UNLINK） / 热 Key 打散 / 延迟排查",
+      "text": "线上稳定性治理\n大 Key 拆分（UNLINK）· 热 Key 打散 · 延迟排查",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c2_big",
-      "originalText": "线上稳定性治理\n大 Key 拆分（UNLINK） / 热 Key 打散 / 延迟排查",
+      "containerId": "r12",
+      "originalText": "线上稳定性治理\n大 Key 拆分（UNLINK）· 热 Key 打散 · 延迟排查",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c3_grp",
+      "id": "r13",
       "type": "rectangle",
-      "x": 750,
-      "y": 130,
-      "width": 330,
-      "height": 44,
+      "x": 820,
+      "y": 132,
+      "width": 360,
+      "height": 46,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "#f3f0ff",
@@ -926,26 +939,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1025,
+      "seed": 3025,
       "version": 1,
-      "versionNonce": 11025,
+      "versionNonce": 13025,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c3_grp"
+          "id": "t13"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c3_grp",
+      "id": "t13",
       "type": "text",
-      "x": 760,
-      "y": 141.875,
-      "width": 310,
+      "x": 828,
+      "y": 144.88,
+      "width": 344,
       "height": 20.25,
       "angle": 0,
       "strokeColor": "#6741d9",
@@ -958,30 +971,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1026,
+      "seed": 3026,
       "version": 1,
-      "versionNonce": 21026,
+      "versionNonce": 23026,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "高可用与水平扩展",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c3_grp",
+      "containerId": "r13",
       "originalText": "高可用与水平扩展",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c3_repl",
+      "id": "r14",
       "type": "rectangle",
-      "x": 750,
-      "y": 205,
-      "width": 330,
-      "height": 62,
+      "x": 820,
+      "y": 214,
+      "width": 360,
+      "height": 82,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "#f3f0ff",
@@ -995,27 +1009,27 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1027,
+      "seed": 3027,
       "version": 1,
-      "versionNonce": 11027,
+      "versionNonce": 13027,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c3_repl"
+          "id": "t14"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c3_repl",
+      "id": "t14",
       "type": "text",
-      "x": 760,
-      "y": 209.675,
-      "width": 310,
-      "height": 52.650000000000006,
+      "x": 828,
+      "y": 228.68,
+      "width": 344,
+      "height": 52.65,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1027,30 +1041,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1028,
+      "seed": 3028,
       "version": 1,
-      "versionNonce": 21028,
+      "versionNonce": 23028,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "主从复制（读写分离与备份）\n全量 RDB 同步 + 增量续传\n（区分 replication buffer 与 backlog）",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c3_repl",
+      "containerId": "r14",
       "originalText": "主从复制（读写分离与备份）\n全量 RDB 同步 + 增量续传\n（区分 replication buffer 与 backlog）",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c3_sent",
+      "id": "r15",
       "type": "rectangle",
-      "x": 750,
-      "y": 305,
-      "width": 330,
-      "height": 56,
+      "x": 820,
+      "y": 338,
+      "width": 360,
+      "height": 76,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "#e5dbff",
@@ -1064,26 +1079,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1029,
+      "seed": 3029,
       "version": 1,
-      "versionNonce": 11029,
+      "versionNonce": 13029,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c3_sent"
+          "id": "t15"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c3_sent",
+      "id": "t15",
       "type": "text",
-      "x": 760,
-      "y": 315.45,
-      "width": 310,
+      "x": 828,
+      "y": 358.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1096,30 +1111,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1030,
+      "seed": 3030,
       "version": 1,
-      "versionNonce": 21030,
+      "versionNonce": 23030,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "哨兵（Sentinel）自动故障转移\nSDOWN → ODOWN → Raft 选主 / 防脑裂",
+      "text": "哨兵（Sentinel）自动故障转移\nSDOWN → ODOWN → Raft 选主 · 防脑裂",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c3_sent",
-      "originalText": "哨兵（Sentinel）自动故障转移\nSDOWN → ODOWN → Raft 选主 / 防脑裂",
+      "containerId": "r15",
+      "originalText": "哨兵（Sentinel）自动故障转移\nSDOWN → ODOWN → Raft 选主 · 防脑裂",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c3_clus",
+      "id": "r16",
       "type": "rectangle",
-      "x": 750,
-      "y": 395,
-      "width": 330,
-      "height": 62,
+      "x": 820,
+      "y": 456,
+      "width": 360,
+      "height": 82,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "#f3f0ff",
@@ -1133,27 +1149,27 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1031,
+      "seed": 3031,
       "version": 1,
-      "versionNonce": 11031,
+      "versionNonce": 13031,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c3_clus"
+          "id": "t16"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c3_clus",
+      "id": "t16",
       "type": "text",
-      "x": 760,
-      "y": 399.675,
-      "width": 310,
-      "height": 52.650000000000006,
+      "x": 828,
+      "y": 470.68,
+      "width": 344,
+      "height": 52.65,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1165,30 +1181,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1032,
+      "seed": 3032,
       "version": 1,
-      "versionNonce": 21032,
+      "versionNonce": 23032,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "Redis Cluster 水平分片集群\n16384 哈希槽 + Hash Tag\nGossip 通信 + MOVED / ASK 重定向",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c3_clus",
+      "containerId": "r16",
       "originalText": "Redis Cluster 水平分片集群\n16384 哈希槽 + Hash Tag\nGossip 通信 + MOVED / ASK 重定向",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c4_grp",
+      "id": "r17",
       "type": "rectangle",
-      "x": 1120,
-      "y": 130,
-      "width": 335,
-      "height": 44,
+      "x": 1220,
+      "y": 132,
+      "width": 360,
+      "height": 46,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "#fff4e6",
@@ -1202,26 +1219,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1033,
+      "seed": 3033,
       "version": 1,
-      "versionNonce": 11033,
+      "versionNonce": 13033,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c4_grp"
+          "id": "t17"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c4_grp",
+      "id": "t17",
       "type": "text",
-      "x": 1130,
-      "y": 141.875,
-      "width": 315,
+      "x": 1228,
+      "y": 144.88,
+      "width": 344,
       "height": 20.25,
       "angle": 0,
       "strokeColor": "#e8590c",
@@ -1234,30 +1251,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1034,
+      "seed": 3034,
       "version": 1,
-      "versionNonce": 21034,
+      "versionNonce": 23034,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "text": "缓存架构与分布式实战",
       "fontSize": 15,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c4_grp",
+      "containerId": "r17",
       "originalText": "缓存架构与分布式实战",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c4_err",
+      "id": "r18",
       "type": "rectangle",
-      "x": 1120,
-      "y": 205,
-      "width": 335,
-      "height": 58,
+      "x": 1220,
+      "y": 214,
+      "width": 360,
+      "height": 76,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "#fff4e6",
@@ -1271,26 +1289,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1035,
+      "seed": 3035,
       "version": 1,
-      "versionNonce": 11035,
+      "versionNonce": 13035,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c4_err"
+          "id": "t18"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c4_err",
+      "id": "t18",
       "type": "text",
-      "x": 1130,
-      "y": 216.45,
-      "width": 315,
+      "x": 1228,
+      "y": 234.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1303,30 +1321,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1036,
+      "seed": 3036,
       "version": 1,
-      "versionNonce": 21036,
+      "versionNonce": 23036,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "缓存异常防护\n穿透（布隆/空值）·击穿（互斥/逻辑过期）·雪崩",
+      "text": "缓存异常防护\n穿透（布隆/空值）· 击穿（互斥/逻辑过期）· 雪崩",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c4_err",
-      "originalText": "缓存异常防护\n穿透（布隆/空值）·击穿（互斥/逻辑过期）·雪崩",
+      "containerId": "r18",
+      "originalText": "缓存异常防护\n穿透（布隆/空值）· 击穿（互斥/逻辑过期）· 雪崩",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c4_cons",
+      "id": "r19",
       "type": "rectangle",
-      "x": 1120,
-      "y": 300,
-      "width": 335,
-      "height": 58,
+      "x": 1220,
+      "y": 338,
+      "width": 360,
+      "height": 76,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "#fff4e6",
@@ -1340,26 +1359,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1037,
+      "seed": 3037,
       "version": 1,
-      "versionNonce": 11037,
+      "versionNonce": 13037,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c4_cons"
+          "id": "t19"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c4_cons",
+      "id": "t19",
       "type": "text",
-      "x": 1130,
-      "y": 311.45,
-      "width": 315,
+      "x": 1228,
+      "y": 358.45,
+      "width": 344,
       "height": 35.1,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1372,30 +1391,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1038,
+      "seed": 3038,
       "version": 1,
-      "versionNonce": 21038,
+      "versionNonce": 23038,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "缓存与 DB 双写一致性\nCache-Aside / 延迟双删 / Canal 订阅 Binlog",
+      "text": "缓存与 DB 双写一致性\nCache-Aside · 延迟双删 · Canal 订阅 Binlog",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c4_cons",
-      "originalText": "缓存与 DB 双写一致性\nCache-Aside / 延迟双删 / Canal 订阅 Binlog",
+      "containerId": "r19",
+      "originalText": "缓存与 DB 双写一致性\nCache-Aside · 延迟双删 · Canal 订阅 Binlog",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "c4_lock",
+      "id": "r20",
       "type": "rectangle",
-      "x": 1120,
-      "y": 395,
-      "width": 335,
-      "height": 62,
+      "x": 1220,
+      "y": 456,
+      "width": 360,
+      "height": 82,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "#ffe8cc",
@@ -1409,27 +1429,27 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1039,
+      "seed": 3039,
       "version": 1,
-      "versionNonce": 11039,
+      "versionNonce": 13039,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_c4_lock"
+          "id": "t20"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_c4_lock",
+      "id": "t20",
       "type": "text",
-      "x": 1130,
-      "y": 399.675,
-      "width": 315,
-      "height": 52.650000000000006,
+      "x": 1228,
+      "y": 470.68,
+      "width": 344,
+      "height": 52.65,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1441,30 +1461,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1040,
+      "seed": 3040,
       "version": 1,
-      "versionNonce": 21040,
+      "versionNonce": 23040,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "分布式锁演进与 Redisson\nSET NX + Lua → 看门狗续期 & Hash 可重入\n主从丢锁风险（Redlock 争议 / ZK·etcd 替代）",
+      "text": "分布式锁演进与 Redisson\nSET NX + Lua → 看门狗续期 & Hash 可重入\n主从丢锁风险（Redlock 争议 / ZK·etcd）",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "c4_lock",
-      "originalText": "分布式锁演进与 Redisson\nSET NX + Lua → 看门狗续期 & Hash 可重入\n主从丢锁风险（Redlock 争议 / ZK·etcd 替代）",
+      "containerId": "r20",
+      "originalText": "分布式锁演进与 Redisson\nSET NX + Lua → 看门狗续期 & Hash 可重入\n主从丢锁风险（Redlock 争议 / ZK·etcd）",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "legend",
+      "id": "r21",
       "type": "rectangle",
       "x": 20,
-      "y": 558,
-      "width": 1435,
-      "height": 44,
+      "y": 636,
+      "width": 1560,
+      "height": 46,
       "angle": 0,
       "strokeColor": "#868e96",
       "backgroundColor": "#f8f9fa",
@@ -1478,26 +1499,26 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 3
       },
-      "seed": 1041,
+      "seed": 3041,
       "version": 1,
-      "versionNonce": 11041,
+      "versionNonce": 13041,
       "isDeleted": false,
       "boundElements": [
         {
           "type": "text",
-          "id": "t_legend"
+          "id": "t21"
         }
       ],
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false
     },
     {
-      "id": "t_legend",
+      "id": "t21",
       "type": "text",
-      "x": 30,
-      "y": 571.225,
-      "width": 1415,
+      "x": 28,
+      "y": 650.23,
+      "width": 1544,
       "height": 17.55,
       "angle": 0,
       "strokeColor": "#495057",
@@ -1510,30 +1531,31 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1042,
+      "seed": 3042,
       "version": 1,
-      "versionNonce": 21042,
+      "versionNonce": 23042,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
-      "text": "图例： 实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（RDB 支撑主从全量同步 / 主从异步复制引发分布式锁丢锁 / 高可用防雪崩 / 单线程防卡顿约束）",
+      "text": "图例：实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（RDB 支撑主从全量同步 / 主从异步致锁丢失 / 高可用防雪崩 / 单线程防卡顿）",
       "fontSize": 13,
-      "fontFamily": 1,
+      "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "containerId": "legend",
-      "originalText": "图例： 实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（RDB 支撑主从全量同步 / 主从异步复制引发分布式锁丢锁 / 高可用防雪崩 / 单线程防卡顿约束）",
+      "containerId": "r21",
+      "originalText": "图例：实线箭头 = 模块内演进与支撑     虚线箭头 = 跨模块核心因果（RDB 支撑主从全量同步 / 主从异步致锁丢失 / 高可用防雪崩 / 单线程防卡顿）",
+      "autoResize": true,
       "lineHeight": 1.35
     },
     {
-      "id": "e_r1",
+      "id": "a01",
       "type": "arrow",
-      "x": 560,
-      "y": 82,
-      "width": 380,
-      "height": 48,
+      "x": 590,
+      "y": 90,
+      "width": 390,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "transparent",
@@ -1547,12 +1569,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 1043,
+      "seed": 3043,
       "version": 1,
-      "versionNonce": 31043,
+      "versionNonce": 33043,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -1561,8 +1583,8 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
           0
         ],
         [
-          -380,
-          48
+          -390,
+          42
         ]
       ],
       "lastCommittedPoint": null,
@@ -1572,495 +1594,11 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_r2",
+      "id": "a02",
       "type": "arrow",
-      "x": 670,
-      "y": 82,
-      "width": 125,
-      "height": 48,
-      "angle": 0,
-      "strokeColor": "#2f9e44",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1044,
-      "version": 1,
-      "versionNonce": 31044,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          -125,
-          48
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_r3",
-      "type": "arrow",
-      "x": 790,
-      "y": 82,
-      "width": 125,
-      "height": 48,
-      "angle": 0,
-      "strokeColor": "#6741d9",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1045,
-      "version": 1,
-      "versionNonce": 31045,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          125,
-          48
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_r4",
-      "type": "arrow",
-      "x": 900,
-      "y": 82,
-      "width": 387,
-      "height": 48,
-      "angle": 0,
-      "strokeColor": "#e8590c",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1046,
-      "version": 1,
-      "versionNonce": 31046,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          387,
-          48
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_1_1",
-      "type": "arrow",
-      "x": 180,
-      "y": 174,
-      "width": 0,
-      "height": 31,
-      "angle": 0,
-      "strokeColor": "#1971c2",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1047,
-      "version": 1,
-      "versionNonce": 31047,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          31
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_1_2",
-      "type": "arrow",
-      "x": 180,
-      "y": 261,
-      "width": 0,
-      "height": 34,
-      "angle": 0,
-      "strokeColor": "#1971c2",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1048,
-      "version": 1,
-      "versionNonce": 31048,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          34
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_1_3",
-      "type": "arrow",
-      "x": 180,
-      "y": 351,
-      "width": 0,
-      "height": 34,
-      "angle": 0,
-      "strokeColor": "#1971c2",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1049,
-      "version": 1,
-      "versionNonce": 31049,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          34
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_1_4",
-      "type": "arrow",
-      "x": 180,
-      "y": 437,
-      "width": 0,
-      "height": 33,
-      "angle": 0,
-      "strokeColor": "#1971c2",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1050,
-      "version": 1,
-      "versionNonce": 31050,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          33
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_2_1",
-      "type": "arrow",
-      "x": 495,
-      "y": 174,
-      "width": 38,
-      "height": 31,
-      "angle": 0,
-      "strokeColor": "#2f9e44",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1051,
-      "version": 1,
-      "versionNonce": 31051,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          -38,
-          31
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_2_2",
-      "type": "arrow",
-      "x": 595,
-      "y": 174,
-      "width": 37,
-      "height": 31,
-      "angle": 0,
-      "strokeColor": "#2f9e44",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1052,
-      "version": 1,
-      "versionNonce": 31052,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          37,
-          31
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_2_3",
-      "type": "arrow",
-      "x": 457,
-      "y": 261,
-      "width": 38,
-      "height": 34,
-      "angle": 0,
-      "strokeColor": "#2f9e44",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1053,
-      "version": 1,
-      "versionNonce": 31053,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          38,
-          34
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_2_4",
-      "type": "arrow",
-      "x": 632,
-      "y": 261,
-      "width": 37,
-      "height": 34,
-      "angle": 0,
-      "strokeColor": "#2f9e44",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1054,
-      "version": 1,
-      "versionNonce": 31054,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          -37,
-          34
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_2_5",
-      "type": "arrow",
-      "x": 545,
-      "y": 343,
-      "width": 0,
+      "x": 730,
+      "y": 90,
+      "width": 130,
       "height": 42,
       "angle": 0,
       "strokeColor": "#2f9e44",
@@ -2075,12 +1613,628 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 1055,
+      "seed": 3044,
       "version": 1,
-      "versionNonce": 31055,
+      "versionNonce": 33044,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -130,
+          42
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a03",
+      "type": "arrow",
+      "x": 870,
+      "y": 90,
+      "width": 130,
+      "height": 42,
+      "angle": 0,
+      "strokeColor": "#6741d9",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3045,
+      "version": 1,
+      "versionNonce": 33045,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          130,
+          42
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a04",
+      "type": "arrow",
+      "x": 1010,
+      "y": 90,
+      "width": 390,
+      "height": 42,
+      "angle": 0,
+      "strokeColor": "#e8590c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3046,
+      "version": 1,
+      "versionNonce": 33046,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          390,
+          42
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a05",
+      "type": "arrow",
+      "x": 200,
+      "y": 178,
+      "width": 0,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3047,
+      "version": 1,
+      "versionNonce": 33047,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a06",
+      "type": "arrow",
+      "x": 200,
+      "y": 284,
+      "width": 0,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3048,
+      "version": 1,
+      "versionNonce": 33048,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a07",
+      "type": "arrow",
+      "x": 200,
+      "y": 390,
+      "width": 0,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3049,
+      "version": 1,
+      "versionNonce": 33049,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a08",
+      "type": "arrow",
+      "x": 200,
+      "y": 496,
+      "width": 0,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#1971c2",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3050,
+      "version": 1,
+      "versionNonce": 33050,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a09",
+      "type": "arrow",
+      "x": 545,
+      "y": 178,
+      "width": 38,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3051,
+      "version": 1,
+      "versionNonce": 33051,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -38,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a10",
+      "type": "arrow",
+      "x": 655,
+      "y": 178,
+      "width": 38,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3052,
+      "version": 1,
+      "versionNonce": 33052,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          38,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a11",
+      "type": "arrow",
+      "x": 507,
+      "y": 284,
+      "width": 38,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3053,
+      "version": 1,
+      "versionNonce": 33053,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          38,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a12",
+      "type": "arrow",
+      "x": 693,
+      "y": 284,
+      "width": 38,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3054,
+      "version": 1,
+      "versionNonce": 33054,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -38,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a13",
+      "type": "arrow",
+      "x": 600,
+      "y": 390,
+      "width": 0,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3055,
+      "version": 1,
+      "versionNonce": 33055,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a14",
+      "type": "arrow",
+      "x": 600,
+      "y": 496,
+      "width": 0,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3056,
+      "version": 1,
+      "versionNonce": 33056,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a15",
+      "type": "arrow",
+      "x": 1000,
+      "y": 178,
+      "width": 0,
+      "height": 36,
+      "angle": 0,
+      "strokeColor": "#6741d9",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3057,
+      "version": 1,
+      "versionNonce": 33057,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          36
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a16",
+      "type": "arrow",
+      "x": 1000,
+      "y": 296,
+      "width": 0,
+      "height": 42,
+      "angle": 0,
+      "strokeColor": "#6741d9",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 3058,
+      "version": 1,
+      "versionNonce": 33058,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2100,56 +2254,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_2_6",
+      "id": "a17",
       "type": "arrow",
-      "x": 545,
-      "y": 441,
+      "x": 1000,
+      "y": 414,
       "width": 0,
-      "height": 29,
-      "angle": 0,
-      "strokeColor": "#2f9e44",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1056,
-      "version": 1,
-      "versionNonce": 31056,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          29
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_3_1",
-      "type": "arrow",
-      "x": 915,
-      "y": 174,
-      "width": 0,
-      "height": 31,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "transparent",
@@ -2163,12 +2273,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 1057,
+      "seed": 3059,
       "version": 1,
-      "versionNonce": 31057,
+      "versionNonce": 33059,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2178,7 +2288,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
         ],
         [
           0,
-          31
+          42
         ]
       ],
       "lastCommittedPoint": null,
@@ -2188,100 +2298,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_3_2",
+      "id": "a18",
       "type": "arrow",
-      "x": 915,
-      "y": 267,
+      "x": 1400,
+      "y": 178,
       "width": 0,
-      "height": 38,
-      "angle": 0,
-      "strokeColor": "#6741d9",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1058,
-      "version": 1,
-      "versionNonce": 31058,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          38
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_3_3",
-      "type": "arrow",
-      "x": 915,
-      "y": 361,
-      "width": 0,
-      "height": 34,
-      "angle": 0,
-      "strokeColor": "#6741d9",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1059,
-      "version": 1,
-      "versionNonce": 31059,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1735171200000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          34
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "e_4_1",
-      "type": "arrow",
-      "x": 1287,
-      "y": 174,
-      "width": 0,
-      "height": 31,
+      "height": 36,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
@@ -2295,12 +2317,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 1060,
+      "seed": 3060,
       "version": 1,
-      "versionNonce": 31060,
+      "versionNonce": 33060,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2310,7 +2332,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
         ],
         [
           0,
-          31
+          36
         ]
       ],
       "lastCommittedPoint": null,
@@ -2320,12 +2342,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_4_2",
+      "id": "a19",
       "type": "arrow",
-      "x": 1287,
-      "y": 263,
+      "x": 1400,
+      "y": 290,
       "width": 0,
-      "height": 37,
+      "height": 48,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
@@ -2339,12 +2361,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 1061,
+      "seed": 3061,
       "version": 1,
-      "versionNonce": 31061,
+      "versionNonce": 33061,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2354,7 +2376,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
         ],
         [
           0,
-          37
+          48
         ]
       ],
       "lastCommittedPoint": null,
@@ -2364,12 +2386,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_4_3",
+      "id": "a20",
       "type": "arrow",
-      "x": 1287,
-      "y": 358,
+      "x": 1400,
+      "y": 414,
       "width": 0,
-      "height": 37,
+      "height": 42,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
@@ -2383,12 +2405,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 1062,
+      "seed": 3062,
       "version": 1,
-      "versionNonce": 31062,
+      "versionNonce": 33062,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2398,7 +2420,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
         ],
         [
           0,
-          37
+          42
         ]
       ],
       "lastCommittedPoint": null,
@@ -2408,12 +2430,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_x1",
+      "id": "a21",
       "type": "arrow",
-      "x": 340,
-      "y": 323,
+      "x": 380,
+      "y": 355,
       "width": 40,
-      "height": 172,
+      "height": 212,
       "angle": 0,
       "strokeColor": "#1971c2",
       "backgroundColor": "transparent",
@@ -2427,12 +2449,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 1063,
+      "seed": 3063,
       "version": 1,
-      "versionNonce": 31063,
+      "versionNonce": 33063,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2442,7 +2464,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
         ],
         [
           40,
-          172
+          212
         ]
       ],
       "lastCommittedPoint": null,
@@ -2452,10 +2474,10 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_x2",
+      "id": "a22",
       "type": "arrow",
-      "x": 710,
-      "y": 233,
+      "x": 780,
+      "y": 249,
       "width": 40,
       "height": 0,
       "angle": 0,
@@ -2471,12 +2493,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 1064,
+      "seed": 3064,
       "version": 1,
-      "versionNonce": 31064,
+      "versionNonce": 33064,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2496,12 +2518,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_x3",
+      "id": "a23",
       "type": "arrow",
-      "x": 1080,
-      "y": 322,
+      "x": 1180,
+      "y": 376,
       "width": 40,
-      "height": 77,
+      "height": 124,
       "angle": 0,
       "strokeColor": "#6741d9",
       "backgroundColor": "transparent",
@@ -2515,12 +2537,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 1065,
+      "seed": 3065,
       "version": 1,
-      "versionNonce": 31065,
+      "versionNonce": 33065,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2530,7 +2552,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
         ],
         [
           40,
-          -77
+          -124
         ]
       ],
       "lastCommittedPoint": null,
@@ -2540,12 +2562,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "endArrowhead": "arrow"
     },
     {
-      "id": "e_x4",
+      "id": "a24",
       "type": "arrow",
-      "x": 1080,
-      "y": 250,
+      "x": 1180,
+      "y": 270,
       "width": 40,
-      "height": 165,
+      "height": 227,
       "angle": 0,
       "strokeColor": "#e8590c",
       "backgroundColor": "transparent",
@@ -2559,12 +2581,12 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
       "roundness": {
         "type": 2
       },
-      "seed": 1066,
+      "seed": 3066,
       "version": 1,
-      "versionNonce": 31066,
+      "versionNonce": 33066,
       "isDeleted": false,
       "boundElements": null,
-      "updated": 1735171200000,
+      "updated": 1735200000000,
       "link": null,
       "locked": false,
       "points": [
@@ -2574,7 +2596,7 @@ SET NX + Lua → 看门狗续期 & Hash 可重入
         ],
         [
           40,
-          165
+          227
         ]
       ],
       "lastCommittedPoint": null,
