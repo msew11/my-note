@@ -1,0 +1,27 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -10 1000 370" width="1000" height="370">
+  <rect x="10" y="-10" width="1000" height="370" fill="#ffffff" />
+  <text x="40.0" y="39.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">FastThreadLocal O(1) 数组直查 &amp; HashedWheelTimer 时间轮</text>
+  <rect x="40.0" y="70.0" width="440.0" height="260.0" rx="8" ry="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="54.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">FastThreadLocal vs JDK ThreadLocal</text>
+  <rect x="70.0" y="120.0" width="380.0" height="70.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="260.0" y="149.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">JDK ThreadLocalMap</text>
+  <text x="260.0" y="168.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">哈希计算 + 开放定址线性探测</text>
+  <rect x="70.0" y="225.0" width="409.0" height="70.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="274.5" y="254.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">Netty FastThreadLocal</text>
+  <text x="274.5" y="273.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">常量下标 index → Object[index] O(1) 直查</text>
+  <path d="M 260.0 190.0 L 274.5 225.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="274.5,225.0 275.3,213.8 266.1,217.7" fill="#2563eb" />
+  <text x="267.2" y="198.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#2563eb" text-anchor="middle">消灭哈希冲突</text>
+  <rect x="520.0" y="70.0" width="460.0" height="260.0" rx="8" ry="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="534.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#166534" text-anchor="start">HashedWheelTimer 环形时间轮 (O(1) 插入/删除)</text>
+  <rect x="550.0" y="120.0" width="400.0" height="70.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="750.0" y="149.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">环形槽位数组 (wheel: 512 槽)</text>
+  <text x="750.0" y="168.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">指针每 tickDuration (100ms) 推进一格</text>
+  <rect x="550.0" y="225.0" width="400.0" height="70.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="750.0" y="254.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#581c87" text-anchor="middle">槽位双向链表</text>
+  <text x="750.0" y="273.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#581c87" text-anchor="middle">按 remainingRounds 圈数挂入任务</text>
+  <path d="M 750.0 190.0 L 750.0 225.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="750.0,225.0 755.0,215.0 745.0,215.0" fill="#16a34a" />
+  <text x="750.0" y="198.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">到期触发</text>
+</svg>

@@ -1,0 +1,34 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -10 1145 440" width="1145" height="440">
+  <rect x="10" y="-10" width="1145" height="440" fill="#ffffff" />
+  <text x="40.0" y="39.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">select / poll 全量扫描 vs epoll 回调就绪链表</text>
+  <rect x="40.0" y="70.0" width="440.0" height="330.0" rx="8" ry="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="54.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#92400e" text-anchor="start">select / poll：每次调用全量拷贝 + O(N) 线性扫描</text>
+  <rect x="80.0" y="115.0" width="360.0" height="65.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="260.0" y="142.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">用户态应用进程</text>
+  <text x="260.0" y="160.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">每次传入全量 fd 集合</text>
+  <rect x="80.0" y="240.0" width="360.0" height="85.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="260.0" y="267.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">内核态</text>
+  <text x="260.0" y="286.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">拷贝全量 fd → O(N) 遍历检查</text>
+  <text x="260.0" y="305.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">再返回用户态二次遍历</text>
+  <path d="M 260.0 180.0 L 260.0 240.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="260.0,240.0 265.0,230.0 255.0,230.0" fill="#d97706" />
+  <text x="260.0" y="200.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#d97706" text-anchor="middle">每次全量拷贝</text>
+  <rect x="530.0" y="70.0" width="580.0" height="330.0" rx="8" ry="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="544.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#166534" text-anchor="start">epoll：红黑树增量注册 + 就绪链表 O(1) 回调</text>
+  <rect x="555.0" y="115.0" width="287.0" height="70.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="698.5" y="144.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">epoll_ctl (增量注册)</text>
+  <text x="698.5" y="163.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">fd 存入内核红黑树，仅拷贝一次</text>
+  <rect x="885.0" y="115.0" width="240.0" height="70.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1005.0" y="144.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">网卡硬件中断回调</text>
+  <text x="1005.0" y="163.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">数据到达自动挂入 rdlist</text>
+  <rect x="555.0" y="245.0" width="530.0" height="75.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="820.0" y="277.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">epoll_wait (O(1) 返回)</text>
+  <text x="820.0" y="295.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">仅检查 rdlist 就绪链表并拷贝活跃 fd</text>
+  <path d="M 842.0 150.0 L 885.0 150.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="885.0,150.0 875.0,145.0 875.0,155.0" fill="#16a34a" />
+  <text x="863.5" y="140.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">绑定回调</text>
+  <path d="M 1005.0 185.0 L 820.0 245.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="820.0,245.0 831.1,246.7 828.0,237.2" fill="#16a34a" />
+  <text x="912.5" y="205.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">挂入 rdlist</text>
+</svg>

@@ -1,45 +1,46 @@
 ---
 domain: Netty
-module: 核心架构与线程模型
+module: Reactor 线程模型与事件流水线
 status: 已整理
 interview: true
 ---
 
-# Channel、Pipeline 与 ChannelHandler 责任链机制
+# 202-Channel、Pipeline 与 ChannelHandler 责任链传播机制
 
-## 一句话讲清楚
-`Channel` 是网络连接的抽象，`ChannelPipeline` 是挂载在 `Channel` 上的**双向链表责任链**，`ChannelHandler` 则是链上的具体处理节点，分别负责拦截并处理**入站（Inbound）**和**出站（Outbound）**网络事件。
+在 [[201-Netty 主从 Reactor 线程模型与 EventLoop 单线程无锁化#3. `NioEventLoop.run()` 事件循环三部曲与 `ioRatio`|EventLoop]] 轮询到 I/O 事件后，数据是如何一步步穿过协议拆包、加解密、反序列化最终到达业务层的？Netty 通过 `Channel`、`ChannelPipeline`、`ChannelHandlerContext` 和 `ChannelHandler` 四个组件构建了一条职责清晰、可自由插拔的**双向责任链**。
 
-## 核心原理与底层机制
+## 1. Head/Tail 双向链表与事件传播方向
 
-### 1. Inbound 与 Outbound 事件传播
-`ChannelPipeline` 内部维护着一个由 `ChannelHandlerContext` 组成的双向链表，头节点固定为 `HeadContext`，尾节点固定为 `TailContext`：
+![[202-Pipeline双向责任链与write传播路径对比图.excalidraw.md]]
+
+`ChannelPipeline` 内部维护着一个由 `ChannelHandlerContext` 节点组成的双向链表，创建时自动固定好头尾两个哨兵节点：
+- **`HeadContext`（头节点）**：同时实现了 Inbound 和 Outbound 接口，直接持有底层 `Unsafe` 对象，负责把出站数据真正写入操作系统 Socket 缓冲区。
+- **`TailContext`（尾节点）**：实现了 Inbound 接口，作为入站事件的终点，负责**自动释放未被消费的 `ByteBuf`**（防止内存泄漏），并打印未捕获的异常日志。
+
+事件在链表中的传播方向严格区分入站与出站：
 - **Inbound（入站）事件**：数据从底层 Socket 读入应用层（如 `channelActive`、`channelRead`、`exceptionCaught`）。
-  - 传播方向：**`HeadContext` → 业务 InboundHandler → `TailContext`**。
-  - `TailContext` 会自动释放未被消费的 `ByteBuf`（防止内存泄漏），并打印未捕获的异常日志。
+  - 传播方向：**`HeadContext` → 业务 InboundHandler（按 `addLast` 顺序） → `TailContext`**。
 - **Outbound（出站）事件**：应用层向底层 Socket 写出数据（如 `write`、`flush`、`close`）。
-  - 传播方向：**调用点 → 业务 OutboundHandler → `HeadContext`**。
-  - `HeadContext` 最终调用底层的 `Unsafe` 将数据写入操作系统 Socket 缓冲区。
+  - 传播方向：**调用点 → 业务 OutboundHandler（按 `addLast` 逆序） → `HeadContext`**。
 
-### 2. `ctx.writeAndFlush()` vs `channel.writeAndFlush()`
-- **`channel.writeAndFlush(msg)`**：事件从 **`TailContext`** 开始，沿着整个 Pipeline 从后往前经过所有 OutboundHandler。
-- **`ctx.writeAndFlush(msg)`**：事件从**当前 Handler 所在的 `ChannelHandlerContext`** 开始往前传播，会跳过排在它后面的 OutboundHandler。在确认不需要经过后续出站编码器时，性能更优；但若写错了位置，会导致消息绕过编码器直接发出去。
+## 2. `ctx.writeAndFlush()` vs `channel.writeAndFlush()`
 
-### 3. `@Sharable` 与 Handler 线程安全
-- 默认情况下，每次有新连接接入，`ChannelInitializer.initChannel()` 都会为该连接 `new` 一套新的 `ChannelHandler` 实例，因此 Handler 内部可以安全地保存连接级别的成员变量（如半包状态）。
-- 如果希望多个连接共享同一个无状态 Handler 实例（减少对象创建与 GC 压力），必须加上 `@Sharable` 注解，且内部不能有未加同步控制的共享可变状态。
+这是 Netty 开发中最容易踩坑的细节之一，两者在传播起点上截然不同：
 
-## 关键设计取舍与对比
-
-| 方式 | 优点 | 缺点与适用场景 |
+| 调用方式 | 传播起点 | 优点与风险 |
 | :--- | :--- | :--- |
-| **`ctx.channel().writeAndFlush()`** | 语义明确，必经所有 OutboundHandler | 路径较长；适合在 InboundHandler 末尾统一回包 |
-| **`ctx.writeAndFlush()`** | 路径短，跳过后续无关 Handler | 必须清楚自己在链中的位置；适合在编码器之后或确定无需编码时调用 |
+| **`channel.writeAndFlush(msg)`**（或 `ctx.channel().writeAndFlush(msg)`） | **`TailContext`**（链表最末尾） | 必经所有 OutboundHandler，语义最安全；适合在 InboundHandler 末尾统一回包 |
+| **`ctx.writeAndFlush(msg)`** | **当前 `ChannelHandlerContext` 所在节点** | 跳过排在它后面的 OutboundHandler，路径更短性能更优；但若写错位置会导致消息绕过编码器直接发出 |
 
-- **为什么 Netty 要把 `ChannelHandler` 和 `ChannelHandlerContext` 拆开？**
-  `ChannelHandler` 是纯业务逻辑/编解码逻辑的载体，它可以被 `@Sharable` 复用到多个 `Channel` 上；而 `ChannelHandlerContext` 则保存了该 Handler 在**某一条特定 Pipeline** 中的上下文（前驱、后继指针、所属 Channel/EventLoop）。这种分离让逻辑复用与链式状态彻底解耦。
+## 3. `ChannelHandler` 与 `ChannelHandlerContext` 解耦及 `@Sharable`
 
-## 工程实战
+- **为什么要把 `ChannelHandler` 和 `ChannelHandlerContext` 拆开？**
+  `ChannelHandler` 是纯编解码或业务逻辑的载体，它可以被复用到多个 `Channel` 上；而 `ChannelHandlerContext` 则保存了该 Handler 在**某一条特定 Pipeline** 中的上下文（前驱/后继指针、所属 `Channel` 与 `EventLoop`）。这种分离让“逻辑复用”与“链式状态”彻底解耦。
+- **`@Sharable` 与线程安全**：
+  - 默认情况下，每次新连接接入，`ChannelInitializer.initChannel()` 都会为该连接 `new` 一套新的 `ChannelHandler` 实例，因此 Handler 内部可以安全保存连接级成员变量（如半包状态）。
+  - 如果希望多个连接共享同一个无状态 Handler 实例（减少对象创建与 GC 压力），必须加上 `@Sharable` 注解，且内部绝不能有未加同步控制的共享可变状态。
+
+## 4. 工程实战：网关 Pipeline 四段式编排与会话桥接
 
 ### 1. 网关 Pipeline 四段式编排（代码 + 传播方向）
 ```kotlin
@@ -102,6 +103,7 @@ class GateDispatchHandler : SimpleChannelInboundHandler<ClientPacket>() {
 ```
 
 ## 常见面试追问与坑点
+
 - **追问 1：为什么在 `ChannelInitializer` 里添加 Handler 后，它自己会从 Pipeline 中移除？**
   - `ChannelInitializer` 本质上是一个特殊的 `ChannelInboundHandlerAdapter`。当连接注册完成触发 `channelRegistered` 并执行完 `initChannel()` 后，它会自动调用 `ctx.pipeline().remove(this)` 把自己摘掉，避免后续每次事件都要经过它。
 - **追问 2：异常（`exceptionCaught`）在 Pipeline 中是如何传播的？**
