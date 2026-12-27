@@ -77,14 +77,3 @@ Buffer Pool 容量有限，装满后必须淘汰旧页。如果直接用**普通
    - 专用 MySQL 服务器通常设为物理内存的 **60% ~ 80%**，剩余内存留给操作系统 Page Cache、连接线程缓冲（Sort Buffer / Join Buffer）及监控进程。
 3. **写密集场景下，Change Buffer 越大越好吗？**
    - **不是**。如果业务是“写完立刻就被查询读取”（比如订单写入后马上查），Change Buffer 刚写进去立刻就要触发 Merge，反而增加了维护成本；且宕机恢复时过大的 Change Buffer 会拉长合并时间。它最适合**写多读少**（如日志、账单流水表）且含大量非唯一二级索引的场景（可通过 `innodb_change_buffer_max_size` 控制占 Buffer Pool 比例，默认 25%）。
-
----
-
-## 相关笔记
-- [[00-MySQL 知识体系总览]]
-- [[101-MySQL 逻辑架构与一条 SQL 的执行流程]]
-- [[102-MySQL 常见存储引擎对比与选型]]
-- [[201-为什么 MySQL 索引选择 B+ 树]]
-- [[307-Redo Log、Undo Log 与 Binlog 的区别与作用]]
-- [[308-WAL 机制与两阶段提交]]
-- [[502-MySQL 线上抖动与典型故障排查实战]]

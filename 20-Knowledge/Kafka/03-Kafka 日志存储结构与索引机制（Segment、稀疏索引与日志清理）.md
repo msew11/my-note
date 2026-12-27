@@ -47,8 +47,3 @@ Kafka 把每个 Partition 的无限消息流切分成多个固定大小的 **Seg
   - 为了**省空间**。绝对 Offset 是 64 位长整型（8 字节），而相对 Offset（相对于该 Segment 文件名基准 Offset 的差值）只需要 32 位整型（4 字节），索引体积直接减半。
 - **Kafka 为什么支持“按时间回溯消费”？**
   - 依靠 `.timeindex` 文件。先根据目标时间戳在 `.timeindex` 中二分查找拿到相对 Offset，再拿这个 Offset 去 `.index` 中找物理位置，最后去 `.log` 中顺序扫描。
-
-## 相关笔记
-- [[00-Kafka 知识体系总览]]
-- [[02-Kafka 为什么这么快（顺序写、零拷贝、PageCache 与批量压缩）]]
-- [[09-Kafka Offset 提交机制与消息语义（At-least-once、Exactly-once）]]

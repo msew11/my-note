@@ -48,9 +48,3 @@ Kafka 幂等性通过 **`<PID, Partition, SequenceNumber>`** 解决**单分区�
   - 如果 `acks != all`，Leader 写入后还没同步给 Follower 就宕机，新 Leader 上没有该消息的序列号记录，幂等性无法在故障切换后继续成立。
 - **Kafka 事务能保证 Producer 到数据库（如 MySQL）的分布式事务吗？**
   - **不能**。Kafka 事务仅保证“**Kafka 内部**多个 Partition（以及消费位点 `__consumer_offsets`）的原子性写入”，无法跨外部系统做 2PC。
-
-## 相关笔记
-- [[00-Kafka 知识体系总览]]
-- [[04-Kafka Producer 发送流程与分区策略（拦截器、序列化、RecordAccumulator）]]
-- [[05-Kafka 消息可靠性保证（ACK 机制、ISR、HW 与 LEO）]]
-- [[09-Kafka Offset 提交机制与消息语义（At-least-once、Exactly-once）]]

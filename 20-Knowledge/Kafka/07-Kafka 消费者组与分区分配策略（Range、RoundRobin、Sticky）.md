@@ -46,9 +46,3 @@ Kafka 消费者组通过**将 Topic 的 Partition 分配给组内不同的 Consu
   - **不一定**。如果 Consumer 数量已经等于或超过 Partition 数量，再加 Consumer 只会造成机器空转。此时必须先**增加 Partition 数量**（或优化单条消息的消费耗时，如异步批处理）。
 - **为什么默认策略是 Range + CooperativeSticky（Kafka 3.0+）？**
   - 早期默认是 `RangeAssignor`；从 Kafka 3.0 开始，默认配置改为 `[RangeAssignor, CooperativeStickyAssignor]`，这样既兼容了旧版升级时的平滑过渡，又能让新集群默认享受协作式黏性分配的低抖动优势。
-
-## 相关笔记
-- [[00-Kafka 知识体系总览]]
-- [[01-Kafka 核心架构与基本概念（Broker、Topic、Partition、Replica）]]
-- [[08-Kafka Rebalance 触发条件、流程与避免策略（Coordinator 与 CooperativeSticky）]]
-- [[11-Kafka 常见线上问题排查（消息积压、重复消费、消息乱序与数据丢失）]]

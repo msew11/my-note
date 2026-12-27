@@ -56,11 +56,3 @@ interview: true
    - 使用 **`Behaviors.narrow`**：内部实现 `Behavior[InternalCommand]`（包含私有心跳和对外指令），对外暴露时通过 `.narrow[PublicCommand]` 向上转型，外部只能看到 `ActorRef[PublicCommand]`，既保证了封装性又不失类型安全。
 3. **追问：迁移老项目时，Classic 和 Typed 可以混用吗？**
    - **可以**。Akka 提供了 `akka.actor.typed.scaladsl.adapter`（Java 为 `Adapter`），支持在同一个 `ActorSystem` 中让 Classic Actor 与 Typed Actor 互相创建和发消息，方便渐进式重构。
-
----
-
-## 相关笔记
-- [[00-Akka 知识体系总览]]
-- [[02-Akka Actor 生命周期、Mailbox 与消息传递]]
-- [[03-Dispatcher 调度器与线程模型（ForkJoinPool）]]
-- [[04-监督策略（Supervision）与 Let It Crash 哲学]]

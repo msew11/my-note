@@ -41,9 +41,3 @@ Kafka 通过**生产者 `acks` 确认级别**控制写入多少个副本才算�
   - 因为 `acks=all` 只保证“写入当前 ISR 中的所有副本”。如果 2 个 Follower 都挂了，ISR 里就只剩下 Leader 自己，此时 `acks=all` 依然会返回成功（退化成了 `acks=1`），一旦 Leader 随后宕机，数据就会永久丢失。加上 `min.insync.replicas=2` 后，ISR 副本数不足 2 时 Broker 会直接拒绝写入并抛出 `NotEnoughReplicasException`，宁可报错也不丢数据。
 - **什么是 Leader Epoch？它解决了 HW 机制的什么缺陷？**
   - 早期纯靠 HW 截断存在两个缺陷：**数据丢失**（Follower 重启时先按旧 HW 截断，若此时恰好发生 Leader 切换，刚同步的数据可能被误删）和 **数据不一致**（新旧 Leader 各自写入不同数据但 HW 相同）。Kafka 0.11 引入了 **Leader Epoch**（类似任期号 `<epoch, startOffset>`），副本重启时不再盲目按 HW 截断，而是向 Leader 查询当前 Epoch 的最新 Offset 进行精准截断，彻底解决了该问题。
-
-## 相关笔记
-- [[00-Kafka 知识体系总览]]
-- [[01-Kafka 核心架构与基本概念（Broker、Topic、Partition、Replica）]]
-- [[04-Kafka Producer 发送流程与分区策略（拦截器、序列化、RecordAccumulator）]]
-- [[06-Kafka 幂等性与事务消息原理（PID、SequenceNumber 与两阶段提交）]]

@@ -78,15 +78,3 @@ SHOW ENGINE INNODB STATUS\G
 -- 5. 查当前 Buffer Pool 脏页占比（判断是否正在剧烈刷脏）
 SHOW GLOBAL STATUS LIKE 'Innodb_buffer_pool_pages_%';
 ```
-
----
-
-## 相关笔记
-- [[00-MySQL 知识体系总览]]
-- [[103-InnoDB 核心内存与磁盘结构（Buffer Pool 等）]]
-- [[206-慢查询排查与深分页优化]]
-- [[303-MVCC 底层原理（ReadView 与版本链）]]
-- [[304-MySQL 锁分类：表锁、行锁与意向锁]]
-- [[306-死锁产生的原因与排查方法]]
-- [[307-Redo Log、Undo Log 与 Binlog 的区别与作用]]
-- [[501-表结构设计规范与 Online DDL 原理]]

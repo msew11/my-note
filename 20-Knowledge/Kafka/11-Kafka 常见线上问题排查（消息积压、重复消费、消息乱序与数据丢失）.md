@@ -57,10 +57,3 @@ Kafka 线上四大经典故障（积压、重复、乱序、丢失）的本质�
 ## 常见面试追问与坑点
 - **消费端出现“毒丸消息”（某条消息格式错误导致反序列化或业务一直报错，卡死整个分区）怎么办？**
   - 不能无限重试卡死分区。应该捕获异常，将毒丸消息写入**死信队列（DLQ，Dead Letter Queue）**或告警落库后，提交该条 Offset 跳过，保证后续正常消息继续消费。
-
-## 相关笔记
-- [[00-Kafka 知识体系总览]]
-- [[05-Kafka 消息可靠性保证（ACK 机制、ISR、HW 与 LEO）]]
-- [[06-Kafka 幂等性与事务消息原理（PID、SequenceNumber 与两阶段提交）]]
-- [[08-Kafka Rebalance 触发条件、流程与避免策略（Coordinator 与 CooperativeSticky）]]
-- [[09-Kafka Offset 提交机制与消息语义（At-least-once、Exactly-once）]]

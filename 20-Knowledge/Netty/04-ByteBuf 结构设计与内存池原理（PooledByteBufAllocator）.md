@@ -51,7 +51,3 @@ Netty 用 `ByteBuf` 替代了 JDK 难用的 `ByteBuffer`：通过**读写双指�
   - 如果继承自 `ChannelInboundHandlerAdapter` 且没有把 `msg` 传递给下一个 Handler（`ctx.fireChannelRead(msg)`），又没有手动 `release()`，就会导致**堆外内存泄漏（OOM: Direct buffer memory）**。
 - **追问 2：池化内存用完归还时，是怎么避免多线程锁竞争的？**
   - 除了每个线程绑定独立的 `Arena`，Netty 还为每个线程维护了 **`PoolThreadCache`**。线程释放的内存优先放回自己的本地缓存队列，下次自己分配时直接无锁复用；只有缓存满了才归还给公共 `Arena`。
-
-## 相关笔记
-- [[00-Netty 知识体系总览]]
-- [[05-Netty 零拷贝（Zero-Copy）实现机制]]

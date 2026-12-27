@@ -61,13 +61,3 @@ interview: true
    - **结合持久化**：内存状态在重启时本就应该被视为“可丢弃的临时缓存”。真正需要跨重启、跨宕机保留的核心状态，需要配合 [[07-Akka Persistence（事件溯源与状态恢复）|Akka Persistence（事件溯源）]]，在 `Restart` 后通过重放事件日志来恢复状态。
 3. **追问：父 Actor 应该把所有逻辑都自己干吗？**
    - **不应该**。架构上应遵循**“危险工作向下委托”原则（Error Kernel Pattern）**：越靠近树根的父 Actor 越应该只做调度与监督，越容易出错的脏活累活越应该交给叶子 Actor，这样即便叶子崩溃重启，也不会波及上层核心状态。
-
----
-
-## 相关笔记
-- [[00-Akka 知识体系总览]]
-- [[01-Actor 模型核心思想（为什么能无锁高并发）]]
-- [[02-Akka Actor 生命周期、Mailbox 与消息传递]]
-- [[03-Dispatcher 调度器与线程模型（ForkJoinPool）]]
-- [[05-Akka Typed 与经典 Untyped 的演进对比]]
-- [[07-Akka Persistence（事件溯源与状态恢复）]]

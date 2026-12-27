@@ -65,11 +65,3 @@ Akka 默认的 `default-dispatcher` 底层采用 **ForkJoinPool**（而非普通
    - **经典大坑！** `Future` 的回调是在 `ExecutionContext` 的线程里异步执行的，**不在 Dispatcher 调度该 Actor 的单线程语义保护范围内**。直接在回调里改 Actor 内部变量会引发并发竞态（Race Condition）。必须通过 `pipeTo(self)` 把结果封装成消息发回给自己处理。
 3. **追问：如何排查线上的 Dispatcher 线程耗尽问题？**
    - 通过 `jstack` 查看线程栈，如果发现 `default-dispatcher` 下的线程大量处于 `WAITING` / `TIMED_WAITING`（卡在数据库驱动、锁或网络 I/O 上），基本就是把阻塞操作写进了默认 Dispatcher，需要立刻做线程池隔离。
-
----
-
-## 相关笔记
-- [[00-Akka 知识体系总览]]
-- [[01-Actor 模型核心思想（为什么能无锁高并发）]]
-- [[02-Akka Actor 生命周期、Mailbox 与消息传递]]
-- [[04-监督策略（Supervision）与 Let It Crash 哲学]]

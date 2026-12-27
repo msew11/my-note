@@ -66,8 +66,3 @@ Netty 在高并发下的极致性能，离不开 **`FastThreadLocal`** 的 $O(1)
   - Netty 会自动降级（Fallback）到 JDK 原生的 `ThreadLocal` 去获取 `InternalThreadLocalMap`，功能依然正常，但会失去 $O(1)$ 数组直接寻址的性能优势。
 - **追问 2：如果 `channel.isWritable()` 为 `false`，继续调用 `writeAndFlush()` 会报错吗？**
   - **不会报错！** `WriteBufferWaterMark` 只是一个“软限制”状态标志，Netty 依然会允许你继续往缓冲区里塞数据，直到真正 OOM。因此**必须在业务代码里主动判断 `if (channel.isWritable())`** 才能起到流控作用。
-
-## 相关笔记
-- [[00-Netty 知识体系总览]]
-- [[04-ByteBuf 结构设计与内存池原理（PooledByteBufAllocator）]]
-- [[07-Netty 心跳检测（IdleStateHandler）与断线重连机制]]

@@ -80,11 +80,3 @@ Actor 的运行由**生命周期钩子**管理生老病死，通过 **Mailbox（
    - **经典坑点**：订阅了 `DeadLetters` 的 Actor 若使用官方有界邮箱，会形成“自己溢出 → 产生死信 → `EventStream` 通知自己 → 再溢出”的自激死循环，虽不至于立刻 OOM，但会打满 CPU 与日志（解法见上文“自定义 `MailboxType`”）。
 2. **如何监听另一个 Actor 何时死亡？**
    - 使用 **`context.watch(targetActor)`**（DeathWatch 机制）。当目标 Actor 彻底停止（`postStop`）时，观察者会收到一条 **`Terminated(targetActor)`** 系统消息，从而做清理或兜底。
-
----
-
-## 相关笔记
-- [[00-Akka 知识体系总览]]
-- [[01-Actor 模型核心思想（为什么能无锁高并发）]]
-- [[03-Dispatcher 调度器与线程模型（ForkJoinPool）]]
-- [[04-监督策略（Supervision）与 Let It Crash 哲学]]

@@ -67,10 +67,3 @@ interview: true
    - **不会**。Snapshot 只是为了加速恢复的“缓存优化”，**Journal 才是唯一的数据真相来源（Source of Truth）**。Snapshot 失败最多只是下次恢复时多往回重放几条事件而已。
 3. **追问：既然事件落盘是异步的，那如果落盘时数据库挂了（写入超时），Actor 会怎样？**
    - 默认情况下，Journal 写入失败会触发 Actor **直接 `Stop` 或抛出异常交由监督策略处理**（因为此时无法确定事件到底有没有写成功，继续处理后续命令会导致内存状态与磁盘不一致）。
-
----
-
-## 相关笔记
-- [[00-Akka 知识体系总览]]
-- [[04-监督策略（Supervision）与 Let It Crash 哲学]]
-- [[06-Akka Cluster 集群原理（Gossip 协议与分片 Sharding）]]

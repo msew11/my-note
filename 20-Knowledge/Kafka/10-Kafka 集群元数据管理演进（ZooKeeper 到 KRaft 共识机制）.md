@@ -38,8 +38,3 @@ Kafka 正在全面用自研的 **KRaft（Kafka Raft）** 协议取代外部的 *
   - 标准 Raft 是 Leader 主动向 Follower **Push（推送）** 日志；而 KRaft 为了契合 Kafka 自身的数据同步模型，改成了 **Follower 主动向 Leader Pull（拉取）** 元数据日志，并结合了 Kafka 的高水位（HW）和 Epoch 机制。
 - **生产环境现在该用 ZooKeeper 还是 KRaft？**
   - 新建集群（Kafka 3.3+，尤其是 3.6/3.7+）**强烈建议直接使用 KRaft**，Kafka 4.0 已彻底移除 ZooKeeper 支持。
-
-## 相关笔记
-- [[00-Kafka 知识体系总览]]
-- [[01-Kafka 核心架构与基本概念（Broker、Topic、Partition、Replica）]]
-- [[05-Kafka 消息可靠性保证（ACK 机制、ISR、HW 与 LEO）]]

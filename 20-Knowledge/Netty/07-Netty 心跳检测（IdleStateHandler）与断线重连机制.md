@@ -42,7 +42,3 @@ TCP 本身虽然有 KeepAlive，但默认长达 2 小时且无法感知应用层
   - `IdleStateHandler` 只要在 `channelRead()` 或 `write()` 时有数据流动，就会自动重置对应的计时器。因此**有正常业务数据包收发时，不需要额外发心跳**，只有真正“写空闲”时才发，进一步节省流量。
 - **追问 2：服务端收到 `IdleStateEvent.READER_IDLE` 就直接踢人吗？**
   - 在手游弱网环境下，偶尔一次丢包很正常。通常的做法是设置一个**容错计数器**（例如 `readerIdleTime = 15s`，连续触发 3 次即 45s 都没收到任何包才 `close()`），收到任何包时清零计数器。
-
-## 相关笔记
-- [[00-Netty 知识体系总览]]
-- [[08-Netty 高并发调优、FastThreadLocal 与 HashedWheelTimer]]

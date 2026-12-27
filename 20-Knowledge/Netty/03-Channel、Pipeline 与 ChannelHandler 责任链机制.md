@@ -106,8 +106,3 @@ class GateDispatchHandler : SimpleChannelInboundHandler<ClientPacket>() {
   - `ChannelInitializer` 本质上是一个特殊的 `ChannelInboundHandlerAdapter`。当连接注册完成触发 `channelRegistered` 并执行完 `initChannel()` 后，它会自动调用 `ctx.pipeline().remove(this)` 把自己摘掉，避免后续每次事件都要经过它。
 - **追问 2：异常（`exceptionCaught`）在 Pipeline 中是如何传播的？**
   - 无论异常发生在 Inbound 还是 Outbound，Netty 默认都是**按 Inbound 方向（从当前节点向 `TailContext`）**传播 `exceptionCaught`。如果前面所有节点都不处理，最终会由 `TailContext` 兜底打印警告日志。
-
-## 相关笔记
-- [[00-Netty 知识体系总览]]
-- [[02-Netty Reactor 线程模型（EventLoopGroup 与单线程无锁化）]]
-- [[06-TCP 粘包拆包问题与 Netty 编解码器（Protobuf 实战）]]

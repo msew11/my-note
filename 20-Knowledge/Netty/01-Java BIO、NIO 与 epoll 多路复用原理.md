@@ -55,7 +55,3 @@ Java NIO 的 `Selector` 在 Linux 底层默认基于 `epoll` 实现：
 - **追问 3：Java 还有 AIO（NIO 2.0），为什么 Netty 不用 AIO？**
   - **概念区别**：NIO 是**同步非阻塞**（内核通知“就绪”，应用线程自己去 `read()` 拷贝）；AIO 是**异步非阻塞**（内核自己读完并拷贝到缓冲区后，再回调通知应用）。
   - **Netty 弃用 AIO 的原因**：Netty 早期曾尝试支持 AIO，但在 4.x 中彻底移除。核心原因是服务器几乎都跑在 Linux 上，而 Linux 早期对网络 AIO 的内核支持不完善（JDK 在 Linux 上甚至是用线程池模拟的），性能不如 `epoll`，反而多了回调与线程切换开销；Netty 直接通过 JNI 调用 Linux 原生 `epoll`（ET 模式）已足够高效且可控。
-
-## 相关笔记
-- [[00-Netty 知识体系总览]]
-- [[02-Netty Reactor 线程模型（EventLoopGroup 与单线程无锁化）]]

@@ -47,9 +47,3 @@ Rebalance（重平衡）是消费者组内**重新分配 Partition 归属权**�
   - 为了**解耦和扩展性**。Broker 不需要关心客户端五花八门的自定义分配策略，用户只需在客户端实现 `PartitionAssignor` 接口即可热插拔，Broker 只负责转发结果。
 - **Rebalance 期间最容易引发什么线上问题？**
   - **重复消费**（未及时提交的 Offset 丢失，新接手的消费者从旧 Offset 重新拉取）和 **消息积压**（Eager 模式下全组暂停消费）。
-
-## 相关笔记
-- [[00-Kafka 知识体系总览]]
-- [[07-Kafka 消费者组与分区分配策略（Range、RoundRobin、Sticky）]]
-- [[09-Kafka Offset 提交机制与消息语义（At-least-once、Exactly-once）]]
-- [[11-Kafka 常见线上问题排查（消息积压、重复消费、消息乱序与数据丢失）]]

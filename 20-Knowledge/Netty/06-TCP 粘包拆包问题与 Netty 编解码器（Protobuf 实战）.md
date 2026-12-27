@@ -73,7 +73,3 @@ TCP 是面向**无边界字节流**的协议，底层只管把字节按顺序送
   - 设得过大：恶意客户端伪造一个长度字段为 `2GB` 的假包头，会导致服务端等待积攒数据或分配超大缓冲区，引发内存溢出。
 - **追问 2：既然 `ProtobufVarint32FrameDecoder` 也能拆包，为什么很多项目还是用 `LengthFieldBasedFrameDecoder`？**
   - 因为游戏协议通常不仅有 Protobuf 包体，还需要在包头里放**协议号（MsgId）、校验码（CRC）、压缩标志位**等元数据，用自定义的 `LengthFieldBasedFrameDecoder` 可以把包头和包体统一管理，扩展性更好。
-
-## 相关笔记
-- [[00-Netty 知识体系总览]]
-- [[03-Channel、Pipeline 与 ChannelHandler 责任链机制]]

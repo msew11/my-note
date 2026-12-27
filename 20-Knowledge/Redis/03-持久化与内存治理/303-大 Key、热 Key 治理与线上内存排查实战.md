@@ -84,15 +84,3 @@ interview: true
 | **3. 查系统延迟诊断** | `LATENCY LATEST` / `LATENCY DOCTOR` | 直接告诉你延迟毛刺是由 `fork`、AOF `fsync`、过期清理还是慢命令引起 |
 | **4. 查内核固有延迟** | `redis-cli --intrinsic-latency 100` | 排除物理机/容器宿主机 CPU 抢占或透明大页（THP）干扰（**Redis 务必关闭 Linux THP**，否则 `fork` COW 按 2MB 而非 4KB 复制，延迟和内存都会暴涨） |
 | **5. 查缓冲区占用** | `INFO clients` / `CLIENT LIST` | 是否有慢消费者撑爆 `client-output-buffer`，或全量同步触发复制缓冲溢出 |
-
----
-
-## 相关笔记
-- [[00-Redis 知识体系总览]]
-- [[101-Redis 架构全景与单线程事件循环（为什么快 & 6.0 多线程 IO）]]
-- [[201-五大基础数据类型、场景选型与常用命令速查]]
-- [[202-底层数据结构与动态编码（SDS、listpack、SkipList、渐进式 Rehash）]]
-- [[301-持久化机制：RDB、AOF 与混合持久化（fork、COW 与重写缓冲）]]
-- [[302-过期删除策略与内存淘汰机制（近似 LRU 与 LFU）]]
-- [[402-Redis Cluster 集群原理（16384 哈希槽、Gossip 与路由重定向）]]
-- [[501-缓存异常治理：穿透、击穿与雪崩]]

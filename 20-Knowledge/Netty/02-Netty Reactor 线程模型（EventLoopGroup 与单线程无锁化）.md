@@ -44,8 +44,3 @@ Netty 落地了**主从 Reactor 多线程模型**：`BossGroup` 专职接收新�
   - 因为服务端通常只绑定 1 个端口（一个 `ServerSocketChannel`），而一个 `Channel` 只会绑定一个 `EventLoop`，所以即使 `BossGroup` 配了多个线程，也只有 1 个线程在干活，其余线程处于闲置状态。只有当一个服务端同时监听多个端口时，才需要配置多个 Boss 线程。
 - **追问 2：`EventLoop` 的任务队列为什么用 `MpscQueue`（多生产者单消费者队列）？**
   - 因为可能有多个外部业务线程同时向同一个 `Channel` 写数据（多生产者），但最终只有一个 `EventLoop` 线程会从队列里取任务执行（单消费者）。`MpscQueue` 利用 CAS 无锁化入队，比 `LinkedBlockingQueue` 性能高得多。
-
-## 相关笔记
-- [[00-Netty 知识体系总览]]
-- [[01-Java BIO、NIO 与 epoll 多路复用原理]]
-- [[03-Channel、Pipeline 与 ChannelHandler 责任链机制]]

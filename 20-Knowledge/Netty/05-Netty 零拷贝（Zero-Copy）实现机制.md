@@ -82,7 +82,3 @@ Netty 的“零拷贝”并不是数据完全不搬运，而是**消灭 CPU 亲�
   - 因为 `sendfile` 的数据根本不进入用户态（JVM），应用层无法对文件内容做任何修改（如 TLS 加密、Gzip 压缩）。遇到需要加密或压缩的传输，只能退回到用户态读取并处理。
 - **追问 2：`mmap` 和 `sendfile` 有什么区别？Netty 用了哪个？**
   - `mmap`（内存映射，如 RocketMQ 刷盘、Kafka 索引）将内核缓冲区映射到用户空间，适合**小块数据随机读写**（仍需 1 次 CPU 拷贝）；`sendfile`（Netty `FileRegion`）适合**大文件顺序网络发送**，数据不进用户态。
-
-## 相关笔记
-- [[00-Netty 知识体系总览]]
-- [[04-ByteBuf 结构设计与内存池原理（PooledByteBufAllocator）]]

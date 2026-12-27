@@ -47,9 +47,3 @@ Kafka Producer 采用**主线程打包 + 后台 Sender 线程异步批量发送*
   - 主线程调用 `send()` 会阻塞，最多等待 `max.block.ms`（默认 60 秒）；如果 60 秒后仍无可用内存，则抛出 `TimeoutException`。
 - **为什么 `send()` 看起来是异步的，有时却会阻塞？**
   - 两种情况会阻塞主线程：① 首次拉取集群元数据（`Metadata`）超时；② `RecordAccumulator` 缓冲区已满（发送速率远低于生产速率）。
-
-## 相关笔记
-- [[00-Kafka 知识体系总览]]
-- [[02-Kafka 为什么这么快（顺序写、零拷贝、PageCache 与批量压缩）]]
-- [[05-Kafka 消息可靠性保证（ACK 机制、ISR、HW 与 LEO）]]
-- [[06-Kafka 幂等性与事务消息原理（PID、SequenceNumber 与两阶段提交）]]

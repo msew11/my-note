@@ -45,9 +45,3 @@ Kafka 能达到百万级 TPS 的核心原因，是**把磁盘当内存用（顺�
   - **不能**。一旦开启 SSL/TLS，Broker 必须在用户态对数据进行加解密操作，数据无法绕过用户空间直接从 PageCache 发往网卡，此时 `sendfile` 会退化为普通的用户态拷贝。
 - **既然依赖 PageCache 异步刷盘，机器突然断电会丢数据吗？**
   - 单机确实可能丢失尚未刷盘的 PageCache 数据。但生产环境 Kafka 依靠 **多副本（`replication.factor >= 3`）+ `acks=all` + `min.insync.replicas >= 2`**，确保消息至少写入多个物理节点的 PageCache 才算成功，单台机器断电不会导致数据丢失。
-
-## 相关笔记
-- [[00-Kafka 知识体系总览]]
-- [[03-Kafka 日志存储结构与索引机制（Segment、稀疏索引与日志清理）]]
-- [[04-Kafka Producer 发送流程与分区策略（拦截器、序列化、RecordAccumulator）]]
-- [[05-Kafka 消息可靠性保证（ACK 机制、ISR、HW 与 LEO）]]

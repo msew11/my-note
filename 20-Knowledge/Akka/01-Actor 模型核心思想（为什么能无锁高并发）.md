@@ -51,11 +51,3 @@ Java/C++ 开发者最熟悉的是“多线程 + 锁”模型，但高并发下�
    - **依然可能发生**。如果在 Actor 处理消息的方法里写了**阻塞 I/O**（如同步 JDBC 查询、同步 HTTP 调用、`Thread.sleep`），或者滥用同步等待回复的 `ask`（`?`）模式，就会把底层线程池的线程占满，导致其他 Actor 饿死。
 3. **消息必须是不可变对象（Immutable）吗？**
    - **强烈要求不可变**。如果把一个可变对象（如 `ArrayList`）作为消息发给另一个 Actor，两个 Actor 同时读写它，就又退回到了“共享可变状态”，会破坏 Actor 模型的线程安全保证。
-
----
-
-## 相关笔记
-- [[00-Akka 知识体系总览]]
-- [[02-Akka Actor 生命周期、Mailbox 与消息传递]]
-- [[03-Dispatcher 调度器与线程模型（ForkJoinPool）]]
-- [[04-监督策略（Supervision）与 Let It Crash 哲学]]
