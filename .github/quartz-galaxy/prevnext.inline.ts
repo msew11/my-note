@@ -21,18 +21,45 @@
   let cachedIndexPromise: Promise<Record<string, ContentEntry>> | null = null
   let lastSyncedSlug: string | null = null
 
-  function resolveRelativeSlug(currentSlug: string, targetSlug: string): string {
-    const cleanCurrent = (currentSlug || "").replace(/^\/+|\/+$/g, "")
-    const cleanTarget = (targetSlug || "").replace(/^\/+/, "")
-    const currentParts = cleanCurrent ? cleanCurrent.split("/") : []
-    const depth = Math.max(0, currentParts.length - 1)
-    const prefix = depth === 0 ? "./" : "../".repeat(depth)
-    const encodedTarget = cleanTarget
+  function extractSitePrefix(currentSlug: string): string {
+    const cleanSlug = (currentSlug || "").replace(/^\/+|\/+$/g, "")
+    let decodedPath: string
+    try {
+      decodedPath = decodeURIComponent(window.location.pathname)
+    } catch {
+      decodedPath = window.location.pathname
+    }
+    const normalizedPath = decodedPath.replace(/\.html$/i, "").replace(/\/+$/, "")
+    if (cleanSlug && cleanSlug !== "index") {
+      const suffix = `/${cleanSlug}`
+      if (normalizedPath.endsWith(suffix)) {
+        const prefix = normalizedPath.slice(0, normalizedPath.length - suffix.length)
+        return prefix ? `${prefix}/` : "/"
+      }
+      const slugNoIdx = cleanSlug.replace(/\/index$/i, "")
+      if (slugNoIdx && normalizedPath.endsWith(`/${slugNoIdx}`)) {
+        const prefix = normalizedPath.slice(0, normalizedPath.length - slugNoIdx.length - 1)
+        return prefix ? `${prefix}/` : "/"
+      }
+    }
+    if (decodedPath.endsWith("/")) return decodedPath
+    const lastSlash = decodedPath.lastIndexOf("/")
+    return lastSlash >= 0 ? decodedPath.slice(0, lastSlash + 1) : "/"
+  }
+
+  function buildAbsoluteHref(currentSlug: string, targetSlug: string): string {
+    const sitePrefix = extractSitePrefix(currentSlug)
+    const encodedPrefix = sitePrefix
+      .split("/")
+      .map((seg) => (seg ? encodeURIComponent(seg) : ""))
+      .join("/")
+    const encodedTarget = (targetSlug || "")
+      .replace(/^\/+/, "")
       .split("/")
       .filter(Boolean)
       .map((seg) => encodeURIComponent(seg))
       .join("/")
-    return prefix + encodedTarget
+    return encodedPrefix + encodedTarget
   }
 
   function loadContentIndex(currentSlug: string): Promise<Record<string, ContentEntry>> {
@@ -43,8 +70,7 @@
       if (globalFetch && typeof globalFetch.then === "function") {
         cachedIndexPromise = globalFetch
       } else {
-        const relIdx = resolveRelativeSlug(currentSlug, "static/contentIndex.json")
-        const idxUrl = new URL(relIdx, window.location.href).toString()
+        const idxUrl = buildAbsoluteHref(currentSlug, "static/contentIndex.json")
         cachedIndexPromise = fetch(idxUrl).then((res) => {
           if (!res.ok) throw new Error(`Failed to fetch contentIndex: ${res.status}`)
           return res.json()
@@ -161,7 +187,7 @@
   ): HTMLAnchorElement {
     const a = document.createElement("a")
     a.className = `qpn-card qpn-${direction}`
-    a.href = resolveRelativeSlug(currentSlug, note.slug)
+    a.href = buildAbsoluteHref(currentSlug, note.slug)
     a.dataset.slug = note.slug
 
     const isCrossFolder =

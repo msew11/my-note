@@ -577,23 +577,22 @@ jobs:
             content-visibility: visible !important;
           }
 
-          // Auto-hide sidebars by default on desktop (>= 1200px): hover left or right reveals only that side
-          // Clicking the ReaderMode book button (reader-mode="on") pins both sidebars open; clicking again restores auto-hide
-          @media all and (min-width: 1200px) {
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left,
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right {
+          // Auto-hide sidebars by default:
+          // - Left sticky sidebar auto-hides on all tablet & desktop viewports (>= 801px)
+          // - Right sticky sidebar auto-hides on desktop (>= 1200px, where it is a sticky side column)
+          // Clicking the ReaderMode book button (reader-mode="on") pins sidebars open; clicking again restores auto-hide
+          @media all and (min-width: 801px) {
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left {
               opacity: 0 !important;
               transition: opacity 0.25s ease !important;
             }
 
             :root:not([reader-mode="on"]):not([data-autohide-fresh="1"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:hover,
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:has(input:focus, textarea:focus, .search-container.active),
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:hover,
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:has(input:focus, textarea:focus) {
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:has(input:focus, textarea:focus, .search-container.active) {
               opacity: 1 !important;
             }
 
-            // Override Catppuccin theme's reader-mode="on" hiding rules so reader-mode="on" cleanly pins both sidebars open
+            // Override Catppuccin theme's reader-mode="on" hiding rules so reader-mode="on" cleanly pins sidebars open
             :root[reader-mode="on"] body[data-slug] div#quartz-root.page,
             :root[reader-mode="on"] body[data-slug] div#quartz-root.page:hover,
             :root[reader-mode="on"] body[data-slug] div#quartz-root.page:not(:has(.sidebar:hover)),
@@ -607,6 +606,18 @@ jobs:
 
             :root[reader-mode="on"] button.readermode {
               color: var(--my-mauve, #cba6f7) !important;
+            }
+          }
+
+          @media all and (min-width: 1200px) {
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right {
+              opacity: 0 !important;
+              transition: opacity 0.25s ease !important;
+            }
+
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:hover,
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:has(input:focus, textarea:focus) {
+              opacity: 1 !important;
             }
           }
 
