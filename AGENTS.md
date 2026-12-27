@@ -18,5 +18,6 @@
   - 所有 `[[双链]]` 仅限在**各自最外层知识体系目录内**维护（如 `20-Knowledge/MySQL/` 内、`20-Knowledge/Redis/` 内、`30-Interview/20261218/` 内），禁止越过外层目录去双链其他知识体系或跨顶层目录（如 `MySQL` 与 `Redis` 之间、`20-Knowledge/` 与 `30-Interview/` 之间互不双链），避免重构改名引发连锁断链和维护成本。
   - **同一知识体系内的子目录不受影响**：例如 `20-Knowledge/Redis/01-核心架构与执行模型/` 与 `20-Knowledge/Redis/04-高可用与分布式集群/` 之间可以自由跨子目录双链，禁用边界只卡在体系最外层目录。
 - **画图统一使用 Excalidraw（禁用 ASCII 字符画与 Canvas）**：
+  - 所有 `.excalidraw.md`、`.excalidraw.svg` 及图片统一存放在 `99-Attachments/<领域>/` 目录（如 `99-Attachments/MySQL/`、`99-Attachments/Redis/`、`99-Attachments/Interview/<子目录>/`），不再与正文笔记平级放在知识模块目录下。
   - 笔记中所有架构图、流程图、时序图、数据结构图与知识脉络图，统一生成 `.excalidraw.md` 并内嵌，同时提供对应 `.excalidraw.svg`（确保开启 `Auto-export SVG`）以便在线站点渲染；不再使用 ` ```text ` ASCII 字符画或盒框图，也不使用 Canvas（白板）。
   - Excalidraw 元素 ID 与 `## Text Elements` 中的 `^BlockID` 必须仅使用字母数字（禁用下划线 `_`），优先使用无衬线字体（`fontFamily: 2`）；知识脉络图不带文件编号，优先用图结构（箭头指向）而非大段文字表达“什么机制解决什么问题”。
