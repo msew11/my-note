@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>my-note · 3D 知识星空宇宙</title>
+  <style>
+    :root {
+      --crust: #11111b;
+      --mantle: #181825;
+      --base: #1e1e2e;
+      --surface0: #313244;
+      --surface1: #45475a;
+      --overlay0: #6c7086;
+      --subtext0: #a6adc8;
+      --subtext1: #bac2de;
+      --text: #cdd6f4;
+      --pink: #f5c2e7;
+      --flamingo: #f2cdcd;
+      --mauve: #cba6f7;
+      --blue: #89b4fa;
+      --red: #f38ba8;
+      --green: #a6e3a1;
+      --peach: #fab387;
+      --yellow: #f9e2af;
+      --glass-bg: rgba(24, 24, 37, 0.68);
+      --glass-border: rgba(245, 194, 231, 0.22);
+      --glass-border-soft: rgba(205, 214, 244, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #1e1e2e 0%, #181825 52%, #11111b 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #galaxy-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #galaxy-canvas.dragging {
+      cursor: grabbing;
+    }
+
+    #galaxy-canvas.hovering {
+      cursor: pointer;
+    }
+
+    .hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-left,
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-soft);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1;
+      box-shadow: 0 8px 24px rgba(17, 17, 27, 0.38);
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 10px var(--pink), 0 0 18px rgba(245, 194, 231, 0.65);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--pink);
+    }
+
+    .brand-stats {
+      color: var(--subtext0);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-pill {
+      cursor: pointer;
+      outline: none;
+      font-family: inherit;
+      color: var(--subtext1);
+    }
+
+    .btn-pill:hover {
+      border-color: var(--glass-border);
+      background: rgba(49, 50, 68, 0.72);
+      color: var(--text);
+    }
+
+    .btn-pill.active {
+      border-color: rgba(245, 194, 231, 0.52);
+      background: rgba(245, 194, 231, 0.14);
+      color: var(--pink);
+    }
+
+    .btn-cta {
+      cursor: pointer;
+      border: 1px solid rgba(245, 194, 231, 0.55);
+      background: linear-gradient(135deg, rgba(245, 194, 231, 0.22), rgba(203, 166, 247, 0.18));
+      color: #fff2fb;
+      font-weight: 600;
+      box-shadow: 0 0 18px rgba(245, 194, 231, 0.24), 0 8px 20px rgba(17, 17, 27, 0.35);
+    }
+
+    .btn-cta:hover {
+      border-color: var(--pink);
+      background: linear-gradient(135deg, rgba(245, 194, 231, 0.34), rgba(203, 166, 247, 0.28));
+      box-shadow: 0 0 24px rgba(245, 194, 231, 0.42), 0 8px 22px rgba(17, 17, 27, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .domain-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-soft);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(17, 17, 27, 0.35);
+    }
+
+    .domain-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--subtext1);
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .domain-chip:hover {
+      background: rgba(69, 71, 90, 0.45);
+      color: var(--text);
+    }
+
+    .domain-chip.active {
+      background: rgba(245, 194, 231, 0.16);
+      border-color: rgba(245, 194, 231, 0.45);
+      color: #fff5fc;
+      font-weight: 600;
+    }
+
+    .domain-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      position: relative;
+      display: none;
+      align-items: center;
+    }
+
+    body.mode-full .search-box {
+      display: inline-flex;
+    }
+
+    .search-input {
+      width: 220px;
+      height: 34px;
+      padding: 0 30px 0 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-soft);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, width 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--overlay0);
+    }
+
+    .search-input:focus {
+      width: 260px;
+      border-color: rgba(245, 194, 231, 0.55);
+      box-shadow: 0 0 0 3px rgba(245, 194, 231, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 9px;
+      border: none;
+      background: transparent;
+      color: var(--subtext0);
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+      line-height: 1;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    .only-full {
+      display: none;
+    }
+
+    body.mode-full .only-full {
+      display: inline-flex;
+    }
+
+    body.mode-full .only-embed {
+      display: none;
+    }
+
+    .preview-card {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: min(292px, calc(100vw - 24px));
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(24, 24, 37, 0.78);
+      border: 1px solid rgba(245, 194, 231, 0.26);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(17, 17, 27, 0.55), 0 0 24px rgba(245, 194, 231, 0.08);
+      pointer-events: auto;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    body.mode-full .preview-card {
+      right: 14px;
+      bottom: 14px;
+      width: min(376px, calc(100vw - 28px));
+      padding: 16px 18px;
+      border-radius: 16px;
+    }
+
+    body.mode-embed .hud-top {
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      gap: 6px;
+    }
+
+    body.mode-embed .glass-pill {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 11.5px;
+    }
+
+    body.mode-embed .domain-bar {
+      padding: 2px;
+      gap: 2px;
+    }
+
+    body.mode-embed .domain-chip {
+      height: 24px;
+      padding: 0 7px;
+      font-size: 11px;
+    }
+
+    body.mode-embed .card-title {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    body.mode-embed .card-summary {
+      font-size: 11.5px;
+      margin-bottom: 9px;
+    }
+
+    body.mode-embed .card-action {
+      height: 30px;
+      font-size: 12px;
+    }
+
+    body.mode-embed .hud-hint {
+      left: 10px;
+      bottom: 10px;
+      font-size: 11px;
+      padding: 5px 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .domain-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(245, 194, 231, 0.14);
+      border: 1px solid rgba(245, 194, 231, 0.35);
+      color: var(--pink);
+    }
+
+    .hub-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: rgba(245, 194, 231, 0.18);
+      color: #fff2fb;
+      border: 1px solid rgba(245, 194, 231, 0.4);
+    }
+
+    .degree-text {
+      font-size: 11px;
+      color: var(--overlay0);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #f4e9f6;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-summary {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--subtext0);
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-neighbors {
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    body.mode-full .card-neighbors.has-items {
+      display: block;
+    }
+
+    .neighbors-label {
+      font-size: 11px;
+      color: var(--overlay0);
+      margin-bottom: 6px;
+    }
+
+    .neighbors-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-height: 98px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(245, 194, 231, 0.35) transparent;
+    }
+
+    .neighbors-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .neighbors-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .neighbors-list::-webkit-scrollbar-thumb {
+      background: rgba(245, 194, 231, 0.35);
+      border-radius: 999px;
+    }
+
+    .neighbor-chip {
+      max-width: 100%;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(205, 214, 244, 0.12);
+      background: rgba(49, 50, 68, 0.55);
+      color: var(--subtext1);
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.16s ease;
+    }
+
+    .neighbor-chip:hover {
+      border-color: rgba(245, 194, 231, 0.5);
+      background: rgba(245, 194, 231, 0.15);
+      color: var(--pink);
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #f5c2e7 0%, #cba6f7 100%);
+      color: #11111b;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 194, 231, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.16s ease;
+    }
+
+    .card-action:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 8px 24px rgba(245, 194, 231, 0.42);
+    }
+
+    .hud-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(24, 24, 37, 0.54);
+      border: 1px solid rgba(205, 214, 244, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 11.5px;
+      color: var(--overlay0);
+      pointer-events: none;
+    }
+
+    @media (max-width: 520px) {
+      .domain-bar {
+        display: none;
+      }
+
+      .hud-hint {
+        display: none;
+      }
+
+      .preview-card {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body class="mode-embed">
+  <canvas id="galaxy-canvas" aria-label="my-note 3D 知识星空宇宙"></canvas>
+
+  <div class="hud">
+    <div class="hud-top">
+      <div class="hud-left">
+        <a id="back-home-btn" class="glass-pill btn-pill only-full" href="../">← 返回首页</a>
+        <div class="glass-pill">
+          <span class="brand-dot"></span>
+          <span class="brand-name">my-note</span>
+          <span id="stats-label" class="brand-stats">加载星空中…</span>
+        </div>
+        <div class="search-box">
+          <input id="search-input" class="search-input" type="text" placeholder="搜索星点（如 Redis、MVCC、Reactor）" autocomplete="off" />
+          <button id="search-clear" class="search-clear" type="button" aria-label="清除搜索">×</button>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="domain-bar" class="domain-bar" role="group" aria-label="知识体系筛选"></div>
+        <button id="toggle-labels" class="glass-pill btn-pill" type="button" title="切换星标显示模式">智能标签</button>
+        <button id="toggle-rotate" class="glass-pill btn-pill active" type="button" title="切换自动旋转">自转</button>
+        <a id="fullscreen-btn" class="glass-pill btn-cta only-embed" href="./">⛶ 全屏探索</a>
+      </div>
+    </div>
+
+    <div class="hud-hint">拖动 360° 旋转 · 滚轮缩放 · 点击星点预览与跳转</div>
+
+    <aside id="preview-card" class="preview-card" aria-live="polite">
+      <div class="card-meta">
+        <div class="card-badges">
+          <span id="card-domain" class="domain-badge">my-note</span>
+          <span id="card-hub" class="hub-badge" style="display: none;">体系总览</span>
+        </div>
+        <span id="card-degree" class="degree-text"></span>
+      </div>
+      <h2 id="card-title" class="card-title">正在编织知识星空…</h2>
+      <p id="card-summary" class="card-summary">正在从全库索引加载真实笔记与双链关联。</p>
+      <div id="card-neighbors" class="card-neighbors">
+        <div class="neighbors-label">直接关联笔记</div>
+        <div id="neighbors-list" class="neighbors-list"></div>
+      </div>
+      <a id="card-action" class="card-action" href="../">阅读这篇笔记 →</a>
+    </aside>
+  </div>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed =
+        params.get("embed") === "1" ||
+        window.location.hash.includes("embed=1") ||
+        window.self !== window.top;
+      document.body.className = isEmbed ? "mode-embed" : "mode-full";
+
+      const DOMAINS = [
+        { key: "MySQL", label: "MySQL", color: "#89b4fa", rgb: [137, 180, 250], anchor: [-165, 58, 92] },
+        { key: "Redis", label: "Redis", color: "#f38ba8", rgb: [243, 139, 168], anchor: [162, 66, 86] },
+        { key: "Kafka", label: "Kafka", color: "#cba6f7", rgb: [203, 166, 247], anchor: [168, -68, -76] },
+        { key: "Netty", label: "Netty", color: "#a6e3a1", rgb: [166, 227, 161], anchor: [-158, -72, -88] },
+        { key: "Akka", label: "Akka", color: "#fab387", rgb: [250, 179, 135], anchor: [8, 148, -118] },
+        { key: "计算机基础", label: "计算机基础", color: "#f9e2af", rgb: [249, 226, 175], anchor: [-8, -142, 118] },
+      ];
+      const DOMAIN_MAP = new Map(DOMAINS.map((d) => [d.key, d]));
+      const PINK_HEX = "#f5c2e7";
+      const PINK_RGB = [245, 194, 231];
+
+      const canvas = document.getElementById("galaxy-canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const statsLabel = document.getElementById("stats-label");
+      const domainBar = document.getElementById("domain-bar");
+      const toggleLabelsBtn = document.getElementById("toggle-labels");
+      const toggleRotateBtn = document.getElementById("toggle-rotate");
+      const fullscreenBtn = document.getElementById("fullscreen-btn");
+      const backHomeBtn = document.getElementById("back-home-btn");
+      const searchInput = document.getElementById("search-input");
+      const searchClear = document.getElementById("search-clear");
+      const cardDomain = document.getElementById("card-domain");
+      const cardHub = document.getElementById("card-hub");
+      const cardDegree = document.getElementById("card-degree");
+      const cardTitle = document.getElementById("card-title");
+      const cardSummary = document.getElementById("card-summary");
+      const cardNeighbors = document.getElementById("card-neighbors");
+      const neighborsList = document.getElementById("neighbors-list");
+      const cardAction = document.getElementById("card-action");
+
+      function resolveNoteUrl(slug) {
+        const encoded = slug.split("/").map((seg) => encodeURIComponent(seg)).join("/");
+        return new URL("../" + encoded, window.location.href).href;
+      }
+
+      const rootUrl = new URL("../", window.location.href).href;
+      const fullGalaxyUrl = new URL("./", window.location.href).href;
+      backHomeBtn.href = rootUrl;
+      fullscreenBtn.href = fullGalaxyUrl;
+      fullscreenBtn.addEventListener("click", (e) => {
+        if (isEmbed && window.top && window.top !== window) {
+          e.preventDefault();
+          window.top.location.href = fullGalaxyUrl;
+        }
+      });
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let nebulaCanvas = null;
+
+      function buildNebulaBackdrop() {
+        const off = document.createElement("canvas");
+        off.width = Math.max(1, Math.floor(width * dpr));
+        off.height = Math.max(1, Math.floor(height * dpr));
+        const g = off.getContext("2d");
+        g.scale(dpr, dpr);
+
+        const baseGrad = g.createRadialGradient(width * 0.5, height * 0.46, 20, width * 0.5, height * 0.5, Math.max(width, height) * 0.78);
+        baseGrad.addColorStop(0, "#1e1e2e");
+        baseGrad.addColorStop(0.55, "#181825");
+        baseGrad.addColorStop(1, "#11111b");
+        g.fillStyle = baseGrad;
+        g.fillRect(0, 0, width, height);
+
+        const clouds = [
+          { x: 0.32, y: 0.36, r: 0.44, color: "rgba(245, 194, 231, 0.13)" },
+          { x: 0.68, y: 0.34, r: 0.42, color: "rgba(203, 166, 247, 0.11)" },
+          { x: 0.52, y: 0.68, r: 0.46, color: "rgba(137, 180, 250, 0.085)" },
+          { x: 0.76, y: 0.65, r: 0.34, color: "rgba(243, 139, 168, 0.075)" },
+          { x: 0.22, y: 0.70, r: 0.30, color: "rgba(166, 227, 161, 0.05)" },
+        ];
+        for (const c of clouds) {
+          const cx = width * c.x;
+          const cy = height * c.y;
+          const rad = Math.max(width, height) * c.r;
+          const grad = g.createRadialGradient(cx, cy, 0, cx, cy, rad);
+          grad.addColorStop(0, c.color);
+          grad.addColorStop(0.55, c.color.replace(/[\d.]+\)$/, "0.025)"));
+          grad.addColorStop(1, "rgba(17, 17, 27, 0)");
+          g.fillStyle = grad;
+          g.fillRect(0, 0, width, height);
+        }
+        nebulaCanvas = off;
+      }
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        buildNebulaBackdrop();
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function createSeededRandom(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      const rand = createSeededRandom(20261227);
+      const BG_STARS = [];
+      const bgPalette = ["#cdd6f4", "#f5c2e7", "#b4befe", "#89b4fa", "#f2cdcd", "#cba6f7"];
+      for (let i = 0; i < 360; i++) {
+        const u = rand() * 2 - 1;
+        const theta = rand() * Math.PI * 2;
+        const rad = 520 + rand() * 480;
+        const f = Math.sqrt(1 - u * u);
+        BG_STARS.push({
+          x: rad * f * Math.cos(theta),
+          y: rad * u,
+          z: rad * f * Math.sin(theta),
+          size: 0.55 + rand() * 1.45,
+          alpha: 0.18 + rand() * 0.55,
+          speed: 0.7 + rand() * 2.1,
+          phase: rand() * Math.PI * 2,
+          color: bgPalette[Math.floor(rand() * bgPalette.length)],
+        });
+      }
+
+      function decodeEntities(str) {
+        return str
+          .replace(/&amp;/g, "&")
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">")
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'");
+      }
+
+      function cleanSummary(rawContent, title) {
+        if (!rawContent) return "点击进入完整笔记，查看原理拆解、脉络图示与关联知识。";
+        let text = decodeEntities(String(rawContent));
+        text = text.replace(/!\[\[[^\]]+\]\]/g, "");
+        text = text.replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, "$1");
+        text = text.replace(/\[\[([^\]]+)\]\]/g, "$1");
+        text = text.replace(/[`#>*_~]/g, " ");
+        text = text.replace(/\s+/g, " ").trim();
+        const cleanTitle = decodeEntities(title || "").replace(/\s+/g, " ").trim();
+        if (cleanTitle && text.startsWith(cleanTitle)) {
+          text = text.slice(cleanTitle.length).trim();
+        }
+        text = text.replace(/^(学习路线与阅读主线|学习路线|核心定位|核心概念)\s*/g, "").trim();
+        if (text.length > 110) text = text.slice(0, 108) + "…";
+        return text || "点击进入完整笔记，查看原理拆解、脉络图示与关联知识。";
+      }
+
+      function makeShortLabel(title, domain, isHub) {
+        const t = decodeEntities(title || "");
+        if (isHub) return domain === "计算机基础" ? "计算机基础" : domain + " 总览";
+        let s = t.replace(/^\d+[-_\s]*/, "").replace(/（[^）]*）|\([^)]*\)/g, "").trim();
+        if (s.length > 15) s = s.slice(0, 14) + "…";
+        return s || t;
+      }
+
+      let nodes = [];
+      let edges = [];
+      let nodeById = new Map();
+      let adjacency = new Map();
+
+      let selectedNode = null;
+      let hoveredNode = null;
+      let activeDomain = null;
+      let searchQuery = "";
+      let searchMatches = new Set();
+      let showAllLabels = false;
+      let autoRotate = true;
+
+      // Camera spherical orbit state
+      let rotY = -0.35;
+      let rotX = 0.24;
+      let velY = 0;
+      let velX = 0;
+      let targetRotY = null;
+      let targetRotX = null;
+      let zoom = isEmbed ? 0.85 : 1.45;
+      let targetZoom = zoom;
+
+      let isDragging = false;
+      let dragMoved = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+      let pointerDownX = 0;
+      let pointerDownY = 0;
+
+      function focusCameraOnNode(node) {
+        if (!node) return;
+        const r = Math.hypot(node.x, node.y, node.z) || 1;
+        // Rotate so node moves toward +Z (front of camera)
+        const desiredY = -Math.atan2(node.x, node.z);
+        const horiz = Math.hypot(node.x, node.z) || 1;
+        const desiredX = Math.max(-0.95, Math.min(0.95, Math.atan2(node.y, horiz) * 0.72));
+        // Shortest angular wrap for rotY
+        let delta = (desiredY - rotY) % (Math.PI * 2);
+        if (delta > Math.PI) delta -= Math.PI * 2;
+        if (delta < -Math.PI) delta += Math.PI * 2;
+        targetRotY = rotY + delta;
+        targetRotX = desiredX;
+      }
+
+      function focusCameraOnDomain(domainKey) {
+        const group = nodes.filter((n) => n.domain === domainKey);
+        if (!group.length) return;
+        const hub = group.find((n) => n.isHub) || group[0];
+        selectNode(hub, true);
+      }
+
+      function selectNode(node, moveCamera = true) {
+        selectedNode = node;
+        if (moveCamera && node) focusCameraOnNode(node);
+        updatePreviewCard(node);
+      }
+
+      function updatePreviewCard(node) {
+        if (!node) return;
+        const dom = DOMAIN_MAP.get(node.domain) || DOMAINS[0];
+        cardDomain.textContent = dom.label;
+        cardDomain.style.color = dom.color;
+        cardDomain.style.borderColor = `rgba(${dom.rgb[0]}, ${dom.rgb[1]}, ${dom.rgb[2]}, 0.48)`;
+        cardDomain.style.background = `rgba(${dom.rgb[0]}, ${dom.rgb[1]}, ${dom.rgb[2]}, 0.14)`;
+        cardHub.style.display = node.isHub ? "inline-flex" : "none";
+
+        const neighbors = Array.from(adjacency.get(node.id) || [])
+          .map((id) => nodeById.get(id))
+          .filter(Boolean);
+        cardDegree.textContent = `${neighbors.length} 条关联`;
+        cardTitle.textContent = node.title;
+        cardSummary.textContent = node.summary;
+
+        const targetUrl = resolveNoteUrl(node.id);
+        cardAction.href = targetUrl;
+
+        neighborsList.innerHTML = "";
+        if (neighbors.length > 0) {
+          cardNeighbors.classList.add("has-items");
+          for (const nb of neighbors.slice(0, 8)) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "neighbor-chip";
+            btn.textContent = nb.shortLabel;
+            btn.title = nb.title;
+            btn.addEventListener("click", () => selectNode(nb, true));
+            neighborsList.appendChild(btn);
+          }
+        } else {
+          cardNeighbors.classList.remove("has-items");
+        }
+      }
+
+      cardAction.addEventListener("click", (e) => {
+        if (!selectedNode) return;
+        const targetUrl = resolveNoteUrl(selectedNode.id);
+        if (isEmbed && window.top && window.top !== window) {
+          e.preventDefault();
+          window.top.location.href = targetUrl;
+        }
+      });
+
+      function renderDomainChips() {
+        domainBar.innerHTML = "";
+        for (const d of DOMAINS) {
+          const count = nodes.filter((n) => n.domain === d.key).length;
+          if (!count) continue;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "domain-chip" + (activeDomain === d.key ? " active" : "");
+          btn.dataset.domain = d.key;
+          btn.innerHTML = `<span class="domain-dot" style="background:${d.color};box-shadow:0 0 8px ${d.color}"></span><span>${d.label}</span>`;
+          btn.addEventListener("click", () => {
+            if (activeDomain === d.key) {
+              activeDomain = null;
+            } else {
+              activeDomain = d.key;
+              focusCameraOnDomain(d.key);
+            }
+            updateDomainChipStates();
+          });
+          domainBar.appendChild(btn);
+        }
+      }
+
+      function updateDomainChipStates() {
+        for (const chip of domainBar.querySelectorAll(".domain-chip")) {
+          chip.classList.toggle("active", chip.dataset.domain === activeDomain);
+        }
+      }
+
+      toggleLabelsBtn.addEventListener("click", () => {
+        showAllLabels = !showAllLabels;
+        toggleLabelsBtn.textContent = showAllLabels ? "全标签" : "智能标签";
+        toggleLabelsBtn.classList.toggle("active", showAllLabels);
+      });
+
+      toggleRotateBtn.addEventListener("click", () => {
+        autoRotate = !autoRotate;
+        toggleRotateBtn.classList.toggle("active", autoRotate);
+      });
+
+      function applySearch(q) {
+        searchQuery = q.trim().toLowerCase();
+        searchClear.classList.toggle("visible", searchQuery.length > 0);
+        searchMatches.clear();
+        if (!searchQuery) return;
+        for (const n of nodes) {
+          if (
+            n.title.toLowerCase().includes(searchQuery) ||
+            n.domain.toLowerCase().includes(searchQuery) ||
+            n.summary.toLowerCase().includes(searchQuery)
+          ) {
+            searchMatches.add(n.id);
+          }
+        }
+        if (searchMatches.size > 0) {
+          const first = nodes.find((n) => searchMatches.has(n.id));
+          if (first) selectNode(first, true);
+        }
+      }
+
+      searchInput.addEventListener("input", (e) => applySearch(e.target.value));
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        applySearch("");
+        searchInput.focus();
+      });
+
+      function runForceLayout() {
+        const N = nodes.length;
+        if (!N) return;
+
+        // Deterministic initial placement around each domain anchor
+        const lRand = createSeededRandom(952711);
+        for (const n of nodes) {
+          const dom = DOMAIN_MAP.get(n.domain) || DOMAINS[0];
+          const [ax, ay, az] = dom.anchor;
+          if (n.isHub) {
+            n.x = ax;
+            n.y = ay;
+            n.z = az;
+          } else {
+            const r = 42 + lRand() * 68;
+            const u = lRand() * 2 - 1;
+            const theta = lRand() * Math.PI * 2;
+            const f = Math.sqrt(1 - u * u);
+            n.x = ax + r * f * Math.cos(theta);
+            n.y = ay + r * u;
+            n.z = az + r * f * Math.sin(theta);
+          }
+          n.vx = 0;
+          n.vy = 0;
+          n.vz = 0;
+        }
+
+        const STEPS = 140;
+        for (let step = 0; step < STEPS; step++) {
+          const cooling = 1 - step / (STEPS + 20);
+
+          // Pairwise repulsion
+          for (let i = 0; i < N; i++) {
+            const a = nodes[i];
+            for (let j = i + 1; j < N; j++) {
+              const b = nodes[j];
+              let dx = a.x - b.x;
+              let dy = a.y - b.y;
+              let dz = a.z - b.z;
+              const d2 = dx * dx + dy * dy + dz * dz + 16;
+              const d = Math.sqrt(d2);
+              const repulse = (a.domain === b.domain ? 2100 : 1200) / d2;
+              const fx = (dx / d) * repulse;
+              const fy = (dy / d) * repulse;
+              const fz = (dz / d) * repulse;
+              a.vx += fx; a.vy += fy; a.vz += fz;
+              b.vx -= fx; b.vy -= fy; b.vz -= fz;
+            }
+          }
+
+          // Spring forces along links
+          for (const e of edges) {
+            const a = e.source;
+            const b = e.target;
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dz = b.z - a.z;
+            const d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+            const rest = a.isHub || b.isHub ? 72 : 60;
+            const force = (d - rest) * 0.032;
+            const fx = (dx / d) * force;
+            const fy = (dy / d) * force;
+            const fz = (dz / d) * force;
+            a.vx += fx; a.vy += fy; a.vz += fz;
+            b.vx -= fx; b.vy -= fy; b.vz -= fz;
+          }
+
+          // Domain anchor gravity
+          for (const n of nodes) {
+            const dom = DOMAIN_MAP.get(n.domain) || DOMAINS[0];
+            const [ax, ay, az] = dom.anchor;
+            const pull = n.isHub ? 0.14 : 0.042;
+            n.vx += (ax - n.x) * pull;
+            n.vy += (ay - n.y) * pull;
+            n.vz += (az - n.z) * pull;
+
+            n.vx *= 0.82;
+            n.vy *= 0.82;
+            n.vz *= 0.82;
+
+            n.x += n.vx * cooling;
+            n.y += n.vy * cooling;
+            n.z += n.vz * cooling;
+          }
+        }
+
+        // Auto-fit bounding normalization: center at (0,0,0) and scale comfortably
+        let cx = 0, cy = 0, cz = 0;
+        for (const n of nodes) { cx += n.x; cy += n.y; cz += n.z; }
+        cx /= N; cy /= N; cz /= N;
+
+        let maxR = 1;
+        for (const n of nodes) {
+          n.x -= cx; n.y -= cy; n.z -= cz;
+          const r = Math.hypot(n.x, n.y, n.z);
+          if (r > maxR) maxR = r;
+        }
+        const targetRadius = 286;
+        const scale = targetRadius / maxR;
+        for (const n of nodes) {
+          n.x *= scale;
+          n.y *= scale;
+          n.z *= scale;
+        }
+      }
+
+      function projectPoint(x, y, z, cosY, sinY, cosX, sinX, fov, cx, cy) {
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = y * sinX + z1 * cosX;
+        const dist = fov + z2;
+        if (dist < 40) return null;
+        const s = (fov * zoom) / dist;
+        return { sx: cx + x1 * s, sy: cy + y2 * s, z: z2, s };
+      }
+
+      // Pointer / wheel interaction
+      let projectedNodes = [];
+
+      function hitTest(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const mx = clientX - rect.left;
+        const my = clientY - rect.top;
+        let best = null;
+        let bestDist = Infinity;
+        for (let i = projectedNodes.length - 1; i >= 0; i--) {
+          const item = projectedNodes[i];
+          const hitR = Math.max(14, item.radius + 9);
+          const d = Math.hypot(mx - item.sx, my - item.sy);
+          if (d <= hitR && d < bestDist) {
+            best = item.node;
+            bestDist = d;
+          }
+        }
+        return best;
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        dragMoved = false;
+        lastPointerX = pointerDownX = e.clientX;
+        lastPointerY = pointerDownY = e.clientY;
+        targetRotY = null;
+        targetRotX = null;
+        canvas.classList.add("dragging");
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (isDragging) {
+          const dx = e.clientX - lastPointerX;
+          const dy = e.clientY - lastPointerY;
+          if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 4) {
+            dragMoved = true;
+          }
+          rotY += dx * 0.0062;
+          rotX = Math.max(-1.25, Math.min(1.25, rotX + dy * 0.0055));
+          velY = dx * 0.0042;
+          velX = dy * 0.0036;
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+        } else {
+          const hit = hitTest(e.clientX, e.clientY);
+          hoveredNode = hit;
+          canvas.classList.toggle("hovering", Boolean(hit));
+        }
+      });
+
+      canvas.addEventListener("pointerup", (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        canvas.classList.remove("dragging");
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (!dragMoved) {
+          const hit = hitTest(e.clientX, e.clientY);
+          if (hit) {
+            selectNode(hit, true);
+          }
+        }
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        if (!isDragging) {
+          hoveredNode = null;
+          canvas.classList.remove("hovering");
+        }
+      });
+
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 0.91 : 1.1;
+        targetZoom = Math.max(0.56, Math.min(2.15, targetZoom * factor));
+      }, { passive: false });
+
+      function drawCosmicRing(cosY, sinY, cosX, sinX, fov, cx, cy) {
+        const rings = [
+          { r: 305, tilt: 0.22, color: "rgba(245, 194, 231, 0.11)" },
+          { r: 220, tilt: -0.16, color: "rgba(203, 166, 247, 0.075)" },
+        ];
+        const segs = 108;
+        ctx.save();
+        for (const ring of rings) {
+          ctx.beginPath();
+          let started = false;
+          for (let i = 0; i <= segs; i++) {
+            const a = (i / segs) * Math.PI * 2;
+            const rx = Math.cos(a) * ring.r;
+            const ry = Math.sin(a) * ring.r * ring.tilt;
+            const rz = Math.sin(a) * ring.r;
+            const p = projectPoint(rx, ry, rz, cosY, sinY, cosX, sinX, fov, cx, cy);
+            if (!p) { started = false; continue; }
+            if (!started) { ctx.moveTo(p.sx, p.sy); started = true; }
+            else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.strokeStyle = ring.color;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const t = now * 0.001;
+
+        // Smooth camera physics
+        if (targetRotY !== null && targetRotX !== null) {
+          rotY += (targetRotY - rotY) * 0.085;
+          rotX += (targetRotX - rotX) * 0.085;
+          if (Math.abs(targetRotY - rotY) < 0.002 && Math.abs(targetRotX - rotX) < 0.002) {
+            targetRotY = null;
+            targetRotX = null;
+          }
+        } else if (!isDragging) {
+          rotY += velY;
+          rotX = Math.max(-1.25, Math.min(1.25, rotX + velX));
+          velY *= 0.92;
+          velX *= 0.92;
+          if (autoRotate && !hoveredNode && Math.abs(velY) < 0.0008) {
+            rotY += 0.0016;
+          }
+        }
+        zoom += (targetZoom - zoom) * 0.12;
+
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        if (nebulaCanvas) {
+          ctx.drawImage(nebulaCanvas, 0, 0);
+        } else {
+          ctx.fillStyle = "#11111b";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.scale(dpr, dpr);
+
+        const cx = width * (isEmbed ? 0.42 : 0.48);
+        const cy = height * (isEmbed ? 0.57 : 0.51);
+        const fov = Math.min(width, height) * 1.18 + 260;
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+
+        // 1. Render far 3D starfield dust
+        for (const s of BG_STARS) {
+          const p = projectPoint(s.x, s.y, s.z, cosY * 0.72 + 0.28, sinY * 0.72, cosX * 0.72 + 0.28, sinX * 0.72, fov * 1.2, width * 0.5, height * 0.5);
+          if (!p || p.sx < -4 || p.sx > width + 4 || p.sy < -4 || p.sy > height + 4) continue;
+          const twinkle = 0.65 + 0.35 * Math.sin(t * s.speed + s.phase);
+          ctx.globalAlpha = s.alpha * twinkle;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Subtle tilted galactic plane ring
+        drawCosmicRing(cosY, sinY, cosX, sinX, fov, cx, cy);
+
+        // Project all knowledge nodes
+        const focusNode = hoveredNode || selectedNode;
+        const focusNeighbors = focusNode ? (adjacency.get(focusNode.id) || new Set()) : new Set();
+
+        const projMap = new Map();
+        projectedNodes = [];
+        for (const n of nodes) {
+          const p = projectPoint(n.x, n.y, n.z, cosY, sinY, cosX, sinX, fov, cx, cy);
+          if (!p) continue;
+          const baseR = n.isHub ? 8.8 : 3.7 + Math.min(3.1, Math.sqrt(n.degree) * 0.78);
+          const radius = Math.max(2.2, baseR * p.s);
+          const item = { node: n, sx: p.sx, sy: p.sy, z: p.z, s: p.s, radius };
+          projMap.set(n.id, item);
+          projectedNodes.push(item);
+        }
+
+        // Depth sort back-to-front (largest z is farthest away in +z away from viewer)
+        projectedNodes.sort((a, b) => b.z - a.z);
+
+        const isFocusedMode = Boolean(focusNode || activeDomain || searchMatches.size > 0);
+        const isNodeHighlighted = (n) => {
+          if (searchMatches.size > 0) return searchMatches.has(n.id);
+          if (activeDomain && n.domain !== activeDomain) return false;
+          if (!focusNode) return true;
+          return n.id === focusNode.id || focusNeighbors.has(n.id);
+        };
+
+        // 2. Render gravitational edges (dim first, glowing active pink beams on top)
+        const activeEdges = [];
+        for (const e of edges) {
+          const pa = projMap.get(e.source.id);
+          const pb = projMap.get(e.target.id);
+          if (!pa || !pb) continue;
+          const isActive =
+            focusNode &&
+            (e.source.id === focusNode.id || e.target.id === focusNode.id) &&
+            (!activeDomain || (e.source.domain === activeDomain && e.target.domain === activeDomain));
+          if (isActive) {
+            activeEdges.push({ e, pa, pb });
+            continue;
+          }
+          const inFilter =
+            (!activeDomain || (e.source.domain === activeDomain && e.target.domain === activeDomain)) &&
+            (searchMatches.size === 0 || searchMatches.has(e.source.id) || searchMatches.has(e.target.id));
+
+          const dom = DOMAIN_MAP.get(e.source.domain) || DOMAINS[0];
+          const alpha = !inFilter ? 0.05 : isFocusedMode ? 0.16 : 0.28;
+          ctx.strokeStyle = `rgba(${dom.rgb[0]}, ${dom.rgb[1]}, ${dom.rgb[2]}, ${alpha})`;
+          ctx.lineWidth = e.source.isHub || e.target.isHub ? 1.15 : 0.85;
+          ctx.beginPath();
+          ctx.moveTo(pa.sx, pa.sy);
+          ctx.lineTo(pb.sx, pb.sy);
+          ctx.stroke();
+        }
+
+        // Active glowing sakura pink beams + streaming light particles
+        for (let idx = 0; idx < activeEdges.length; idx++) {
+          const { pa, pb } = activeEdges[idx];
+          const grad = ctx.createLinearGradient(pa.sx, pa.sy, pb.sx, pb.sy);
+          grad.addColorStop(0, "rgba(245, 194, 231, 0.88)");
+          grad.addColorStop(0.5, "rgba(255, 240, 250, 0.92)");
+          grad.addColorStop(1, "rgba(203, 166, 247, 0.78)");
+
+          ctx.save();
+          ctx.strokeStyle = "rgba(245, 194, 231, 0.24)";
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.moveTo(pa.sx, pa.sy);
+          ctx.lineTo(pb.sx, pb.sy);
+          ctx.stroke();
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(pa.sx, pa.sy);
+          ctx.lineTo(pb.sx, pb.sy);
+          ctx.stroke();
+
+          // Dual high-speed flowing energy particles along each active beam
+          for (let k = 0; k < 2; k++) {
+            const prog = (t * 0.58 + idx * 0.17 + k * 0.5) % 1;
+            const px = pa.sx + (pb.sx - pa.sx) * prog;
+            const py = pa.sy + (pb.sy - pa.sy) * prog;
+            const pg = ctx.createRadialGradient(px, py, 0, px, py, 5.5);
+            pg.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+            pg.addColorStop(0.4, "rgba(245, 194, 231, 0.85)");
+            pg.addColorStop(1, "rgba(245, 194, 231, 0)");
+            ctx.fillStyle = pg;
+            ctx.beginPath();
+            ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // 3. Render 3-layer glowing star bodies
+        for (const item of projectedNodes) {
+          const { node, sx, sy, radius, z } = item;
+          const dom = DOMAIN_MAP.get(node.domain) || DOMAINS[0];
+          const isSel = selectedNode && node.id === selectedNode.id;
+          const isHov = hoveredNode && node.id === hoveredNode.id;
+          const highlighted = isNodeHighlighted(node);
+          const depthAlpha = Math.max(0.5, Math.min(1, 0.88 - z / 720));
+          const alpha = highlighted ? depthAlpha : depthAlpha * 0.44;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+
+          // Breathing halo ring for 00-xxx overview hubs
+          if (node.isHub) {
+            const pulse = (t * 0.65 + node.pulseOffset) % 1;
+            const ringRad = radius * (1.7 + pulse * 1.45);
+            ctx.strokeStyle = `rgba(${dom.rgb[0]}, ${dom.rgb[1]}, ${dom.rgb[2]}, ${(1 - pulse) * 0.45})`;
+            ctx.lineWidth = 1.25;
+            ctx.beginPath();
+            ctx.arc(sx, sy, ringRad, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Sakura Pink pulsing reticle ring for selected / hovered star
+          if (isSel || isHov) {
+            const selPulse = 1 + 0.14 * Math.sin(t * 3.8);
+            ctx.strokeStyle = "rgba(245, 194, 231, 0.92)";
+            ctx.lineWidth = 1.75;
+            ctx.beginPath();
+            ctx.arc(sx, sy, radius * 1.95 * selPulse, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = "rgba(245, 194, 231, 0.34)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(sx, sy, radius * 2.85, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Layer 1: Outer radial corona glow
+          const glowR = radius * (isSel || isHov ? 4.6 : node.isHub ? 4.1 : 3.2);
+          const glowRgb = isSel || isHov ? PINK_RGB : dom.rgb;
+          const corona = ctx.createRadialGradient(sx, sy, 0, sx, sy, glowR);
+          corona.addColorStop(0, `rgba(${glowRgb[0]}, ${glowRgb[1]}, ${glowRgb[2]}, ${isSel || isHov ? 0.68 : 0.46})`);
+          corona.addColorStop(0.42, `rgba(${glowRgb[0]}, ${glowRgb[1]}, ${glowRgb[2]}, 0.16)`);
+          corona.addColorStop(1, `rgba(${glowRgb[0]}, ${glowRgb[1]}, ${glowRgb[2]}, 0)`);
+          ctx.fillStyle = corona;
+          ctx.beginPath();
+          ctx.arc(sx, sy, glowR, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Layer 2: Saturated star core
+          ctx.fillStyle = isSel ? PINK_HEX : dom.color;
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Layer 3: Hot white inner pinpoint
+          ctx.fillStyle = "#fff8fd";
+          ctx.beginPath();
+          ctx.arc(sx, sy, Math.max(1.1, radius * 0.44), 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        // 4. Smart layered razor-sharp Chinese labels (collision-free)
+        const placedBoxes = [];
+        const labelCandidates = [];
+        for (let i = projectedNodes.length - 1; i >= 0; i--) {
+          const item = projectedNodes[i];
+          const n = item.node;
+          const isSel = selectedNode && n.id === selectedNode.id;
+          const isHov = hoveredNode && n.id === hoveredNode.id;
+          const isNb = focusNode && focusNeighbors.has(n.id);
+          const isSearchHit = searchMatches.has(n.id);
+          const visible = isSel || isHov || n.isHub || isNb || isSearchHit || showAllLabels;
+          if (!visible) continue;
+          if (activeDomain && n.domain !== activeDomain && !n.isHub && !isSel && !isHov) continue;
+
+          const priority = isHov ? 5 : isSel ? 4 : isSearchHit ? 3.5 : n.isHub ? 3 : isNb ? 2 : 1;
+          labelCandidates.push({ item, priority, isSel, isHov, isNb, isHub: n.isHub });
+        }
+        labelCandidates.sort((a, b) => b.priority - a.priority || a.item.z - b.item.z);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        for (const c of labelCandidates) {
+          const { item, isSel, isHov, isHub } = c;
+          const n = item.node;
+          const fontSize = isSel || isHov ? 12.5 : isHub ? 12 : 11;
+          ctx.font = `${isSel || isHov || isHub ? "600" : "500"} ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif`;
+
+          const text = n.shortLabel;
+          const tw = ctx.measureText(text).width;
+          const lx = item.sx;
+          const ly = item.sy - item.radius - (isHub || isSel ? 13 : 10);
+          if (lx - tw * 0.5 < 8 || lx + tw * 0.5 > width - 8 || ly < 54 || ly > height - 24) continue;
+
+          const box = { x1: lx - tw * 0.5 - 6, y1: ly - 9, x2: lx + tw * 0.5 + 6, y2: ly + 9 };
+          const overlaps = placedBoxes.some(
+            (b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)
+          );
+          if (overlaps && !isSel && !isHov) continue;
+          placedBoxes.push(box);
+
+          ctx.save();
+          if (isSel || isHov || isHub) {
+            const padX = 7;
+            const pillW = tw + padX * 2;
+            const pillH = 20;
+            const px = lx - pillW * 0.5;
+            const py = ly - pillH * 0.5;
+            ctx.fillStyle = isSel || isHov ? "rgba(24, 24, 37, 0.86)" : "rgba(17, 17, 27, 0.72)";
+            ctx.strokeStyle = isSel || isHov ? "rgba(245, 194, 231, 0.62)" : "rgba(205, 214, 244, 0.16)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(px, py, pillW, pillH, 999);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "rgba(17, 17, 27, 0.85)";
+          ctx.strokeText(text, lx, ly + 0.5);
+          ctx.fillStyle = isSel || isHov ? PINK_HEX : isHub ? "#f4e9f6" : "#cdd6f4";
+          ctx.fillText(text, lx, ly + 0.5);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      async function boot() {
+        try {
+          const indexUrl = new URL("../static/contentIndex.json", window.location.href).href;
+          const res = await fetch(indexUrl);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+
+          const rawEntries = Object.entries(data);
+          for (const [slug, meta] of rawEntries) {
+            if (!slug.startsWith("20-Knowledge/")) continue;
+            const parts = slug.split("/");
+            const domain = parts[1];
+            if (!DOMAIN_MAP.has(domain)) continue;
+            const title = decodeEntities(meta.title || parts[parts.length - 1]);
+            const isHub = /^00-/.test(parts[parts.length - 1]) || title.includes("知识体系总览");
+            const node = {
+              id: slug,
+              domain,
+              title,
+              shortLabel: makeShortLabel(title, domain, isHub),
+              summary: cleanSummary(meta.content, title),
+              isHub,
+              degree: 0,
+              pulseOffset: rand(),
+              x: 0,
+              y: 0,
+              z: 0,
+            };
+            nodes.push(node);
+            nodeById.set(slug, node);
+            adjacency.set(slug, new Set());
+          }
+
+          const edgeKeySet = new Set();
+          for (const [slug, meta] of rawEntries) {
+            const src = nodeById.get(slug);
+            if (!src || !Array.isArray(meta.links)) continue;
+            for (const targetSlug of meta.links) {
+              const dst = nodeById.get(targetSlug);
+              if (!dst || dst.id === src.id) continue;
+              const k = src.id < dst.id ? src.id + "::" + dst.id : dst.id + "::" + src.id;
+              if (edgeKeySet.has(k)) continue;
+              edgeKeySet.add(k);
+              edges.push({ source: src, target: dst });
+              src.degree++;
+              dst.degree++;
+              adjacency.get(src.id).add(dst.id);
+              adjacency.get(dst.id).add(src.id);
+            }
+          }
+
+          runForceLayout();
+          renderDomainChips();
+          statsLabel.textContent = `· ${nodes.length} 篇笔记 · ${edges.length} 条关联`;
+
+          // Default highlight: Redis 101 or Redis overview for instant glowing preview
+          const preferred =
+            nodes.find((n) => n.id.includes("101-Redis")) ||
+            nodes.find((n) => n.id.includes("00-Redis")) ||
+            nodes.find((n) => n.isHub) ||
+            nodes[0];
+          if (preferred) selectNode(preferred, false);
+
+          requestAnimationFrame(animate);
+        } catch (err) {
+          console.error("Failed to initialize knowledge galaxy:", err);
+          statsLabel.textContent = "索引加载失败";
+          cardTitle.textContent = "无法加载知识星空索引";
+          cardSummary.textContent = String(err);
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

@@ -5,6 +5,8 @@ title: my-note
 > [!abstract] 系统化后端与底层原理知识库
 > 聚焦服务端核心中间件、并发模型与计算机底层机制，将「会用」的工具沉淀为「讲清原理、经得起深挖」的因果化知识体系。
 
+<!-- QUARTZ_GALAXY_HERO -->
+
 ## 核心知识体系
 
 - **[[20-Knowledge/MySQL/00-MySQL 知识体系总览|MySQL]]**（5 模块 · 21 篇）— InnoDB 存储架构、B+ 树索引与 SQL 调优、MVCC / 锁 / WAL 与 2PC、主从高可用与线上治理
@@ -13,11 +15,6 @@ title: my-note
 - **[[20-Knowledge/Netty/00-Netty 知识体系总览|Netty]]**（5 模块 · 9 篇）— BIO / NIO / epoll、主从 Reactor 与 Pipeline、ByteBuf 内存池与零拷贝、粘包拆包与心跳保活
 - **[[20-Knowledge/Akka/00-Akka 知识体系总览|Akka]]**（4 模块 · 9 篇）— Actor 无锁并发与 Dispatcher、Supervision 监督树与 Typed、Cluster / Sharding / Persistence
 - **[[20-Knowledge/计算机基础/00-计算机基础 知识体系总览|计算机基础]]**（1 模块 · 1 篇）— 二进制底层编码与位运算、操作系统与通用底层原理（持续完善）
-
-## 面试专题
-
-> [!tip] 面试冲刺专库
-> - **[[30-Interview/20261218/00-面试冲刺总览|00-面试冲刺总览]]**（5 维度 · 11 篇）— 按目标岗位 JD 维度组织的速查与专项补齐，涵盖网络并发、数据库与缓存调优、分布式架构、游戏战斗同步与 AI Agent 工程化实战。
 
 ## 阅读指引
 

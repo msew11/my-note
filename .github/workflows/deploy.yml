@@ -56,14 +56,96 @@ jobs:
           sed -i 's/pageTitle: "Quartz 4"/pageTitle: "my-note"/' quartz.config.ts
           sed -i 's/locale: "en-US"/locale: "zh-CN"/' quartz.config.ts
           sed -i 's|baseUrl: "quartz.jzhao.xyz"|baseUrl: "msew11.github.io/my-note"|' quartz.config.ts
+          # Sync Quartz native Graph & accent tokens with official Catppuccin Pink (Latte #ea76cb / Mocha #f5c2e7)
+          sed -i 's/secondary: "#284b63"/secondary: "#ea76cb"/' quartz.config.ts
+          sed -i 's/secondary: "#7b97aa"/secondary: "#f5c2e7"/' quartz.config.ts
+          sed -i '0,/tertiary: "#84a59d"/s//tertiary: "#dd7878"/' quartz.config.ts
+          sed -i '0,/tertiary: "#84a59d"/s//tertiary: "#f2cdcd"/' quartz.config.ts
+          sed -i '0,/highlight: "rgba(143, 159, 169, 0.15)"/s//highlight: "rgba(234, 118, 203, 0.15)"/' quartz.config.ts
+          sed -i '0,/highlight: "rgba(143, 159, 169, 0.15)"/s//highlight: "rgba(245, 194, 231, 0.15)"/' quartz.config.ts
 
-      - name: Apply Catppuccin theme
+      - name: Apply Catppuccin Pink theme
         run: |
           mkdir -p quartz-site/quartz/styles/themes
           cp -a quartz-themes-catppuccin/themes/catppuccin/. quartz-site/quartz/styles/themes/
-          sed -i 's#@use "./base.scss";#@use "./base.scss";\n@use "./themes";#' quartz-site/quartz/styles/custom.scss
+          # Remap pre-baked Catppuccin Lavender accent to official Catppuccin Pink (Latte 234,118,203 / Mocha 245,194,231)
+          sed -i \
+            -e '/--ctp-lavender:/! s/114, 135, 253/234, 118, 203/g' \
+            -e '/--ctp-lavender:/! s/180, 190, 254/245, 194, 231/g' \
+            -e 's/#7287fd/#ea76cb/g' \
+            -e 's/#b4befe/#f5c2e7/g' \
+            quartz-site/quartz/styles/themes/_index.scss
+          cat << 'EOF' > quartz-site/quartz/styles/custom.scss
+          @use "./base.scss";
+          @use "./themes";
+
+          // Bind links and active indicators to Catppuccin's built-in --ctp-pink variable
+          :root[saved-theme="light"],
+          :root[saved-theme="dark"] {
+            --link-color: rgb(var(--ctp-pink)) !important;
+            --link-color-hover: rgb(var(--ctp-pink)) !important;
+
+            body {
+              a.internal,
+              a.external,
+              .breadcrumb-container .breadcrumb-element > a,
+              .backlinks a,
+              .toc a.in-view {
+                color: rgb(var(--ctp-pink)) !important;
+                text-decoration-color: rgb(var(--ctp-pink)) !important;
+              }
+
+              a.internal:hover,
+              a.external:hover,
+              .breadcrumb-container .breadcrumb-element > a:hover,
+              .backlinks a:hover {
+                color: rgb(var(--ctp-pink)) !important;
+                text-decoration-line: underline !important;
+                opacity: 0.85;
+              }
+            }
+          }
+
+          :root[saved-theme="light"] {
+            body {
+              a.internal,
+              a.external,
+              .backlinks a {
+                font-weight: 500;
+              }
+            }
+          }
+
+          .quartz-galaxy-hero {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin: 1.25rem 0 1.75rem;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #11111b;
+            border: 1px solid rgba(245, 194, 231, 0.28);
+            box-shadow:
+              0 18px 46px rgba(17, 17, 27, 0.36),
+              0 0 28px rgba(245, 194, 231, 0.14);
+
+            iframe {
+              display: block;
+              width: 100%;
+              height: 100%;
+              border: 0;
+              background: #11111b;
+            }
+
+            @media all and (max-width: 800px) {
+              height: 400px;
+              border-radius: 12px;
+            }
+          }
+          EOF
           test -f quartz-site/quartz/styles/themes/_index.scss
-          grep -q -- '--background-primary: rgb(30, 30, 46)' quartz-site/quartz/styles/themes/_index.scss
+          grep -q -- '--ctp-pink: 245, 194, 231' quartz-site/quartz/styles/themes/_index.scss
+          grep -q -- '--ctp-accent: 245, 194, 231' quartz-site/quartz/styles/themes/_index.scss
           grep -q '@use "./themes";' quartz-site/quartz/styles/custom.scss
 
       - name: Copy notes into Quartz content
@@ -78,12 +160,20 @@ jobs:
             --exclude='README.md' \
             --exclude='90-Templates' \
             my-note/ quartz-site/content/
+          sed -i 's|<!-- QUARTZ_GALAXY_HERO -->|<div class="quartz-galaxy-hero"><iframe src="./galaxy/index.html#embed=1" title="my-note 3D 知识星空宇宙" loading="eager" allowfullscreen></iframe></div>|' quartz-site/content/index.md
+          grep -q 'quartz-galaxy-hero' quartz-site/content/index.md
           find quartz-site/content -type f -name "*.md" ! -name "*.excalidraw.md" -exec sed -i -E 's/!\[\[([^]]+)\.excalidraw(\.md)?\]\]/![[\1.excalidraw.svg]]/g' {} +
           find quartz-site/content -type f -name "*.excalidraw.md" -delete
 
       - name: Build Quartz
         working-directory: quartz-site
         run: npx quartz build
+
+      - name: Copy 3D Knowledge Galaxy into public output
+        run: |
+          mkdir -p quartz-site/public/galaxy
+          cp -a my-note/.github/quartz-galaxy/index.html quartz-site/public/galaxy/index.html
+          test -f quartz-site/public/galaxy/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
