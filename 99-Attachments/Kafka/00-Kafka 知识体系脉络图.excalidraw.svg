@@ -1,0 +1,72 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.0 -10.0 1230.0 525.0" width="1230.0" height="525.0">
+<rect x="0.0" y="-10.0" width="1230.0" height="525.0" fill="#ffffff"/>
+<text x="40.0" y="40.9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22" fill="#0f172a" text-anchor="start">Kafka 知识体系核心因果脉络</text>
+<rect x="30.0" y="65.0" width="260.0" height="420.0" rx="8" ry="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="44.0" y="89.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#1d4ed8" text-anchor="start">01 核心架构与存储引擎</text>
+<rect x="55.0" y="115.0" width="210.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="160.0" y="142.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Partition 物理分片</text>
+<text x="160.0" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">局部有序与水平扩展</text>
+<rect x="55.0" y="225.0" width="210.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="160.0" y="252.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">顺序写 + PageCache</text>
+<text x="160.0" y="272.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">sendfile 零拷贝</text>
+<rect x="55.0" y="335.0" width="232.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="171.0" y="362.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Segment 稀疏索引</text>
+<text x="171.0" y="382.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Delete 与 Compaction</text>
+<path d="M 160.0 180.0 L 160.0 225.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<polygon points="160.0,225.0 154.6,216.6 165.4,216.6" fill="#2563eb"/>
+<path d="M 160.0 290.0 L 171.0 335.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<polygon points="171.0,335.0 163.8,328.1 174.2,325.5" fill="#2563eb"/>
+<rect x="330.0" y="65.0" width="270.0" height="420.0" rx="8" ry="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="344.0" y="89.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#15803d" text-anchor="start">02 生产者链路与可靠性</text>
+<rect x="355.0" y="115.0" width="220.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="465.0" y="142.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">双线程批量发送</text>
+<text x="465.0" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">RecordAccumulator</text>
+<rect x="355.0" y="225.0" width="237.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="473.5" y="252.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">ACK + ISR + HW/LEO</text>
+<text x="473.5" y="272.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Leader Epoch 精准截断</text>
+<rect x="355.0" y="335.0" width="220.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="465.0" y="362.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">PID/SeqNum 幂等性</text>
+<text x="465.0" y="382.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">2PC 事务消息</text>
+<path d="M 465.0 180.0 L 473.5 225.0" fill="none" stroke="#16a34a" stroke-width="2"/>
+<polygon points="473.5,225.0 466.7,217.7 477.2,215.7" fill="#16a34a"/>
+<path d="M 473.5 290.0 L 465.0 335.0" fill="none" stroke="#16a34a" stroke-width="2"/>
+<polygon points="465.0,335.0 461.3,325.7 471.8,327.7" fill="#16a34a"/>
+<rect x="640.0" y="65.0" width="270.0" height="420.0" rx="8" ry="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="654.0" y="89.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#b45309" text-anchor="start">03 消费者组与投递语义</text>
+<rect x="665.0" y="115.0" width="220.0" height="65.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="775.0" y="142.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Consumer Group</text>
+<text x="775.0" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">分区排他与分配策略</text>
+<rect x="665.0" y="225.0" width="220.0" height="65.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="775.0" y="252.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Rebalance 协议</text>
+<text x="775.0" y="272.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">CooperativeSticky</text>
+<rect x="665.0" y="335.0" width="264.0" height="65.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="797.0" y="362.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Offset 提交时机</text>
+<text x="797.0" y="382.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">At-least / Exactly-once</text>
+<path d="M 775.0 180.0 L 775.0 225.0" fill="none" stroke="#d97706" stroke-width="2"/>
+<polygon points="775.0,225.0 769.6,216.6 780.4,216.6" fill="#d97706"/>
+<path d="M 775.0 290.0 L 797.0 335.0" fill="none" stroke="#d97706" stroke-width="2"/>
+<polygon points="797.0,335.0 788.5,329.8 798.1,325.1" fill="#d97706"/>
+<rect x="950.0" y="65.0" width="250.0" height="420.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="964.0" y="89.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#b91c1c" text-anchor="start">04 集群治理与排障</text>
+<rect x="970.0" y="145.0" width="213.0" height="75.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="1076.5" y="177.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">元数据演进</text>
+<text x="1076.5" y="197.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">ZooKeeper → KRaft</text>
+<rect x="970.0" y="295.0" width="210.0" height="75.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="1075.0" y="327.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">线上四大故障实战</text>
+<text x="1075.0" y="347.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">积压/重复/乱序/丢失</text>
+<path d="M 1076.5 220.0 L 1075.0 295.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<polygon points="1075.0,295.0 1069.8,286.5 1080.5,286.7" fill="#dc2626"/>
+<path d="M 265.0 147.5 L 355.0 147.5" fill="none" stroke="#475569" stroke-width="2"/>
+<polygon points="355.0,147.5 346.6,152.9 346.6,142.1" fill="#475569"/>
+<text x="310.0" y="135.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#475569" text-anchor="middle">批量写入</text>
+<path d="M 265.0 257.5 L 355.0 257.5" fill="none" stroke="#475569" stroke-width="2"/>
+<polygon points="355.0,257.5 346.6,262.9 346.6,252.1" fill="#475569"/>
+<text x="310.0" y="245.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#475569" text-anchor="middle">需副本容灾</text>
+<path d="M 575.0 367.5 L 665.0 367.5" fill="none" stroke="#475569" stroke-width="2"/>
+<polygon points="665.0,367.5 656.6,372.9 656.6,362.1" fill="#475569"/>
+<text x="620.0" y="355.9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#475569" text-anchor="middle">端到端语义</text>
+<path d="M 885.0 257.5 L 970.0 332.5" fill="none" stroke="#475569" stroke-width="2"/>
+<polygon points="970.0,332.5 960.1,330.9 967.2,322.9" fill="#475569"/>
+<text x="927.5" y="283.4" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#475569" text-anchor="middle">抖动排查</text>
+</svg>

@@ -1,0 +1,24 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 1031.0 405.0" width="1031.0" height="405.0">
+<rect x="10.0" y="-10.0" width="1031.0" height="405.0" fill="#ffffff"/>
+<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">Kafka 线上四大典型故障排查决策树</text>
+<rect x="40.0" y="175.0" width="205.0" height="70.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="142.5" y="205.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">线上异常告警</text>
+<text x="142.5" y="225.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">(Lag/重复/乱序/丢)</text>
+<rect x="280.0" y="65.0" width="650.0" height="60.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="605.0" y="100.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">1. 消息积压 (Lag 涨)：查慢 SQL/Rebalance → 临时多分区 Topic 泄洪</text>
+<rect x="280.0" y="145.0" width="660.0" height="60.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="610.0" y="180.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">2. 重复消费：Rebalance/未提交 Offset → 开启幂等 + 消费端唯一键去重</text>
+<rect x="280.0" y="225.0" width="684.0" height="60.0" rx="8" ry="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="622.0" y="260.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">3. 消息乱序：未传 Key/异步线程池 → 指定 Key + InFlight&lt;=5 + 线程路由</text>
+<rect x="280.0" y="305.0" width="731.0" height="60.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="645.5" y="340.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">4. 数据丢失：查 acks/min.isr/自动提交 → acks=all + min.isr&gt;=2 + 手动提交</text>
+<path d="M 245.0 190.0 L 280.0 95.0" fill="none" stroke="#d97706" stroke-width="2"/>
+<polygon points="280.0,95.0 282.1,104.8 272.1,101.1" fill="#d97706"/>
+<path d="M 245.0 205.0 L 280.0 175.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<polygon points="280.0,175.0 277.1,184.6 270.1,176.4" fill="#2563eb"/>
+<path d="M 245.0 215.0 L 280.0 255.0" fill="none" stroke="#4f46e5" stroke-width="2"/>
+<polygon points="280.0,255.0 270.4,252.2 278.5,245.1" fill="#4f46e5"/>
+<path d="M 245.0 230.0 L 280.0 335.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<polygon points="280.0,335.0 272.2,328.7 282.4,325.3" fill="#dc2626"/>
+</svg>

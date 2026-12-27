@@ -1,0 +1,40 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 940.0 485.0" width="940.0" height="485.0">
+<rect x="10.0" y="-10.0" width="940.0" height="485.0" fill="#ffffff"/>
+<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">传统 read/write (4次拷贝) vs Kafka sendfile 零拷贝 (2次DMA拷贝)</text>
+<rect x="40.0" y="70.0" width="880.0" height="170.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="54.0" y="94.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#b91c1c" text-anchor="start">传统方式：read() + write()（4 次上下文切换 + 4 次拷贝）</text>
+<rect x="65.0" y="125.0" width="140.0" height="65.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="135.0" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">磁盘文件</text>
+<rect x="265.0" y="125.0" width="171.0" height="65.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="350.5" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">内核 PageCache</text>
+<rect x="485.0" y="125.0" width="175.0" height="65.0" rx="8" ry="8" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+<text x="572.5" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">用户态 JVM 缓冲</text>
+<rect x="705.0" y="125.0" width="187.0" height="65.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="798.5" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Socket 缓冲/网卡</text>
+<path d="M 205.0 157.5 L 265.0 157.5" fill="none" stroke="#dc2626" stroke-width="2"/>
+<polygon points="265.0,157.5 256.6,162.9 256.6,152.1" fill="#dc2626"/>
+<text x="235.0" y="145.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#dc2626" text-anchor="middle">DMA</text>
+<path d="M 436.0 157.5 L 485.0 157.5" fill="none" stroke="#b91c1c" stroke-width="2"/>
+<polygon points="485.0,157.5 476.6,162.9 476.6,152.1" fill="#b91c1c"/>
+<text x="460.5" y="145.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#b91c1c" text-anchor="middle">CPU</text>
+<path d="M 660.0 157.5 L 705.0 157.5" fill="none" stroke="#b91c1c" stroke-width="2"/>
+<polygon points="705.0,157.5 696.6,162.9 696.6,152.1" fill="#b91c1c"/>
+<text x="682.5" y="145.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#b91c1c" text-anchor="middle">CPU+DMA</text>
+<rect x="40.0" y="275.0" width="880.0" height="170.0" rx="8" ry="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="54.0" y="299.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#15803d" text-anchor="start">Kafka 零拷贝：sendfile() + SG-DMA（2 次上下文切换 + 0 次 CPU 拷贝）</text>
+<rect x="65.0" y="330.0" width="140.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="135.0" y="367.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">磁盘文件</text>
+<rect x="320.0" y="330.0" width="200.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="420.0" y="357.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">内核 PageCache</text>
+<text x="420.0" y="377.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">(OS 异步刷盘)</text>
+<rect x="680.0" y="330.0" width="180.0" height="65.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+<text x="770.0" y="357.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">网卡 (SG-DMA)</text>
+<text x="770.0" y="377.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">直接发送</text>
+<path d="M 205.0 362.5 L 320.0 362.5" fill="none" stroke="#16a34a" stroke-width="2"/>
+<polygon points="320.0,362.5 311.6,367.9 311.6,357.1" fill="#16a34a"/>
+<text x="262.5" y="350.9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">1. DMA 拷贝</text>
+<path d="M 520.0 362.5 L 680.0 362.5" fill="none" stroke="#15803d" stroke-width="2"/>
+<polygon points="680.0,362.5 671.6,367.9 671.6,357.1" fill="#15803d"/>
+<text x="600.0" y="350.9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#15803d" text-anchor="middle">2. DMA 直接拷贝</text>
+</svg>

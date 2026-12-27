@@ -1,0 +1,23 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 1027.0 380.0" width="1027.0" height="380.0">
+<rect x="10.0" y="-10.0" width="1027.0" height="380.0" fill="#ffffff"/>
+<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">ISR 副本同步、HW/LEO 边界与 Leader Epoch 精准截断</text>
+<rect x="40.0" y="80.0" width="447.0" height="70.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="263.5" y="110.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Leader 副本：LEO = 6，HW = 4</text>
+<text x="263.5" y="130.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">[0, 1, 2, 3] (已提交可见) | [4, 5] (未同步)</text>
+<rect x="40.0" y="180.0" width="420.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="250.0" y="207.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Follower 1 (ISR)：LEO = 4</text>
+<text x="250.0" y="227.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">已同步 [0, 1, 2, 3]，决定当前 HW = 4</text>
+<rect x="40.0" y="275.0" width="420.0" height="65.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="250.0" y="302.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Follower 2 (OSR)：同步超时被踢出 ISR</text>
+<text x="250.0" y="322.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">不参与 acks=all 与 HW 计算</text>
+<rect x="590.0" y="110.0" width="417.0" height="180.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="798.5" y="165.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Leader Epoch &lt;epoch, startOffset&gt;</text>
+<text x="798.5" y="185.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle"></text>
+<text x="798.5" y="205.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">1. 副本重启不再盲目按旧 HW 截断</text>
+<text x="798.5" y="225.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">2. 向新 Leader 发 OffsetsForLeaderEpoch</text>
+<text x="798.5" y="245.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">3. 按任期精准截断，消除丢数与不一致</text>
+<path d="M 487.0 115.0 L 590.0 170.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<polygon points="590.0,170.0 580.0,170.7 585.1,161.3" fill="#2563eb"/>
+<text x="538.5" y="130.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#2563eb" text-anchor="middle">acks=all &amp; min.isr&gt;=2</text>
+</svg>

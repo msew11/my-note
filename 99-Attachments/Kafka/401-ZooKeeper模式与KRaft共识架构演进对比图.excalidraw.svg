@@ -1,0 +1,28 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 1010.0 320.0" width="1010.0" height="320.0">
+<rect x="10.0" y="-10.0" width="1010.0" height="320.0" fill="#ffffff"/>
+<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">集群元数据架构演进：ZooKeeper 模式 vs KRaft 共识模式</text>
+<rect x="40.0" y="70.0" width="410.0" height="210.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="54.0" y="94.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#b91c1c" text-anchor="start">早期 ZooKeeper 模式（双系统）</text>
+<rect x="65.0" y="120.0" width="171.0" height="70.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="150.5" y="150.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">ZooKeeper 集群</text>
+<text x="150.5" y="170.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Watch 异步通知</text>
+<rect x="260.0" y="120.0" width="179.0" height="70.0" rx="8" ry="8" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+<text x="349.5" y="150.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Controller</text>
+<text x="349.5" y="170.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">切换需全量拉取慢</text>
+<path d="M 236.0 155.0 L 260.0 155.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<polygon points="260.0,155.0 251.6,160.4 251.6,149.6" fill="#dc2626"/>
+<rect x="490.0" y="70.0" width="500.0" height="210.0" rx="8" ry="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="504.0" y="94.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#15803d" text-anchor="start">KRaft 模式（Kafka 3.3+ / 4.0 唯一）</text>
+<rect x="515.0" y="120.0" width="205.0" height="70.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="617.5" y="150.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Controller Quorum</text>
+<text x="617.5" y="170.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Raft 日志实时热备</text>
+<rect x="760.0" y="120.0" width="215.0" height="70.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+<text x="867.5" y="150.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">__cluster_metadata</text>
+<text x="867.5" y="170.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">毫秒级切换/百万分区</text>
+<path d="M 720.0 155.0 L 760.0 155.0" fill="none" stroke="#16a34a" stroke-width="2"/>
+<polygon points="760.0,155.0 751.6,160.4 751.6,149.6" fill="#16a34a"/>
+<path d="M 439.0 155.0 L 515.0 155.0" fill="none" stroke="#475569" stroke-width="2"/>
+<polygon points="515.0,155.0 506.6,160.4 506.6,149.6" fill="#475569"/>
+<text x="477.0" y="143.3" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#475569" text-anchor="middle">演进</text>
+</svg>

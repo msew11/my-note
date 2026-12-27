@@ -1,0 +1,35 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 1040.0 410.0" width="1040.0" height="410.0">
+<rect x="10.0" y="-10.0" width="1040.0" height="410.0" fill="#ffffff"/>
+<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">Eager 全局停顿 vs CooperativeSticky 增量两轮重平衡</text>
+<rect x="40.0" y="70.0" width="860.0" height="130.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="54.0" y="94.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#b91c1c" text-anchor="start">传统 Eager 模式（Stop-The-World）</text>
+<rect x="65.0" y="115.0" width="220.0" height="60.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="175.0" y="140.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">1. 所有 Consumer</text>
+<text x="175.0" y="160.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">全部放弃手中分区</text>
+<rect x="340.0" y="115.0" width="274.0" height="60.0" rx="8" ry="8" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+<text x="477.0" y="140.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">2. JoinGroup + SyncGroup</text>
+<text x="477.0" y="160.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">全组停摆等待重分</text>
+<rect x="645.0" y="115.0" width="220.0" height="60.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="755.0" y="140.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">3. 恢复消费</text>
+<text x="755.0" y="160.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">易引发积压与重复</text>
+<path d="M 285.0 145.0 L 340.0 145.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<polygon points="340.0,145.0 331.6,150.4 331.6,139.6" fill="#dc2626"/>
+<path d="M 614.0 145.0 L 645.0 145.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<polygon points="645.0,145.0 636.6,150.4 636.6,139.6" fill="#dc2626"/>
+<rect x="40.0" y="230.0" width="980.0" height="140.0" rx="8" ry="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="54.0" y="254.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#15803d" text-anchor="start">CooperativeSticky 模式（增量两轮协作）</text>
+<rect x="65.0" y="275.0" width="263.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="196.5" y="302.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">第 1 轮：仅释放待迁移分区</text>
+<text x="196.5" y="322.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">其余分区全程正常消费</text>
+<rect x="360.0" y="275.0" width="245.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="482.5" y="302.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">第 2 轮：只针对释放分区</text>
+<text x="482.5" y="322.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">重新分配给新成员</text>
+<rect x="655.0" y="275.0" width="286.0" height="65.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+<text x="798.0" y="302.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">配合 Static Membership</text>
+<text x="798.0" y="322.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">group.instance.id 免重平衡</text>
+<path d="M 328.0 307.5 L 360.0 307.5" fill="none" stroke="#16a34a" stroke-width="2"/>
+<polygon points="360.0,307.5 351.6,312.9 351.6,302.1" fill="#16a34a"/>
+<path d="M 605.0 307.5 L 655.0 307.5" fill="none" stroke="#15803d" stroke-width="2"/>
+<polygon points="655.0,307.5 646.6,312.9 646.6,302.1" fill="#15803d"/>
+</svg>

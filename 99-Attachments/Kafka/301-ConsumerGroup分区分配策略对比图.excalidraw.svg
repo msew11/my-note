@@ -1,0 +1,20 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 930.0 325.0" width="930.0" height="325.0">
+<rect x="10.0" y="-10.0" width="930.0" height="325.0" fill="#ffffff"/>
+<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">Consumer Group 四种分区分配策略对比</text>
+<rect x="40.0" y="80.0" width="420.0" height="80.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="250.0" y="115.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">RangeAssignor（按 Topic 均分）</text>
+<text x="250.0" y="135.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">多 Topic 时余数全给 C0，前重后轻</text>
+<rect x="490.0" y="80.0" width="420.0" height="80.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="700.0" y="115.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">RoundRobinAssignor（拉平轮询）</text>
+<text x="700.0" y="135.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">订阅一致时极均匀，订阅不同会倾斜</text>
+<rect x="40.0" y="200.0" width="420.0" height="85.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="250.0" y="237.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">StickyAssignor（黏性分配）</text>
+<text x="250.0" y="257.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">均匀 + 尽量保留原分配（仍为 Eager STW）</text>
+<rect x="490.0" y="200.0" width="420.0" height="85.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="700.0" y="237.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">CooperativeStickyAssignor（生产推荐）</text>
+<text x="700.0" y="257.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">黏性 + 渐进式协作，只迁移变动分区</text>
+<path d="M 460.0 242.5 L 490.0 242.5" fill="none" stroke="#16a34a" stroke-width="2"/>
+<polygon points="490.0,242.5 481.6,247.9 481.6,237.1" fill="#16a34a"/>
+<text x="475.0" y="230.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">消除 STW</text>
+</svg>
