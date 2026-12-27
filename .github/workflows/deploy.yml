@@ -56,62 +56,247 @@ jobs:
           sed -i 's/pageTitle: "Quartz 4"/pageTitle: "my-note"/' quartz.config.ts
           sed -i 's/locale: "en-US"/locale: "zh-CN"/' quartz.config.ts
           sed -i 's|baseUrl: "quartz.jzhao.xyz"|baseUrl: "msew11.github.io/my-note"|' quartz.config.ts
-          # Sync Quartz native Graph & accent tokens with official Catppuccin Pink (Latte #ea76cb / Mocha #f5c2e7)
-          sed -i 's/secondary: "#284b63"/secondary: "#ea76cb"/' quartz.config.ts
-          sed -i 's/secondary: "#7b97aa"/secondary: "#f5c2e7"/' quartz.config.ts
-          sed -i '0,/tertiary: "#84a59d"/s//tertiary: "#dd7878"/' quartz.config.ts
-          sed -i '0,/tertiary: "#84a59d"/s//tertiary: "#f2cdcd"/' quartz.config.ts
-          sed -i '0,/highlight: "rgba(143, 159, 169, 0.15)"/s//highlight: "rgba(234, 118, 203, 0.15)"/' quartz.config.ts
-          sed -i '0,/highlight: "rgba(143, 159, 169, 0.15)"/s//highlight: "rgba(245, 194, 231, 0.15)"/' quartz.config.ts
+          # Sync Quartz native palette & Graph tokens with official Catppuccin Latte / Mocha Mauve
+          sed -i 's/light: "#faf8f8"/light: "#eff1f5"/' quartz.config.ts
+          sed -i 's/lightgray: "#e5e5e5"/lightgray: "#ccd0da"/' quartz.config.ts
+          sed -i 's/gray: "#b8b8b8"/gray: "#7c7f93"/' quartz.config.ts
+          sed -i 's/darkgray: "#4e4e4e"/darkgray: "#4c4f69"/' quartz.config.ts
+          sed -i 's/dark: "#2b2b2b"/dark: "#4c4f69"/' quartz.config.ts
+          sed -i 's/secondary: "#284b63"/secondary: "#8839ef"/' quartz.config.ts
+          sed -i '0,/tertiary: "#84a59d"/s//tertiary: "#1e66f5"/' quartz.config.ts
+          sed -i '0,/highlight: "rgba(143, 159, 169, 0.15)"/s//highlight: "rgba(136, 57, 239, 0.11)"/' quartz.config.ts
+          sed -i 's/light: "#161618"/light: "#1e1e2e"/' quartz.config.ts
+          sed -i 's/lightgray: "#393639"/lightgray: "#313244"/' quartz.config.ts
+          sed -i 's/gray: "#646464"/gray: "#9399b2"/' quartz.config.ts
+          sed -i 's/darkgray: "#d4d4d4"/darkgray: "#cdd6f4"/' quartz.config.ts
+          sed -i 's/dark: "#ebebec"/dark: "#cdd6f4"/' quartz.config.ts
+          sed -i 's/secondary: "#7b97aa"/secondary: "#cba6f7"/' quartz.config.ts
+          sed -i '0,/tertiary: "#84a59d"/s//tertiary: "#89b4fa"/' quartz.config.ts
+          sed -i '0,/highlight: "rgba(143, 159, 169, 0.15)"/s//highlight: "rgba(203, 166, 247, 0.14)"/' quartz.config.ts
 
-      - name: Apply Catppuccin Pink theme
+      - name: Apply Catppuccin Mauve theme
         run: |
           mkdir -p quartz-site/quartz/styles/themes
           cp -a quartz-themes-catppuccin/themes/catppuccin/. quartz-site/quartz/styles/themes/
-          # Remap pre-baked Catppuccin Lavender accent to official Catppuccin Pink (Latte 234,118,203 / Mocha 245,194,231)
+          # Remap pre-baked Catppuccin Lavender accent to official Catppuccin Mauve (Latte 136,57,239 / Mocha 203,166,247)
           sed -i \
-            -e '/--ctp-lavender:/! s/114, 135, 253/234, 118, 203/g' \
-            -e '/--ctp-lavender:/! s/180, 190, 254/245, 194, 231/g' \
-            -e 's/#7287fd/#ea76cb/g' \
-            -e 's/#b4befe/#f5c2e7/g' \
+            -e '/--ctp-lavender:/! s/114, 135, 253/136, 57, 239/g' \
+            -e '/--ctp-lavender:/! s/180, 190, 254/203, 166, 247/g' \
+            -e 's/#7287fd/#8839ef/g' \
+            -e 's/#b4befe/#cba6f7/g' \
             quartz-site/quartz/styles/themes/_index.scss
           cat << 'EOF' > quartz-site/quartz/styles/custom.scss
           @use "./base.scss";
           @use "./themes";
 
-          // Bind links and active indicators to Catppuccin's built-in --ctp-pink variable
-          :root[saved-theme="light"],
+          // Catppuccin Mocha / Latte Mauve 1:1 visual spec
           :root[saved-theme="dark"] {
-            --link-color: rgb(var(--ctp-pink)) !important;
-            --link-color-hover: rgb(var(--ctp-pink)) !important;
-
-            body {
-              a.internal,
-              a.external,
-              .breadcrumb-container .breadcrumb-element > a,
-              .backlinks a,
-              .toc a.in-view {
-                color: rgb(var(--ctp-pink)) !important;
-                text-decoration-color: rgb(var(--ctp-pink)) !important;
-              }
-
-              a.internal:hover,
-              a.external:hover,
-              .breadcrumb-container .breadcrumb-element > a:hover,
-              .backlinks a:hover {
-                color: rgb(var(--ctp-pink)) !important;
-                text-decoration-line: underline !important;
-                opacity: 0.85;
-              }
-            }
+            --my-base: #1e1e2e;
+            --my-mantle: #181825;
+            --my-surface0: #313244;
+            --my-text: #cdd6f4;
+            --my-overlay2: #9399b2;
+            --my-mauve: #cba6f7;
+            --my-mauve-bg: rgba(203, 166, 247, 0.14);
+            --my-callout-bg: rgba(137, 180, 250, 0.10);
+            --my-tag-text: #a6e3a1;
+            --my-tag-bg: rgba(166, 227, 161, 0.14);
           }
 
           :root[saved-theme="light"] {
+            --my-base: #eff1f5;
+            --my-mantle: #e6e9ef;
+            --my-surface0: #ccd0da;
+            --my-text: #4c4f69;
+            --my-overlay2: #7c7f93;
+            --my-mauve: #8839ef;
+            --my-mauve-bg: rgba(136, 57, 239, 0.11);
+            --my-callout-bg: rgba(30, 102, 245, 0.08);
+            --my-tag-text: #40a02b;
+            --my-tag-bg: rgba(64, 160, 43, 0.12);
+          }
+
+          :root[saved-theme="light"],
+          :root[saved-theme="dark"] {
+            --link-color: var(--my-mauve) !important;
+            --link-color-hover: var(--my-mauve) !important;
+
             body {
-              a.internal,
-              a.external,
-              .backlinks a {
+              background-color: var(--my-base) !important;
+              color: var(--my-text) !important;
+
+              .page > div#quartz-body div.center,
+              .page > div#quartz-body footer {
+                background-color: var(--my-base) !important;
+                color: var(--my-text) !important;
+              }
+
+              .page > div#quartz-body div.sidebar,
+              .page > div#quartz-body div.sidebar.left,
+              .page > div#quartz-body div.sidebar.left .explorer .explorer-content,
+              .page > div#quartz-body div.sidebar.right {
+                background-color: var(--my-mantle) !important;
+                border-color: var(--my-surface0) !important;
+              }
+
+              // Headings, body text, and bold stay clean primary text color (no blue/pink tint)
+              .page-title,
+              .page-title a,
+              h1.article-title,
+              article h1,
+              article h2,
+              article h3,
+              article h4,
+              article h5,
+              article h6,
+              article p,
+              article li,
+              article td,
+              article th,
+              article strong,
+              article b,
+              .callout-content,
+              .callout-content p,
+              .callout-content li,
+              .callout-content strong,
+              .callout-content b {
+                color: var(--my-text) !important;
+              }
+
+              article strong,
+              article b {
+                font-weight: 700 !important;
+              }
+
+              // Quiet secondary text for breadcrumbs, metadata, panel small titles, inactive nav/TOC
+              .content-meta,
+              .breadcrumb-container,
+              .breadcrumb-container .breadcrumb-element,
+              .breadcrumb-container .breadcrumb-element > a,
+              .breadcrumb-container .breadcrumb-element > p,
+              button.explorer-toggle h2,
+              .graph > h3,
+              button.toc-header h3,
+              .backlinks > h3,
+              .explorer .explorer-content a,
+              .explorer .explorer-content .folder-title,
+              .toc ul.toc-content a {
+                color: var(--my-overlay2) !important;
+              }
+
+              .explorer .explorer-content a:hover,
+              .explorer .explorer-content .folder-button:hover .folder-title,
+              .toc ul.toc-content a:hover {
+                color: var(--my-text) !important;
+              }
+
+              // Active left explorer item: Mauve pill + Mauve bold text
+              .explorer .explorer-content a.active {
+                background-color: var(--my-mauve-bg) !important;
+                color: var(--my-mauve) !important;
+                font-weight: 600 !important;
+                border-radius: 6px;
+                padding: 3px 8px;
+              }
+
+              // Inline wikilinks in article body: rounded Mauve pill
+              article a.internal:not(.tag-link):not([role="anchor"]) {
+                background-color: var(--my-mauve-bg) !important;
+                color: var(--my-mauve) !important;
+                padding: 0.08em 0.42em;
+                border-radius: 5px;
                 font-weight: 500;
+                text-decoration: none !important;
+                transition: filter 0.15s ease, opacity 0.15s ease;
+              }
+
+              article a.internal:not(.tag-link):not([role="anchor"]):hover {
+                color: var(--my-mauve) !important;
+                text-decoration: underline !important;
+                text-decoration-color: var(--my-mauve) !important;
+                opacity: 0.9;
+              }
+
+              // External links
+              article a.external {
+                color: var(--my-mauve) !important;
+                text-decoration-color: var(--my-mauve) !important;
+              }
+
+              // Right TOC active item & Backlinks links: Mauve
+              .toc ul.toc-content a.in-view {
+                color: var(--my-mauve) !important;
+                font-weight: 600 !important;
+                opacity: 1 !important;
+              }
+
+              .backlinks a,
+              .backlinks a.internal {
+                background-color: transparent !important;
+                color: var(--my-mauve) !important;
+                padding: 0;
+                text-decoration: none !important;
+              }
+
+              .backlinks a:hover {
+                text-decoration: underline !important;
+              }
+
+              // Standard Callouts: 3px Mauve left border + soft blue-tinted bg + Mauve title + primary body
+              blockquote.callout[data-callout="note"],
+              blockquote.callout[data-callout="info"],
+              blockquote.callout[data-callout="abstract"],
+              blockquote.callout[data-callout="summary"],
+              blockquote.callout[data-callout="tip"],
+              blockquote.callout[data-callout="todo"] {
+                background-color: var(--my-callout-bg) !important;
+                border: 1px solid var(--my-surface0) !important;
+                border-left: 3px solid var(--my-mauve) !important;
+                border-radius: 8px !important;
+
+                .callout-title,
+                .callout-title > .callout-title-inner > p {
+                  color: var(--my-mauve) !important;
+                }
+
+                .callout-icon {
+                  background-color: var(--my-mauve) !important;
+                }
+              }
+
+              // Tags: soft Catppuccin Green pill
+              ul.tags li a.internal.tag-link,
+              a.internal.tag-link {
+                background-color: var(--my-tag-bg) !important;
+                color: var(--my-tag-text) !important;
+                border-radius: 999px !important;
+                padding: 0.16rem 0.6rem !important;
+                font-weight: 500;
+                text-decoration: none !important;
+              }
+
+              a.internal.tag-link::before {
+                color: var(--my-tag-text) !important;
+              }
+
+              // Code blocks & inline code on Mantle surface
+              pre,
+              figure[data-rehype-pretty-code-figure] pre {
+                background-color: var(--my-mantle) !important;
+                border: 1px solid var(--my-surface0) !important;
+              }
+
+              code:not(pre code) {
+                background-color: var(--my-mantle) !important;
+                border: 1px solid var(--my-surface0);
+                color: var(--my-text) !important;
+              }
+
+              // Subtle borders on graph & search
+              .graph > .graph-outer,
+              .search > .search-button {
+                background-color: var(--my-base) !important;
+                border: 1px solid var(--my-surface0) !important;
               }
             }
           }
@@ -124,10 +309,10 @@ jobs:
             border-radius: 16px;
             overflow: hidden;
             background: #11111b;
-            border: 1px solid rgba(245, 194, 231, 0.28);
+            border: 1px solid rgba(203, 166, 247, 0.28);
             box-shadow:
               0 18px 46px rgba(17, 17, 27, 0.36),
-              0 0 28px rgba(245, 194, 231, 0.14);
+              0 0 28px rgba(203, 166, 247, 0.14);
 
             iframe {
               display: block;
@@ -144,8 +329,7 @@ jobs:
           }
           EOF
           test -f quartz-site/quartz/styles/themes/_index.scss
-          grep -q -- '--ctp-pink: 245, 194, 231' quartz-site/quartz/styles/themes/_index.scss
-          grep -q -- '--ctp-accent: 245, 194, 231' quartz-site/quartz/styles/themes/_index.scss
+          grep -q -- '--ctp-accent: 203, 166, 247' quartz-site/quartz/styles/themes/_index.scss
           grep -q '@use "./themes";' quartz-site/quartz/styles/custom.scss
 
       - name: Copy notes into Quartz content

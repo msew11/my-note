@@ -15,8 +15,8 @@
       --subtext0: #a6adc8;
       --subtext1: #bac2de;
       --text: #cdd6f4;
-      --pink: #f5c2e7;
-      --flamingo: #f2cdcd;
+      --accent: #cba6f7;
+      --lavender: #b4befe;
       --mauve: #cba6f7;
       --blue: #89b4fa;
       --red: #f38ba8;
@@ -24,7 +24,7 @@
       --peach: #fab387;
       --yellow: #f9e2af;
       --glass-bg: rgba(24, 24, 37, 0.68);
-      --glass-border: rgba(245, 194, 231, 0.22);
+      --glass-border: rgba(203, 166, 247, 0.24);
       --glass-border-soft: rgba(205, 214, 244, 0.12);
     }
 
@@ -115,15 +115,15 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--pink);
-      box-shadow: 0 0 10px var(--pink), 0 0 18px rgba(245, 194, 231, 0.65);
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent), 0 0 18px rgba(203, 166, 247, 0.65);
       flex-shrink: 0;
     }
 
     .brand-name {
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: var(--pink);
+      color: var(--accent);
     }
 
     .brand-stats {
@@ -145,24 +145,24 @@
     }
 
     .btn-pill.active {
-      border-color: rgba(245, 194, 231, 0.52);
-      background: rgba(245, 194, 231, 0.14);
-      color: var(--pink);
+      border-color: rgba(203, 166, 247, 0.52);
+      background: rgba(203, 166, 247, 0.14);
+      color: var(--accent);
     }
 
     .btn-cta {
       cursor: pointer;
-      border: 1px solid rgba(245, 194, 231, 0.55);
-      background: linear-gradient(135deg, rgba(245, 194, 231, 0.22), rgba(203, 166, 247, 0.18));
-      color: #fff2fb;
+      border: 1px solid rgba(203, 166, 247, 0.55);
+      background: linear-gradient(135deg, rgba(203, 166, 247, 0.22), rgba(180, 190, 254, 0.18));
+      color: #f4eeff;
       font-weight: 600;
-      box-shadow: 0 0 18px rgba(245, 194, 231, 0.24), 0 8px 20px rgba(17, 17, 27, 0.35);
+      box-shadow: 0 0 18px rgba(203, 166, 247, 0.24), 0 8px 20px rgba(17, 17, 27, 0.35);
     }
 
     .btn-cta:hover {
-      border-color: var(--pink);
-      background: linear-gradient(135deg, rgba(245, 194, 231, 0.34), rgba(203, 166, 247, 0.28));
-      box-shadow: 0 0 24px rgba(245, 194, 231, 0.42), 0 8px 22px rgba(17, 17, 27, 0.45);
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(203, 166, 247, 0.34), rgba(180, 190, 254, 0.28));
+      box-shadow: 0 0 24px rgba(203, 166, 247, 0.42), 0 8px 22px rgba(17, 17, 27, 0.45);
       transform: translateY(-1px);
     }
 
@@ -201,9 +201,9 @@
     }
 
     .domain-chip.active {
-      background: rgba(245, 194, 231, 0.16);
-      border-color: rgba(245, 194, 231, 0.45);
-      color: #fff5fc;
+      background: rgba(203, 166, 247, 0.16);
+      border-color: rgba(203, 166, 247, 0.45);
+      color: #f4eeff;
       font-weight: 600;
     }
 
@@ -246,8 +246,8 @@
 
     .search-input:focus {
       width: 260px;
-      border-color: rgba(245, 194, 231, 0.55);
-      box-shadow: 0 0 0 3px rgba(245, 194, 231, 0.12);
+      border-color: rgba(203, 166, 247, 0.55);
+      box-shadow: 0 0 0 3px rgba(203, 166, 247, 0.14);
     }
 
     .search-clear {
@@ -286,10 +286,10 @@
       padding: 11px 13px;
       border-radius: 14px;
       background: rgba(24, 24, 37, 0.78);
-      border: 1px solid rgba(245, 194, 231, 0.26);
+      border: 1px solid rgba(203, 166, 247, 0.26);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 16px 40px rgba(17, 17, 27, 0.55), 0 0 24px rgba(245, 194, 231, 0.08);
+      box-shadow: 0 16px 40px rgba(17, 17, 27, 0.55), 0 0 24px rgba(203, 166, 247, 0.09);
       pointer-events: auto;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
@@ -372,9 +372,9 @@
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.02em;
-      background: rgba(245, 194, 231, 0.14);
-      border: 1px solid rgba(245, 194, 231, 0.35);
-      color: var(--pink);
+      background: rgba(203, 166, 247, 0.14);
+      border: 1px solid rgba(203, 166, 247, 0.35);
+      color: var(--accent);
     }
 
     .hub-badge {
@@ -382,9 +382,9 @@
       border-radius: 999px;
       font-size: 10.5px;
       font-weight: 600;
-      background: rgba(245, 194, 231, 0.18);
-      color: #fff2fb;
-      border: 1px solid rgba(245, 194, 231, 0.4);
+      background: rgba(203, 166, 247, 0.18);
+      color: #f4eeff;
+      border: 1px solid rgba(203, 166, 247, 0.4);
     }
 
     .degree-text {
@@ -438,7 +438,7 @@
       max-height: 98px;
       overflow-y: auto;
       scrollbar-width: thin;
-      scrollbar-color: rgba(245, 194, 231, 0.35) transparent;
+      scrollbar-color: rgba(203, 166, 247, 0.35) transparent;
     }
 
     .neighbors-list::-webkit-scrollbar {
@@ -450,7 +450,7 @@
     }
 
     .neighbors-list::-webkit-scrollbar-thumb {
-      background: rgba(245, 194, 231, 0.35);
+      background: rgba(203, 166, 247, 0.35);
       border-radius: 999px;
     }
 
@@ -471,9 +471,9 @@
     }
 
     .neighbor-chip:hover {
-      border-color: rgba(245, 194, 231, 0.5);
-      background: rgba(245, 194, 231, 0.15);
-      color: var(--pink);
+      border-color: rgba(203, 166, 247, 0.5);
+      background: rgba(203, 166, 247, 0.15);
+      color: var(--accent);
     }
 
     .card-action {
@@ -485,20 +485,20 @@
       height: 34px;
       border-radius: 10px;
       border: none;
-      background: linear-gradient(135deg, #f5c2e7 0%, #cba6f7 100%);
+      background: linear-gradient(135deg, #cba6f7 0%, #b4befe 100%);
       color: #11111b;
       font-size: 12.5px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(245, 194, 231, 0.28);
+      box-shadow: 0 6px 20px rgba(203, 166, 247, 0.30);
       transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.16s ease;
     }
 
     .card-action:hover {
       transform: translateY(-1px);
       filter: brightness(1.06);
-      box-shadow: 0 8px 24px rgba(245, 194, 231, 0.42);
+      box-shadow: 0 8px 24px rgba(203, 166, 247, 0.44);
     }
 
     .hud-hint {
@@ -599,8 +599,8 @@
         { key: "计算机基础", label: "计算机基础", color: "#f9e2af", rgb: [249, 226, 175], anchor: [-8, -142, 118] },
       ];
       const DOMAIN_MAP = new Map(DOMAINS.map((d) => [d.key, d]));
-      const PINK_HEX = "#f5c2e7";
-      const PINK_RGB = [245, 194, 231];
+      const ACCENT_HEX = "#cba6f7";
+      const ACCENT_RGB = [203, 166, 247];
 
       const canvas = document.getElementById("galaxy-canvas");
       const ctx = canvas.getContext("2d", { alpha: false });
@@ -657,10 +657,10 @@
         g.fillRect(0, 0, width, height);
 
         const clouds = [
-          { x: 0.32, y: 0.36, r: 0.44, color: "rgba(245, 194, 231, 0.13)" },
-          { x: 0.68, y: 0.34, r: 0.42, color: "rgba(203, 166, 247, 0.11)" },
-          { x: 0.52, y: 0.68, r: 0.46, color: "rgba(137, 180, 250, 0.085)" },
-          { x: 0.76, y: 0.65, r: 0.34, color: "rgba(243, 139, 168, 0.075)" },
+          { x: 0.32, y: 0.36, r: 0.44, color: "rgba(203, 166, 247, 0.14)" },
+          { x: 0.68, y: 0.34, r: 0.42, color: "rgba(180, 190, 254, 0.11)" },
+          { x: 0.52, y: 0.68, r: 0.46, color: "rgba(137, 180, 250, 0.09)" },
+          { x: 0.76, y: 0.65, r: 0.34, color: "rgba(243, 139, 168, 0.065)" },
           { x: 0.22, y: 0.70, r: 0.30, color: "rgba(166, 227, 161, 0.05)" },
         ];
         for (const c of clouds) {
@@ -698,7 +698,7 @@
 
       const rand = createSeededRandom(20261227);
       const BG_STARS = [];
-      const bgPalette = ["#cdd6f4", "#f5c2e7", "#b4befe", "#89b4fa", "#f2cdcd", "#cba6f7"];
+      const bgPalette = ["#cdd6f4", "#cba6f7", "#b4befe", "#89b4fa", "#a6adc8", "#cba6f7"];
       for (let i = 0; i < 360; i++) {
         const u = rand() * 2 - 1;
         const theta = rand() * Math.PI * 2;
@@ -1117,8 +1117,8 @@
 
       function drawCosmicRing(cosY, sinY, cosX, sinX, fov, cx, cy) {
         const rings = [
-          { r: 305, tilt: 0.22, color: "rgba(245, 194, 231, 0.11)" },
-          { r: 220, tilt: -0.16, color: "rgba(203, 166, 247, 0.075)" },
+          { r: 305, tilt: 0.22, color: "rgba(203, 166, 247, 0.11)" },
+          { r: 220, tilt: -0.16, color: "rgba(180, 190, 254, 0.08)" },
         ];
         const segs = 108;
         ctx.save();
@@ -1254,16 +1254,16 @@
           ctx.stroke();
         }
 
-        // Active glowing sakura pink beams + streaming light particles
+        // Active glowing Mauve beams + streaming light particles
         for (let idx = 0; idx < activeEdges.length; idx++) {
           const { pa, pb } = activeEdges[idx];
           const grad = ctx.createLinearGradient(pa.sx, pa.sy, pb.sx, pb.sy);
-          grad.addColorStop(0, "rgba(245, 194, 231, 0.88)");
-          grad.addColorStop(0.5, "rgba(255, 240, 250, 0.92)");
-          grad.addColorStop(1, "rgba(203, 166, 247, 0.78)");
+          grad.addColorStop(0, "rgba(203, 166, 247, 0.90)");
+          grad.addColorStop(0.5, "rgba(244, 238, 255, 0.94)");
+          grad.addColorStop(1, "rgba(180, 190, 254, 0.80)");
 
           ctx.save();
-          ctx.strokeStyle = "rgba(245, 194, 231, 0.24)";
+          ctx.strokeStyle = "rgba(203, 166, 247, 0.26)";
           ctx.lineWidth = 4.5;
           ctx.beginPath();
           ctx.moveTo(pa.sx, pa.sy);
@@ -1284,8 +1284,8 @@
             const py = pa.sy + (pb.sy - pa.sy) * prog;
             const pg = ctx.createRadialGradient(px, py, 0, px, py, 5.5);
             pg.addColorStop(0, "rgba(255, 255, 255, 0.98)");
-            pg.addColorStop(0.4, "rgba(245, 194, 231, 0.85)");
-            pg.addColorStop(1, "rgba(245, 194, 231, 0)");
+            pg.addColorStop(0.4, "rgba(203, 166, 247, 0.88)");
+            pg.addColorStop(1, "rgba(203, 166, 247, 0)");
             ctx.fillStyle = pg;
             ctx.beginPath();
             ctx.arc(px, py, 5.5, 0, Math.PI * 2);
@@ -1318,16 +1318,16 @@
             ctx.stroke();
           }
 
-          // Sakura Pink pulsing reticle ring for selected / hovered star
+          // Mauve pulsing reticle ring for selected / hovered star
           if (isSel || isHov) {
             const selPulse = 1 + 0.14 * Math.sin(t * 3.8);
-            ctx.strokeStyle = "rgba(245, 194, 231, 0.92)";
+            ctx.strokeStyle = "rgba(203, 166, 247, 0.92)";
             ctx.lineWidth = 1.75;
             ctx.beginPath();
             ctx.arc(sx, sy, radius * 1.95 * selPulse, 0, Math.PI * 2);
             ctx.stroke();
 
-            ctx.strokeStyle = "rgba(245, 194, 231, 0.34)";
+            ctx.strokeStyle = "rgba(203, 166, 247, 0.34)";
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.arc(sx, sy, radius * 2.85, 0, Math.PI * 2);
@@ -1336,7 +1336,7 @@
 
           // Layer 1: Outer radial corona glow
           const glowR = radius * (isSel || isHov ? 4.6 : node.isHub ? 4.1 : 3.2);
-          const glowRgb = isSel || isHov ? PINK_RGB : dom.rgb;
+          const glowRgb = isSel || isHov ? ACCENT_RGB : dom.rgb;
           const corona = ctx.createRadialGradient(sx, sy, 0, sx, sy, glowR);
           corona.addColorStop(0, `rgba(${glowRgb[0]}, ${glowRgb[1]}, ${glowRgb[2]}, ${isSel || isHov ? 0.68 : 0.46})`);
           corona.addColorStop(0.42, `rgba(${glowRgb[0]}, ${glowRgb[1]}, ${glowRgb[2]}, 0.16)`);
@@ -1347,13 +1347,13 @@
           ctx.fill();
 
           // Layer 2: Saturated star core
-          ctx.fillStyle = isSel ? PINK_HEX : dom.color;
+          ctx.fillStyle = isSel ? ACCENT_HEX : dom.color;
           ctx.beginPath();
           ctx.arc(sx, sy, radius, 0, Math.PI * 2);
           ctx.fill();
 
           // Layer 3: Hot white inner pinpoint
-          ctx.fillStyle = "#fff8fd";
+          ctx.fillStyle = "#f9f5ff";
           ctx.beginPath();
           ctx.arc(sx, sy, Math.max(1.1, radius * 0.44), 0, Math.PI * 2);
           ctx.fill();
@@ -1409,7 +1409,7 @@
             const px = lx - pillW * 0.5;
             const py = ly - pillH * 0.5;
             ctx.fillStyle = isSel || isHov ? "rgba(24, 24, 37, 0.86)" : "rgba(17, 17, 27, 0.72)";
-            ctx.strokeStyle = isSel || isHov ? "rgba(245, 194, 231, 0.62)" : "rgba(205, 214, 244, 0.16)";
+            ctx.strokeStyle = isSel || isHov ? "rgba(203, 166, 247, 0.62)" : "rgba(205, 214, 244, 0.16)";
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.roundRect(px, py, pillW, pillH, 999);
@@ -1420,7 +1420,7 @@
           ctx.lineWidth = 3;
           ctx.strokeStyle = "rgba(17, 17, 27, 0.85)";
           ctx.strokeText(text, lx, ly + 0.5);
-          ctx.fillStyle = isSel || isHov ? PINK_HEX : isHub ? "#f4e9f6" : "#cdd6f4";
+          ctx.fillStyle = isSel || isHov ? ACCENT_HEX : isHub ? "#f4eeff" : "#cdd6f4";
           ctx.fillText(text, lx, ly + 0.5);
           ctx.restore();
         }
