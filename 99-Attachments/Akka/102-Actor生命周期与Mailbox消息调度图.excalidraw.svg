@@ -1,0 +1,44 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.0 -15.0 970.0 385.0" width="970.0" height="385.0">
+  <rect x="0.0" y="-15.0" width="970.0" height="385.0" fill="#ffffff" />
+  <text x="220.0" y="33.0" font-family="sans-serif" font-size="20" fill="#0f172a" text-anchor="start">Actor 生命周期流转与 Mailbox 排队机制</text>
+  <rect x="30.0" y="80.0" width="140.0" height="64.0" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8" ry="8" />
+  <text x="100.0" y="106.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">preStart()</text>
+  <text x="100.0" y="126.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">初始化资源</text>
+  <rect x="230.0" y="80.0" width="218.6" height="64.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="339.3" y="106.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Receive / Behavior</text>
+  <text x="339.3" y="126.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">逐条处理消息</text>
+  <rect x="500.0" y="80.0" width="278.1" height="64.0" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" rx="8" ry="8" />
+  <text x="639.0" y="106.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">preRestart / postRestart</text>
+  <text x="639.0" y="126.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">清空状态重建</text>
+  <rect x="800.0" y="80.0" width="140.0" height="64.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="8" ry="8" />
+  <text x="870.0" y="106.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">postStop()</text>
+  <text x="870.0" y="126.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">释放资源</text>
+  <polyline points="170.0,107.0 230.0,107.0" fill="none" stroke="#334155" stroke-width="2" />
+  <polygon points="230.0,107.0 220.0,102.0 220.0,112.0" fill="#334155" />
+  <polyline points="448.6,107.0 500.0,107.0" fill="none" stroke="#ca8a04" stroke-width="2" />
+  <polygon points="500.0,107.0 490.0,102.0 490.0,112.0" fill="#ca8a04" />
+  <text x="474.3" y="100.7" font-family="sans-serif" font-size="13" fill="#ca8a04" text-anchor="middle">异常/Restart</text>
+  <polyline points="639.0,144.0 639.0,170.0 339.3,170.0 339.3,144.0" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,5" />
+  <polygon points="339.3,144.0 334.3,154.0 344.3,154.0" fill="#0284c7" />
+  <text x="489.2" y="189.7" font-family="sans-serif" font-size="13" fill="#0284c7" text-anchor="middle">Mailbox 不丢失</text>
+  <polyline points="778.1,107.0 800.0,107.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="800.0,107.0 790.0,102.0 790.0,112.0" fill="#dc2626" />
+  <text x="789.0" y="100.7" font-family="sans-serif" font-size="13" fill="#dc2626" text-anchor="middle">Stop</text>
+  <rect x="30.0" y="210.0" width="810.0" height="130.0" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="8,6" rx="8" ry="8" />
+  <text x="46.0" y="235.5" font-family="sans-serif" font-size="15" fill="#334155" text-anchor="start">Mailbox 排队与 DeadLetters 兜底</text>
+  <rect x="60.0" y="255.0" width="197.1" height="64.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="158.6" y="281.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">多发送方并发 tell</text>
+  <text x="158.6" y="301.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(同一发送方保序)</text>
+  <rect x="310.0" y="255.0" width="234.6" height="64.0" fill="#bae6fd" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="427.3" y="281.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">有界 / Deque Mailbox</text>
+  <text x="427.3" y="301.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(每次取 1 条串行)</text>
+  <rect x="610.0" y="255.0" width="203.2" height="64.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="8" ry="8" />
+  <text x="711.6" y="281.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">DeadLetters</text>
+  <text x="711.6" y="301.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(已停止或队列溢出)</text>
+  <polyline points="257.1,282.0 310.0,282.0" fill="none" stroke="#0284c7" stroke-width="2" />
+  <polygon points="310.0,282.0 300.0,277.0 300.0,287.0" fill="#0284c7" />
+  <polyline points="544.6,282.0 610.0,282.0" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,5" />
+  <polygon points="610.0,282.0 600.0,277.0 600.0,287.0" fill="#dc2626" />
+  <text x="577.3" y="275.7" font-family="sans-serif" font-size="13" fill="#dc2626" text-anchor="middle">溢出/目标死亡</text>
+</svg>

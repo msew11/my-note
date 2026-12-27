@@ -1,0 +1,30 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.0 -15.0 1060.0 324.0" width="1060.0" height="324.0">
+  <rect x="0.0" y="-15.0" width="1060.0" height="324.0" fill="#ffffff" />
+  <text x="180.0" y="33.0" font-family="sans-serif" font-size="20" fill="#0f172a" text-anchor="start">Cluster Sharding：Entity -&gt; Shard -&gt; Node 路由转发</text>
+  <rect x="30.0" y="85.0" width="234.6" height="64.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="147.3" y="111.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">业务调用方</text>
+  <text x="147.3" y="131.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">发送 (entityId, msg)</text>
+  <rect x="280.0" y="85.0" width="200.0" height="64.0" fill="#bae6fd" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="380.0" y="111.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">本地 ShardRegion</text>
+  <text x="380.0" y="131.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">查本地路由缓存</text>
+  <rect x="280.0" y="215.0" width="221.1" height="64.0" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" rx="8" ry="8" />
+  <text x="390.6" y="241.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">ShardCoordinator</text>
+  <text x="390.6" y="261.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(集群单例维护全局表)</text>
+  <rect x="580.0" y="85.0" width="244.5" height="64.0" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8" ry="8" />
+  <text x="702.2" y="111.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">目标 Node ShardRegion</text>
+  <text x="702.2" y="131.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">定位 Shard</text>
+  <rect x="860.0" y="85.0" width="170.0" height="64.0" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" rx="8" ry="8" />
+  <text x="945.0" y="111.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Entity Actor</text>
+  <text x="945.0" y="131.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(惰性拉起处理)</text>
+  <polyline points="264.6,115.0 280.0,115.0" fill="none" stroke="#0284c7" stroke-width="2" />
+  <polygon points="280.0,115.0 270.0,110.0 270.0,120.0" fill="#0284c7" />
+  <polyline points="375.0,149.0 375.0,215.0" fill="none" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6,5" />
+  <polygon points="375.0,215.0 380.0,205.0 370.0,205.0" fill="#ca8a04" />
+  <text x="427.0" y="185.7" font-family="sans-serif" font-size="13" fill="#ca8a04" text-anchor="middle">未命中时询问</text>
+  <polyline points="480.0,115.0 580.0,115.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="580.0,115.0 570.0,110.0 570.0,120.0" fill="#16a34a" />
+  <text x="530.0" y="108.7" font-family="sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">跨节点转发</text>
+  <polyline points="824.5,115.0 860.0,115.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="860.0,115.0 850.0,110.0 850.0,120.0" fill="#9333ea" />
+</svg>

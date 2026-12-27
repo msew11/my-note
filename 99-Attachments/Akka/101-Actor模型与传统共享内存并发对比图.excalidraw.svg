@@ -1,0 +1,36 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10.0 -15.0 980.0 395.0" width="980.0" height="395.0">
+  <rect x="-10.0" y="-15.0" width="980.0" height="395.0" fill="#ffffff" />
+  <text x="220.0" y="33.0" font-family="sans-serif" font-size="20" fill="#0f172a" text-anchor="start">传统共享内存 + 锁  vs  Actor 无锁消息模型</text>
+  <rect x="20.0" y="60.0" width="380.0" height="290.0" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="8,6" rx="8" ry="8" />
+  <text x="36.0" y="85.5" font-family="sans-serif" font-size="15" fill="#b91c1c" text-anchor="start">传统共享内存 + 锁</text>
+  <rect x="50.0" y="110.0" width="119.4" height="48.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="8" ry="8" />
+  <text x="109.7" y="138.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Thread A</text>
+  <rect x="240.0" y="110.0" width="119.4" height="48.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="8" ry="8" />
+  <text x="299.7" y="138.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Thread B</text>
+  <rect x="95.0" y="220.0" width="276.2" height="70.0" fill="#fecaca" stroke="#dc2626" stroke-width="2" rx="8" ry="8" />
+  <text x="233.1" y="249.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">共享可变内存</text>
+  <text x="233.1" y="269.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(需 synchronized / Lock)</text>
+  <polyline points="109.7,158.0 150.0,220.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="150.0,220.0 148.7,208.9 140.4,214.3" fill="#dc2626" />
+  <text x="104.8" y="195.7" font-family="sans-serif" font-size="13" fill="#dc2626" text-anchor="middle">锁竞争</text>
+  <polyline points="299.7,158.0 250.0,220.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="250.0,220.0 260.2,215.3 252.4,209.1" fill="#dc2626" />
+  <text x="302.8" y="195.7" font-family="sans-serif" font-size="13" fill="#dc2626" text-anchor="middle">死锁风险</text>
+  <rect x="440.0" y="60.0" width="500.0" height="290.0" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" stroke-dasharray="8,6" rx="8" ry="8" />
+  <text x="456.0" y="85.5" font-family="sans-serif" font-size="15" fill="#0369a1" text-anchor="start">Akka Actor 模型（状态隔离 + 异步消息）</text>
+  <rect x="465.0" y="115.0" width="140.0" height="75.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="535.0" y="146.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Actor A</text>
+  <text x="535.0" y="166.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">私有 State</text>
+  <rect x="700.0" y="115.0" width="200.0" height="50.0" fill="#bae6fd" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="800.0" y="144.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Actor B Mailbox</text>
+  <rect x="685.0" y="220.0" width="244.5" height="75.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="807.2" y="251.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Actor B</text>
+  <text x="807.2" y="271.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">私有 State + Behavior</text>
+  <polyline points="605.0,140.0 700.0,140.0" fill="none" stroke="#0284c7" stroke-width="2" />
+  <polygon points="700.0,140.0 690.0,135.0 690.0,145.0" fill="#0284c7" />
+  <text x="652.5" y="133.7" font-family="sans-serif" font-size="13" fill="#0284c7" text-anchor="middle">tell(不可变消息)</text>
+  <polyline points="800.0,165.0 807.2,220.0" fill="none" stroke="#0284c7" stroke-width="2" />
+  <polygon points="807.2,220.0 810.9,209.4 801.0,210.7" fill="#0284c7" />
+  <text x="858.6" y="196.2" font-family="sans-serif" font-size="13" fill="#0284c7" text-anchor="middle">单线程串行消费</text>
+</svg>
