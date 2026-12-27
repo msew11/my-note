@@ -1,0 +1,381 @@
+;(() => {
+  const win = window as Window & { __quartzPrevNextInit?: boolean }
+  if (win.__quartzPrevNextInit) return
+  win.__quartzPrevNextInit = true
+
+  interface ContentEntry {
+    slug?: string
+    filePath?: string
+    title?: string
+  }
+
+  interface OrderedNote {
+    slug: string
+    title: string
+    folderSegs: string[]
+    folderLabel: string
+    fileName: string
+    isOverview: boolean
+  }
+
+  let cachedIndexPromise: Promise<Record<string, ContentEntry>> | null = null
+  let lastSyncedSlug: string | null = null
+
+  function getBaseUrl(): URL {
+    const cssLink = document.querySelector<HTMLLinkElement>('link[rel="stylesheet"][href*="index.css"]')
+    if (cssLink && cssLink.href) {
+      return new URL(".", cssLink.href)
+    }
+    return new URL("/", window.location.origin)
+  }
+
+  function loadContentIndex(): Promise<Record<string, ContentEntry>> {
+    if (!cachedIndexPromise) {
+      const globalFetch = (globalThis as Record<string, unknown>).fetchData as
+        | Promise<Record<string, ContentEntry>>
+        | undefined
+      if (globalFetch && typeof globalFetch.then === "function") {
+        cachedIndexPromise = globalFetch
+      } else {
+        const idxUrl = new URL("static/contentIndex.json", getBaseUrl()).toString()
+        cachedIndexPromise = fetch(idxUrl).then((res) => {
+          if (!res.ok) throw new Error(`Failed to fetch contentIndex: ${res.status}`)
+          return res.json()
+        })
+      }
+    }
+    return cachedIndexPromise
+  }
+
+  function buildHref(slug: string): string {
+    const encoded = slug
+      .split("/")
+      .map((seg) => encodeURIComponent(seg))
+      .join("/")
+    return new URL(encoded, getBaseUrl()).href
+  }
+
+  function resolveScope(slug: string, entry?: ContentEntry): {
+    prefix: string
+    depth: number
+    domainLabel: string
+  } | null {
+    if (!slug || slug === "index" || slug.endsWith("/index") || slug.startsWith("tags/")) {
+      return null
+    }
+    const parts = slug.split("/")
+    const fpParts = (entry?.filePath || "")
+      .replace(/^content\//, "")
+      .replace(/\.md$/i, "")
+      .split("/")
+      .filter(Boolean)
+
+    if (parts[0] === "20-Knowledge" && parts.length >= 3) {
+      const domainLabel = fpParts[1] || parts[1]
+      return {
+        prefix: `${parts[0]}/${parts[1]}/`,
+        depth: 2,
+        domainLabel,
+      }
+    }
+
+    if (parts[0] === "30-Interview" && parts.length >= 3) {
+      const rawDomain = fpParts[1] || parts[1]
+      const domainLabel = /^\d+$/.test(rawDomain) ? "面试冲刺" : rawDomain
+      return {
+        prefix: `${parts[0]}/${parts[1]}/`,
+        depth: 2,
+        domainLabel,
+      }
+    }
+
+    if (parts.length >= 2) {
+      return {
+        prefix: `${parts[0]}/`,
+        depth: 1,
+        domainLabel: fpParts[0] || parts[0],
+      }
+    }
+
+    return null
+  }
+
+  function compareNatural(a: string, b: string): number {
+    return a.localeCompare(b, "zh-CN", { numeric: true, sensitivity: "base" })
+  }
+
+  function buildOrderedList(
+    data: Record<string, ContentEntry>,
+    scopePrefix: string,
+    scopeDepth: number,
+  ): OrderedNote[] {
+    const items: OrderedNote[] = []
+    for (const [slug, entry] of Object.entries(data)) {
+      if (!slug.startsWith(scopePrefix) || slug.endsWith("/index")) continue
+      const cleanFp = (entry.filePath || slug).replace(/^content\//, "").replace(/\.md$/i, "")
+      const fpParts = cleanFp.split("/").filter(Boolean)
+      const relParts =
+        fpParts.length > scopeDepth
+          ? fpParts.slice(scopeDepth)
+          : slug.slice(scopePrefix.length).split("/").filter(Boolean)
+      if (relParts.length === 0) continue
+
+      const fileName = relParts[relParts.length - 1]
+      const folderSegs = relParts.slice(0, -1)
+      const isOverview = folderSegs.length === 0 && /^00-/.test(fileName)
+
+      items.push({
+        slug,
+        title: entry.title || fileName,
+        folderSegs,
+        folderLabel: folderSegs.join(" / "),
+        fileName,
+        isOverview,
+      })
+    }
+
+    items.sort((a, b) => {
+      if (a.isOverview !== b.isOverview) return a.isOverview ? -1 : 1
+      const minLen = Math.min(a.folderSegs.length, b.folderSegs.length)
+      for (let i = 0; i < minLen; i++) {
+        const cmp = compareNatural(a.folderSegs[i], b.folderSegs[i])
+        if (cmp !== 0) return cmp
+      }
+      if (a.folderSegs.length !== b.folderSegs.length) {
+        return a.folderSegs.length - b.folderSegs.length
+      }
+      return compareNatural(a.fileName, b.fileName)
+    })
+
+    return items
+  }
+
+  function createNavCard(
+    direction: "prev" | "next",
+    note: OrderedNote,
+    currentFolderLabel: string,
+    overrideMeta?: string,
+  ): HTMLAnchorElement {
+    const a = document.createElement("a")
+    a.className = `qpn-card qpn-${direction}`
+    a.href = buildHref(note.slug)
+
+    const isCrossFolder =
+      !overrideMeta &&
+      Boolean(note.folderLabel) &&
+      note.folderLabel !== currentFolderLabel
+
+    const meta = document.createElement("span")
+    meta.className = "qpn-meta"
+    if (isCrossFolder) meta.classList.add("is-cross-folder")
+
+    const dirText = direction === "prev" ? "← 上一篇" : "下一篇 →"
+    const folderText = overrideMeta || note.folderLabel || (note.isOverview ? "体系总览" : "")
+    if (direction === "prev") {
+      meta.textContent = folderText ? `${dirText} · ${folderText}` : dirText
+    } else {
+      meta.textContent = folderText ? `${folderText} · ${dirText}` : dirText
+    }
+
+    const title = document.createElement("span")
+    title.className = "qpn-title"
+    title.textContent = note.title
+
+    a.append(meta, title)
+    return a
+  }
+
+  async function renderPrevNext(currentSlug: string) {
+    const article = document.querySelector<HTMLElement>("article")
+    if (!article) return
+
+    article.querySelectorAll(".qpn-nav").forEach((el) => el.remove())
+
+    let data: Record<string, ContentEntry>
+    try {
+      data = await loadContentIndex()
+    } catch {
+      return
+    }
+
+    const currentEntry = data[currentSlug]
+    if (!currentEntry) return
+
+    const scope = resolveScope(currentSlug, currentEntry)
+    if (!scope) return
+
+    const ordered = buildOrderedList(data, scope.prefix, scope.depth)
+    const idx = ordered.findIndex((item) => item.slug === currentSlug)
+    if (idx === -1 || ordered.length <= 1) return
+
+    const current = ordered[idx]
+    const prevNote = idx > 0 ? ordered[idx - 1] : null
+    const nextNote = idx < ordered.length - 1 ? ordered[idx + 1] : null
+    const overviewNote = ordered[0]?.isOverview && ordered[0].slug !== currentSlug ? ordered[0] : null
+
+    const nav = document.createElement("nav")
+    nav.className = "qpn-nav"
+    nav.setAttribute("aria-label", "同体系上下篇导航")
+
+    if (prevNote) {
+      nav.appendChild(createNavCard("prev", prevNote, current.folderLabel))
+    } else {
+      const spacer = document.createElement("div")
+      spacer.className = "qpn-spacer"
+      nav.appendChild(spacer)
+    }
+
+    if (nextNote) {
+      nav.appendChild(createNavCard("next", nextNote, current.folderLabel))
+    } else if (overviewNote) {
+      nav.appendChild(
+        createNavCard("next", overviewNote, current.folderLabel, `返回 ${scope.domainLabel} 总览`),
+      )
+    } else {
+      const spacer = document.createElement("div")
+      spacer.className = "qpn-spacer"
+      nav.appendChild(spacer)
+    }
+
+    article.appendChild(nav)
+  }
+
+  function syncExplorerForSlug(currentSlug: string) {
+    if (!currentSlug || currentSlug === lastSyncedSlug) return
+    lastSyncedSlug = currentSlug
+
+    let attempts = 0
+    const trySync = () => {
+      attempts++
+      const explorerContent = document.querySelector<HTMLElement>(".explorer .explorer-content")
+      if (!explorerContent) return
+
+      const links = Array.from(explorerContent.querySelectorAll<HTMLAnchorElement>("a[data-for]"))
+      const activeLink =
+        links.find((a) => a.dataset.for === currentSlug) ||
+        explorerContent.querySelector<HTMLAnchorElement>("a.active")
+
+      if (!activeLink) {
+        if (attempts < 12) {
+          window.setTimeout(trySync, 45)
+        }
+        return
+      }
+
+      const openedPaths: string[] = []
+      let cursor: HTMLElement | null = activeLink.parentElement
+      while (cursor && cursor !== explorerContent) {
+        if (cursor.classList.contains("folder-outer")) {
+          if (!cursor.classList.contains("open")) {
+            cursor.classList.add("open")
+          }
+          const folderContainer = cursor.previousElementSibling as HTMLElement | null
+          const fp = folderContainer?.dataset.folderpath
+          if (fp) openedPaths.push(fp)
+        }
+        cursor = cursor.parentElement
+      }
+
+      if (openedPaths.length > 0) {
+        try {
+          const raw = localStorage.getItem("fileTree")
+          if (raw) {
+            const parsed = JSON.parse(raw) as Array<{ path: string; collapsed: boolean }>
+            let dirty = false
+            for (const entry of parsed) {
+              if (openedPaths.includes(entry.path) && entry.collapsed) {
+                entry.collapsed = false
+                dirty = true
+              }
+            }
+            if (dirty) {
+              localStorage.setItem("fileTree", JSON.stringify(parsed))
+            }
+          }
+        } catch {
+          // ignore storage errors
+        }
+      }
+
+      const cRect = explorerContent.getBoundingClientRect()
+      const aRect = activeLink.getBoundingClientRect()
+      if (aRect.top < cRect.top + 8 || aRect.bottom > cRect.bottom - 8) {
+        const targetTop =
+          explorerContent.scrollTop + (aRect.top - cRect.top) - cRect.height / 2 + aRect.height / 2
+        explorerContent.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" })
+      }
+    }
+
+    window.setTimeout(trySync, 40)
+  }
+
+  function ensureReaderExitButton() {
+    let btn = document.querySelector<HTMLButtonElement>("button.qrm-exit-btn")
+    if (btn && btn.isConnected) return
+    btn = document.createElement("button")
+    btn.type = "button"
+    btn.className = "qrm-exit-btn"
+    btn.setAttribute("aria-label", "退出阅读模式并显示侧边栏")
+    btn.title = "退出阅读模式，恢复左右侧边栏"
+    btn.textContent = "退出阅读模式"
+    btn.addEventListener("click", () => {
+      const nativeBtn = document.querySelector<HTMLButtonElement>("button.readermode")
+      if (nativeBtn) {
+        nativeBtn.click()
+      } else {
+        document.documentElement.setAttribute("reader-mode", "off")
+        delete document.documentElement.dataset.rmFresh
+      }
+    })
+    document.body.appendChild(btn)
+  }
+
+  document.addEventListener("readermodechange", (ev: Event) => {
+    const mode = (ev as CustomEvent<{ mode?: "on" | "off" }>).detail?.mode
+    if (mode === "on") {
+      document.documentElement.dataset.rmFresh = "1"
+      ensureReaderExitButton()
+      const leftSidebar = document.querySelector<HTMLElement>(".sidebar.left")
+      if (leftSidebar) {
+        const clearFresh = () => {
+          delete document.documentElement.dataset.rmFresh
+        }
+        leftSidebar.addEventListener("mouseleave", clearFresh, { once: true })
+      }
+    } else {
+      delete document.documentElement.dataset.rmFresh
+    }
+  })
+
+  window.addEventListener("keydown", (e: KeyboardEvent) => {
+    if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
+
+    const active = document.activeElement as HTMLElement | null
+    if (
+      active &&
+      (active.tagName === "INPUT" ||
+        active.tagName === "TEXTAREA" ||
+        active.tagName === "SELECT" ||
+        active.isContentEditable)
+    ) {
+      return
+    }
+    if (document.querySelector(".qlb-overlay.is-open, .search-container.active")) return
+
+    const selector = e.key === "ArrowLeft" ? ".qpn-nav a.qpn-prev" : ".qpn-nav a.qpn-next"
+    const link = document.querySelector<HTMLAnchorElement>(selector)
+    if (link) {
+      e.preventDefault()
+      link.click()
+    }
+  })
+
+  document.addEventListener("nav", (ev: Event) => {
+    const detailUrl = (ev as CustomEvent<{ url?: string }>).detail?.url
+    const slug = detailUrl || document.body.dataset.slug || ""
+    ensureReaderExitButton()
+    void renderPrevNext(slug)
+    syncExplorerForSlug(slug)
+  })
+})()

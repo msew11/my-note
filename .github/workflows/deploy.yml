@@ -56,6 +56,9 @@ jobs:
           sed -i 's/pageTitle: "Quartz 4"/pageTitle: "my-note"/' quartz.config.ts
           sed -i 's/locale: "en-US"/locale: "zh-CN"/' quartz.config.ts
           sed -i 's|baseUrl: "quartz.jzhao.xyz"|baseUrl: "msew11.github.io/my-note"|' quartz.config.ts
+          # Enable Explorer folder collapse on click (instead of navigating to folder index page)
+          sed -i 's/Component\.Explorer()/Component.Explorer({ folderClickBehavior: "collapse" })/g' quartz.layout.ts
+          grep -q 'folderClickBehavior: "collapse"' quartz.layout.ts
           # Sync Quartz native palette & Graph tokens with official Catppuccin Latte / Mocha Mauve
           sed -i 's/light: "#faf8f8"/light: "#eff1f5"/' quartz.config.ts
           sed -i 's/lightgray: "#e5e5e5"/lightgray: "#ccd0da"/' quartz.config.ts
@@ -79,11 +82,13 @@ jobs:
           mkdir -p quartz-site/quartz/styles/themes
           cp -a quartz-themes-catppuccin/themes/catppuccin/. quartz-site/quartz/styles/themes/
           # Remap pre-baked Catppuccin Lavender accent to official Catppuccin Mauve (Latte 136,57,239 / Mocha 203,166,247)
+          # Also strip theme's img/video `max-width: none;` at source so wide Excalidraw SVGs never overflow
           sed -i \
             -e '/--ctp-lavender:/! s/114, 135, 253/136, 57, 239/g' \
             -e '/--ctp-lavender:/! s/180, 190, 254/203, 166, 247/g' \
             -e 's/#7287fd/#8839ef/g' \
             -e 's/#b4befe/#cba6f7/g' \
+            -e 's/^\([[:space:]]*\)max-width: none;/\1max-width: 100%;/g' \
             quartz-site/quartz/styles/themes/_index.scss
           cat << 'EOF' > quartz-site/quartz/styles/custom.scss
           @use "./base.scss";
@@ -137,6 +142,7 @@ jobs:
                 max-width: 100% !important;
                 width: 100%;
                 box-sizing: border-box;
+                overflow-x: clip;
               }
 
               .page > div#quartz-body div.center > article,
@@ -144,6 +150,7 @@ jobs:
                 min-width: 0;
                 max-width: 100%;
                 box-sizing: border-box;
+                overflow-x: clip;
               }
 
               article ol,
@@ -167,6 +174,7 @@ jobs:
                 width: auto;
                 height: auto !important;
                 box-sizing: border-box;
+                content-visibility: visible !important;
               }
 
               article figure:not([data-rehype-pretty-code-figure]),
@@ -550,13 +558,196 @@ jobs:
               max-width: 90vw;
             }
           }
+
+          // Unconditional fallback guard against image/SVG overflow regardless of theme attribute timing
+          .page > #quartz-body div.center,
+          .page > #quartz-body div.center > article {
+            min-width: 0 !important;
+            max-width: 100% !important;
+            box-sizing: border-box;
+            overflow-x: clip;
+          }
+
+          article img,
+          article picture,
+          article figure:not([data-rehype-pretty-code-figure]) {
+            max-width: 100% !important;
+            height: auto !important;
+            box-sizing: border-box;
+            content-visibility: visible !important;
+          }
+
+          // Fix Bug 2: ReaderMode sidebar hiding (override Catppuccin theme's broken page-hover & shared :has(.sidebar:hover) rules)
+          :root[reader-mode="on"] body[data-slug] div#quartz-root.page,
+          :root[reader-mode="on"] body[data-slug] div#quartz-root.page:hover,
+          :root[reader-mode="on"] body[data-slug] div#quartz-root.page:not(:has(.sidebar:hover)),
+          :root[reader-mode="on"] body[data-slug] div#quartz-root.page:not(:has(.center:hover, footer:hover)):hover {
+            div#quartz-body .sidebar.left,
+            div#quartz-body .sidebar.right {
+              opacity: 0 !important;
+              transition: opacity 0.22s ease !important;
+            }
+          }
+
+          // Only reveal the specific sidebar being hovered (and never while fresh after clicking reader-mode button)
+          :root[reader-mode="on"]:not([data-rm-fresh="1"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:hover,
+          :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:hover {
+            opacity: 1 !important;
+          }
+
+          // Subtle floating exit button when ReaderMode is active
+          button.qrm-exit-btn {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 9000;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            background: var(--my-mantle, #181825);
+            color: var(--my-mauve, #cba6f7);
+            border: 1px solid var(--my-surface0, #313244);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.68;
+            transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+
+            &:hover {
+              opacity: 1;
+              border-color: var(--my-mauve, #cba6f7);
+              transform: translateY(-1px);
+            }
+          }
+
+          :root[reader-mode="on"] button.qrm-exit-btn {
+            display: inline-flex;
+          }
+
+          // Fix Bug 3: Explorer subfolder click & collapse hit area (align hidden svg.folder-icon over ::before icon on multi-line titles)
+          .explorer .explorer-content .folder-container {
+            align-items: flex-start !important;
+            cursor: pointer;
+
+            > svg.folder-icon {
+              position: absolute !important;
+              top: 0.15rem !important;
+              left: 0 !important;
+              width: 1.35rem !important;
+              height: 1.35rem !important;
+              z-index: 2 !important;
+              opacity: 0.001 !important;
+              cursor: pointer !important;
+              pointer-events: all !important;
+            }
+
+            > div {
+              flex: 1 1 auto;
+              min-width: 0;
+              width: 100%;
+
+              > button.folder-button {
+                width: 100%;
+                cursor: pointer !important;
+                padding: 0.05rem 0;
+                text-align: left;
+                display: flex;
+                align-items: flex-start;
+
+                span.folder-title {
+                  pointer-events: none !important;
+                  line-height: 1.5rem;
+                  font-weight: 500;
+                }
+              }
+            }
+          }
+
+          // Feature 4: Same-domain prev/next navigation cards (Catppuccin Mocha / Latte Mauve)
+          nav.qpn-nav {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin: 2.5rem 0 0.75rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--my-surface0, #313244);
+
+            @media all and (max-width: 800px) {
+              grid-template-columns: 1fr;
+            }
+          }
+
+          .qpn-spacer {
+            display: block;
+
+            @media all and (max-width: 800px) {
+              display: none;
+            }
+          }
+
+          article a.qpn-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 0.95rem 1.1rem !important;
+            border-radius: 10px !important;
+            background-color: var(--my-mantle, #181825) !important;
+            border: 1px solid var(--my-surface0, #313244) !important;
+            text-decoration: none !important;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+            box-sizing: border-box;
+            min-width: 0;
+
+            &.qpn-next {
+              text-align: right;
+              align-items: flex-end;
+            }
+
+            &:hover {
+              border-color: var(--my-mauve, #cba6f7) !important;
+              box-shadow: 0 4px 18px var(--my-mauve-bg, rgba(203, 166, 247, 0.14));
+              transform: translateY(-1px);
+              text-decoration: none !important;
+              opacity: 1 !important;
+            }
+
+            .qpn-meta {
+              font-size: 0.78rem;
+              font-weight: 500;
+              color: var(--my-overlay2, #9399b2);
+              line-height: 1.35;
+              max-width: 100%;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+
+              &.is-cross-folder {
+                color: var(--my-mauve, #cba6f7);
+              }
+            }
+
+            .qpn-title {
+              font-size: 0.95rem;
+              font-weight: 600;
+              color: var(--my-text, #cdd6f4);
+              line-height: 1.45;
+              overflow-wrap: break-word;
+            }
+          }
           EOF
           printf '\n' >> quartz-site/quartz/components/scripts/clipboard.inline.ts
           cat my-note/.github/quartz-galaxy/lightbox.inline.ts >> quartz-site/quartz/components/scripts/clipboard.inline.ts
+          printf '\n' >> quartz-site/quartz/components/scripts/clipboard.inline.ts
+          cat my-note/.github/quartz-galaxy/prevnext.inline.ts >> quartz-site/quartz/components/scripts/clipboard.inline.ts
           test -f quartz-site/quartz/styles/themes/_index.scss
           grep -q -- '--ctp-accent: 203, 166, 247' quartz-site/quartz/styles/themes/_index.scss
+          ! grep -qE '^[[:space:]]+max-width: none;' quartz-site/quartz/styles/themes/_index.scss
           grep -q '@use "./themes";' quartz-site/quartz/styles/custom.scss
           grep -q 'qlb-overlay' quartz-site/quartz/components/scripts/clipboard.inline.ts
+          grep -q 'qpn-nav' quartz-site/quartz/components/scripts/clipboard.inline.ts
 
       - name: Copy notes into Quartz content
         run: |
