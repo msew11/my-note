@@ -577,54 +577,37 @@ jobs:
             content-visibility: visible !important;
           }
 
-          // Fix Bug 2: ReaderMode sidebar hiding (override Catppuccin theme's broken page-hover & shared :has(.sidebar:hover) rules)
-          :root[reader-mode="on"] body[data-slug] div#quartz-root.page,
-          :root[reader-mode="on"] body[data-slug] div#quartz-root.page:hover,
-          :root[reader-mode="on"] body[data-slug] div#quartz-root.page:not(:has(.sidebar:hover)),
-          :root[reader-mode="on"] body[data-slug] div#quartz-root.page:not(:has(.center:hover, footer:hover)):hover {
-            div#quartz-body .sidebar.left,
-            div#quartz-body .sidebar.right {
+          // Auto-hide sidebars by default on desktop (>= 1200px): hover left or right reveals only that side
+          // Clicking the ReaderMode book button (reader-mode="on") pins both sidebars open; clicking again restores auto-hide
+          @media all and (min-width: 1200px) {
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left,
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right {
               opacity: 0 !important;
-              transition: opacity 0.22s ease !important;
+              transition: opacity 0.25s ease !important;
             }
-          }
 
-          // Only reveal the specific sidebar being hovered (and never while fresh after clicking reader-mode button)
-          :root[reader-mode="on"]:not([data-rm-fresh="1"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:hover,
-          :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:hover {
-            opacity: 1 !important;
-          }
-
-          // Subtle floating exit button when ReaderMode is active
-          button.qrm-exit-btn {
-            display: none;
-            position: fixed;
-            top: 1rem;
-            left: 1rem;
-            z-index: 9000;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.4rem 0.85rem;
-            border-radius: 999px;
-            background: var(--my-mantle, #181825);
-            color: var(--my-mauve, #cba6f7);
-            border: 1px solid var(--my-surface0, #313244);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            opacity: 0.68;
-            transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
-
-            &:hover {
-              opacity: 1;
-              border-color: var(--my-mauve, #cba6f7);
-              transform: translateY(-1px);
+            :root:not([reader-mode="on"]):not([data-autohide-fresh="1"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:hover,
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:has(input:focus, textarea:focus, .search-container.active),
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:hover,
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:has(input:focus, textarea:focus) {
+              opacity: 1 !important;
             }
-          }
 
-          :root[reader-mode="on"] button.qrm-exit-btn {
-            display: inline-flex;
+            // Override Catppuccin theme's reader-mode="on" hiding rules so reader-mode="on" cleanly pins both sidebars open
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page,
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page:hover,
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page:not(:has(.sidebar:hover)),
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page:not(:has(.center:hover, footer:hover)):hover {
+              div#quartz-body .sidebar.left,
+              div#quartz-body .sidebar.right {
+                opacity: 1 !important;
+                transition: opacity 0.25s ease !important;
+              }
+            }
+
+            :root[reader-mode="on"] button.readermode {
+              color: var(--my-mauve, #cba6f7) !important;
+            }
           }
 
           // Fix Bug 3: Explorer subfolder click & collapse hit area (align hidden svg.folder-icon over ::before icon on multi-line titles)

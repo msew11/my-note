@@ -21,15 +21,21 @@
   let cachedIndexPromise: Promise<Record<string, ContentEntry>> | null = null
   let lastSyncedSlug: string | null = null
 
-  function getBaseUrl(): URL {
-    const cssLink = document.querySelector<HTMLLinkElement>('link[rel="stylesheet"][href*="index.css"]')
-    if (cssLink && cssLink.href) {
-      return new URL(".", cssLink.href)
-    }
-    return new URL("/", window.location.origin)
+  function resolveRelativeSlug(currentSlug: string, targetSlug: string): string {
+    const cleanCurrent = (currentSlug || "").replace(/^\/+|\/+$/g, "")
+    const cleanTarget = (targetSlug || "").replace(/^\/+/, "")
+    const currentParts = cleanCurrent ? cleanCurrent.split("/") : []
+    const depth = Math.max(0, currentParts.length - 1)
+    const prefix = depth === 0 ? "./" : "../".repeat(depth)
+    const encodedTarget = cleanTarget
+      .split("/")
+      .filter(Boolean)
+      .map((seg) => encodeURIComponent(seg))
+      .join("/")
+    return prefix + encodedTarget
   }
 
-  function loadContentIndex(): Promise<Record<string, ContentEntry>> {
+  function loadContentIndex(currentSlug: string): Promise<Record<string, ContentEntry>> {
     if (!cachedIndexPromise) {
       const globalFetch = (globalThis as Record<string, unknown>).fetchData as
         | Promise<Record<string, ContentEntry>>
@@ -37,7 +43,8 @@
       if (globalFetch && typeof globalFetch.then === "function") {
         cachedIndexPromise = globalFetch
       } else {
-        const idxUrl = new URL("static/contentIndex.json", getBaseUrl()).toString()
+        const relIdx = resolveRelativeSlug(currentSlug, "static/contentIndex.json")
+        const idxUrl = new URL(relIdx, window.location.href).toString()
         cachedIndexPromise = fetch(idxUrl).then((res) => {
           if (!res.ok) throw new Error(`Failed to fetch contentIndex: ${res.status}`)
           return res.json()
@@ -47,15 +54,10 @@
     return cachedIndexPromise
   }
 
-  function buildHref(slug: string): string {
-    const encoded = slug
-      .split("/")
-      .map((seg) => encodeURIComponent(seg))
-      .join("/")
-    return new URL(encoded, getBaseUrl()).href
-  }
-
-  function resolveScope(slug: string, entry?: ContentEntry): {
+  function resolveScope(
+    slug: string,
+    entry?: ContentEntry,
+  ): {
     prefix: string
     depth: number
     domainLabel: string
@@ -152,13 +154,15 @@
 
   function createNavCard(
     direction: "prev" | "next",
+    currentSlug: string,
     note: OrderedNote,
     currentFolderLabel: string,
     overrideMeta?: string,
   ): HTMLAnchorElement {
     const a = document.createElement("a")
     a.className = `qpn-card qpn-${direction}`
-    a.href = buildHref(note.slug)
+    a.href = resolveRelativeSlug(currentSlug, note.slug)
+    a.dataset.slug = note.slug
 
     const isCrossFolder =
       !overrideMeta &&
@@ -193,7 +197,7 @@
 
     let data: Record<string, ContentEntry>
     try {
-      data = await loadContentIndex()
+      data = await loadContentIndex(currentSlug)
     } catch {
       return
     }
@@ -211,14 +215,15 @@
     const current = ordered[idx]
     const prevNote = idx > 0 ? ordered[idx - 1] : null
     const nextNote = idx < ordered.length - 1 ? ordered[idx + 1] : null
-    const overviewNote = ordered[0]?.isOverview && ordered[0].slug !== currentSlug ? ordered[0] : null
+    const overviewNote =
+      ordered[0]?.isOverview && ordered[0].slug !== currentSlug ? ordered[0] : null
 
     const nav = document.createElement("nav")
     nav.className = "qpn-nav"
     nav.setAttribute("aria-label", "同体系上下篇导航")
 
     if (prevNote) {
-      nav.appendChild(createNavCard("prev", prevNote, current.folderLabel))
+      nav.appendChild(createNavCard("prev", currentSlug, prevNote, current.folderLabel))
     } else {
       const spacer = document.createElement("div")
       spacer.className = "qpn-spacer"
@@ -226,10 +231,16 @@
     }
 
     if (nextNote) {
-      nav.appendChild(createNavCard("next", nextNote, current.folderLabel))
+      nav.appendChild(createNavCard("next", currentSlug, nextNote, current.folderLabel))
     } else if (overviewNote) {
       nav.appendChild(
-        createNavCard("next", overviewNote, current.folderLabel, `返回 ${scope.domainLabel} 总览`),
+        createNavCard(
+          "next",
+          currentSlug,
+          overviewNote,
+          current.folderLabel,
+          `返回 ${scope.domainLabel} 总览`,
+        ),
       )
     } else {
       const spacer = document.createElement("div")
@@ -309,41 +320,34 @@
     window.setTimeout(trySync, 40)
   }
 
-  function ensureReaderExitButton() {
-    let btn = document.querySelector<HTMLButtonElement>("button.qrm-exit-btn")
-    if (btn && btn.isConnected) return
-    btn = document.createElement("button")
-    btn.type = "button"
-    btn.className = "qrm-exit-btn"
-    btn.setAttribute("aria-label", "退出阅读模式并显示侧边栏")
-    btn.title = "退出阅读模式，恢复左右侧边栏"
-    btn.textContent = "退出阅读模式"
-    btn.addEventListener("click", () => {
-      const nativeBtn = document.querySelector<HTMLButtonElement>("button.readermode")
-      if (nativeBtn) {
-        nativeBtn.click()
-      } else {
-        document.documentElement.setAttribute("reader-mode", "off")
-        delete document.documentElement.dataset.rmFresh
-      }
+  function updateSidebarToggleTooltips() {
+    const pinned = document.documentElement.getAttribute("reader-mode") === "on"
+    const label = pinned
+      ? "当前：侧边栏已固定显示（点击恢复自动隐藏）"
+      : "当前：自动隐藏侧边栏（鼠标移到左右两侧自动浮现，点击可固定显示）"
+    document.querySelectorAll<HTMLButtonElement>("button.readermode").forEach((btn) => {
+      btn.title = label
+      btn.setAttribute("aria-label", label)
+      btn.setAttribute("aria-pressed", pinned ? "true" : "false")
     })
-    document.body.appendChild(btn)
   }
 
   document.addEventListener("readermodechange", (ev: Event) => {
     const mode = (ev as CustomEvent<{ mode?: "on" | "off" }>).detail?.mode
-    if (mode === "on") {
-      document.documentElement.dataset.rmFresh = "1"
-      ensureReaderExitButton()
+    updateSidebarToggleTooltips()
+    // When switching back to default auto-hide ("off"), immediately hide left sidebar until mouse leaves
+    if (mode === "off") {
+      document.documentElement.dataset.autohideFresh = "1"
+      document.querySelectorAll<HTMLButtonElement>("button.readermode").forEach((b) => b.blur())
       const leftSidebar = document.querySelector<HTMLElement>(".sidebar.left")
       if (leftSidebar) {
         const clearFresh = () => {
-          delete document.documentElement.dataset.rmFresh
+          delete document.documentElement.dataset.autohideFresh
         }
         leftSidebar.addEventListener("mouseleave", clearFresh, { once: true })
       }
     } else {
-      delete document.documentElement.dataset.rmFresh
+      delete document.documentElement.dataset.autohideFresh
     }
   })
 
@@ -374,7 +378,7 @@
   document.addEventListener("nav", (ev: Event) => {
     const detailUrl = (ev as CustomEvent<{ url?: string }>).detail?.url
     const slug = detailUrl || document.body.dataset.slug || ""
-    ensureReaderExitButton()
+    updateSidebarToggleTooltips()
     void renderPrevNext(slug)
     syncExplorerForSlug(slug)
   })
