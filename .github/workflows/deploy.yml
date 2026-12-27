@@ -131,6 +131,74 @@ jobs:
                 color: var(--my-text) !important;
               }
 
+              // Prevent center column & article from being stretched by wide media
+              .page > div#quartz-body div.center {
+                min-width: 0 !important;
+                max-width: 100% !important;
+                width: 100%;
+                box-sizing: border-box;
+              }
+
+              .page > div#quartz-body div.center > article,
+              article {
+                min-width: 0;
+                max-width: 100%;
+                box-sizing: border-box;
+              }
+
+              article ol,
+              article ul,
+              article li {
+                max-width: 100%;
+                box-sizing: border-box;
+              }
+
+              // Override Catppuccin theme's `img { max-width: none; }` so all images & Excalidraw SVGs stay inside article column
+              article img,
+              article picture,
+              article figure:not([data-rehype-pretty-code-figure]),
+              article li img,
+              article ol img,
+              article ul img,
+              article blockquote img,
+              article .callout img,
+              article table img {
+                max-width: 100% !important;
+                width: auto;
+                height: auto !important;
+                box-sizing: border-box;
+              }
+
+              article figure:not([data-rehype-pretty-code-figure]),
+              article picture {
+                margin-inline: 0 !important;
+              }
+
+              article img,
+              article li img,
+              article ol img,
+              article ul img,
+              article blockquote img,
+              article .callout img,
+              article table img {
+                display: block;
+                margin: 0.85rem 0 !important;
+                border-radius: 8px !important;
+                object-fit: contain !important;
+                cursor: zoom-in;
+              }
+
+              article svg {
+                max-width: 100% !important;
+                box-sizing: border-box;
+              }
+
+              article svg:not(.external-icon):not(.callout-icon):not([aria-hidden="true"]) {
+                width: auto;
+                height: auto !important;
+                border-radius: 8px;
+              }
+
               .page > div#quartz-body div.sidebar,
               .page > div#quartz-body div.sidebar.left,
               .page > div#quartz-body div.sidebar.left .explorer .explorer-content,
@@ -327,10 +395,168 @@ jobs:
               border-radius: 12px;
             }
           }
+
+          // Lightweight centered image / Excalidraw SVG lightbox (Catppuccin Mocha Mauve)
+          .qlb-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: rgba(17, 17, 27, 0.84);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.18s ease, visibility 0.18s ease;
+            box-sizing: border-box;
+
+            &.is-open {
+              opacity: 1;
+              visibility: visible;
+              pointer-events: auto;
+            }
+          }
+
+          .qlb-stage {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+          }
+
+          .qlb-card {
+            background: #f8fafc;
+            border: 1px solid rgba(203, 166, 247, 0.42);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow:
+              0 24px 64px rgba(0, 0, 0, 0.55),
+              0 0 28px rgba(203, 166, 247, 0.16);
+            cursor: grab;
+            transform-origin: center center;
+            will-change: transform;
+            user-select: none;
+            max-width: 92vw;
+            max-height: 82vh;
+            box-sizing: border-box;
+
+            &.is-dragging {
+              cursor: grabbing;
+            }
+          }
+
+          .qlb-overlay img.qlb-img {
+            display: block !important;
+            max-width: 86vw !important;
+            max-height: 76vh !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain !important;
+            border-radius: 8px !important;
+            margin: 0 !important;
+            cursor: inherit !important;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+          }
+
+          .qlb-toolbar {
+            position: fixed;
+            top: 1.1rem;
+            right: 1.25rem;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.5rem;
+            border-radius: 999px;
+            background: rgba(30, 30, 46, 0.92);
+            border: 1px solid rgba(203, 166, 247, 0.36);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+          }
+
+          .qlb-btn {
+            appearance: none;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #cdd6f4;
+            min-width: 2rem;
+            height: 2rem;
+            padding: 0 0.5rem;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+            &:hover {
+              background: rgba(203, 166, 247, 0.18);
+              color: #cba6f7;
+              border-color: rgba(203, 166, 247, 0.35);
+            }
+
+            &.qlb-btn-text {
+              font-size: 0.82rem;
+              padding: 0 0.7rem;
+            }
+
+            &.qlb-btn-close:hover {
+              background: rgba(243, 139, 168, 0.2);
+              color: #f38ba8;
+              border-color: rgba(243, 139, 168, 0.4);
+            }
+          }
+
+          .qlb-zoom-label {
+            color: #cba6f7;
+            font-size: 0.82rem;
+            font-weight: 600;
+            min-width: 3.1rem;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            user-select: none;
+          }
+
+          .qlb-hint {
+            position: fixed;
+            bottom: 1.1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10001;
+            padding: 0.38rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(30, 30, 46, 0.88);
+            border: 1px solid rgba(203, 166, 247, 0.28);
+            color: #cdd6f4;
+            font-size: 0.78rem;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+
+            @media all and (max-width: 800px) {
+              white-space: normal;
+              text-align: center;
+              max-width: 90vw;
+            }
+          }
           EOF
+          printf '\n' >> quartz-site/quartz/components/scripts/clipboard.inline.ts
+          cat my-note/.github/quartz-galaxy/lightbox.inline.ts >> quartz-site/quartz/components/scripts/clipboard.inline.ts
           test -f quartz-site/quartz/styles/themes/_index.scss
           grep -q -- '--ctp-accent: 203, 166, 247' quartz-site/quartz/styles/themes/_index.scss
           grep -q '@use "./themes";' quartz-site/quartz/styles/custom.scss
+          grep -q 'qlb-overlay' quartz-site/quartz/components/scripts/clipboard.inline.ts
 
       - name: Copy notes into Quartz content
         run: |
