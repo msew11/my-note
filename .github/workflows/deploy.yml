@@ -31,6 +31,14 @@ jobs:
           ref: v4
           path: quartz-site
 
+      - name: Checkout Catppuccin theme (quartz-themes v2.0.2)
+        uses: actions/checkout@v4
+        with:
+          repository: saberzero1/quartz-themes
+          ref: v2.0.2
+          sparse-checkout: themes/catppuccin
+          path: quartz-themes-catppuccin
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -42,11 +50,34 @@ jobs:
         working-directory: quartz-site
         run: npm ci
 
+      - name: Configure Quartz site settings
+        working-directory: quartz-site
+        run: |
+          sed -i 's/pageTitle: "Quartz 4"/pageTitle: "my-note"/' quartz.config.ts
+          sed -i 's/locale: "en-US"/locale: "zh-CN"/' quartz.config.ts
+          sed -i 's|baseUrl: "quartz.jzhao.xyz"|baseUrl: "msew11.github.io/my-note"|' quartz.config.ts
+
+      - name: Apply Catppuccin theme
+        run: |
+          mkdir -p quartz-site/quartz/styles/themes
+          cp -a quartz-themes-catppuccin/themes/catppuccin/. quartz-site/quartz/styles/themes/
+          sed -i 's#@use "./base.scss";#@use "./base.scss";\n@use "./themes";#' quartz-site/quartz/styles/custom.scss
+          test -f quartz-site/quartz/styles/themes/_index.scss
+          grep -q -- '--background-primary: rgb(30, 30, 46)' quartz-site/quartz/styles/themes/_index.scss
+          grep -q '@use "./themes";' quartz-site/quartz/styles/custom.scss
+
       - name: Copy notes into Quartz content
         run: |
           rm -rf quartz-site/content/*
-          rsync -av --exclude='.git' --exclude='.github' --exclude='.obsidian' my-note/ quartz-site/content/
-          cp my-note/README.md quartz-site/content/index.md
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.obsidian' \
+            --exclude='.idea' \
+            --exclude='AGENTS.md' \
+            --exclude='README.md' \
+            --exclude='90-Templates' \
+            my-note/ quartz-site/content/
           find quartz-site/content -type f -name "*.md" ! -name "*.excalidraw.md" -exec sed -i -E 's/!\[\[([^]]+)\.excalidraw(\.md)?\]\]/![[\1.excalidraw.svg]]/g' {} +
           find quartz-site/content -type f -name "*.excalidraw.md" -delete
 
