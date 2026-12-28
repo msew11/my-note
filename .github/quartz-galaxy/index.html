@@ -169,9 +169,11 @@
     .domain-bar {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 4px;
       padding: 3px;
-      border-radius: 999px;
+      max-width: 100%;
+      border-radius: 18px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border-soft);
       backdrop-filter: blur(14px);
@@ -191,6 +193,7 @@
       color: var(--subtext1);
       font-size: 12px;
       font-family: inherit;
+      white-space: nowrap;
       cursor: pointer;
       transition: all 0.18s ease;
     }
@@ -629,18 +632,122 @@
         window.self !== window.top;
       document.body.className = isEmbed ? "mode-embed" : "mode-full";
 
-      const DOMAINS = [
-        { key: "MySQL", label: "MySQL", color: "#89b4fa", rgb: [137, 180, 250], anchor: [-165, 58, 92] },
-        { key: "Redis", label: "Redis", color: "#f38ba8", rgb: [243, 139, 168], anchor: [162, 66, 86] },
-        { key: "Kafka", label: "Kafka", color: "#cba6f7", rgb: [203, 166, 247], anchor: [168, -68, -76] },
-        { key: "Netty", label: "Netty", color: "#a6e3a1", rgb: [166, 227, 161], anchor: [-158, -72, -88] },
-        { key: "Akka", label: "Akka", color: "#fab387", rgb: [250, 179, 135], anchor: [8, 148, -118] },
-        { key: "计算机基础", label: "计算机基础", color: "#f9e2af", rgb: [249, 226, 175], anchor: [-8, -142, 118] },
+      const PRESET_DOMAINS = [
+        { key: "MySQL", label: "MySQL", color: "#89b4fa", rgb: [137, 180, 250] },
+        { key: "Redis", label: "Redis", color: "#f38ba8", rgb: [243, 139, 168] },
+        { key: "Kafka", label: "Kafka", color: "#cba6f7", rgb: [203, 166, 247] },
+        { key: "Netty", label: "Netty", color: "#a6e3a1", rgb: [166, 227, 161] },
+        { key: "Akka", label: "Akka", color: "#fab387", rgb: [250, 179, 135] },
+        { key: "计算机基础", label: "计算机基础", color: "#f9e2af", rgb: [249, 226, 175] },
       ];
-      const DOMAIN_MAP = new Map(DOMAINS.map((d) => [d.key, d]));
-      const DOMAIN_KEY_LOOKUP = new Map(DOMAINS.map((d) => [d.key.toLowerCase(), d.key]));
+      // Harmonious Catppuccin Mocha accent palette for dynamically discovered domains
+      const DYNAMIC_PALETTE = [
+        { color: "#94e2d5", rgb: [148, 226, 213] }, // Teal
+        { color: "#f5c2e7", rgb: [245, 194, 231] }, // Pink
+        { color: "#89dceb", rgb: [137, 220, 235] }, // Sky
+        { color: "#eba0ac", rgb: [235, 160, 172] }, // Maroon
+        { color: "#b4befe", rgb: [180, 190, 254] }, // Lavender
+        { color: "#74c7ec", rgb: [116, 199, 236] }, // Sapphire
+        { color: "#f2cdcd", rgb: [242, 205, 205] }, // Flamingo
+        { color: "#f5e0dc", rgb: [245, 224, 220] }, // Rosewater
+      ];
+      const PRESET_BY_LOWER = new Map(PRESET_DOMAINS.map((d, idx) => [d.key.toLowerCase(), { ...d, order: idx }]));
+      const DEFAULT_DOMAIN = { key: "未分类", label: "未分类", color: "#cba6f7", rgb: [203, 166, 247], anchor: [0, 0, 0] };
+
+      let DOMAINS = [];
+      let DOMAIN_MAP = new Map();
+      let DOMAIN_KEY_BY_NORM = new Map();
       const ACCENT_HEX = "#cba6f7";
       const ACCENT_RGB = [203, 166, 247];
+
+      function computeSphereAnchors(count, radius = 195) {
+        if (count <= 0) return [];
+        if (count === 1) return [[0, 0, 0]];
+        const anchors = [];
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < count; i++) {
+          const y = 1 - ((i + 0.5) / count) * 2;
+          const r = Math.sqrt(Math.max(0, 1 - y * y));
+          const theta = goldenAngle * i + 0.55;
+          anchors.push([
+            Math.round(Math.cos(theta) * r * radius),
+            Math.round(y * radius * 0.85),
+            Math.round(Math.sin(theta) * r * radius),
+          ]);
+        }
+        return anchors;
+      }
+
+      function extractDomainFromEntry(slug, meta) {
+        if (!slug || !slug.toLowerCase().startsWith("20-knowledge/") || slug.endsWith("/index")) {
+          return null;
+        }
+        const parts = slug.split("/").filter(Boolean);
+        if (parts.length < 3) return null;
+
+        let slugSeg = parts[1];
+        try {
+          slugSeg = decodeURIComponent(slugSeg);
+        } catch (_) {}
+
+        const fpParts = (meta && meta.filePath ? String(meta.filePath) : "")
+          .replace(/^content\//i, "")
+          .replace(/\.md$/i, "")
+          .split("/")
+          .filter(Boolean);
+        const rawLabel = decodeEntities((fpParts.length >= 3 ? fpParts[1] : slugSeg) || slugSeg).trim();
+        if (!rawLabel) return null;
+
+        const preset =
+          PRESET_BY_LOWER.get(slugSeg.toLowerCase()) ||
+          PRESET_BY_LOWER.get(rawLabel.toLowerCase());
+        if (preset) {
+          return { normKey: preset.key.toLowerCase(), key: preset.key, label: preset.label, preset };
+        }
+        return { normKey: slugSeg.toLowerCase(), key: rawLabel, label: rawLabel, preset: null };
+      }
+
+      function buildDynamicDomains(rawEntries) {
+        const discovered = new Map();
+        for (const [slug, meta] of rawEntries) {
+          const info = extractDomainFromEntry(slug, meta);
+          if (!info) continue;
+          if (!discovered.has(info.normKey)) {
+            discovered.set(info.normKey, info);
+          }
+        }
+
+        const presetList = [];
+        const extraList = [];
+        for (const info of discovered.values()) {
+          if (info.preset) presetList.push(info);
+          else extraList.push(info);
+        }
+        presetList.sort((a, b) => a.preset.order - b.preset.order);
+        extraList.sort((a, b) => a.label.localeCompare(b.label, "zh-CN", { numeric: true, sensitivity: "base" }));
+
+        const ordered = [...presetList, ...extraList];
+        const anchors = computeSphereAnchors(ordered.length, 195);
+
+        DOMAINS = [];
+        DOMAIN_MAP = new Map();
+        DOMAIN_KEY_BY_NORM = new Map();
+        let paletteIdx = 0;
+        for (let i = 0; i < ordered.length; i++) {
+          const info = ordered[i];
+          const style = info.preset || DYNAMIC_PALETTE[paletteIdx++ % DYNAMIC_PALETTE.length];
+          const domainObj = {
+            key: info.key,
+            label: info.label,
+            color: style.color,
+            rgb: style.rgb,
+            anchor: anchors[i],
+          };
+          DOMAINS.push(domainObj);
+          DOMAIN_MAP.set(domainObj.key, domainObj);
+          DOMAIN_KEY_BY_NORM.set(info.normKey, domainObj.key);
+        }
+      }
 
       const canvas = document.getElementById("galaxy-canvas");
       const ctx = canvas.getContext("2d", { alpha: false });
@@ -888,7 +995,7 @@
 
       function updatePreviewCard(node) {
         if (!node) return;
-        const dom = DOMAIN_MAP.get(node.domain) || DOMAINS[0];
+        const dom = DOMAIN_MAP.get(node.domain) || DOMAINS[0] || DEFAULT_DOMAIN;
         cardDomain.textContent = dom.label;
         cardDomain.style.color = dom.color;
         cardDomain.style.borderColor = `rgba(${dom.rgb[0]}, ${dom.rgb[1]}, ${dom.rgb[2]}, 0.48)`;
@@ -1024,7 +1131,7 @@
         // Deterministic initial placement around each domain anchor
         const lRand = createSeededRandom(952711);
         for (const n of nodes) {
-          const dom = DOMAIN_MAP.get(n.domain) || DOMAINS[0];
+          const dom = DOMAIN_MAP.get(n.domain) || DOMAINS[0] || DEFAULT_DOMAIN;
           const [ax, ay, az] = dom.anchor;
           if (n.isHub) {
             n.x = ax;
@@ -1086,7 +1193,7 @@
 
           // Domain anchor gravity
           for (const n of nodes) {
-            const dom = DOMAIN_MAP.get(n.domain) || DOMAINS[0];
+            const dom = DOMAIN_MAP.get(n.domain) || DOMAINS[0] || DEFAULT_DOMAIN;
             const [ax, ay, az] = dom.anchor;
             const pull = n.isHub ? 0.14 : 0.042;
             n.vx += (ax - n.x) * pull;
@@ -1352,7 +1459,7 @@
             (!activeDomain || (e.source.domain === activeDomain && e.target.domain === activeDomain)) &&
             (searchMatches.size === 0 || searchMatches.has(e.source.id) || searchMatches.has(e.target.id));
 
-          const dom = DOMAIN_MAP.get(e.source.domain) || DOMAINS[0];
+          const dom = DOMAIN_MAP.get(e.source.domain) || DOMAINS[0] || DEFAULT_DOMAIN;
           const alpha = !inFilter ? 0.05 : isFocusedMode ? 0.16 : 0.28;
           ctx.strokeStyle = `rgba(${dom.rgb[0]}, ${dom.rgb[1]}, ${dom.rgb[2]}, ${alpha})`;
           ctx.lineWidth = e.source.isHub || e.target.isHub ? 1.15 : 0.85;
@@ -1405,7 +1512,7 @@
         // 3. Render 3-layer glowing star bodies
         for (const item of projectedNodes) {
           const { node, sx, sy, radius, z } = item;
-          const dom = DOMAIN_MAP.get(node.domain) || DOMAINS[0];
+          const dom = DOMAIN_MAP.get(node.domain) || DOMAINS[0] || DEFAULT_DOMAIN;
           const isSel = selectedNode && node.id === selectedNode.id;
           const isHov = hoveredNode && node.id === hoveredNode.id;
           const highlighted = isNodeHighlighted(node);
@@ -1544,11 +1651,14 @@
           const data = await res.json();
 
           const rawEntries = Object.entries(data);
+          buildDynamicDomains(rawEntries);
+
           for (const [slug, meta] of rawEntries) {
-            if (!slug.toLowerCase().startsWith("20-knowledge/") || slug.endsWith("/index")) continue;
-            const parts = slug.split("/");
-            const domain = DOMAIN_KEY_LOOKUP.get((parts[1] || "").toLowerCase());
+            const domainInfo = extractDomainFromEntry(slug, meta);
+            if (!domainInfo) continue;
+            const domain = DOMAIN_KEY_BY_NORM.get(domainInfo.normKey);
             if (!domain || !DOMAIN_MAP.has(domain)) continue;
+            const parts = slug.split("/");
             const title = decodeEntities(meta.title || parts[parts.length - 1]);
             const isHub = /^00-/.test(parts[parts.length - 1]) || title.includes("知识体系总览");
             const node = {
