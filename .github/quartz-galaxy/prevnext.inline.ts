@@ -357,22 +357,22 @@
   }
 
   function updateSidebarToggleTooltips() {
-    const pinned = document.documentElement.getAttribute("reader-mode") === "on"
-    const label = pinned
-      ? "当前：侧边栏已固定显示（点击恢复自动隐藏）"
-      : "当前：自动隐藏侧边栏（鼠标移到左右两侧自动浮现，点击可固定显示）"
+    const isReaderMode = document.documentElement.getAttribute("reader-mode") === "on"
+    const label = isReaderMode
+      ? "当前：阅读模式已开启（隐藏侧边栏，鼠标移至两侧浮现，点击关闭）"
+      : "当前：阅读模式已关闭（显示侧边栏，点击开启阅读模式）"
     document.querySelectorAll<HTMLButtonElement>("button.readermode").forEach((btn) => {
       btn.title = label
       btn.setAttribute("aria-label", label)
-      btn.setAttribute("aria-pressed", pinned ? "true" : "false")
+      btn.setAttribute("aria-pressed", isReaderMode ? "true" : "false")
     })
   }
 
   document.addEventListener("readermodechange", (ev: Event) => {
     const mode = (ev as CustomEvent<{ mode?: "on" | "off" }>).detail?.mode
     updateSidebarToggleTooltips()
-    // When switching back to default auto-hide ("off"), immediately hide left sidebar until mouse leaves
-    if (mode === "off") {
+    // When enabling reader mode ("on"), immediately hide left sidebar until mouse leaves
+    if (mode === "on") {
       document.documentElement.dataset.autohideFresh = "1"
       document.querySelectorAll<HTMLButtonElement>("button.readermode").forEach((b) => b.blur())
       const leftSidebar = document.querySelector<HTMLElement>(".sidebar.left")

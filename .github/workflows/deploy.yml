@@ -543,22 +543,16 @@ jobs:
             }
           }
 
-          // Auto-hide sidebars on tablet & desktop; clicking ReaderMode pins them open
+          // ReaderMode off by default (sidebars stay visible); enabling ReaderMode auto-hides sidebars on tablet & desktop
           @media all and (min-width: 801px) {
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left {
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left {
               opacity: 0;
               transition: opacity 0.25s ease;
             }
 
-            :root:not([reader-mode="on"]):not([data-autohide-fresh="1"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:hover,
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:has(input:focus, textarea:focus, .search-container.active) {
+            :root[reader-mode="on"]:not([data-autohide-fresh="1"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:hover,
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:has(input:focus, textarea:focus, .search-container.active) {
               opacity: 1;
-            }
-
-            :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left,
-            :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right {
-              opacity: 1;
-              transition: opacity 0.25s ease;
             }
 
             :root[reader-mode="on"] button.readermode {
@@ -567,13 +561,13 @@ jobs:
           }
 
           @media all and (min-width: 1200px) {
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right {
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right {
               opacity: 0;
               transition: opacity 0.25s ease;
             }
 
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:hover,
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:has(input:focus, textarea:focus, .global-graph-outer.active) {
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:hover,
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:has(input:focus, textarea:focus, .global-graph-outer.active) {
               opacity: 1;
             }
           }
