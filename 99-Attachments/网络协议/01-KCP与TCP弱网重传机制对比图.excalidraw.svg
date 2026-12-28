@@ -1,0 +1,56 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 610" width="1080" height="610">
+  <rect x="0" y="0" width="1080" height="610" fill="#ffffff" rx="8" ry="8" />
+  <text x="36.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#0f172a" text-anchor="start">KCP vs TCP 弱网丢包重传与延迟对比</text>
+  <text x="36.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">同样丢失 1 个数据包：TCP 保守退让保吞吐，KCP 激进重传换极致低延迟</text>
+  <rect x="36.0" y="90.0" width="492.0" height="400.0" rx="10" ry="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="50.0" y="112.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#9f1239" text-anchor="start">TCP（OS 内核实现 · 高吞吐 / 公平性优先）</text>
+  <rect x="60.0" y="132.0" width="444.0" height="62.0" rx="8" ry="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+  <text x="282.0" y="159.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#881337" text-anchor="middle">1. 严格按序交付 → 队头阻塞（HOL Blocking）</text>
+  <text x="282.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="middle">丢掉包 #2 时，已到达的包 #3/#4 滞留内核缓冲区无法交付应用</text>
+  <rect x="60.0" y="214.0" width="444.0" height="62.0" rx="8" ry="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+  <text x="282.0" y="241.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#881337" text-anchor="middle">2. RTO 指数退避（×2）</text>
+  <text x="282.0" y="258.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="middle">超时重传间隔翻倍增长（200ms → 400ms → 800ms），卡顿滚雪球</text>
+  <rect x="60.0" y="296.0" width="444.0" height="62.0" rx="8" ry="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+  <text x="282.0" y="323.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#881337" text-anchor="middle">3. 延迟 ACK（默认 ~200ms）+ 拥塞窗口减半</text>
+  <text x="282.0" y="340.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="middle">发送端感知丢包慢，一旦丢包立即 cwnd 减半降速，吞吐骤降</text>
+  <rect x="60.0" y="378.0" width="444.0" height="92.0" rx="8" ry="8" fill="#fecdd3" stroke="#be123c" stroke-width="2" />
+  <text x="282.0" y="420.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#881337" text-anchor="middle">弱网结果：平均延迟高、最大抖动极大</text>
+  <text x="282.0" y="437.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="middle">适合：大厅登录、聊天、充值、大文件下载（追求省带宽与稳定）</text>
+  <path d="M 282.0 194.0 L 282.0 214.0" fill="none" stroke="#e11d48" stroke-width="2" />
+  <polygon points="282.0,214.0 277.9,204.9 286.1,204.9" fill="#e11d48" />
+  <path d="M 282.0 276.0 L 282.0 296.0" fill="none" stroke="#e11d48" stroke-width="2" />
+  <polygon points="282.0,296.0 277.9,286.9 286.1,286.9" fill="#e11d48" />
+  <path d="M 282.0 358.0 L 282.0 378.0" fill="none" stroke="#e11d48" stroke-width="2" />
+  <polygon points="282.0,378.0 277.9,368.9 286.1,368.9" fill="#e11d48" />
+  <rect x="552.0" y="90.0" width="492.0" height="400.0" rx="10" ry="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="566.0" y="112.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#065f46" text-anchor="start">KCP（UDP 之上用户态 · 极致低延迟 / 抗弱网抖动）</text>
+  <rect x="576.0" y="132.0" width="444.0" height="62.0" rx="8" ry="8" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+  <text x="798.0" y="159.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#064e3b" text-anchor="middle">1. RTO 不翻倍（快速模式仅 ×1.5）</text>
+  <text x="798.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#064e3b" text-anchor="middle">极速模式下 RTO 温和增长，大幅压缩超时等待窗口</text>
+  <rect x="576.0" y="214.0" width="444.0" height="62.0" rx="8" ry="8" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+  <text x="798.0" y="241.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#064e3b" text-anchor="middle">2. 选择性重传（UNA + ACK）+ 快速重传（resend=2）</text>
+  <text x="798.0" y="258.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#064e3b" text-anchor="middle">收到连续 2 个后续乱序包即立刻重传缺失包，只补丢包不连带重发</text>
+  <rect x="576.0" y="296.0" width="444.0" height="62.0" rx="8" ry="8" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+  <text x="798.0" y="323.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#064e3b" text-anchor="middle">3. 非延迟 ACK + 可选关闭拥塞退让（nc=1）</text>
+  <text x="798.0" y="340.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#064e3b" text-anchor="middle">第一时间回传 ACK 测量 RTT；战斗高频小包不因偶发丢包骤然降速</text>
+  <rect x="576.0" y="378.0" width="444.0" height="92.0" rx="8" ry="8" fill="#a7f3d0" stroke="#047857" stroke-width="2" />
+  <text x="798.0" y="420.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#064e3b" text-anchor="middle">弱网结果：多耗 10%~20% 带宽 → 平均延迟降 30%~40%</text>
+  <text x="798.0" y="437.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#064e3b" text-anchor="middle">适合：帧同步 / 动作射击 / 实时竞技手游战斗（可按房间调参）</text>
+  <path d="M 798.0 194.0 L 798.0 214.0" fill="none" stroke="#059669" stroke-width="2" />
+  <polygon points="798.0,214.0 793.9,204.9 802.1,204.9" fill="#059669" />
+  <path d="M 798.0 276.0 L 798.0 296.0" fill="none" stroke="#059669" stroke-width="2" />
+  <polygon points="798.0,296.0 793.9,286.9 802.1,286.9" fill="#059669" />
+  <path d="M 798.0 358.0 L 798.0 378.0" fill="none" stroke="#059669" stroke-width="2" />
+  <polygon points="798.0,378.0 793.9,368.9 802.1,368.9" fill="#059669" />
+  <rect x="36.0" y="512.0" width="1008.0" height="72.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="50.0" y="534.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1e40af" text-anchor="start">KCP 极速模式核心四参数（ikcp_nodelay(kcp, 1, 10, 2, 1)）</text>
+  <rect x="52.0" y="540.0" width="226.0" height="34.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="165.0" y="561.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">nodelay=1：RTO 改 ×1.5</text>
+  <rect x="298.0" y="540.0" width="232.0" height="34.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="414.0" y="561.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">interval=10：10ms 定时时钟</text>
+  <rect x="550.0" y="540.0" width="232.0" height="34.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="666.0" y="561.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">resend=2：跳过 2 次快速重传</text>
+  <rect x="802.0" y="540.0" width="226.0" height="34.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="915.0" y="561.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">nc=1：关闭拥塞窗口退让</text>
+</svg>

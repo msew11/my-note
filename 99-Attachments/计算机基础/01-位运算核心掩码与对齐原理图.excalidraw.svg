@@ -1,0 +1,73 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" width="1080" height="640">
+  <rect x="0" y="0" width="1080" height="640" fill="#ffffff" rx="8" ry="8" />
+  <text x="36.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#0f172a" text-anchor="start">位运算四大核心工程技巧：掩码、取模对齐、可逆异或与右移差异</text>
+  <text x="36.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">直接操作二进制比特位，用 CPU 单指令替代条件分支与昂贵除法</text>
+  <rect x="36.0" y="92.0" width="494.0" height="246.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="50.0" y="114.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1e40af" text-anchor="start">1. 权限与开关位掩码（| 赋予 · &amp; 检测 · &amp; ~ 清零）</text>
+  <rect x="56.0" y="130.0" width="454.0" height="48.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="283.0" y="158.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">flags = READ(0001) | DELETE(0100) = 0101（幂等置 1，不进位）</text>
+  <rect x="56.0" y="192.0" width="218.0" height="60.0" rx="8" ry="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2" />
+  <text x="165.0" y="210.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle">检测 READ：</text>
+  <text x="165.0" y="226.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">0101 &amp; 0001 = 0001 (!= 0)</text>
+  <text x="165.0" y="242.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">屏蔽无关位，只留目标位</text>
+  <rect x="292.0" y="192.0" width="218.0" height="60.0" rx="8" ry="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2" />
+  <text x="401.0" y="210.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle">关闭 DELETE：</text>
+  <text x="401.0" y="226.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">0101 &amp; ~0100(1011) = 0001</text>
+  <text x="401.0" y="242.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">精确清零第 2 位，保其余位</text>
+  <rect x="56.0" y="266.0" width="454.0" height="54.0" rx="8" ry="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+  <text x="283.0" y="289.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#312e81" text-anchor="middle">翻转开关（^）：0101 ^ 0010 = 0111（再异或一次还原 0101）</text>
+  <text x="283.0" y="305.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#312e81" text-anchor="middle">坑点：判权限必须写 (flags &amp; MASK) != 0，切忌 == 1 或漏括号</text>
+  <rect x="550.0" y="92.0" width="494.0" height="246.0" rx="10" ry="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="564.0" y="114.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#166534" text-anchor="start">2. 2 的幂次极速取模与内存对齐（前提：cap = 2^n）</text>
+  <rect x="570.0" y="130.0" width="454.0" height="62.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="797.0" y="157.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#14532d" text-anchor="middle">hash(29) = 0001 1101   &amp;   (16 - 1) = 0000 1111</text>
+  <text x="797.0" y="174.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">丢弃高位、原样留低 4 位 → 0000 1101 (13) == 29 % 16</text>
+  <rect x="570.0" y="206.0" width="218.0" height="54.0" rx="8" ry="8" fill="#ffffff" stroke="#22c55e" stroke-width="2" />
+  <text x="679.0" y="221.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#14532d" text-anchor="middle">判 2 的幂：</text>
+  <text x="679.0" y="237.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">n &amp; (n - 1) == 0</text>
+  <text x="679.0" y="253.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">消去最右侧唯一 1（8&amp;7=0）</text>
+  <rect x="806.0" y="206.0" width="218.0" height="54.0" rx="8" ry="8" fill="#ffffff" stroke="#22c55e" stroke-width="2" />
+  <text x="915.0" y="221.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#14532d" text-anchor="middle">按 align(2^k) 向上对齐：</text>
+  <text x="915.0" y="237.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">(n + align - 1) &amp; ~(align - 1)</text>
+  <text x="915.0" y="253.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">清零低 k 位实现页/缓存对齐</text>
+  <rect x="570.0" y="272.0" width="454.0" height="48.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+  <text x="797.0" y="300.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">工程案例：HashMap 桶定位、Netty 时间轮槽位、Redis Cluster &amp; 16383</text>
+  <rect x="36.0" y="360.0" width="494.0" height="244.0" rx="10" ry="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="50.0" y="382.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#6b21a8" text-anchor="start">3. 可逆异或掩码（A ^ K ^ K = A）与哈希高低位扰动</text>
+  <rect x="56.0" y="400.0" width="118.0" height="58.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="115.0" y="425.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#581c87" text-anchor="middle">原文 'A'</text>
+  <text x="115.0" y="442.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">0100 0001</text>
+  <rect x="224.0" y="400.0" width="128.0" height="58.0" rx="8" ry="8" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2" />
+  <text x="288.0" y="425.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#581c87" text-anchor="middle">掩码后乱码</text>
+  <text x="288.0" y="442.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">1110 1101</text>
+  <rect x="402.0" y="400.0" width="108.0" height="58.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="456.0" y="425.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#581c87" text-anchor="middle">还原 'A'</text>
+  <text x="456.0" y="442.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">0100 0001</text>
+  <path d="M 174.0 429.0 L 224.0 429.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="224.0,429.0 214.9,433.1 214.9,424.9" fill="#9333ea" />
+  <rect x="181.0" y="405.0" width="36.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="199.0" y="418.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9333ea" text-anchor="middle">^ K</text>
+  <path d="M 352.0 429.0 L 402.0 429.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="402.0,429.0 392.9,433.1 392.9,424.9" fill="#9333ea" />
+  <rect x="359.0" y="405.0" width="36.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="377.0" y="418.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9333ea" text-anchor="middle">^ K</text>
+  <rect x="56.0" y="474.0" width="454.0" height="52.0" rx="8" ry="8" fill="#ffffff" stroke="#a855f7" stroke-width="2" />
+  <text x="283.0" y="504.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#581c87" text-anchor="middle">WebSocket 帧掩码：随机 4B 密钥逐字节 ^ 防代理缓存投毒（非加密）</text>
+  <rect x="56.0" y="538.0" width="454.0" height="52.0" rx="8" ry="8" fill="#ffffff" stroke="#a855f7" stroke-width="2" />
+  <text x="283.0" y="568.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#581c87" text-anchor="middle">HashMap 扰动：h ^ (h &gt;&gt;&gt; 16) 让高 16 位参与低位桶下标计算减冲突</text>
+  <rect x="550.0" y="360.0" width="494.0" height="244.0" rx="10" ry="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="564.0" y="382.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#9a3412" text-anchor="start">4. 算术右移（&gt;&gt;）vs 逻辑无符号右移（&gt;&gt;&gt;）</text>
+  <rect x="570.0" y="398.0" width="454.0" height="46.0" rx="8" ry="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="797.0" y="425.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7c2d12" text-anchor="middle">32 位有符号负数 -4（补码）：1111 1111 ... 1111 1100</text>
+  <rect x="570.0" y="460.0" width="218.0" height="66.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="679.0" y="481.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#7f1d1d" text-anchor="middle">-4 &gt;&gt; 1（算术右移）</text>
+  <text x="679.0" y="497.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#7f1d1d" text-anchor="middle">左侧补符号位 1</text>
+  <text x="679.0" y="513.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#7f1d1d" text-anchor="middle">1111...1110 = -2</text>
+  <rect x="806.0" y="460.0" width="218.0" height="66.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="915.0" y="481.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#14532d" text-anchor="middle">-4 &gt;&gt;&gt; 1（逻辑右移）</text>
+  <text x="915.0" y="497.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">左侧强制补 0</text>
+  <text x="915.0" y="513.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">0111...1110 = 2147483646</text>
+  <rect x="570.0" y="540.0" width="454.0" height="50.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="797.0" y="569.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#78350f" text-anchor="middle">避坑规则：统计负数中 1 的个数或做哈希扰动必须用 &gt;&gt;&gt;，否则 &gt;&gt; 死循环</text>
+</svg>

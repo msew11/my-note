@@ -1,0 +1,52 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 610" width="980" height="610">
+  <rect x="0" y="0" width="980" height="610" fill="#ffffff" rx="8" ry="8" />
+  <text x="36.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#0f172a" text-anchor="start">游戏与服务端网络协议分层及依赖关系</text>
+  <text x="36.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">核心分水岭：应用层在用户态决定消息边界与重传策略，传输层由操作系统内核负责收发</text>
+  <rect x="36.0" y="92.0" width="908.0" height="100.0" rx="10" ry="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="50.0" y="114.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#6b21a8" text-anchor="start">序列化载荷层（业务数据结构编码）</text>
+  <rect x="290.0" y="124.0" width="400.0" height="56.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="490.0" y="147.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#581c87" text-anchor="middle">Protobuf（二进制载荷）</text>
+  <text x="490.0" y="166.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="middle">Tag + Varint 变长编码，体积极小、零词法解析</text>
+  <rect x="36.0" y="222.0" width="908.0" height="124.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="50.0" y="244.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1e40af" text-anchor="start">应用层协议（用户态实现 · 解决消息定界 / 跨端 / 弱网低延迟）</text>
+  <rect x="56.0" y="256.0" width="286.0" height="74.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="199.0" y="280.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">WebSocket 二进制帧</text>
+  <text x="199.0" y="297.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">HTTP Upgrade + 帧边界 + Mask</text>
+  <text x="199.0" y="314.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">原生 App / H5 / 小游戏全端通吃</text>
+  <rect x="356.0" y="256.0" width="274.0" height="74.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="493.0" y="280.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">自定义长度帧协议</text>
+  <text x="493.0" y="297.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">Magic + CmdId + Length + CRC</text>
+  <text x="493.0" y="314.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">极简包头，原生 App / PC 长连接</text>
+  <rect x="644.0" y="256.0" width="280.0" height="74.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="784.0" y="280.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">KCP（基于 UDP 的可靠协议）</text>
+  <text x="784.0" y="297.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">纯用户态 ARQ · 快速重传 + 消息模式</text>
+  <text x="784.0" y="314.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">实时战斗同步，弱网低延迟</text>
+  <rect x="36.0" y="376.0" width="908.0" height="110.0" rx="10" ry="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="50.0" y="398.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#166534" text-anchor="start">传输层（OS 内核协议栈实现）</text>
+  <rect x="130.0" y="408.0" width="360.0" height="64.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="310.0" y="435.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#14532d" text-anchor="middle">TCP（面向连接 · 可靠有序字节流）</text>
+  <text x="310.0" y="454.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">无消息边界（易粘包拆包）· 拥塞控制保守</text>
+  <rect x="610.0" y="408.0" width="314.0" height="64.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="767.0" y="435.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#14532d" text-anchor="middle">UDP（无连接数据报 · 极低延迟）</text>
+  <text x="767.0" y="454.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">保留报文边界 · 不保证可靠与有序</text>
+  <rect x="270.0" y="518.0" width="440.0" height="66.0" rx="8" ry="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="490.0" y="546.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#7c2d12" text-anchor="middle">IP 协议（网络层 · OS 内核）</text>
+  <text x="490.0" y="565.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7c2d12" text-anchor="middle">主机寻址与跨网段数据包转发（不做可靠交付承诺）</text>
+  <path d="M 420.0 180.0 L 194.0 256.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="194.0,256.0 201.4,249.2 204.0,257.0" fill="#9333ea" />
+  <path d="M 490.0 180.0 L 490.0 256.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="490.0,256.0 485.9,246.9 494.1,246.9" fill="#9333ea" />
+  <path d="M 560.0 180.0 L 786.0 256.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="786.0,256.0 776.0,257.0 778.6,249.2" fill="#9333ea" />
+  <path d="M 194.0 330.0 L 285.0 408.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="285.0,408.0 275.4,405.2 280.7,399.0" fill="#2563eb" />
+  <path d="M 490.0 330.0 L 340.0 408.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="340.0,408.0 346.2,400.2 350.0,407.4" fill="#2563eb" />
+  <path d="M 786.0 330.0 L 767.0 408.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="767.0,408.0 765.2,398.2 773.1,400.1" fill="#2563eb" />
+  <path d="M 310.0 472.0 L 450.0 518.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="450.0,518.0 440.1,519.0 442.6,511.3" fill="#16a34a" />
+  <path d="M 767.0 472.0 L 530.0 518.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="530.0,518.0 538.2,512.3 539.7,520.3" fill="#16a34a" />
+</svg>

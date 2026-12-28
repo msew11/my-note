@@ -1,0 +1,52 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" width="1080" height="600">
+  <rect x="0" y="0" width="1080" height="600" fill="#ffffff" rx="8" ry="8" />
+  <text x="36.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#0f172a" text-anchor="start">多字段位打包（Bit Packing）与位图（Bitmap）内存布局</text>
+  <text x="36.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">把多个状态或小整数紧挨着塞进连续比特位：兼具极致省内存、零对象分配与单次 CAS 原子性</text>
+  <rect x="36.0" y="92.0" width="1008.0" height="146.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="50.0" y="114.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1e40af" text-anchor="start">场景一：二维地图坐标 (x, y) 无损打包进单个 64 位 Long（零临时对象分配）</text>
+  <rect x="56.0" y="130.0" width="474.0" height="54.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="293.0" y="153.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">高 32 位（bit 63 ~ 32）：x.toLong() shl 32</text>
+  <text x="293.0" y="170.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">拆包还原：x = (key shr 32).toInt()</text>
+  <rect x="538.0" y="130.0" width="486.0" height="54.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="781.0" y="153.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#14532d" text-anchor="middle">低 32 位（bit 31 ~ 0）：y.toLong() and 0xffffffffL</text>
+  <text x="781.0" y="170.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">拆包还原：y = key.toInt()（直接截断低 32 位）</text>
+  <text x="56.0" y="211.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#b91c1c" text-anchor="start">关键坑点：y 为负数（如 -1）时直接转 Long 会符号扩展为 64 个 1，必须先 &amp; 0xffffffffL 清零高 32 位，防止 or 时污染 x！</text>
+  <rect x="36.0" y="256.0" width="1008.0" height="146.0" rx="10" ry="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="50.0" y="278.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#6b21a8" text-anchor="start">场景二：高并发中间件经典位打包（Snowflake 64 位 ID 与 ThreadPoolExecutor 32 位 ctl）</text>
+  <text x="56.0" y="306.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#581c87" text-anchor="start">Snowflake（64 bit）</text>
+  <rect x="206.0" y="286.0" width="76.0" height="40.0" rx="8" ry="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+  <text x="244.0" y="302.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">0</text>
+  <text x="244.0" y="318.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155" text-anchor="middle">1 bit</text>
+  <rect x="286.0" y="286.0" width="370.0" height="40.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="471.0" y="302.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#581c87" text-anchor="middle">毫秒时间戳差值（可用 69 年）</text>
+  <text x="471.0" y="318.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#581c87" text-anchor="middle">41 bit</text>
+  <rect x="660.0" y="286.0" width="180.0" height="40.0" rx="8" ry="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+  <text x="750.0" y="302.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#312e81" text-anchor="middle">机房 + 机器 ID</text>
+  <text x="750.0" y="318.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#312e81" text-anchor="middle">10 bit（1024 节点）</text>
+  <rect x="844.0" y="286.0" width="180.0" height="40.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="934.0" y="302.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle">毫秒内自增序列号</text>
+  <text x="934.0" y="318.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">12 bit（4096/ms）</text>
+  <text x="56.0" y="364.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#581c87" text-anchor="start">线程池 ctl（32 bit）</text>
+  <rect x="206.0" y="342.0" width="224.0" height="42.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="318.0" y="359.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#7f1d1d" text-anchor="middle">高 3 位：runState 线程池状态</text>
+  <text x="318.0" y="375.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#7f1d1d" text-anchor="middle">RUNNING / SHUTDOWN / STOP...</text>
+  <rect x="436.0" y="342.0" width="346.0" height="42.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="609.0" y="359.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#14532d" text-anchor="middle">低 29 位：workerCount 有效工作线程数</text>
+  <text x="609.0" y="375.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">上限约 5.36 亿</text>
+  <rect x="792.0" y="342.0" width="232.0" height="42.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="908.0" y="359.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#78350f" text-anchor="middle">核心收益：状态 + 数量</text>
+  <text x="908.0" y="375.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#78350f" text-anchor="middle">单次 CAS 原子同步更新</text>
+  <rect x="36.0" y="420.0" width="1008.0" height="156.0" rx="10" ry="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="50.0" y="442.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#166534" text-anchor="start">场景三：位图（Bitmap）— 用 long[] 把 1 字节压缩为 8 个开关（1MB 可存 ~838 万个状态）</text>
+  <rect x="56.0" y="460.0" width="232.0" height="62.0" rx="8" ry="8" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+  <text x="172.0" y="487.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#14532d" text-anchor="middle">bitmap[0]（64 bit）</text>
+  <text x="172.0" y="504.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">管理对象 ID：0 ~ 63</text>
+  <rect x="306.0" y="460.0" width="232.0" height="62.0" rx="8" ry="8" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+  <text x="422.0" y="487.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#14532d" text-anchor="middle">bitmap[1]（64 bit）</text>
+  <text x="422.0" y="504.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">管理对象 ID：64 ~ 127</text>
+  <rect x="556.0" y="460.0" width="468.0" height="62.0" rx="8" ry="8" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+  <text x="790.0" y="487.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#14532d" text-anchor="middle">bitmap[2]（64 bit）管理 ID 128 ~ 191</text>
+  <text x="790.0" y="504.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">例 ID=130 → index=130/64=2，offset=130%64=2（点亮第 2 位）</text>
+  <text x="56.0" y="549.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#166534" text-anchor="start">点亮：bitmap[i] |= (1L &lt;&lt; off)    |    查询：((bitmap[i] &gt;&gt;&gt; off) &amp; 1L) == 1L    |    熄灭：bitmap[i] &amp;= ~(1L &lt;&lt; off)    |    注：游戏红点常按 63 位分组避符号位</text>
+</svg>
