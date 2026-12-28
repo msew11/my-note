@@ -46,13 +46,13 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "type": "text",
       "x": 40,
       "y": 20,
-      "width": 727,
+      "width": 726,
       "height": 28,
       "angle": 0,
       "strokeColor": "#0f172a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -83,9 +83,9 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "id": "zn000002",
       "type": "rectangle",
       "x": 40,
-      "y": 70,
-      "width": 1020,
-      "height": 290,
+      "y": 66,
+      "width": 1264,
+      "height": 320,
       "angle": 0,
       "strokeColor": "#cbd5e1",
       "backgroundColor": "#f8fafc",
@@ -111,7 +111,7 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "zt000003",
       "type": "text",
-      "x": 54,
+      "x": 60,
       "y": 80,
       "width": 674,
       "height": 19,
@@ -149,10 +149,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "bx000004",
       "type": "rectangle",
-      "x": 65,
-      "y": 150,
-      "width": 206,
-      "height": 75,
+      "x": 76,
+      "y": 196,
+      "width": 212,
+      "height": 76,
       "angle": 0,
       "strokeColor": "#2563eb",
       "backgroundColor": "#dbeafe",
@@ -183,8 +183,8 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "tx000005",
       "type": "text",
-      "x": 85.0,
-      "y": 168.5,
+      "x": 99.0,
+      "y": 215.0,
       "width": 166,
       "height": 38,
       "angle": 0,
@@ -221,10 +221,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "bx000006",
       "type": "rectangle",
-      "x": 295,
-      "y": 150,
-      "width": 130,
-      "height": 75,
+      "x": 372,
+      "y": 196,
+      "width": 144,
+      "height": 76,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "#dcfce7",
@@ -255,8 +255,8 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "tx000007",
       "type": "text",
-      "x": 318.0,
-      "y": 168.5,
+      "x": 402.0,
+      "y": 215.0,
       "width": 84,
       "height": 38,
       "angle": 0,
@@ -293,10 +293,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "bx000008",
       "type": "rectangle",
-      "x": 485,
-      "y": 150,
-      "width": 133,
-      "height": 75,
+      "x": 600,
+      "y": 196,
+      "width": 144,
+      "height": 76,
       "angle": 0,
       "strokeColor": "#d97706",
       "backgroundColor": "#fef3c7",
@@ -327,8 +327,8 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "tx000009",
       "type": "text",
-      "x": 505.0,
-      "y": 168.5,
+      "x": 625.5,
+      "y": 215.0,
       "width": 93,
       "height": 38,
       "angle": 0,
@@ -365,10 +365,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "bx000010",
       "type": "rectangle",
-      "x": 675,
-      "y": 150,
-      "width": 135,
-      "height": 75,
+      "x": 828,
+      "y": 196,
+      "width": 144,
+      "height": 76,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "#dcfce7",
@@ -399,8 +399,8 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "tx000011",
       "type": "text",
-      "x": 696.0,
-      "y": 168.5,
+      "x": 853.5,
+      "y": 215.0,
       "width": 93,
       "height": 38,
       "angle": 0,
@@ -437,10 +437,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "bx000012",
       "type": "rectangle",
-      "x": 870,
-      "y": 150,
-      "width": 201,
-      "height": 75,
+      "x": 1056,
+      "y": 196,
+      "width": 212,
+      "height": 76,
       "angle": 0,
       "strokeColor": "#9333ea",
       "backgroundColor": "#f3e8ff",
@@ -471,9 +471,9 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "tx000013",
       "type": "text",
-      "x": 890.0,
-      "y": 168.5,
-      "width": 161,
+      "x": 1082.0,
+      "y": 215.0,
+      "width": 160,
       "height": 38,
       "angle": 0,
       "strokeColor": "#581c87",
@@ -509,10 +509,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "ar000014",
       "type": "arrow",
-      "x": 271,
-      "y": 187.5,
-      "width": 24,
-      "height": 0.0,
+      "x": 290,
+      "y": 234,
+      "width": 80,
+      "height": 0,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "transparent",
@@ -523,9 +523,7 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "opacity": 100,
       "groupIds": [],
       "frameId": null,
-      "roundness": {
-        "type": 2
-      },
+      "roundness": null,
       "seed": 114,
       "version": 1,
       "versionNonce": 214,
@@ -537,11 +535,11 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "points": [
         [
           0,
-          0.0
+          0
         ],
         [
-          24,
-          0.0
+          80,
+          0
         ]
       ],
       "lastCommittedPoint": null,
@@ -553,10 +551,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "lt000015",
       "type": "text",
-      "x": 254.5,
-      "y": 166.5,
-      "width": 57,
-      "height": 17,
+      "x": 302.0,
+      "y": 205,
+      "width": 56,
+      "height": 16,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "transparent",
@@ -581,7 +579,7 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "baseline": 11,
+      "baseline": 10,
       "containerId": null,
       "originalText": "Inbound",
       "rawText": "Inbound",
@@ -591,10 +589,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "ar000016",
       "type": "arrow",
-      "x": 425,
-      "y": 187.5,
-      "width": 60,
-      "height": 0.0,
+      "x": 518,
+      "y": 234,
+      "width": 80,
+      "height": 0,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "transparent",
@@ -605,9 +603,7 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "opacity": 100,
       "groupIds": [],
       "frameId": null,
-      "roundness": {
-        "type": 2
-      },
+      "roundness": null,
       "seed": 116,
       "version": 1,
       "versionNonce": 216,
@@ -619,11 +615,11 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "points": [
         [
           0,
-          0.0
+          0
         ],
         [
-          60,
-          0.0
+          80,
+          0
         ]
       ],
       "lastCommittedPoint": null,
@@ -635,10 +631,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "ar000017",
       "type": "arrow",
-      "x": 618,
-      "y": 187.5,
-      "width": 57,
-      "height": 0.0,
+      "x": 746,
+      "y": 234,
+      "width": 80,
+      "height": 0,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "transparent",
@@ -649,9 +645,7 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "opacity": 100,
       "groupIds": [],
       "frameId": null,
-      "roundness": {
-        "type": 2
-      },
+      "roundness": null,
       "seed": 117,
       "version": 1,
       "versionNonce": 217,
@@ -663,11 +657,11 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "points": [
         [
           0,
-          0.0
+          0
         ],
         [
-          57,
-          0.0
+          80,
+          0
         ]
       ],
       "lastCommittedPoint": null,
@@ -679,10 +673,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "ar000018",
       "type": "arrow",
-      "x": 810,
-      "y": 187.5,
-      "width": 60,
-      "height": 0.0,
+      "x": 974,
+      "y": 234,
+      "width": 80,
+      "height": 0,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "transparent",
@@ -693,9 +687,7 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "opacity": 100,
       "groupIds": [],
       "frameId": null,
-      "roundness": {
-        "type": 2
-      },
+      "roundness": null,
       "seed": 118,
       "version": 1,
       "versionNonce": 218,
@@ -707,11 +699,11 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "points": [
         [
           0,
-          0.0
+          0
         ],
         [
-          60,
-          0.0
+          80,
+          0
         ]
       ],
       "lastCommittedPoint": null,
@@ -723,10 +715,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "ar000019",
       "type": "arrow",
-      "x": 942,
-      "y": 225,
-      "width": 802,
-      "height": 75,
+      "x": 1162,
+      "y": 274,
+      "width": 980,
+      "height": 56,
       "angle": 0,
       "strokeColor": "#d97706",
       "backgroundColor": "transparent",
@@ -737,9 +729,7 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "opacity": 100,
       "groupIds": [],
       "frameId": null,
-      "roundness": {
-        "type": 2
-      },
+      "roundness": null,
       "seed": 119,
       "version": 1,
       "versionNonce": 219,
@@ -755,14 +745,14 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
         ],
         [
           0,
-          75
+          56
         ],
         [
-          -802,
-          75
+          -980,
+          56
         ],
         [
-          -802,
+          -980,
           0
         ]
       ],
@@ -775,10 +765,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "lt000020",
       "type": "text",
-      "x": 360,
-      "y": 306,
+      "x": 460.5,
+      "y": 344,
       "width": 423,
-      "height": 17,
+      "height": 16,
       "angle": 0,
       "strokeColor": "#d97706",
       "backgroundColor": "transparent",
@@ -803,7 +793,7 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "baseline": 11,
+      "baseline": 10,
       "containerId": null,
       "originalText": "channel.writeAndFlush()：从 Tail 逆向经过全部 Outbound",
       "rawText": "channel.writeAndFlush()：从 Tail 逆向经过全部 Outbound",
@@ -813,10 +803,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "ar000021",
       "type": "arrow",
-      "x": 742,
-      "y": 150,
-      "width": 192,
-      "height": 45,
+      "x": 900,
+      "y": 194,
+      "width": 228,
+      "height": 44,
       "angle": 0,
       "strokeColor": "#dc2626",
       "backgroundColor": "transparent",
@@ -827,9 +817,7 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "opacity": 100,
       "groupIds": [],
       "frameId": null,
-      "roundness": {
-        "type": 2
-      },
+      "roundness": null,
       "seed": 121,
       "version": 1,
       "versionNonce": 221,
@@ -845,14 +833,14 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
         ],
         [
           0,
-          -45
+          -44
         ],
         [
-          -192,
-          -45
+          -228,
+          -44
         ],
         [
-          -192,
+          -228,
           0
         ]
       ],
@@ -865,10 +853,10 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
     {
       "id": "lt000022",
       "type": "text",
-      "x": 511.0,
-      "y": 129.0,
+      "x": 651.0,
+      "y": 120,
       "width": 270,
-      "height": 17,
+      "height": 16,
       "angle": 0,
       "strokeColor": "#dc2626",
       "backgroundColor": "transparent",
@@ -893,7 +881,7 @@ ctx.writeAndFlush()：从当前节点逆向 ^lt000022
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
-      "baseline": 11,
+      "baseline": 10,
       "containerId": null,
       "originalText": "ctx.writeAndFlush()：从当前节点逆向",
       "rawText": "ctx.writeAndFlush()：从当前节点逆向",
