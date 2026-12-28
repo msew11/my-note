@@ -291,7 +291,43 @@
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 16px 40px rgba(17, 17, 27, 0.55), 0 0 24px rgba(203, 166, 247, 0.09);
       pointer-events: auto;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+
+    .preview-card.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    .card-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(205, 214, 244, 0.14);
+      background: rgba(49, 50, 68, 0.55);
+      color: var(--subtext0);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .card-close:hover {
+      border-color: rgba(203, 166, 247, 0.5);
+      background: rgba(203, 166, 247, 0.16);
+      color: var(--accent);
     }
 
     body.mode-full .preview-card {
@@ -561,15 +597,18 @@
       </div>
     </div>
 
-    <div class="hud-hint">拖动 360° 旋转 · 滚轮缩放 · 点击星点预览与跳转</div>
+    <div class="hud-hint">拖动 360° 旋转 · 滚轮缩放 · 点击星点聚焦预览 · 点空白取消选中</div>
 
-    <aside id="preview-card" class="preview-card" aria-live="polite">
+    <aside id="preview-card" class="preview-card is-hidden" aria-live="polite">
       <div class="card-meta">
         <div class="card-badges">
           <span id="card-domain" class="domain-badge">my-note</span>
           <span id="card-hub" class="hub-badge" style="display: none;">体系总览</span>
         </div>
-        <span id="card-degree" class="degree-text"></span>
+        <div class="card-meta-right">
+          <span id="card-degree" class="degree-text"></span>
+          <button id="card-close" class="card-close" type="button" title="取消选中" aria-label="取消选中">×</button>
+        </div>
       </div>
       <h2 id="card-title" class="card-title">正在编织知识星空…</h2>
       <p id="card-summary" class="card-summary">正在从全库索引加载真实笔记与双链关联。</p>
@@ -613,9 +652,11 @@
       const backHomeBtn = document.getElementById("back-home-btn");
       const searchInput = document.getElementById("search-input");
       const searchClear = document.getElementById("search-clear");
+      const previewCard = document.getElementById("preview-card");
       const cardDomain = document.getElementById("card-domain");
       const cardHub = document.getElementById("card-hub");
       const cardDegree = document.getElementById("card-degree");
+      const cardClose = document.getElementById("card-close");
       const cardTitle = document.getElementById("card-title");
       const cardSummary = document.getElementById("card-summary");
       const cardNeighbors = document.getElementById("card-neighbors");
@@ -764,13 +805,19 @@
       let showAllLabels = false;
       let autoRotate = true;
 
-      // Camera spherical orbit state
+      // Camera spherical orbit & pan state
       let rotY = -0.35;
       let rotX = 0.24;
       let velY = 0;
       let velX = 0;
       let targetRotY = null;
       let targetRotX = null;
+      let camX = 0;
+      let camY = 0;
+      let camZ = 0;
+      let targetCamX = 0;
+      let targetCamY = 0;
+      let targetCamZ = 0;
       let zoom = isEmbed ? 0.85 : 1.45;
       let targetZoom = zoom;
 
@@ -781,18 +828,29 @@
       let pointerDownX = 0;
       let pointerDownY = 0;
 
+      function setAutoRotate(enabled) {
+        autoRotate = Boolean(enabled);
+        toggleRotateBtn.classList.toggle("active", autoRotate);
+      }
+
       function focusCameraOnNode(node) {
         if (!node) return;
-        const r = Math.hypot(node.x, node.y, node.z) || 1;
-        // Rotate so node moves toward +Z (front of camera)
-        const desiredY = -Math.atan2(node.x, node.z);
-        const horiz = Math.hypot(node.x, node.z) || 1;
-        const desiredX = Math.max(-0.95, Math.min(0.95, Math.atan2(node.y, horiz) * 0.72));
-        // Shortest angular wrap for rotY
-        let delta = (desiredY - rotY) % (Math.PI * 2);
-        if (delta > Math.PI) delta -= Math.PI * 2;
-        if (delta < -Math.PI) delta += Math.PI * 2;
-        targetRotY = rotY + delta;
+        targetCamX = node.x;
+        targetCamY = node.y;
+        targetCamZ = node.z;
+
+        const horiz = Math.hypot(node.x, node.z);
+        if (horiz > 1e-4) {
+          const desiredY = Math.atan2(-node.x, -node.z);
+          // Shortest angular wrap for rotY
+          let delta = (desiredY - rotY) % (Math.PI * 2);
+          if (delta > Math.PI) delta -= Math.PI * 2;
+          if (delta < -Math.PI) delta += Math.PI * 2;
+          targetRotY = rotY + delta;
+        } else {
+          targetRotY = rotY;
+        }
+        const desiredX = Math.max(-1.05, Math.min(1.05, Math.atan2(-node.y, horiz || 1)));
         targetRotX = desiredX;
       }
 
@@ -803,10 +861,29 @@
         selectNode(hub, true);
       }
 
+      function clearSelection(resumeRotate = true) {
+        selectedNode = null;
+        targetCamX = 0;
+        targetCamY = 0;
+        targetCamZ = 0;
+        targetRotY = null;
+        targetRotX = null;
+        previewCard.classList.add("is-hidden");
+        if (resumeRotate) setAutoRotate(true);
+      }
+
       function selectNode(node, moveCamera = true) {
+        if (!node) {
+          clearSelection(true);
+          return;
+        }
         selectedNode = node;
-        if (moveCamera && node) focusCameraOnNode(node);
+        setAutoRotate(false);
+        velY = 0;
+        velX = 0;
+        if (moveCamera) focusCameraOnNode(node);
         updatePreviewCard(node);
+        previewCard.classList.remove("is-hidden");
       }
 
       function updatePreviewCard(node) {
@@ -854,6 +931,20 @@
         }
       });
 
+      cardClose.addEventListener("click", () => {
+        activeDomain = null;
+        updateDomainChipStates();
+        clearSelection(true);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && selectedNode) {
+          activeDomain = null;
+          updateDomainChipStates();
+          clearSelection(true);
+        }
+      });
+
       function renderDomainChips() {
         domainBar.innerHTML = "";
         for (const d of DOMAINS) {
@@ -867,6 +958,7 @@
           btn.addEventListener("click", () => {
             if (activeDomain === d.key) {
               activeDomain = null;
+              clearSelection(true);
             } else {
               activeDomain = d.key;
               focusCameraOnDomain(d.key);
@@ -890,8 +982,12 @@
       });
 
       toggleRotateBtn.addEventListener("click", () => {
-        autoRotate = !autoRotate;
-        toggleRotateBtn.classList.toggle("active", autoRotate);
+        const next = !autoRotate;
+        if (next) {
+          targetRotY = null;
+          targetRotX = null;
+        }
+        setAutoRotate(next);
       });
 
       function applySearch(q) {
@@ -1099,6 +1195,10 @@
           const hit = hitTest(e.clientX, e.clientY);
           if (hit) {
             selectNode(hit, true);
+          } else if (selectedNode) {
+            activeDomain = null;
+            updateDomainChipStates();
+            clearSelection(true);
           }
         }
       });
@@ -1128,9 +1228,9 @@
           let started = false;
           for (let i = 0; i <= segs; i++) {
             const a = (i / segs) * Math.PI * 2;
-            const rx = Math.cos(a) * ring.r;
-            const ry = Math.sin(a) * ring.r * ring.tilt;
-            const rz = Math.sin(a) * ring.r;
+            const rx = Math.cos(a) * ring.r - camX;
+            const ry = Math.sin(a) * ring.r * ring.tilt - camY;
+            const rz = Math.sin(a) * ring.r - camZ;
             const p = projectPoint(rx, ry, rz, cosY, sinY, cosX, sinX, fov, cx, cy);
             if (!p) { started = false; continue; }
             if (!started) { ctx.moveTo(p.sx, p.sy); started = true; }
@@ -1164,6 +1264,13 @@
             rotY += 0.0016;
           }
         }
+        camX += (targetCamX - camX) * 0.085;
+        camY += (targetCamY - camY) * 0.085;
+        camZ += (targetCamZ - camZ) * 0.085;
+        if (Math.abs(targetCamX - camX) < 0.05) camX = targetCamX;
+        if (Math.abs(targetCamY - camY) < 0.05) camY = targetCamY;
+        if (Math.abs(targetCamZ - camZ) < 0.05) camZ = targetCamZ;
+
         zoom += (targetZoom - zoom) * 0.12;
 
         ctx.save();
@@ -1176,8 +1283,8 @@
         }
         ctx.scale(dpr, dpr);
 
-        const cx = width * (isEmbed ? 0.42 : 0.48);
-        const cy = height * (isEmbed ? 0.57 : 0.51);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
         const fov = Math.min(width, height) * 1.18 + 260;
         const cosY = Math.cos(rotY);
         const sinY = Math.sin(rotY);
@@ -1207,7 +1314,7 @@
         const projMap = new Map();
         projectedNodes = [];
         for (const n of nodes) {
-          const p = projectPoint(n.x, n.y, n.z, cosY, sinY, cosX, sinX, fov, cx, cy);
+          const p = projectPoint(n.x - camX, n.y - camY, n.z - camZ, cosY, sinY, cosX, sinX, fov, cx, cy);
           if (!p) continue;
           const baseR = n.isHub ? 8.8 : 3.7 + Math.min(3.1, Math.sqrt(n.degree) * 0.78);
           const radius = Math.max(2.2, baseR * p.s);
@@ -1484,13 +1591,8 @@
           renderDomainChips();
           statsLabel.textContent = `· ${nodes.length} 篇笔记 · ${edges.length} 条关联`;
 
-          // Default highlight: Redis 101 or Redis overview for instant glowing preview
-          const preferred =
-            nodes.find((n) => n.id.toLowerCase().includes("101-redis")) ||
-            nodes.find((n) => n.id.toLowerCase().includes("00-redis")) ||
-            nodes.find((n) => n.isHub) ||
-            nodes[0];
-          if (preferred) selectNode(preferred, false);
+          // Default state: auto-rotating with no node selected
+          clearSelection(true);
 
           requestAnimationFrame(animate);
         } catch (err) {
@@ -1498,6 +1600,7 @@
           statsLabel.textContent = "索引加载失败";
           cardTitle.textContent = "无法加载知识星空索引";
           cardSummary.textContent = String(err);
+          previewCard.classList.remove("is-hidden");
         }
       }
 
