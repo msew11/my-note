@@ -93,6 +93,7 @@ jobs:
             contentIndex:
               enableSiteMap: true
               enableRSS: true
+              includeEmptyFiles: false
           plugins:
             - source: "@quartz-community/created-modified-date"
               enabled: true
@@ -655,6 +656,7 @@ jobs:
           printf '\n' >> quartz-site/quartz/components/scripts/popover.inline.ts
           cat my-note/.github/quartz-galaxy/prevnext.inline.ts >> quartz-site/quartz/components/scripts/popover.inline.ts
 
+          grep -q 'includeEmptyFiles: false' quartz-site/quartz.config.yaml
           grep -q 'theme: Catppuccin' quartz-site/quartz.config.yaml
           grep -q 'ctp-accent-mauve' quartz-site/quartz.config.yaml
           grep -q 'folderClickBehavior: collapse' quartz-site/quartz.config.yaml
