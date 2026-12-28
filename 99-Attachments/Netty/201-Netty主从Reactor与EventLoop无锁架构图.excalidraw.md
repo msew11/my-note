@@ -28,8 +28,6 @@ Selector + MpscQueue
 
 轮询分配 ^lt000013
 
-轮询分配 ^lt000015
-
 外部业务线程 / 会话 Actor ^zt000017
 
 业务线程调用
@@ -51,13 +49,13 @@ false → 入 MpscQueue ^lt000021
       "type": "text",
       "x": 40,
       "y": 20,
-      "width": 675,
+      "width": 620,
       "height": 28,
       "angle": 0,
       "strokeColor": "#0f172a",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
-      "strokeWidth": 2,
+      "strokeWidth": 1,
       "strokeStyle": "solid",
       "roughness": 0,
       "opacity": 100,
@@ -89,8 +87,8 @@ false → 入 MpscQueue ^lt000021
       "type": "rectangle",
       "x": 40,
       "y": 70,
-      "width": 230,
-      "height": 280,
+      "width": 310,
+      "height": 256,
       "angle": 0,
       "strokeColor": "#93c5fd",
       "backgroundColor": "#eff6ff",
@@ -116,9 +114,9 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "zt000003",
       "type": "text",
-      "x": 54,
-      "y": 80,
-      "width": 214,
+      "x": 56,
+      "y": 82,
+      "width": 220,
       "height": 19,
       "angle": 0,
       "strokeColor": "#1e40af",
@@ -155,9 +153,9 @@ false → 入 MpscQueue ^lt000021
       "id": "bx000004",
       "type": "rectangle",
       "x": 65,
-      "y": 140,
-      "width": 251,
-      "height": 90,
+      "y": 164,
+      "width": 260,
+      "height": 92,
       "angle": 0,
       "strokeColor": "#2563eb",
       "backgroundColor": "#dbeafe",
@@ -171,9 +169,9 @@ false → 入 MpscQueue ^lt000021
       "roundness": {
         "type": 3
       },
-      "seed": 105,
+      "seed": 104,
       "version": 1,
-      "versionNonce": 205,
+      "versionNonce": 204,
       "isDeleted": false,
       "boundElements": [
         {
@@ -188,9 +186,9 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "tx000005",
       "type": "text",
-      "x": 85.0,
-      "y": 156.5,
-      "width": 211,
+      "x": 89.0,
+      "y": 181.5,
+      "width": 212,
       "height": 57,
       "angle": 0,
       "strokeColor": "#1e3a8a",
@@ -226,10 +224,10 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "zn000006",
       "type": "rectangle",
-      "x": 330,
+      "x": 480,
       "y": 70,
-      "width": 340,
-      "height": 280,
+      "width": 310,
+      "height": 256,
       "angle": 0,
       "strokeColor": "#86efac",
       "backgroundColor": "#f0fdf4",
@@ -255,9 +253,9 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "zt000007",
       "type": "text",
-      "x": 344,
-      "y": 80,
-      "width": 224,
+      "x": 496,
+      "y": 82,
+      "width": 230,
       "height": 19,
       "angle": 0,
       "strokeColor": "#166534",
@@ -293,10 +291,10 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "bx000008",
       "type": "rectangle",
-      "x": 360,
-      "y": 110,
-      "width": 280,
-      "height": 81,
+      "x": 505,
+      "y": 114,
+      "width": 260,
+      "height": 84,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "#dcfce7",
@@ -310,9 +308,9 @@ false → 入 MpscQueue ^lt000021
       "roundness": {
         "type": 3
       },
-      "seed": 109,
+      "seed": 108,
       "version": 1,
-      "versionNonce": 209,
+      "versionNonce": 208,
       "isDeleted": false,
       "boundElements": [
         {
@@ -327,9 +325,9 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "tx000009",
       "type": "text",
-      "x": 406.5,
-      "y": 122.0,
-      "width": 187,
+      "x": 535.0,
+      "y": 127.5,
+      "width": 200,
       "height": 57,
       "angle": 0,
       "strokeColor": "#14532d",
@@ -365,10 +363,10 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "bx000010",
       "type": "rectangle",
-      "x": 360,
-      "y": 230,
-      "width": 280,
-      "height": 81,
+      "x": 505,
+      "y": 222,
+      "width": 260,
+      "height": 84,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "#dcfce7",
@@ -382,9 +380,9 @@ false → 入 MpscQueue ^lt000021
       "roundness": {
         "type": 3
       },
-      "seed": 111,
+      "seed": 110,
       "version": 1,
-      "versionNonce": 211,
+      "versionNonce": 210,
       "isDeleted": false,
       "boundElements": [
         {
@@ -399,9 +397,9 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "tx000011",
       "type": "text",
-      "x": 406.5,
-      "y": 242.0,
-      "width": 187,
+      "x": 535.0,
+      "y": 235.5,
+      "width": 200,
       "height": 57,
       "angle": 0,
       "strokeColor": "#14532d",
@@ -437,10 +435,10 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "ar000012",
       "type": "arrow",
-      "x": 316,
-      "y": 185.0,
-      "width": 44,
-      "height": 34.5,
+      "x": 325,
+      "y": 210,
+      "width": 180,
+      "height": 54,
       "angle": 0,
       "strokeColor": "#2563eb",
       "backgroundColor": "transparent",
@@ -451,9 +449,7 @@ false → 入 MpscQueue ^lt000021
       "opacity": 100,
       "groupIds": [],
       "frameId": null,
-      "roundness": {
-        "type": 2
-      },
+      "roundness": null,
       "seed": 112,
       "version": 1,
       "versionNonce": 212,
@@ -465,11 +461,69 @@ false → 入 MpscQueue ^lt000021
       "points": [
         [
           0,
-          0.0
+          0
         ],
         [
-          44,
-          -34.5
+          110,
+          0
+        ],
+        [
+          110,
+          -54
+        ],
+        [
+          180,
+          -54
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "ar000014",
+      "type": "arrow",
+      "x": 325,
+      "y": 210,
+      "width": 180,
+      "height": 54,
+      "angle": 0,
+      "strokeColor": "#2563eb",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 114,
+      "version": 1,
+      "versionNonce": 214,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1700000000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          110,
+          0
+        ],
+        [
+          110,
+          54
+        ],
+        [
+          180,
+          54
         ]
       ],
       "lastCommittedPoint": null,
@@ -481,9 +535,9 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "lt000013",
       "type": "text",
-      "x": 308.5,
-      "y": 146.75,
-      "width": 59,
+      "x": 362.5,
+      "y": 184.0,
+      "width": 60,
       "height": 17,
       "angle": 0,
       "strokeColor": "#2563eb",
@@ -517,94 +571,12 @@ false → 入 MpscQueue ^lt000021
       "lineHeight": 1.25
     },
     {
-      "id": "ar000014",
-      "type": "arrow",
-      "x": 245,
-      "y": 205,
-      "width": 115,
-      "height": 65,
-      "angle": 0,
-      "strokeColor": "#2563eb",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 114,
-      "version": 1,
-      "versionNonce": 214,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1700000000000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          115,
-          65
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "lt000015",
-      "type": "text",
-      "x": 273.0,
-      "y": 216.5,
-      "width": 59,
-      "height": 17,
-      "angle": 0,
-      "strokeColor": "#2563eb",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": null,
-      "seed": 115,
-      "version": 1,
-      "versionNonce": 215,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1700000000000,
-      "link": null,
-      "locked": false,
-      "text": "轮询分配",
-      "fontSize": 13,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "baseline": 11,
-      "containerId": null,
-      "originalText": "轮询分配",
-      "rawText": "轮询分配",
-      "autoResize": true,
-      "lineHeight": 1.25
-    },
-    {
       "id": "zn000016",
       "type": "rectangle",
-      "x": 740,
+      "x": 1010,
       "y": 70,
-      "width": 260,
-      "height": 280,
+      "width": 320,
+      "height": 256,
       "angle": 0,
       "strokeColor": "#fcd34d",
       "backgroundColor": "#fffbeb",
@@ -630,9 +602,9 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "zt000017",
       "type": "text",
-      "x": 754,
-      "y": 80,
-      "width": 219,
+      "x": 1026,
+      "y": 82,
+      "width": 225,
       "height": 19,
       "angle": 0,
       "strokeColor": "#92400e",
@@ -668,10 +640,10 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "bx000018",
       "type": "rectangle",
-      "x": 765,
-      "y": 155,
-      "width": 254,
-      "height": 90,
+      "x": 1035,
+      "y": 164,
+      "width": 270,
+      "height": 92,
       "angle": 0,
       "strokeColor": "#d97706",
       "backgroundColor": "#fef3c7",
@@ -685,9 +657,9 @@ false → 入 MpscQueue ^lt000021
       "roundness": {
         "type": 3
       },
-      "seed": 119,
+      "seed": 118,
       "version": 1,
-      "versionNonce": 219,
+      "versionNonce": 218,
       "isDeleted": false,
       "boundElements": [
         {
@@ -702,9 +674,9 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "tx000019",
       "type": "text",
-      "x": 785.0,
-      "y": 171.5,
-      "width": 214,
+      "x": 1060.0,
+      "y": 181.5,
+      "width": 220,
       "height": 57,
       "angle": 0,
       "strokeColor": "#78350f",
@@ -740,10 +712,10 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "ar000020",
       "type": "arrow",
-      "x": 765,
-      "y": 180,
-      "width": 125,
-      "height": 30,
+      "x": 1035,
+      "y": 210,
+      "width": 270,
+      "height": 54,
       "angle": 0,
       "strokeColor": "#d97706",
       "backgroundColor": "transparent",
@@ -754,9 +726,7 @@ false → 入 MpscQueue ^lt000021
       "opacity": 100,
       "groupIds": [],
       "frameId": null,
-      "roundness": {
-        "type": 2
-      },
+      "roundness": null,
       "seed": 120,
       "version": 1,
       "versionNonce": 220,
@@ -771,8 +741,16 @@ false → 入 MpscQueue ^lt000021
           0
         ],
         [
-          -125,
-          -30
+          -50,
+          0
+        ],
+        [
+          -50,
+          -54
+        ],
+        [
+          -270,
+          -54
         ]
       ],
       "lastCommittedPoint": null,
@@ -784,9 +762,9 @@ false → 入 MpscQueue ^lt000021
     {
       "id": "lt000021",
       "type": "text",
-      "x": 619.0,
-      "y": 144.0,
-      "width": 167,
+      "x": 807.5,
+      "y": 130.0,
+      "width": 160,
       "height": 17,
       "angle": 0,
       "strokeColor": "#d97706",
