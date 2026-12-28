@@ -98,7 +98,9 @@
       .split("/")
       .filter(Boolean)
 
-    if (parts[0] === "20-Knowledge" && parts.length >= 3) {
+    const topSeg = (parts[0] || "").toLowerCase()
+
+    if (topSeg === "20-knowledge" && parts.length >= 3) {
       const domainLabel = fpParts[1] || parts[1]
       return {
         prefix: `${parts[0]}/${parts[1]}/`,
@@ -107,7 +109,7 @@
       }
     }
 
-    if (parts[0] === "30-Interview" && parts.length >= 3) {
+    if (topSeg === "30-interview" && parts.length >= 3) {
       const rawDomain = fpParts[1] || parts[1]
       const domainLabel = /^\d+$/.test(rawDomain) ? "面试冲刺" : rawDomain
       return {
@@ -228,28 +230,36 @@
       return
     }
 
-    const currentEntry = data[currentSlug]
+    let resolvedSlug = currentSlug
+    let currentEntry = data[resolvedSlug]
+    if (!currentEntry && currentSlug) {
+      const lower = currentSlug.toLowerCase()
+      if (data[lower]) {
+        resolvedSlug = lower
+        currentEntry = data[lower]
+      }
+    }
     if (!currentEntry) return
 
-    const scope = resolveScope(currentSlug, currentEntry)
+    const scope = resolveScope(resolvedSlug, currentEntry)
     if (!scope) return
 
     const ordered = buildOrderedList(data, scope.prefix, scope.depth)
-    const idx = ordered.findIndex((item) => item.slug === currentSlug)
+    const idx = ordered.findIndex((item) => item.slug === resolvedSlug)
     if (idx === -1 || ordered.length <= 1) return
 
     const current = ordered[idx]
     const prevNote = idx > 0 ? ordered[idx - 1] : null
     const nextNote = idx < ordered.length - 1 ? ordered[idx + 1] : null
     const overviewNote =
-      ordered[0]?.isOverview && ordered[0].slug !== currentSlug ? ordered[0] : null
+      ordered[0]?.isOverview && ordered[0].slug !== resolvedSlug ? ordered[0] : null
 
     const nav = document.createElement("nav")
     nav.className = "qpn-nav"
     nav.setAttribute("aria-label", "同体系上下篇导航")
 
     if (prevNote) {
-      nav.appendChild(createNavCard("prev", currentSlug, prevNote, current.folderLabel))
+      nav.appendChild(createNavCard("prev", resolvedSlug, prevNote, current.folderLabel))
     } else {
       const spacer = document.createElement("div")
       spacer.className = "qpn-spacer"
@@ -257,12 +267,12 @@
     }
 
     if (nextNote) {
-      nav.appendChild(createNavCard("next", currentSlug, nextNote, current.folderLabel))
+      nav.appendChild(createNavCard("next", resolvedSlug, nextNote, current.folderLabel))
     } else if (overviewNote) {
       nav.appendChild(
         createNavCard(
           "next",
-          currentSlug,
+          resolvedSlug,
           overviewNote,
           current.folderLabel,
           `返回 ${scope.domainLabel} 总览`,

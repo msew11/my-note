@@ -599,6 +599,7 @@
         { key: "计算机基础", label: "计算机基础", color: "#f9e2af", rgb: [249, 226, 175], anchor: [-8, -142, 118] },
       ];
       const DOMAIN_MAP = new Map(DOMAINS.map((d) => [d.key, d]));
+      const DOMAIN_KEY_LOOKUP = new Map(DOMAINS.map((d) => [d.key.toLowerCase(), d.key]));
       const ACCENT_HEX = "#cba6f7";
       const ACCENT_RGB = [203, 166, 247];
 
@@ -1437,10 +1438,10 @@
 
           const rawEntries = Object.entries(data);
           for (const [slug, meta] of rawEntries) {
-            if (!slug.startsWith("20-Knowledge/")) continue;
+            if (!slug.toLowerCase().startsWith("20-knowledge/") || slug.endsWith("/index")) continue;
             const parts = slug.split("/");
-            const domain = parts[1];
-            if (!DOMAIN_MAP.has(domain)) continue;
+            const domain = DOMAIN_KEY_LOOKUP.get((parts[1] || "").toLowerCase());
+            if (!domain || !DOMAIN_MAP.has(domain)) continue;
             const title = decodeEntities(meta.title || parts[parts.length - 1]);
             const isHub = /^00-/.test(parts[parts.length - 1]) || title.includes("知识体系总览");
             const node = {
@@ -1485,8 +1486,8 @@
 
           // Default highlight: Redis 101 or Redis overview for instant glowing preview
           const preferred =
-            nodes.find((n) => n.id.includes("101-Redis")) ||
-            nodes.find((n) => n.id.includes("00-Redis")) ||
+            nodes.find((n) => n.id.toLowerCase().includes("101-redis")) ||
+            nodes.find((n) => n.id.toLowerCase().includes("00-redis")) ||
             nodes.find((n) => n.isHub) ||
             nodes[0];
           if (preferred) selectNode(preferred, false);

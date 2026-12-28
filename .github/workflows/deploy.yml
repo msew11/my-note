@@ -24,25 +24,17 @@ jobs:
         with:
           path: my-note
 
-      - name: Checkout Quartz v4
+      - name: Checkout Quartz v5
         uses: actions/checkout@v4
         with:
           repository: jackyzha0/quartz
-          ref: v4
+          ref: v5
           path: quartz-site
-
-      - name: Checkout Catppuccin theme (quartz-themes v2.0.2)
-        uses: actions/checkout@v4
-        with:
-          repository: saberzero1/quartz-themes
-          ref: v2.0.2
-          sparse-checkout: themes/catppuccin
-          path: quartz-themes-catppuccin
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: quartz-site/package-lock.json
 
@@ -50,333 +42,334 @@ jobs:
         working-directory: quartz-site
         run: npm ci
 
-      - name: Configure Quartz site settings
-        working-directory: quartz-site
+      - name: Configure Quartz v5 site settings and theme
         run: |
-          sed -i 's/pageTitle: "Quartz 4"/pageTitle: "my-note"/' quartz.config.ts
-          sed -i 's/locale: "en-US"/locale: "zh-CN"/' quartz.config.ts
-          sed -i 's|baseUrl: "quartz.jzhao.xyz"|baseUrl: "msew11.github.io/my-note"|' quartz.config.ts
-          # Enable Explorer folder collapse on click (instead of navigating to folder index page)
-          sed -i 's/Component\.Explorer()/Component.Explorer({ folderClickBehavior: "collapse" })/g' quartz.layout.ts
-          grep -q 'folderClickBehavior: "collapse"' quartz.layout.ts
-          # Sync Quartz native palette & Graph tokens with official Catppuccin Latte / Mocha Mauve
-          sed -i 's/light: "#faf8f8"/light: "#eff1f5"/' quartz.config.ts
-          sed -i 's/lightgray: "#e5e5e5"/lightgray: "#ccd0da"/' quartz.config.ts
-          sed -i 's/gray: "#b8b8b8"/gray: "#7c7f93"/' quartz.config.ts
-          sed -i 's/darkgray: "#4e4e4e"/darkgray: "#4c4f69"/' quartz.config.ts
-          sed -i 's/dark: "#2b2b2b"/dark: "#4c4f69"/' quartz.config.ts
-          sed -i 's/secondary: "#284b63"/secondary: "#8839ef"/' quartz.config.ts
-          sed -i '0,/tertiary: "#84a59d"/s//tertiary: "#1e66f5"/' quartz.config.ts
-          sed -i '0,/highlight: "rgba(143, 159, 169, 0.15)"/s//highlight: "rgba(136, 57, 239, 0.11)"/' quartz.config.ts
-          sed -i 's/light: "#161618"/light: "#1e1e2e"/' quartz.config.ts
-          sed -i 's/lightgray: "#393639"/lightgray: "#313244"/' quartz.config.ts
-          sed -i 's/gray: "#646464"/gray: "#9399b2"/' quartz.config.ts
-          sed -i 's/darkgray: "#d4d4d4"/darkgray: "#cdd6f4"/' quartz.config.ts
-          sed -i 's/dark: "#ebebec"/dark: "#cdd6f4"/' quartz.config.ts
-          sed -i 's/secondary: "#7b97aa"/secondary: "#cba6f7"/' quartz.config.ts
-          sed -i '0,/tertiary: "#84a59d"/s//tertiary: "#89b4fa"/' quartz.config.ts
-          sed -i '0,/highlight: "rgba(143, 159, 169, 0.15)"/s//highlight: "rgba(203, 166, 247, 0.14)"/' quartz.config.ts
+          cat << 'EOF' > quartz-site/quartz.config.yaml
+          # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+          configuration:
+            pageTitle: my-note
+            pageTitleSuffix: ""
+            enableSPA: true
+            enablePopovers: true
+            prefetch: viewport
+            analytics:
+              provider: plausible
+            locale: zh-CN
+            baseUrl: msew11.github.io/my-note
+            ignorePatterns:
+              - private
+              - templates
+              - .obsidian
+            theme:
+              fontOrigin: googleFonts
+              cdnCaching: true
+              typography:
+                header: Schibsted Grotesk
+                body: Source Sans Pro
+                code: IBM Plex Mono
+              colors:
+                lightMode:
+                  light: "#faf8f8"
+                  lightgray: "#e5e5e5"
+                  gray: "#727272"
+                  darkgray: "#4e4e4e"
+                  dark: "#2b2b2b"
+                  secondary: "#284b63"
+                  tertiary: "#587971"
+                  highlight: rgba(143, 159, 169, 0.15)
+                  textHighlight: "#fff23688"
+                darkMode:
+                  light: "#161618"
+                  lightgray: "#393639"
+                  gray: "#7f7f7f"
+                  darkgray: "#d4d4d4"
+                  dark: "#ebebec"
+                  secondary: "#7b97aa"
+                  tertiary: "#84a59d"
+                  highlight: rgba(143, 159, 169, 0.15)
+                  textHighlight: "#b3aa0288"
+            links:
+              markdownLinkResolution: shortest
+            contentIndex:
+              enableSiteMap: true
+              enableRSS: true
+          plugins:
+            - source: "@quartz-community/created-modified-date"
+              enabled: true
+              options:
+                defaultDateType: modified
+                priority:
+                  - frontmatter
+                  - git
+                  - filesystem
+              order: 10
+            - source: "@quartz-community/syntax-highlighting"
+              enabled: true
+              options:
+                theme:
+                  light: github-light
+                  dark: github-dark
+              order: 60
+            - source: "@quartz-community/github-flavored-markdown"
+              enabled: true
+              order: 30
+            - source: "@quartz-community/obsidian-flavored-markdown"
+              enabled: true
+              options:
+                enableInHtmlEmbed: false
+                enableCheckbox: true
+              order: 40
+            - source: "@quartz-community/table-of-contents"
+              enabled: true
+              order: 50
+              layout:
+                position: right
+                priority: 30
+            - source: "@quartz-community/description"
+              enabled: true
+              order: 70
+            - source: "@quartz-community/latex"
+              enabled: true
+              options:
+                renderEngine: katex
+              order: 80
+            - source: "@quartz-community/citations"
+              enabled: false
+              order: 85
+            - source: "@quartz-community/ox-hugo"
+              enabled: false
+              order: 91
+            - source: "@quartz-community/roam"
+              enabled: false
+              order: 92
+            - source: "@quartz-themes/core"
+              enabled: true
+              options:
+                theme: Catppuccin
+                mode: both
+                styleSettings:
+                  "catppuccin-theme-settings@@catppuccin-theme-dark": ctp-mocha
+                  "catppuccin-theme-settings@@catppuccin-theme-accents": ctp-accent-mauve
+            - source: "@quartz-community/explicit-publish"
+              enabled: false
+            - source: "@quartz-community/alias-redirects"
+              enabled: true
+            - source: "@quartz-community/short-permalinks"
+              enabled: true
+              options:
+                optIn: true
+              layout:
+                position: beforeBody
+                priority: 25
+            - source: "@quartz-community/favicon"
+              enabled: true
+            - source: "@quartz-community/og-image"
+              enabled: true
+            - source: "@quartz-community/cname"
+              enabled: true
+            - source: "@quartz-community/canvas-page"
+              enabled: true
+            - source: "@quartz-community/content-page"
+              enabled: true
+            - source: "@quartz-community/folder-page"
+              enabled: true
+            - source: "@quartz-community/tag-page"
+              enabled: true
+            - source: "@quartz-community/explorer"
+              enabled: true
+              options:
+                folderClickBehavior: collapse
+              layout:
+                position: left
+                priority: 50
+            - source: "@quartz-community/graph"
+              enabled: true
+              layout:
+                position: right
+                priority: 10
+            - source: "@quartz-community/search"
+              enabled: true
+              layout:
+                position: left
+                priority: 20
+                group: toolbar
+                groupOptions:
+                  grow: true
+            - source: "@quartz-community/backlinks"
+              enabled: true
+              layout:
+                position: right
+                priority: 50
+            - source: "@quartz-community/article-title"
+              enabled: true
+              layout:
+                position: beforeBody
+                priority: 10
+            - source: "@quartz-community/content-meta"
+              enabled: true
+              layout:
+                position: beforeBody
+                priority: 20
+            - source: "@quartz-community/tag-list"
+              enabled: false
+              layout:
+                position: beforeBody
+                priority: 30
+            - source: "@quartz-community/page-title"
+              enabled: true
+              layout:
+                position: left
+                priority: 10
+            - source: "@quartz-community/darkmode"
+              enabled: true
+              layout:
+                position: left
+                priority: 30
+                group: toolbar
+            - source: "@quartz-community/reader-mode"
+              enabled: true
+              layout:
+                position: left
+                priority: 35
+                group: toolbar
+            - source: "@quartz-community/breadcrumbs"
+              enabled: true
+              layout:
+                position: beforeBody
+                priority: 5
+                condition: not-index
+            - source: "@quartz-community/comments"
+              enabled: false
+              options:
+                provider: giscus
+                options: {}
+              layout:
+                position: afterBody
+                priority: 10
+            - source: "@quartz-community/footer"
+              enabled: true
+              options:
+                links:
+                  GitHub: https://github.com/jackyzha0/quartz
+                  Discord Community: https://discord.gg/cRFFHYye7t
+              layout:
+                position: footer
+                priority: 50
+            - source: "@quartz-community/recent-notes"
+              enabled: false
+            - source: "@quartz-community/spacer"
+              enabled: true
+              options: {}
+              order: 25
+              layout:
+                position: left
+                priority: 25
+                display: mobile-only
+            - source: "@quartz-community/bases-page"
+              enabled: true
+              options: {}
+              order: 50
+            - source: "@quartz-community/note-properties"
+              enabled: true
+              options:
+                includeAll: false
+                includedProperties:
+                  - description
+                  - tags
+                  - aliases
+                excludedProperties: []
+                hidePropertiesView: false
+              order: 5
+              layout:
+                position: beforeBody
+                priority: 15
+                display: all
+            - source: "@quartz-community/unlisted-pages"
+              enabled: true
+              options: {}
+              order: 45
+            - source: "@quartz-community/encrypted-pages"
+              enabled: true
+              options:
+                iterations: 600000
+                passwordField: password
+                unlistWhenEncrypted: false
+                outputPath: static/encryptedContentIndex.json
+              order: 900
+            - source: "@quartz-community/stacked-pages"
+              enabled: false
+              layout:
+                position: afterBody
+                priority: 50
+                display: all
+          layout:
+            groups:
+              toolbar:
+                priority: 35
+                direction: row
+                gap: 0.5rem
+            byPageType:
+              "404":
+                positions:
+                  beforeBody: []
+                  left: []
+                  right: []
+              content: {}
+              folder:
+                exclude:
+                  - reader-mode
+                  - graph
+                  - backlinks
+              tag:
+                exclude:
+                  - reader-mode
+                  - graph
+                  - backlinks
+              canvas: {}
+              bases: {}
+          EOF
 
-      - name: Apply Catppuccin Mauve theme
-        run: |
-          mkdir -p quartz-site/quartz/styles/themes
-          cp -a quartz-themes-catppuccin/themes/catppuccin/. quartz-site/quartz/styles/themes/
-          # Remap pre-baked Catppuccin Lavender accent to official Catppuccin Mauve (Latte 136,57,239 / Mocha 203,166,247)
-          # Also strip theme's img/video `max-width: none;` at source so wide Excalidraw SVGs never overflow
-          sed -i \
-            -e '/--ctp-lavender:/! s/114, 135, 253/136, 57, 239/g' \
-            -e '/--ctp-lavender:/! s/180, 190, 254/203, 166, 247/g' \
-            -e 's/#7287fd/#8839ef/g' \
-            -e 's/#b4befe/#cba6f7/g' \
-            -e 's/^\([[:space:]]*\)max-width: none;/\1max-width: 100%;/g' \
-            quartz-site/quartz/styles/themes/_index.scss
           cat << 'EOF' > quartz-site/quartz/styles/custom.scss
-          @use "./base.scss";
-          @use "./themes";
+          @use "./variables.scss" as *;
 
-          // Catppuccin Mocha / Latte Mauve 1:1 visual spec
-          :root[saved-theme="dark"] {
-            --my-base: #1e1e2e;
-            --my-mantle: #181825;
-            --my-surface0: #313244;
-            --my-text: #cdd6f4;
-            --my-overlay2: #9399b2;
-            --my-mauve: #cba6f7;
-            --my-mauve-bg: rgba(203, 166, 247, 0.14);
-            --my-callout-bg: rgba(137, 180, 250, 0.10);
-            --my-tag-text: #a6e3a1;
-            --my-tag-bg: rgba(166, 227, 161, 0.14);
+          // Prevent wide Excalidraw SVGs / images from overflowing article column
+          .page > #quartz-body div.center,
+          .page > #quartz-body div.center > article {
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: clip;
           }
 
-          :root[saved-theme="light"] {
-            --my-base: #eff1f5;
-            --my-mantle: #e6e9ef;
-            --my-surface0: #ccd0da;
-            --my-text: #4c4f69;
-            --my-overlay2: #7c7f93;
-            --my-mauve: #8839ef;
-            --my-mauve-bg: rgba(136, 57, 239, 0.11);
-            --my-callout-bg: rgba(30, 102, 245, 0.08);
-            --my-tag-text: #40a02b;
-            --my-tag-bg: rgba(64, 160, 43, 0.12);
+          article img,
+          article picture,
+          article figure:not([data-rehype-pretty-code-figure]) {
+            max-width: 100%;
+            height: auto;
+            box-sizing: border-box;
+            content-visibility: visible;
           }
 
-          :root[saved-theme="light"],
-          :root[saved-theme="dark"] {
-            --link-color: var(--my-mauve) !important;
-            --link-color-hover: var(--my-mauve) !important;
-
-            body {
-              background-color: var(--my-base) !important;
-              color: var(--my-text) !important;
-
-              .page > div#quartz-body div.center,
-              .page > div#quartz-body footer {
-                background-color: var(--my-base) !important;
-                color: var(--my-text) !important;
-              }
-
-              // Prevent center column & article from being stretched by wide media
-              .page > div#quartz-body div.center {
-                min-width: 0 !important;
-                max-width: 100% !important;
-                width: 100%;
-                box-sizing: border-box;
-                overflow-x: clip;
-              }
-
-              .page > div#quartz-body div.center > article,
-              article {
-                min-width: 0;
-                max-width: 100%;
-                box-sizing: border-box;
-                overflow-x: clip;
-              }
-
-              article ol,
-              article ul,
-              article li {
-                max-width: 100%;
-                box-sizing: border-box;
-              }
-
-              // Override Catppuccin theme's `img { max-width: none; }` so all images & Excalidraw SVGs stay inside article column
-              article img,
-              article picture,
-              article figure:not([data-rehype-pretty-code-figure]),
-              article li img,
-              article ol img,
-              article ul img,
-              article blockquote img,
-              article .callout img,
-              article table img {
-                max-width: 100% !important;
-                width: auto;
-                height: auto !important;
-                box-sizing: border-box;
-                content-visibility: visible !important;
-              }
-
-              article figure:not([data-rehype-pretty-code-figure]),
-              article picture {
-                margin-inline: 0 !important;
-              }
-
-              article img,
-              article li img,
-              article ol img,
-              article ul img,
-              article blockquote img,
-              article .callout img,
-              article table img {
-                display: block;
-                margin: 0.85rem 0 !important;
-                border-radius: 8px !important;
-                object-fit: contain !important;
-                cursor: zoom-in;
-              }
-
-              article svg {
-                max-width: 100% !important;
-                box-sizing: border-box;
-              }
-
-              article svg:not(.external-icon):not(.callout-icon):not([aria-hidden="true"]) {
-                width: auto;
-                height: auto !important;
-                border-radius: 8px;
-              }
-
-              .page > div#quartz-body div.sidebar,
-              .page > div#quartz-body div.sidebar.left,
-              .page > div#quartz-body div.sidebar.left .explorer .explorer-content,
-              .page > div#quartz-body div.sidebar.right {
-                background-color: var(--my-mantle) !important;
-                border-color: var(--my-surface0) !important;
-              }
-
-              // Headings, body text, and bold stay clean primary text color (no blue/pink tint)
-              .page-title,
-              .page-title a,
-              h1.article-title,
-              article h1,
-              article h2,
-              article h3,
-              article h4,
-              article h5,
-              article h6,
-              article p,
-              article li,
-              article td,
-              article th,
-              article strong,
-              article b,
-              .callout-content,
-              .callout-content p,
-              .callout-content li,
-              .callout-content strong,
-              .callout-content b {
-                color: var(--my-text) !important;
-              }
-
-              article strong,
-              article b {
-                font-weight: 700 !important;
-              }
-
-              // Quiet secondary text for breadcrumbs, metadata, panel small titles, inactive nav/TOC
-              .content-meta,
-              .breadcrumb-container,
-              .breadcrumb-container .breadcrumb-element,
-              .breadcrumb-container .breadcrumb-element > a,
-              .breadcrumb-container .breadcrumb-element > p,
-              button.explorer-toggle h2,
-              .graph > h3,
-              button.toc-header h3,
-              .backlinks > h3,
-              .explorer .explorer-content a,
-              .explorer .explorer-content .folder-title,
-              .toc ul.toc-content a {
-                color: var(--my-overlay2) !important;
-              }
-
-              .explorer .explorer-content a:hover,
-              .explorer .explorer-content .folder-button:hover .folder-title,
-              .toc ul.toc-content a:hover {
-                color: var(--my-text) !important;
-              }
-
-              // Active left explorer item: Mauve pill + Mauve bold text
-              .explorer .explorer-content a.active {
-                background-color: var(--my-mauve-bg) !important;
-                color: var(--my-mauve) !important;
-                font-weight: 600 !important;
-                border-radius: 6px;
-                padding: 3px 8px;
-              }
-
-              // Inline wikilinks in article body: rounded Mauve pill
-              article a.internal:not(.tag-link):not([role="anchor"]) {
-                background-color: var(--my-mauve-bg) !important;
-                color: var(--my-mauve) !important;
-                padding: 0.08em 0.42em;
-                border-radius: 5px;
-                font-weight: 500;
-                text-decoration: none !important;
-                transition: filter 0.15s ease, opacity 0.15s ease;
-              }
-
-              article a.internal:not(.tag-link):not([role="anchor"]):hover {
-                color: var(--my-mauve) !important;
-                text-decoration: underline !important;
-                text-decoration-color: var(--my-mauve) !important;
-                opacity: 0.9;
-              }
-
-              // External links
-              article a.external {
-                color: var(--my-mauve) !important;
-                text-decoration-color: var(--my-mauve) !important;
-              }
-
-              // Right TOC active item & Backlinks links: Mauve
-              .toc ul.toc-content a.in-view {
-                color: var(--my-mauve) !important;
-                font-weight: 600 !important;
-                opacity: 1 !important;
-              }
-
-              .backlinks a,
-              .backlinks a.internal {
-                background-color: transparent !important;
-                color: var(--my-mauve) !important;
-                padding: 0;
-                text-decoration: none !important;
-              }
-
-              .backlinks a:hover {
-                text-decoration: underline !important;
-              }
-
-              // Standard Callouts: 3px Mauve left border + soft blue-tinted bg + Mauve title + primary body
-              blockquote.callout[data-callout="note"],
-              blockquote.callout[data-callout="info"],
-              blockquote.callout[data-callout="abstract"],
-              blockquote.callout[data-callout="summary"],
-              blockquote.callout[data-callout="tip"],
-              blockquote.callout[data-callout="todo"] {
-                background-color: var(--my-callout-bg) !important;
-                border: 1px solid var(--my-surface0) !important;
-                border-left: 3px solid var(--my-mauve) !important;
-                border-radius: 8px !important;
-
-                .callout-title,
-                .callout-title > .callout-title-inner > p {
-                  color: var(--my-mauve) !important;
-                }
-
-                .callout-icon {
-                  background-color: var(--my-mauve) !important;
-                }
-              }
-
-              // Tags: soft Catppuccin Green pill
-              ul.tags li a.internal.tag-link,
-              a.internal.tag-link {
-                background-color: var(--my-tag-bg) !important;
-                color: var(--my-tag-text) !important;
-                border-radius: 999px !important;
-                padding: 0.16rem 0.6rem !important;
-                font-weight: 500;
-                text-decoration: none !important;
-              }
-
-              a.internal.tag-link::before {
-                color: var(--my-tag-text) !important;
-              }
-
-              // Code blocks & inline code on Mantle surface
-              pre,
-              figure[data-rehype-pretty-code-figure] pre {
-                background-color: var(--my-mantle) !important;
-                border: 1px solid var(--my-surface0) !important;
-              }
-
-              code:not(pre code) {
-                background-color: var(--my-mantle) !important;
-                border: 1px solid var(--my-surface0);
-                color: var(--my-text) !important;
-              }
-
-              // Subtle borders on graph & search
-              .graph > .graph-outer,
-              .search > .search-button {
-                background-color: var(--my-base) !important;
-                border: 1px solid var(--my-surface0) !important;
-              }
-            }
+          article img {
+            display: block;
+            margin: 0.85rem 0;
+            border-radius: 8px;
+            object-fit: contain;
+            cursor: zoom-in;
           }
 
+          article svg {
+            max-width: 100%;
+            box-sizing: border-box;
+          }
+
+          article svg:not(.external-icon):not(.callout-icon):not([aria-hidden="true"]) {
+            width: auto;
+            height: auto;
+            border-radius: 8px;
+          }
+
+          // Homepage 3D Knowledge Galaxy embed
           .quartz-galaxy-hero {
             position: relative;
             width: 100%;
@@ -384,18 +377,16 @@ jobs:
             margin: 1.25rem 0 1.75rem;
             border-radius: 16px;
             overflow: hidden;
-            background: #11111b;
-            border: 1px solid rgba(203, 166, 247, 0.28);
-            box-shadow:
-              0 18px 46px rgba(17, 17, 27, 0.36),
-              0 0 28px rgba(203, 166, 247, 0.14);
+            background: var(--background-secondary, var(--light));
+            border: 1px solid var(--background-modifier-border, var(--lightgray));
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24);
 
             iframe {
               display: block;
               width: 100%;
               height: 100%;
               border: 0;
-              background: #11111b;
+              background: transparent;
             }
 
             @media all and (max-width: 800px) {
@@ -404,7 +395,7 @@ jobs:
             }
           }
 
-          // Lightweight centered image / Excalidraw SVG lightbox (Catppuccin Mocha Mauve)
+          // Lightweight centered image / Excalidraw SVG lightbox
           .qlb-overlay {
             position: fixed;
             inset: 0;
@@ -413,7 +404,7 @@ jobs:
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            background: rgba(17, 17, 27, 0.84);
+            background: rgba(0, 0, 0, 0.82);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             opacity: 0;
@@ -440,12 +431,10 @@ jobs:
 
           .qlb-card {
             background: #f8fafc;
-            border: 1px solid rgba(203, 166, 247, 0.42);
+            border: 1px solid var(--background-modifier-border, var(--lightgray));
             border-radius: 14px;
             padding: 16px;
-            box-shadow:
-              0 24px 64px rgba(0, 0, 0, 0.55),
-              0 0 28px rgba(203, 166, 247, 0.16);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
             cursor: grab;
             transform-origin: center center;
             will-change: transform;
@@ -460,15 +449,15 @@ jobs:
           }
 
           .qlb-overlay img.qlb-img {
-            display: block !important;
-            max-width: 86vw !important;
-            max-height: 76vh !important;
-            width: auto !important;
-            height: auto !important;
-            object-fit: contain !important;
-            border-radius: 8px !important;
-            margin: 0 !important;
-            cursor: inherit !important;
+            display: block;
+            max-width: 86vw;
+            max-height: 76vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            margin: 0;
+            cursor: inherit;
             pointer-events: none;
             user-select: none;
             -webkit-user-drag: none;
@@ -484,16 +473,16 @@ jobs:
             gap: 0.35rem;
             padding: 0.35rem 0.5rem;
             border-radius: 999px;
-            background: rgba(30, 30, 46, 0.92);
-            border: 1px solid rgba(203, 166, 247, 0.36);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            background: var(--background-primary, var(--light));
+            border: 1px solid var(--background-modifier-border, var(--lightgray));
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
           }
 
           .qlb-btn {
             appearance: none;
             border: 1px solid transparent;
             background: transparent;
-            color: #cdd6f4;
+            color: var(--text-normal, var(--dark));
             min-width: 2rem;
             height: 2rem;
             padding: 0 0.5rem;
@@ -508,25 +497,19 @@ jobs:
             transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
             &:hover {
-              background: rgba(203, 166, 247, 0.18);
-              color: #cba6f7;
-              border-color: rgba(203, 166, 247, 0.35);
+              background: var(--highlight);
+              color: var(--secondary);
+              border-color: var(--background-modifier-border, var(--lightgray));
             }
 
             &.qlb-btn-text {
               font-size: 0.82rem;
               padding: 0 0.7rem;
             }
-
-            &.qlb-btn-close:hover {
-              background: rgba(243, 139, 168, 0.2);
-              color: #f38ba8;
-              border-color: rgba(243, 139, 168, 0.4);
-            }
           }
 
           .qlb-zoom-label {
-            color: #cba6f7;
+            color: var(--secondary);
             font-size: 0.82rem;
             font-weight: 600;
             min-width: 3.1rem;
@@ -543,9 +526,9 @@ jobs:
             z-index: 10001;
             padding: 0.38rem 0.9rem;
             border-radius: 999px;
-            background: rgba(30, 30, 46, 0.88);
-            border: 1px solid rgba(203, 166, 247, 0.28);
-            color: #cdd6f4;
+            background: var(--background-primary, var(--light));
+            border: 1px solid var(--background-modifier-border, var(--lightgray));
+            color: var(--text-normal, var(--dark));
             font-size: 0.78rem;
             letter-spacing: 0.01em;
             white-space: nowrap;
@@ -559,115 +542,49 @@ jobs:
             }
           }
 
-          // Unconditional fallback guard against image/SVG overflow regardless of theme attribute timing
-          .page > #quartz-body div.center,
-          .page > #quartz-body div.center > article {
-            min-width: 0 !important;
-            max-width: 100% !important;
-            box-sizing: border-box;
-            overflow-x: clip;
-          }
-
-          article img,
-          article picture,
-          article figure:not([data-rehype-pretty-code-figure]) {
-            max-width: 100% !important;
-            height: auto !important;
-            box-sizing: border-box;
-            content-visibility: visible !important;
-          }
-
-          // Auto-hide sidebars by default:
-          // - Left sticky sidebar auto-hides on all tablet & desktop viewports (>= 801px)
-          // - Right sticky sidebar auto-hides on desktop (>= 1200px, where it is a sticky side column)
-          // Clicking the ReaderMode book button (reader-mode="on") pins sidebars open; clicking again restores auto-hide
+          // Auto-hide sidebars on tablet & desktop; clicking ReaderMode pins them open
           @media all and (min-width: 801px) {
             :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left {
-              opacity: 0 !important;
-              transition: opacity 0.25s ease !important;
+              opacity: 0;
+              transition: opacity 0.25s ease;
             }
 
             :root:not([reader-mode="on"]):not([data-autohide-fresh="1"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:hover,
             :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:has(input:focus, textarea:focus, .search-container.active) {
-              opacity: 1 !important;
+              opacity: 1;
             }
 
-            // Override Catppuccin theme's reader-mode="on" hiding rules so reader-mode="on" cleanly pins sidebars open
-            :root[reader-mode="on"] body[data-slug] div#quartz-root.page,
-            :root[reader-mode="on"] body[data-slug] div#quartz-root.page:hover,
-            :root[reader-mode="on"] body[data-slug] div#quartz-root.page:not(:has(.sidebar:hover)),
-            :root[reader-mode="on"] body[data-slug] div#quartz-root.page:not(:has(.center:hover, footer:hover)):hover {
-              div#quartz-body .sidebar.left,
-              div#quartz-body .sidebar.right {
-                opacity: 1 !important;
-                transition: opacity 0.25s ease !important;
-              }
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left,
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right {
+              opacity: 1;
+              transition: opacity 0.25s ease;
             }
 
             :root[reader-mode="on"] button.readermode {
-              color: var(--my-mauve, #cba6f7) !important;
+              color: var(--secondary);
             }
           }
 
           @media all and (min-width: 1200px) {
             :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right {
-              opacity: 0 !important;
-              transition: opacity 0.25s ease !important;
+              opacity: 0;
+              transition: opacity 0.25s ease;
             }
 
             :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:hover,
-            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:has(input:focus, textarea:focus) {
-              opacity: 1 !important;
+            :root:not([reader-mode="on"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.right:has(input:focus, textarea:focus, .global-graph-outer.active) {
+              opacity: 1;
             }
           }
 
-          // Fix Bug 3: Explorer subfolder click & collapse hit area (align hidden svg.folder-icon over ::before icon on multi-line titles)
-          .explorer .explorer-content .folder-container {
-            align-items: flex-start !important;
-            cursor: pointer;
-
-            > svg.folder-icon {
-              position: absolute !important;
-              top: 0.15rem !important;
-              left: 0 !important;
-              width: 1.35rem !important;
-              height: 1.35rem !important;
-              z-index: 2 !important;
-              opacity: 0.001 !important;
-              cursor: pointer !important;
-              pointer-events: all !important;
-            }
-
-            > div {
-              flex: 1 1 auto;
-              min-width: 0;
-              width: 100%;
-
-              > button.folder-button {
-                width: 100%;
-                cursor: pointer !important;
-                padding: 0.05rem 0;
-                text-align: left;
-                display: flex;
-                align-items: flex-start;
-
-                span.folder-title {
-                  pointer-events: none !important;
-                  line-height: 1.5rem;
-                  font-weight: 500;
-                }
-              }
-            }
-          }
-
-          // Feature 4: Same-domain prev/next navigation cards (Catppuccin Mocha / Latte Mauve)
+          // Same-domain prev/next navigation cards
           nav.qpn-nav {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0.9rem;
             margin: 2.5rem 0 0.75rem;
             padding-top: 1.5rem;
-            border-top: 1px solid var(--my-surface0, #313244);
+            border-top: 1px solid var(--background-modifier-border, var(--lightgray));
 
             @media all and (max-width: 800px) {
               grid-template-columns: 1fr;
@@ -686,11 +603,11 @@ jobs:
             display: flex;
             flex-direction: column;
             gap: 0.35rem;
-            padding: 0.95rem 1.1rem !important;
-            border-radius: 10px !important;
-            background-color: var(--my-mantle, #181825) !important;
-            border: 1px solid var(--my-surface0, #313244) !important;
-            text-decoration: none !important;
+            padding: 0.95rem 1.1rem;
+            border-radius: 10px;
+            background-color: var(--background-secondary, var(--light));
+            border: 1px solid var(--background-modifier-border, var(--lightgray));
+            text-decoration: none;
             transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
             box-sizing: border-box;
             min-width: 0;
@@ -701,17 +618,17 @@ jobs:
             }
 
             &:hover {
-              border-color: var(--my-mauve, #cba6f7) !important;
-              box-shadow: 0 4px 18px var(--my-mauve-bg, rgba(203, 166, 247, 0.14));
+              border-color: var(--secondary);
+              box-shadow: 0 4px 18px var(--highlight);
               transform: translateY(-1px);
-              text-decoration: none !important;
-              opacity: 1 !important;
+              text-decoration: none;
+              opacity: 1;
             }
 
             .qpn-meta {
               font-size: 0.78rem;
               font-weight: 500;
-              color: var(--my-overlay2, #9399b2);
+              color: var(--text-muted, var(--gray));
               line-height: 1.35;
               max-width: 100%;
               overflow: hidden;
@@ -719,29 +636,34 @@ jobs:
               white-space: nowrap;
 
               &.is-cross-folder {
-                color: var(--my-mauve, #cba6f7);
+                color: var(--secondary);
               }
             }
 
             .qpn-title {
               font-size: 0.95rem;
               font-weight: 600;
-              color: var(--my-text, #cdd6f4);
+              color: var(--text-normal, var(--dark));
               line-height: 1.45;
               overflow-wrap: break-word;
             }
           }
           EOF
-          printf '\n' >> quartz-site/quartz/components/scripts/clipboard.inline.ts
-          cat my-note/.github/quartz-galaxy/lightbox.inline.ts >> quartz-site/quartz/components/scripts/clipboard.inline.ts
-          printf '\n' >> quartz-site/quartz/components/scripts/clipboard.inline.ts
-          cat my-note/.github/quartz-galaxy/prevnext.inline.ts >> quartz-site/quartz/components/scripts/clipboard.inline.ts
-          test -f quartz-site/quartz/styles/themes/_index.scss
-          grep -q -- '--ctp-accent: 203, 166, 247' quartz-site/quartz/styles/themes/_index.scss
-          ! grep -qE '^[[:space:]]+max-width: none;' quartz-site/quartz/styles/themes/_index.scss
-          grep -q '@use "./themes";' quartz-site/quartz/styles/custom.scss
-          grep -q 'qlb-overlay' quartz-site/quartz/components/scripts/clipboard.inline.ts
-          grep -q 'qpn-nav' quartz-site/quartz/components/scripts/clipboard.inline.ts
+
+          printf '\n' >> quartz-site/quartz/components/scripts/popover.inline.ts
+          cat my-note/.github/quartz-galaxy/lightbox.inline.ts >> quartz-site/quartz/components/scripts/popover.inline.ts
+          printf '\n' >> quartz-site/quartz/components/scripts/popover.inline.ts
+          cat my-note/.github/quartz-galaxy/prevnext.inline.ts >> quartz-site/quartz/components/scripts/popover.inline.ts
+
+          grep -q 'theme: Catppuccin' quartz-site/quartz.config.yaml
+          grep -q 'ctp-accent-mauve' quartz-site/quartz.config.yaml
+          grep -q 'folderClickBehavior: collapse' quartz-site/quartz.config.yaml
+          grep -q 'qlb-overlay' quartz-site/quartz/components/scripts/popover.inline.ts
+          grep -q 'qpn-nav' quartz-site/quartz/components/scripts/popover.inline.ts
+
+      - name: Install Quartz plugins
+        working-directory: quartz-site
+        run: npx quartz plugin install
 
       - name: Copy notes into Quartz content
         run: |
