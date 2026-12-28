@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 持久化与内存治理
-status: 已整理
-interview: true
 ---
 
 # 303-大 Key、热 Key 治理与线上内存排查实战

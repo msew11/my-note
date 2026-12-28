@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 工程实战与线上治理
-status: 已整理
-interview: true
 ---
 
 # 502-MySQL 线上抖动与典型故障排查实战

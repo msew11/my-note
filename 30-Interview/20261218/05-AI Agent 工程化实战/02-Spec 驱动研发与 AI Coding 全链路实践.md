@@ -1,8 +1,6 @@
 ---
 domain: Interview
 module: 05-AI Agent 工程化实战
-status: 已整理
-interview: true
 ---
 
 # 02-Spec 驱动研发与 AI Coding 全链路实践

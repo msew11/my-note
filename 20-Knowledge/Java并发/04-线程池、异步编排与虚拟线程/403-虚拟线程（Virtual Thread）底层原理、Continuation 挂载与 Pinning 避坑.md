@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 线程池、异步编排与虚拟线程
-status: 已整理
-interview: true
 ---
 
 # 403-虚拟线程（Virtual Thread）底层原理、Continuation 挂载与 Pinning 避坑

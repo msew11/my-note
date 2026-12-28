@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 生产者链路与消息可靠性
-status: 已整理
-interview: true
 ---
 
 # 201-Producer 发送链路、RecordAccumulator 内存池与分区策略

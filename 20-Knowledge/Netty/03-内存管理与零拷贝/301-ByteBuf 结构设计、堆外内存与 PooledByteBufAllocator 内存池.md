@@ -1,8 +1,6 @@
 ---
 domain: Netty
 module: 内存管理与零拷贝
-status: 已整理
-interview: true
 ---
 
 # 301-ByteBuf 结构设计、堆外内存与 PooledByteBufAllocator 内存池

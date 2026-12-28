@@ -1,8 +1,6 @@
 ---
 domain: Netty
 module: 协议设计与长连接通信
-status: 已整理
-interview: true
 ---
 
 # 401-TCP 粘包拆包根因与自定义协议编解码（Protobuf 实战）

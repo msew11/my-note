@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 缓存架构与分布式实战
-status: 已整理
-interview: true
 ---
 
 # 502-缓存与数据库双写一致性（Cache-Aside、延迟双删与 Binlog）

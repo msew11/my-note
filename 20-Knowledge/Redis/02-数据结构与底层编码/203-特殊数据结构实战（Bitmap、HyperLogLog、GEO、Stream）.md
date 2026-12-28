@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 数据结构与底层编码
-status: 已整理
-interview: true
 ---
 
 # 203-特殊数据结构实战（Bitmap、HyperLogLog、GEO、Stream）

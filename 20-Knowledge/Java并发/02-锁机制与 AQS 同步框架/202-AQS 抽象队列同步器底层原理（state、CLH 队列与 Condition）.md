@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 锁机制与 AQS 同步框架
-status: 已整理
-interview: true
 ---
 
 # 202-AQS 抽象队列同步器底层原理（state、CLH 队列与 Condition）

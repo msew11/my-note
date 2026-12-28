@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 缓存架构与分布式实战
-status: 已整理
-interview: true
 ---
 
 # 503-Redis 分布式锁演进与 Redisson 实现（看门狗、可重入与 Redlock）

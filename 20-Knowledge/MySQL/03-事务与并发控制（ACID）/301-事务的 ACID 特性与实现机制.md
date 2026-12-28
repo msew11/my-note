@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 事务与并发控制（ACID）
-status: 已整理
-interview: true
 ---
 
 # 301-事务的 ACID 特性与实现机制

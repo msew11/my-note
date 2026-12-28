@@ -1,8 +1,6 @@
 ---
 domain: Interview
 module: 04-游戏战斗同步与核心业务
-status: 已整理
-interview: true
 ---
 
 # 02-匹配与房间系统设计（ELO 与状态机）

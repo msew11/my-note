@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 生产者链路与消息可靠性
-status: 已整理
-interview: true
 ---
 
 # 203-幂等性与事务消息原理（PID、SequenceNumber 与两阶段提交）

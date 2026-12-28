@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 事务与并发控制（ACID）
-status: 已整理
-interview: true
 ---
 
 # 304-MySQL 锁分类：表锁、行锁与意向锁

@@ -1,8 +1,6 @@
 ---
 domain: Akka
 module: 01-Actor 模型与并发基石
-status: 已整理
-interview: true
 ---
 
 # 103-Dispatcher 调度器、ForkJoinPool 与内存可见性

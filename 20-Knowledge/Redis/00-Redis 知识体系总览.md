@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 总览
-status: 已整理
-interview: true
 ---
 
 # 00-Redis 知识体系总览

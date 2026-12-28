@@ -1,8 +1,6 @@
 ---
 domain: Netty
 module: 高性能组件与线上调优
-status: 已整理
-interview: true
 ---
 
 # 502-Netty 线上常见故障排查实战（堆外泄漏、写队列 OOM 与 EventLoop 阻塞）

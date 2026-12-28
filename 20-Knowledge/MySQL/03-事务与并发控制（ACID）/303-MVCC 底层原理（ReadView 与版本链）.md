@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 事务与并发控制（ACID）
-status: 已整理
-interview: true
 ---
 
 # 303-MVCC 底层原理（ReadView 与版本链）

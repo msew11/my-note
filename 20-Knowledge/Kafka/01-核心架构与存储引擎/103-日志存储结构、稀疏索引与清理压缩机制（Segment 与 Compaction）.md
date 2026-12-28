@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 核心架构与存储引擎
-status: 已整理
-interview: true
 ---
 
 # 103-日志存储结构、稀疏索引与清理压缩机制（Segment 与 Compaction）

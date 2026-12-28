@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 架构与存储引擎
-status: 已整理
-interview: true
 ---
 
 # 103-InnoDB 核心内存与磁盘结构（Buffer Pool 等）

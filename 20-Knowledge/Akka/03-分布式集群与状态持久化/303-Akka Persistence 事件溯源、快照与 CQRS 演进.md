@@ -1,8 +1,6 @@
 ---
 domain: Akka
 module: 03-分布式集群与状态持久化
-status: 已整理
-interview: true
 ---
 
 # 303-Akka Persistence 事件溯源、快照与 CQRS 演进

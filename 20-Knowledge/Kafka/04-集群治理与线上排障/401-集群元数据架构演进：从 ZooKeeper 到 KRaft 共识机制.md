@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 集群治理与线上排障
-status: 已整理
-interview: true
 ---
 
 # 401-集群元数据架构演进：从 ZooKeeper 到 KRaft 共识机制

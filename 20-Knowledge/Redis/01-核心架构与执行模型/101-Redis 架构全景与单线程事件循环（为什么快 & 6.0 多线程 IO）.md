@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 核心架构与执行模型
-status: 已整理
-interview: true
 ---
 
 # 101-Redis 架构全景与单线程事件循环（为什么快 & 6.0 多线程 IO）

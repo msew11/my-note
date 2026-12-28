@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 并发容器与线程封闭
-status: 已整理
-interview: true
 ---
 
 # 302-阻塞队列、CopyOnWrite 与无锁队列（BlockingQueue 与 ConcurrentLinkedQueue）

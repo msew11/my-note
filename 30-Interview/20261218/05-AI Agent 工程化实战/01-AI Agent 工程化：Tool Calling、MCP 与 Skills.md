@@ -1,8 +1,6 @@
 ---
 domain: Interview
 module: 05-AI Agent 工程化实战
-status: 已整理
-interview: true
 ---
 
 # 01-AI Agent 工程化：Tool Calling、MCP 与 Skills

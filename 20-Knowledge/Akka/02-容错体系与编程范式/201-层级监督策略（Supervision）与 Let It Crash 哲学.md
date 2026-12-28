@@ -1,8 +1,6 @@
 ---
 domain: Akka
 module: 02-容错体系与编程范式
-status: 已整理
-interview: true
 ---
 
 # 201-层级监督策略（Supervision）与 Let It Crash 哲学

@@ -1,8 +1,6 @@
 ---
 domain: Interview
 module: 01-基础功底
-status: 已整理
-interview: true
 ---
 
 # 01-Java 并发与虚拟线程（协程）对比

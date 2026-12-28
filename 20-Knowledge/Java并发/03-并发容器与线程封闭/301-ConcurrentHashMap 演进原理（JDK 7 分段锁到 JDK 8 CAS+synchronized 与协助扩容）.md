@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 并发容器与线程封闭
-status: 已整理
-interview: true
 ---
 
 # 301-ConcurrentHashMap 演进原理（JDK 7 分段锁到 JDK 8 CAS+synchronized 与协助扩容）

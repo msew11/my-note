@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 锁机制与 AQS 同步框架
-status: 已整理
-interview: true
 ---
 
 # 201-synchronized 底层原理、对象头 Mark Word 与锁升级演进

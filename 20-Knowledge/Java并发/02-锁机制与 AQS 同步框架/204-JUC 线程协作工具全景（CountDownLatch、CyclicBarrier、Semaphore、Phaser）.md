@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 锁机制与 AQS 同步框架
-status: 已整理
-interview: true
 ---
 
 # 204-JUC 线程协作工具全景（CountDownLatch、CyclicBarrier、Semaphore、Phaser）

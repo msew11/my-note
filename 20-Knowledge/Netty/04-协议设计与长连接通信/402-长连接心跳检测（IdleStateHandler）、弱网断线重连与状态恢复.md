@@ -1,8 +1,6 @@
 ---
 domain: Netty
 module: 协议设计与长连接通信
-status: 已整理
-interview: true
 ---
 
 # 402-长连接心跳检测（IdleStateHandler）、弱网断线重连与状态恢复

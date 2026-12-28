@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 消费者组与投递语义
-status: 已整理
-interview: true
 ---
 
 # 301-消费者组（Consumer Group）与分区分配策略演进

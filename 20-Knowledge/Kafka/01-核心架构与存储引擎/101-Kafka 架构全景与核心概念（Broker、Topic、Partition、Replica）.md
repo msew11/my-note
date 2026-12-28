@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 核心架构与存储引擎
-status: 已整理
-interview: true
 ---
 
 # 101-Kafka 架构全景与核心概念（Broker、Topic、Partition、Replica）

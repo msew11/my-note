@@ -1,8 +1,6 @@
 ---
 domain: Akka
 module: 01-Actor 模型与并发基石
-status: 已整理
-interview: true
 ---
 
 # 101-Actor 模型核心思想与无锁高并发原理

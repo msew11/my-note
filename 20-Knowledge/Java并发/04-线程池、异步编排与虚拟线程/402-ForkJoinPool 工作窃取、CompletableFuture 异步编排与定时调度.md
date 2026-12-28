@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 线程池、异步编排与虚拟线程
-status: 已整理
-interview: true
 ---
 
 # 402-ForkJoinPool 工作窃取、CompletableFuture 异步编排与定时调度

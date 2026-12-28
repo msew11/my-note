@@ -1,8 +1,6 @@
 ---
 domain: Akka
 module: 03-分布式集群与状态持久化
-status: 已整理
-interview: true
 ---
 
 # 301-Akka Cluster 集群原理（Gossip、故障检测与脑裂 SBR）

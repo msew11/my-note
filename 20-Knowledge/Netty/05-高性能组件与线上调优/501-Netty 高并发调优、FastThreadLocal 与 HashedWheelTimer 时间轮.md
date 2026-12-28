@@ -1,8 +1,6 @@
 ---
 domain: Netty
 module: 高性能组件与线上调优
-status: 已整理
-interview: true
 ---
 
 # 501-Netty 高并发调优、FastThreadLocal 与 HashedWheelTimer 时间轮

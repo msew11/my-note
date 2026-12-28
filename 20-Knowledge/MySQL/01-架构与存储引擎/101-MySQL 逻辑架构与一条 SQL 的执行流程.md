@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 架构与存储引擎
-status: 已整理
-interview: true
 ---
 
 # 101-MySQL 逻辑架构与一条 SQL 的执行流程

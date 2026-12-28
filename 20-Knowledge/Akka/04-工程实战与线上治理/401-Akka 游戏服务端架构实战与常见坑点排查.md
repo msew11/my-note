@@ -1,8 +1,6 @@
 ---
 domain: Akka
 module: 04-工程实战与线上治理
-status: 已整理
-interview: true
 ---
 
 # 401-Akka 游戏服务端架构实战与常见坑点排查

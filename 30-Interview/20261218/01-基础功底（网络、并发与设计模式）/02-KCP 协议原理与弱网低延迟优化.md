@@ -1,8 +1,6 @@
 ---
 domain: Interview
 module: 01-基础功底
-status: 已整理
-interview: true
 ---
 
 # 02-KCP 协议原理与弱网低延迟优化

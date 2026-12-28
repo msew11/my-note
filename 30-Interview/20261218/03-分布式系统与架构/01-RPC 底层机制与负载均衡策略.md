@@ -1,8 +1,6 @@
 ---
 domain: Interview
 module: 03-分布式系统与架构
-status: 已整理
-interview: true
 ---
 
 # 01-RPC 底层机制与负载均衡策略

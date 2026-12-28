@@ -1,8 +1,6 @@
 ---
 domain: Interview
 module: 01-基础功底
-status: 已整理
-interview: true
 ---
 
 # 04-游戏服务器网络协议设计与选型（TCP、UDP、Protobuf）

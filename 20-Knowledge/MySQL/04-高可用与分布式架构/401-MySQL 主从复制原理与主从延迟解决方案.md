@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 高可用与分布式架构
-status: 已整理
-interview: true
 ---
 
 # 401-MySQL 主从复制原理与主从延迟解决方案

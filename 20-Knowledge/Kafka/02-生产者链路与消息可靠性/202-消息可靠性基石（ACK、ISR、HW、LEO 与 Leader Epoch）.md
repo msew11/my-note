@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 生产者链路与消息可靠性
-status: 已整理
-interview: true
 ---
 
 # 202-消息可靠性基石（ACK、ISR、HW 与 LEO）

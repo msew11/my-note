@@ -1,8 +1,6 @@
 ---
 domain: Netty
 module: Reactor 线程模型与事件流水线
-status: 已整理
-interview: true
 ---
 
 # 201-Netty 主从 Reactor 线程模型与 EventLoop 单线程无锁化

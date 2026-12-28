@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 总览
-status: 已整理
-interview: true
 ---
 
 # 00-Java并发 知识体系总览

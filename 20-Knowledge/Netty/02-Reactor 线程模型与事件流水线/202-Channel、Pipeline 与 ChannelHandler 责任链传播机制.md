@@ -1,8 +1,6 @@
 ---
 domain: Netty
 module: Reactor 线程模型与事件流水线
-status: 已整理
-interview: true
 ---
 
 # 202-Channel、Pipeline 与 ChannelHandler 责任链传播机制

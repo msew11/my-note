@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 索引与 SQL 调优
-status: 已整理
-interview: true
 ---
 
 # 205-EXPLAIN 执行计划关键字段解读

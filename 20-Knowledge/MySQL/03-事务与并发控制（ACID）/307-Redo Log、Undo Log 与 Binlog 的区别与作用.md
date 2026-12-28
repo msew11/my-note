@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 事务与并发控制（ACID）
-status: 已整理
-interview: true
 ---
 
 # 307-Redo Log、Undo Log 与 Binlog 的区别与作用

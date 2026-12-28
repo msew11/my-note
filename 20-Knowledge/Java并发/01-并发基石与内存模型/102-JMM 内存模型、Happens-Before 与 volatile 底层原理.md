@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 并发基石与内存模型
-status: 已整理
-interview: true
 ---
 
 # 102-JMM 内存模型、Happens-Before 与 volatile 底层原理

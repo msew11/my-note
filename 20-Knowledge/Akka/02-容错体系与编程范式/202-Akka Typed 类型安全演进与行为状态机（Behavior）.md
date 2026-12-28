@@ -1,8 +1,6 @@
 ---
 domain: Akka
 module: 02-容错体系与编程范式
-status: 已整理
-interview: true
 ---
 
 # 202-Akka Typed 类型安全演进与行为状态机（Behavior）

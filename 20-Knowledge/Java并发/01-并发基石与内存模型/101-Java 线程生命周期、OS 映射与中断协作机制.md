@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 并发基石与内存模型
-status: 已整理
-interview: true
 ---
 
 # 101-Java 线程生命周期、OS 映射与中断协作机制

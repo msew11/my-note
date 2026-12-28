@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 持久化与内存治理
-status: 已整理
-interview: true
 ---
 
 # 301-持久化机制：RDB、AOF 与混合持久化（fork、COW 与重写缓冲）

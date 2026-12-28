@@ -1,8 +1,6 @@
 ---
 domain: Netty
 module: 内存管理与零拷贝
-status: 已整理
-interview: true
 ---
 
 # 302-Netty 零拷贝实现机制（OS 层与 JVM 应用层全景）

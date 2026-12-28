@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 核心架构与存储引擎
-status: 已整理
-interview: true
 ---
 
 # 102-Kafka 为什么这么快（顺序写、PageCache、零拷贝与批量压缩）

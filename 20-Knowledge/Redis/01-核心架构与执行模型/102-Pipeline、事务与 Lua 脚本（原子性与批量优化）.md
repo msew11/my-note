@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 核心架构与执行模型
-status: 已整理
-interview: true
 ---
 
 # 102-Pipeline、事务与 Lua 脚本（原子性与批量优化）

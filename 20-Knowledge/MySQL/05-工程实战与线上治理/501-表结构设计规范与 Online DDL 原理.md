@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 工程实战与线上治理
-status: 已整理
-interview: true
 ---
 
 # 501-表结构设计规范与 Online DDL 原理

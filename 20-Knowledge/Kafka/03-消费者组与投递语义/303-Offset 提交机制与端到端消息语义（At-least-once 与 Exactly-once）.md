@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 消费者组与投递语义
-status: 已整理
-interview: true
 ---
 
 # 303-Offset 提交机制与端到端消息语义（At-least-once 与 Exactly-once）

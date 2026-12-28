@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 高可用与分布式集群
-status: 已整理
-interview: true
 ---
 
 # 402-Redis Cluster 集群原理（16384 哈希槽、Gossip 与路由重定向）

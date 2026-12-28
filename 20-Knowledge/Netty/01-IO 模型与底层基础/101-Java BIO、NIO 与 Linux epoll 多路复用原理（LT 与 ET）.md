@@ -1,8 +1,6 @@
 ---
 domain: Netty
 module: I/O 模型与底层基础
-status: 已整理
-interview: true
 ---
 
 # 101-Java BIO、NIO 与 Linux epoll 多路复用原理（LT 与 ET）

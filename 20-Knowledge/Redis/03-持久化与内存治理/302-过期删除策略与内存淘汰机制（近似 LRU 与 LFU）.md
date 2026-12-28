@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 持久化与内存治理
-status: 已整理
-interview: true
 ---
 
 # 302-过期删除策略与内存淘汰机制（近似 LRU 与 LFU）

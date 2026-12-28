@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 线程池、异步编排与虚拟线程
-status: 已整理
-interview: true
 ---
 
 # 401-ThreadPoolExecutor 核心参数、执行流转与动态调优实战

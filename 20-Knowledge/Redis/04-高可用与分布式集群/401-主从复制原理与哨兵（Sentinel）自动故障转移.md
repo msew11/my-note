@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 高可用与分布式集群
-status: 已整理
-interview: true
 ---
 
 # 401-主从复制原理与哨兵（Sentinel）自动故障转移

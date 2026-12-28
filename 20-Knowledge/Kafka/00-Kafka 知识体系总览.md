@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 总览
-status: 已整理
-interview: true
 ---
 
 # 00-Kafka 知识体系总览

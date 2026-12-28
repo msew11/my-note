@@ -1,8 +1,6 @@
 ---
 domain: Java并发
 module: 并发容器与线程封闭
-status: 已整理
-interview: true
 ---
 
 # 303-ThreadLocal 底层原理、内存泄漏根因与跨线程上下文传递

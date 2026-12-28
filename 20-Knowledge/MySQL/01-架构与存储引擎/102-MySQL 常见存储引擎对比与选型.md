@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 架构与存储引擎
-status: 已整理
-interview: true
 ---
 
 # 102-MySQL 常见存储引擎对比与选型

@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 消费者组与投递语义
-status: 已整理
-interview: true
 ---
 
 # 302-Rebalance 触发机制、协议流程与增量协作优化（CooperativeSticky）

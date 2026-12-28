@@ -1,8 +1,6 @@
 ---
 domain: Akka
 module: 01-Actor 模型与并发基石
-status: 已整理
-interview: true
 ---
 
 # 102-Actor 生命周期、Mailbox 与消息传递语义

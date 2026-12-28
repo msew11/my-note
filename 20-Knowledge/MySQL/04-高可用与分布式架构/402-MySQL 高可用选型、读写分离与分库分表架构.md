@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 高可用与分布式架构
-status: 已整理
-interview: true
 ---
 
 # 402-MySQL 高可用选型、读写分离与分库分表架构

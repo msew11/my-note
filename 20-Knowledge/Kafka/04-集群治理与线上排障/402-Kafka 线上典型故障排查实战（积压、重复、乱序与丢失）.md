@@ -1,8 +1,6 @@
 ---
 domain: Kafka
 module: 集群治理与线上排障
-status: 已整理
-interview: true
 ---
 
 # 402-Kafka 线上典型故障排查实战（积压、重复、乱序与丢失）

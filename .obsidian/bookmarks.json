@@ -1,0 +1,9 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "ctime": 1798486353811,
+      "path": "20-Knowledge/Netty/03-内存管理与零拷贝/301-ByteBuf 结构设计、堆外内存与 PooledByteBufAllocator 内存池.md"
+    }
+  ]
+}

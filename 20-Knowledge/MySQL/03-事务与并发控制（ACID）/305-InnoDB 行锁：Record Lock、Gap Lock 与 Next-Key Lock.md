@@ -1,8 +1,6 @@
 ---
 domain: MySQL
 module: 事务与并发控制（ACID）
-status: 已整理
-interview: true
 ---
 
 # 305-InnoDB 行锁：Record Lock、Gap Lock 与 Next-Key Lock

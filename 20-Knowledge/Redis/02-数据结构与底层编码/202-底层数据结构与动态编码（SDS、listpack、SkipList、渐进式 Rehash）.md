@@ -1,8 +1,6 @@
 ---
 domain: Redis
 module: 数据结构与底层编码
-status: 已整理
-interview: true
 ---
 
 # 202-底层数据结构与动态编码（SDS、listpack、SkipList、渐进式 Rehash）
