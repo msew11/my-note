@@ -1,0 +1,74 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -12 1279 614" width="1279" height="614">
+  <rect x="8" y="-12" width="1279" height="614" fill="#ffffff" />
+  <text x="40.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">Mark Word 位布局与 synchronized 锁升级演进图</text>
+  <text x="40.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">64 位 HotSpot 对象头状态位 + 不可逆升级链路与 ObjectMonitor 队列</text>
+  <rect x="40.0" y="88.0" width="1215.0" height="210.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="54.0" y="111.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">1. synchronized 锁升级演进路径（单向不可逆，JVM 仅在 STW 安全点降级）</text>
+  <rect x="65.0" y="148.0" width="235.0" height="96.0" rx="8" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+  <text x="182.5" y="183.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="middle">无锁 (0 | 01)</text>
+  <text x="182.5" y="199.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="middle">25b unused | 31b hashCode</text>
+  <text x="182.5" y="215.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="middle">4b 分代年龄</text>
+  <rect x="388.0" y="148.0" width="219.0" height="96.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="497.5" y="183.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">偏向锁 (1 | 01)</text>
+  <text x="497.5" y="199.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">54b ThreadID | 2b Epoch</text>
+  <text x="497.5" y="215.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">(JDK 15 默认废弃)</text>
+  <rect x="689.0" y="148.0" width="225.0" height="96.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="801.5" y="183.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">轻量级锁 (00)</text>
+  <text x="801.5" y="199.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">62b 指向线程栈帧</text>
+  <text x="801.5" y="215.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">Lock Record（CAS 抢锁）</text>
+  <rect x="1022.0" y="148.0" width="210.0" height="96.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="1127.0" y="183.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">重量级锁 (10)</text>
+  <text x="1127.0" y="199.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">62b 指向堆外/C++</text>
+  <text x="1127.0" y="215.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">ObjectMonitor 互斥量</text>
+  <path d="M 300.0 196.0 L 388.0 196.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="388.0,196.0 378.0,200.8 378.0,191.2" fill="#d97706" />
+  <rect x="305.5" y="174.0" width="77.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="344.0" y="187.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#d97706" text-anchor="middle">单线程首次</text>
+  <path d="M 607.0 196.0 L 689.0 196.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="689.0,196.0 679.0,200.8 679.0,191.2" fill="#2563eb" />
+  <rect x="616.0" y="174.0" width="64.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="648.0" y="187.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">交替竞争</text>
+  <path d="M 914.0 196.0 L 1022.0 196.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="1022.0,196.0 1012.0,200.8 1012.0,191.2" fill="#dc2626" />
+  <rect x="922.5" y="174.0" width="91.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="968.0" y="187.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#dc2626" text-anchor="middle">自旋失败升级</text>
+  <path d="M 182.5 244.0 L 182.5 275.0 L 801.5 275.0 L 801.5 244.0" fill="none" stroke="#4f46e5" stroke-width="2" />
+  <polygon points="801.5,244.0 806.3,254.0 796.7,254.0" fill="#4f46e5" />
+  <rect x="293.5" y="254.0" width="393.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="490.0" y="267.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#4f46e5" text-anchor="middle">调用 hashCode() 或 JDK 15+ 关闭偏向锁 → 直接升级轻量级锁</text>
+  <rect x="40.0" y="340.0" width="1215.0" height="230.0" rx="10" ry="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="54.0" y="363.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#991b1b" text-anchor="start">2. 重量级锁核心：HotSpot ObjectMonitor 三大队列协作</text>
+  <rect x="75.0" y="405.0" width="215.0" height="104.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="182.5" y="444.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">_cxq（竞争栈）</text>
+  <text x="182.5" y="460.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">新抢锁失败线程</text>
+  <text x="182.5" y="476.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">CAS 头插无锁入栈</text>
+  <rect x="382.0" y="405.0" width="220.0" height="104.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="492.0" y="444.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">_EntryList（就绪队列）</text>
+  <text x="492.0" y="460.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">候选唤醒线程队列</text>
+  <text x="492.0" y="476.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">（BLOCKED 状态）</text>
+  <rect x="694.0" y="405.0" width="215.0" height="104.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="801.5" y="444.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">_owner（持锁线程）</text>
+  <text x="801.5" y="460.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">_recursions 重入计数</text>
+  <text x="801.5" y="476.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">monitorenter / exit</text>
+  <rect x="1001.0" y="405.0" width="205.0" height="104.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="1103.5" y="444.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">_WaitSet（等待集）</text>
+  <text x="1103.5" y="460.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">调用 wait() 释放锁</text>
+  <text x="1103.5" y="476.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">（WAITING 状态）</text>
+  <path d="M 290.0 457.0 L 382.0 457.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="382.0,457.0 372.0,461.8 372.0,452.2" fill="#d97706" />
+  <rect x="304.0" y="437.0" width="64.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="336.0" y="450.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#d97706" text-anchor="middle">解锁迁移</text>
+  <path d="M 602.0 457.0 L 694.0 457.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="694.0,457.0 684.0,461.8 684.0,452.2" fill="#16a34a" />
+  <rect x="616.0" y="437.0" width="64.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="648.0" y="450.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">唤醒抢锁</text>
+  <path d="M 909.0 441.0 L 1001.0 441.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="1001.0,441.0 991.0,445.8 991.0,436.2" fill="#9333ea" />
+  <rect x="931.0" y="421.0" width="48.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="955.0" y="434.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9333ea" text-anchor="middle">wait()</text>
+  <path d="M 1103.5 509.0 L 1103.5 542.0 L 492.0 542.0 L 492.0 509.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="492.0,509.0 496.8,519.0 487.2,519.0" fill="#2563eb" />
+  <rect x="548.5" y="521.0" width="323.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="710.0" y="534.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">notify() / notifyAll() 迁回 _EntryList 重新竞争</text>
+</svg>

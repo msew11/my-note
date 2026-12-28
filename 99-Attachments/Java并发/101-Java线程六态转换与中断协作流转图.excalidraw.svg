@@ -1,0 +1,71 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -12 1052 642" width="1052" height="642">
+  <rect x="8" y="-12" width="1052" height="642" fill="#ffffff" />
+  <text x="40.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">Java 线程六态转换与中断协作流转图</text>
+  <text x="40.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">Thread.State 枚举全路径 + OS 内核映射与 interrupt() 协作语义</text>
+  <rect x="40.0" y="125.0" width="171.0" height="64.0" rx="8" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+  <text x="125.5" y="152.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">NEW</text>
+  <text x="125.5" y="169.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">已创建未 start()</text>
+  <rect x="340.0" y="105.0" width="310.0" height="104.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="495.0" y="143.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">RUNNABLE</text>
+  <text x="495.0" y="160.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">就绪 (Ready) ⇄ 运行中 (Running)</text>
+  <text x="495.0" y="178.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">(含等待 OS IO 阻塞)</text>
+  <rect x="810.0" y="125.0" width="218.0" height="64.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="919.0" y="152.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">TERMINATED</text>
+  <text x="919.0" y="169.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">run() 结束或未捕获异常</text>
+  <path d="M 211.0 157.0 L 340.0 157.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="340.0,157.0 330.0,161.8 330.0,152.2" fill="#16a34a" />
+  <rect x="247.0" y="137.0" width="57.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="275.5" y="150.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">start()</text>
+  <path d="M 650.0 157.0 L 810.0 157.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="810.0,157.0 800.0,161.8 800.0,152.2" fill="#dc2626" />
+  <rect x="661.5" y="137.0" width="137.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="730.0" y="150.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#dc2626" text-anchor="middle">执行完毕 / 异常退出</text>
+  <rect x="40.0" y="340.0" width="240.0" height="82.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="160.0" y="367.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#78350f" text-anchor="middle">BLOCKED</text>
+  <text x="160.0" y="384.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#78350f" text-anchor="middle">竞争 synchronized</text>
+  <text x="160.0" y="402.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#78350f" text-anchor="middle">Monitor 入口锁失败</text>
+  <rect x="375.0" y="340.0" width="240.0" height="82.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="495.0" y="367.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">WAITING</text>
+  <text x="495.0" y="384.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">无超时主动让出 CPU</text>
+  <text x="495.0" y="402.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">wait / join / park</text>
+  <rect x="710.0" y="340.0" width="284.0" height="82.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="852.0" y="367.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="middle">TIMED_WAITING</text>
+  <text x="852.0" y="384.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="middle">带超时主动挂起</text>
+  <text x="852.0" y="402.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="middle">sleep(t) / wait(t) / parkNanos</text>
+  <path d="M 370.0 209.0 L 370.0 275.0 L 125.0 275.0 L 125.0 340.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="125.0,340.0 120.2,330.0 129.8,330.0" fill="#d97706" />
+  <rect x="56.0" y="288.0" width="64.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="88.0" y="301.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#d97706" text-anchor="middle">抢锁失败</text>
+  <path d="M 195.0 340.0 L 195.0 295.0 L 405.0 295.0 L 405.0 209.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="405.0,209.0 409.8,219.0 400.2,219.0" fill="#16a34a" />
+  <rect x="213.0" y="293.0" width="50.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="238.0" y="306.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">获取锁</text>
+  <path d="M 460.0 209.0 L 460.0 340.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="460.0,340.0 455.2,330.0 464.8,330.0" fill="#2563eb" />
+  <rect x="373.5" y="253.0" width="87.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="417.0" y="266.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">wait / park</text>
+  <path d="M 530.0 340.0 L 530.0 209.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="530.0,209.0 534.8,219.0 525.2,219.0" fill="#16a34a" />
+  <rect x="510.0" y="300.0" width="200.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="610.0" y="313.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">notify / unpark / interrupt</text>
+  <path d="M 620.0 209.0 L 620.0 266.0 L 817.0 266.0 L 817.0 340.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="817.0,340.0 812.2,330.0 821.8,330.0" fill="#9333ea" />
+  <rect x="693.5" y="292.0" width="127.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="757.0" y="305.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9333ea" text-anchor="middle">sleep(t) / wait(t)</text>
+  <path d="M 887.0 340.0 L 887.0 245.0 L 645.0 245.0 L 645.0 209.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="645.0,209.0 649.8,219.0 640.2,219.0" fill="#16a34a" />
+  <rect x="880.5" y="238.0" width="127.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="944.0" y="251.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">超时 / 唤醒 / 中断</text>
+  <rect x="40.0" y="470.0" width="970.0" height="128.0" rx="10" ry="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="54.0" y="493.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#115e59" text-anchor="start">中断协作机制（interrupt() 不强杀线程，仅置位中断标志）</text>
+  <rect x="65.0" y="515.0" width="275.0" height="62.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+  <text x="202.5" y="541.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#134e4a" text-anchor="middle">运行态收到 interrupt()</text>
+  <text x="202.5" y="557.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#134e4a" text-anchor="middle">仅将标志位设 true，需主动检查</text>
+  <rect x="385.0" y="515.0" width="306.0" height="62.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="538.0" y="541.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">阻塞态 wait/sleep 收到</text>
+  <text x="538.0" y="557.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">抛 InterruptedException 并清空标志</text>
+  <rect x="715.0" y="515.0" width="270.0" height="62.0" rx="8" ry="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+  <text x="850.0" y="541.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#312e81" text-anchor="middle">park() 收到中断</text>
+  <text x="850.0" y="557.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#312e81" text-anchor="middle">静默唤醒不抛异常，且保留标志</text>
+</svg>

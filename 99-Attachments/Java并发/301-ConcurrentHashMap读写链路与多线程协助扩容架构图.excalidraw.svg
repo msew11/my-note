@@ -1,0 +1,69 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -12 1204 602" width="1204" height="602">
+  <rect x="8" y="-12" width="1204" height="602" fill="#ffffff" />
+  <text x="40.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">ConcurrentHashMap 读写链路与多线程协助扩容架构图</text>
+  <text x="40.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">JDK 8 桶级 CAS + synchronized 细粒度锁 + ForwardingNode 多线程分段协助迁移</text>
+  <rect x="40.0" y="88.0" width="520.0" height="470.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="54.0" y="111.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">1. JDK 8 putVal() 核心写入链路</text>
+  <rect x="120.0" y="136.0" width="360.0" height="58.0" rx="8" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+  <text x="300.0" y="160.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="middle">计算 spread(key.hashCode())</text>
+  <text x="300.0" y="176.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="middle">定位数组桶位 i = (n-1) &amp; hash</text>
+  <rect x="68.0" y="245.0" width="205.0" height="82.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="170.5" y="273.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">桶位为 null</text>
+  <text x="170.5" y="289.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">CAS 无锁写入新 Node</text>
+  <text x="170.5" y="305.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">（零加锁开销）</text>
+  <rect x="320.0" y="245.0" width="223.0" height="82.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="431.5" y="273.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">桶头 hash == MOVED(-1)</text>
+  <text x="431.5" y="289.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">说明正在扩容！</text>
+  <text x="431.5" y="305.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">调用 helpTransfer() 协助</text>
+  <rect x="95.0" y="385.0" width="435.0" height="82.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="312.5" y="413.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">桶位已有节点（普通冲突）</text>
+  <text x="312.5" y="429.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">synchronized (桶头节点 f)</text>
+  <text x="312.5" y="445.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">锁粒度收窄至单个哈希桶（链表 ≥8 且表 ≥64 转红黑树）</text>
+  <text x="70.0" y="516.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e40af" text-anchor="start">get() 全程无锁：Node.val 与 Node.next 均为 volatile，读到 ForwardingNode 转发新表。</text>
+  <path d="M 210.0 194.0 L 170.5 245.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="170.5,245.0 172.8,234.2 180.4,240.0" fill="#16a34a" />
+  <rect x="148.2" y="209.5" width="36.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="166.2" y="222.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">空桶</text>
+  <path d="M 390.0 194.0 L 431.5 245.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="431.5,245.0 421.5,240.3 428.9,234.2" fill="#d97706" />
+  <rect x="417.8" y="209.5" width="50.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="442.8" y="222.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#d97706" text-anchor="middle">扩容中</text>
+  <path d="M 300.0 194.0 L 300.0 348.0 L 312.5 348.0 L 312.5 385.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="312.5,385.0 307.7,375.0 317.3,375.0" fill="#2563eb" />
+  <rect x="268.0" y="338.0" width="64.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="300.0" y="351.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">哈希冲突</text>
+  <rect x="605.0" y="88.0" width="575.0" height="470.0" rx="10" ry="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="619.0" y="111.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#6b21a8" text-anchor="start">2. 多线程分段协助扩容（transfer / helpTransfer）</text>
+  <rect x="640.0" y="142.0" width="505.0" height="62.0" rx="8" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+  <text x="892.5" y="168.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="middle">旧表 table（长度 N）</text>
+  <text x="892.5" y="184.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="middle">从高下标向低下标按 stride(≥16) 切分任务区间</text>
+  <rect x="640.0" y="254.0" width="251.0" height="82.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="765.5" y="282.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">线程 A 认领</text>
+  <text x="765.5" y="298.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">桶 [32..47]</text>
+  <text x="765.5" y="314.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">已迁移 → 放 ForwardingNode</text>
+  <rect x="915.0" y="254.0" width="252.0" height="82.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="1041.0" y="282.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">线程 B 协助认领</text>
+  <text x="1041.0" y="298.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">桶 [16..31]</text>
+  <text x="1041.0" y="314.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">synchronized 锁桶拆分高低链</text>
+  <rect x="640.0" y="405.0" width="505.0" height="72.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="892.5" y="436.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">新表 nextTable（长度 2N）</text>
+  <text x="892.5" y="452.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">原桶拆分为 低位链(i) 与 高位链(i + N)，保持相对顺序防成环</text>
+  <text x="640.0" y="516.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#6b21a8" text-anchor="start">sizeCtl 编码：-1 初始化 | -(1+N) 扩容线程数 | &gt;0 下次扩容阈值</text>
+  <path d="M 760.0 204.0 L 765.5 254.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="765.5,254.0 759.6,244.6 769.2,243.5" fill="#d97706" />
+  <rect x="681.8" y="219.0" width="78.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="720.8" y="232.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#d97706" text-anchor="middle">CAS 领任务</text>
+  <path d="M 1025.0 204.0 L 1041.0 254.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="1041.0,254.0 1033.4,245.9 1042.5,243.0" fill="#9333ea" />
+  <rect x="1036.0" y="219.0" width="78.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="1075.0" y="232.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9333ea" text-anchor="middle">CAS 领任务</text>
+  <path d="M 765.5 336.0 L 770.0 405.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="770.0,405.0 764.6,395.3 774.1,394.7" fill="#16a34a" />
+  <rect x="697.8" y="360.5" width="64.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="729.8" y="373.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">置占位符</text>
+  <path d="M 1041.0 336.0 L 1015.0 405.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1015.0,405.0 1014.0,393.9 1023.0,397.3" fill="#16a34a" />
+  <rect x="1034.0" y="360.5" width="64.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.92" />
+  <text x="1066.0" y="373.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">迁移写入</text>
+</svg>
