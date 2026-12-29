@@ -787,10 +787,6 @@ ${labelEls.join("\n")}
     <!-- Top-right Domain Legend Pill -->
     <rect x="${legendBarX}" y="12" width="${legendBarW}" height="30" rx="15" fill="rgba(24,24,37,0.74)" stroke="rgba(205,214,244,0.14)" stroke-width="1"/>
 ${legendSvg}
-
-    <!-- Bottom-right Interactive CTA Hint -->
-    <rect x="${width - 178}" y="${height - 34}" width="164" height="22" rx="11" fill="rgba(24,24,37,0.62)" stroke="rgba(203,166,247,0.26)" stroke-width="1"/>
-    <text x="${width - 96}" y="${height - 19.5}" text-anchor="middle" fill="#cba6f7" font-size="10.5" font-weight="600">点击探索 3D 交互星空 →</text>
   </g>
 
   <!-- Crisp outer border -->
