@@ -42,7 +42,7 @@ function parseArgs(argv) {
     else if (arg === "--index-file") opts.indexFile = path.resolve(next());
     else throw new Error(`Unknown argument: ${arg}`);
   }
-  if (!opts.indexFile) opts.indexFile = path.join(opts.contentDir, "index.md");
+  if (!opts.indexFile) opts.indexFile = path.join(opts.contentDir, "home.md");
   return opts;
 }
 
