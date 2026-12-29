@@ -674,12 +674,45 @@ jobs:
             }
           }
 
-          // Clearer nested folder indentation & tree guide line in left Explorer sidebar
+          // Uniform, compact nested folder indentation in left Explorer sidebar
+          .explorer .explorer-content > ul.explorer-ul,
+          .explorer .explorer-content > ul.nav-files-container {
+            padding-left: 0 !important;
+            padding-inline-start: 0 !important;
+            margin-left: 0 !important;
+            margin-inline-start: 0 !important;
+          }
+
+          .explorer .explorer-content .nav-folder-title.tree-item-self {
+            padding-left: 18px !important;
+            padding-inline-start: 18px !important;
+            padding-right: 4px !important;
+            margin-inline-start: 0 !important;
+
+            > .tree-item-icon {
+              position: absolute !important;
+              left: 2px !important;
+              margin: 0 !important;
+              width: 14px !important;
+              min-width: 14px !important;
+            }
+          }
+
+          .explorer .explorer-content .nav-file-title.tree-item-self {
+            padding-left: 6px !important;
+            padding-inline-start: 6px !important;
+            padding-right: 4px !important;
+            margin-inline-start: 0 !important;
+          }
+
           .explorer .explorer-content .folder-outer > ul.content,
           .explorer .explorer-content ul.tree-item-children {
-            padding-left: 1.15rem !important;
-            margin-left: 0.35rem;
-            border-left: 1px solid var(--background-modifier-border, var(--lightgray));
+            padding-left: 0.7rem !important;
+            padding-inline-start: 0.7rem !important;
+            margin-left: 0.45rem !important;
+            margin-inline-start: 0.45rem !important;
+            border-left: 1px solid var(--background-modifier-border, var(--lightgray)) !important;
+            border-inline-start: 1px solid var(--background-modifier-border, var(--lightgray)) !important;
           }
 
           // Classic GitHub Corner ribbon on note & /home pages (hidden on fullscreen galaxy /)
