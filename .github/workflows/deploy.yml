@@ -674,18 +674,10 @@ jobs:
             }
           }
 
-          // Harmonious Catppuccin typography: neutral text-colored headings & bold
+          // Keep article bold text in main text color (avoid clashing blue strong color)
           article,
           article .markdown-rendered {
             --bold-color: var(--text-normal, var(--dark));
-            --h1-color: var(--text-normal, var(--dark));
-            --h2-color: var(--text-normal, var(--dark));
-            --h3-color: var(--text-normal, var(--dark));
-            --h4-color: var(--text-normal, var(--dark));
-
-            h1, h2, h3, h4 {
-              color: var(--text-normal, var(--dark)) !important;
-            }
 
             strong, b {
               color: var(--text-normal, var(--dark)) !important;
