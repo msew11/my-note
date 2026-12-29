@@ -674,6 +674,49 @@ jobs:
             }
           }
 
+          // Harmonious Catppuccin typography: neutral text-colored headings & bold, soft Lavender inline code
+          article,
+          article .markdown-rendered {
+            --bold-color: var(--text-normal, var(--dark));
+            --h1-color: var(--text-normal, var(--dark));
+            --h2-color: var(--text-normal, var(--dark));
+            --h3-color: var(--text-normal, var(--dark));
+            --h4-color: var(--text-normal, var(--dark));
+
+            h1, h2, h3, h4 {
+              color: var(--text-normal, var(--dark)) !important;
+            }
+
+            strong, b {
+              color: var(--text-normal, var(--dark)) !important;
+              font-weight: 700;
+
+              a {
+                color: var(--link-color, var(--secondary));
+              }
+            }
+
+            :not(pre) > code {
+              color: #b4befe !important;
+              background-color: #313244 !important;
+              border: 1px solid rgba(180, 190, 254, 0.16);
+              border-radius: 5px;
+              padding: 0.12em 0.38em;
+              font-size: 0.88em;
+            }
+          }
+
+          :root[saved-theme="light"] {
+            article,
+            article .markdown-rendered {
+              :not(pre) > code {
+                color: #5c5fe6 !important;
+                background-color: #e6e9ef !important;
+                border-color: rgba(114, 135, 253, 0.22);
+              }
+            }
+          }
+
           // Uniform, compact nested folder indentation in left Explorer sidebar
           .explorer .explorer-content > ul.explorer-ul,
           .explorer .explorer-content > ul.nav-files-container {
