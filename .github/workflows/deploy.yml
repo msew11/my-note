@@ -674,7 +674,7 @@ jobs:
             }
           }
 
-          // Softer dark-mode body text (Catppuccin Mocha Subtext1 #bac2de), bright bold (#ffffff), & Mauve underlined links
+          // Softer dark-mode body text (Catppuccin Mocha Subtext1 #bac2de), Text bold (#cdd6f4), & Mauve underlined links
           :root:not([saved-theme="light"]) {
             article,
             article .markdown-rendered {
@@ -688,10 +688,10 @@ jobs:
 
           article,
           article .markdown-rendered {
-            --bold-color: #ffffff;
+            --bold-color: #cdd6f4;
 
             strong, b {
-              color: #ffffff !important;
+              color: #cdd6f4 !important;
               font-weight: 700;
             }
 
