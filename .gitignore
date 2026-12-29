@@ -15,6 +15,6 @@ desktop.ini
 .obsidian/plugins/
 .idea/
 
-# CI 脚本本地依赖与临时录制产物
-.github/scripts/node_modules/
+# CI 脚本本地临时产物
 knowledge-galaxy.webp
+knowledge-galaxy.svg
