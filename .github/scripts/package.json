@@ -1,0 +1,12 @@
+{
+  "name": "my-note-galaxy-capture",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic 3D Knowledge Galaxy WebP animation recorder for GitHub Profile sync",
+  "scripts": {
+    "capture": "node capture-galaxy.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0"
+  }
+}

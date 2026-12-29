@@ -572,6 +572,27 @@
         padding: 10px 12px;
       }
     }
+
+    /* Clean deterministic capture mode for GitHub Profile animated WebP */
+    body.mode-capture #back-home-btn,
+    body.mode-capture .search-box,
+    body.mode-capture #toggle-labels,
+    body.mode-capture #toggle-rotate,
+    body.mode-capture #fullscreen-btn,
+    body.mode-capture .hud-hint,
+    body.mode-capture .preview-card {
+      display: none !important;
+    }
+
+    body.mode-capture .hud-top {
+      top: 12px;
+      left: 14px;
+      right: 14px;
+    }
+
+    body.mode-capture .domain-chip {
+      cursor: default;
+    }
   </style>
 </head>
 <body class="mode-embed">
@@ -626,11 +647,19 @@
   <script>
     (() => {
       const params = new URLSearchParams(window.location.search);
+      const isCapture =
+        params.get("capture") === "1" ||
+        window.location.hash.includes("capture=1");
       const isEmbed =
+        isCapture ||
         params.get("embed") === "1" ||
         window.location.hash.includes("embed=1") ||
         window.self !== window.top;
-      document.body.className = isEmbed ? "mode-embed" : "mode-full";
+      document.body.className = isCapture
+        ? "mode-embed mode-capture"
+        : isEmbed
+          ? "mode-embed"
+          : "mode-full";
 
       const PRESET_DOMAINS = [
         { key: "MySQL", label: "MySQL", color: "#89b4fa", rgb: [137, 180, 250] },
@@ -925,7 +954,14 @@
       let targetCamX = 0;
       let targetCamY = 0;
       let targetCamZ = 0;
-      let zoom = isEmbed ? 0.85 : 1.45;
+      const customZoom = Number.parseFloat(params.get("zoom") || "");
+      let zoom = Number.isFinite(customZoom) && customZoom > 0.2 && customZoom < 3
+        ? customZoom
+        : isCapture
+          ? 0.78
+          : isEmbed
+            ? 0.85
+            : 1.45;
       let targetZoom = zoom;
 
       let isDragging = false;
@@ -1350,36 +1386,7 @@
         ctx.restore();
       }
 
-      function animate(now) {
-        requestAnimationFrame(animate);
-        const t = now * 0.001;
-
-        // Smooth camera physics
-        if (targetRotY !== null && targetRotX !== null) {
-          rotY += (targetRotY - rotY) * 0.085;
-          rotX += (targetRotX - rotX) * 0.085;
-          if (Math.abs(targetRotY - rotY) < 0.002 && Math.abs(targetRotX - rotX) < 0.002) {
-            targetRotY = null;
-            targetRotX = null;
-          }
-        } else if (!isDragging) {
-          rotY += velY;
-          rotX = Math.max(-1.25, Math.min(1.25, rotX + velX));
-          velY *= 0.92;
-          velX *= 0.92;
-          if (autoRotate && !hoveredNode && Math.abs(velY) < 0.0008) {
-            rotY += 0.0016;
-          }
-        }
-        camX += (targetCamX - camX) * 0.085;
-        camY += (targetCamY - camY) * 0.085;
-        camZ += (targetCamZ - camZ) * 0.085;
-        if (Math.abs(targetCamX - camX) < 0.05) camX = targetCamX;
-        if (Math.abs(targetCamY - camY) < 0.05) camY = targetCamY;
-        if (Math.abs(targetCamZ - camZ) < 0.05) camZ = targetCamZ;
-
-        zoom += (targetZoom - zoom) * 0.12;
-
+      function renderScene(t, captureProgress = null) {
         ctx.save();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         if (nebulaCanvas) {
@@ -1402,7 +1409,10 @@
         for (const s of BG_STARS) {
           const p = projectPoint(s.x, s.y, s.z, cosY * 0.72 + 0.28, sinY * 0.72, cosX * 0.72 + 0.28, sinX * 0.72, fov * 1.2, width * 0.5, height * 0.5);
           if (!p || p.sx < -4 || p.sx > width + 4 || p.sy < -4 || p.sy > height + 4) continue;
-          const twinkle = 0.65 + 0.35 * Math.sin(t * s.speed + s.phase);
+          const twinklePhase = captureProgress !== null
+            ? captureProgress * Math.PI * 2 * Math.max(1, Math.round(s.speed)) + s.phase
+            : t * s.speed + s.phase;
+          const twinkle = 0.65 + 0.35 * Math.sin(twinklePhase);
           ctx.globalAlpha = s.alpha * twinkle;
           ctx.fillStyle = s.color;
           ctx.beginPath();
@@ -1524,7 +1534,9 @@
 
           // Breathing halo ring for 00-xxx overview hubs
           if (node.isHub) {
-            const pulse = (t * 0.65 + node.pulseOffset) % 1;
+            const pulse = captureProgress !== null
+              ? (captureProgress * 3 + node.pulseOffset) % 1
+              : (t * 0.65 + node.pulseOffset) % 1;
             const ringRad = radius * (1.7 + pulse * 1.45);
             ctx.strokeStyle = `rgba(${dom.rgb[0]}, ${dom.rgb[1]}, ${dom.rgb[2]}, ${(1 - pulse) * 0.45})`;
             ctx.lineWidth = 1.25;
@@ -1643,6 +1655,55 @@
         ctx.restore();
       }
 
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const t = now * 0.001;
+
+        // Smooth camera physics
+        if (targetRotY !== null && targetRotX !== null) {
+          rotY += (targetRotY - rotY) * 0.085;
+          rotX += (targetRotX - rotX) * 0.085;
+          if (Math.abs(targetRotY - rotY) < 0.002 && Math.abs(targetRotX - rotX) < 0.002) {
+            targetRotY = null;
+            targetRotX = null;
+          }
+        } else if (!isDragging) {
+          rotY += velY;
+          rotX = Math.max(-1.25, Math.min(1.25, rotX + velX));
+          velY *= 0.92;
+          velX *= 0.92;
+          if (autoRotate && !hoveredNode && Math.abs(velY) < 0.0008) {
+            rotY += 0.0016;
+          }
+        }
+        camX += (targetCamX - camX) * 0.085;
+        camY += (targetCamY - camY) * 0.085;
+        camZ += (targetCamZ - camZ) * 0.085;
+        if (Math.abs(targetCamX - camX) < 0.05) camX = targetCamX;
+        if (Math.abs(targetCamY - camY) < 0.05) camY = targetCamY;
+        if (Math.abs(targetCamZ - camZ) < 0.05) camZ = targetCamZ;
+
+        zoom += (targetZoom - zoom) * 0.12;
+        renderScene(t, null);
+      }
+
+      if (isCapture) {
+        window.__GALAXY_CAPTURE__ = {
+          ready: false,
+          nodeCount: 0,
+          edgeCount: 0,
+          renderFrame(progress) {
+            const p = ((Number(progress) % 1) + 1) % 1;
+            rotY = -0.35 + p * Math.PI * 2;
+            rotX = 0.24 + Math.sin(p * Math.PI * 2) * 0.05;
+            camX = 0;
+            camY = 0;
+            camZ = 0;
+            renderScene(p * 12, p);
+          },
+        };
+      }
+
       async function boot() {
         try {
           const indexUrl = new URL("../static/contentIndex.json", window.location.href).href;
@@ -1704,7 +1765,14 @@
           // Default state: auto-rotating with no node selected
           clearSelection(true);
 
-          requestAnimationFrame(animate);
+          if (isCapture && window.__GALAXY_CAPTURE__) {
+            window.__GALAXY_CAPTURE__.nodeCount = nodes.length;
+            window.__GALAXY_CAPTURE__.edgeCount = edges.length;
+            window.__GALAXY_CAPTURE__.ready = true;
+            window.__GALAXY_CAPTURE__.renderFrame(0);
+          } else {
+            requestAnimationFrame(animate);
+          }
         } catch (err) {
           console.error("Failed to initialize knowledge galaxy:", err);
           statsLabel.textContent = "索引加载失败";

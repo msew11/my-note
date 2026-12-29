@@ -14,3 +14,7 @@ desktop.ini
 # IDE 与本地插件配置
 .obsidian/plugins/
 .idea/
+
+# CI 脚本本地依赖与临时录制产物
+.github/scripts/node_modules/
+knowledge-galaxy.webp
