@@ -681,12 +681,58 @@ jobs:
             margin-left: 0.35rem;
             border-left: 1px solid var(--background-modifier-border, var(--lightgray));
           }
+
+          // Classic GitHub Corner ribbon on note & /home pages (hidden on fullscreen galaxy /)
+          .qgh-corner {
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 90;
+            width: 60px;
+            height: 60px;
+            opacity: 0.88;
+            transition: opacity 0.2s ease;
+
+            svg {
+              display: block;
+              width: 100%;
+              height: 100%;
+              fill: var(--secondary, #cba6f7);
+              color: var(--background-primary, #1e1e2e);
+              border: 0;
+            }
+
+            &:hover {
+              opacity: 1;
+
+              .qgh-octo-arm {
+                animation: qgh-octocat-wave 560ms ease-in-out;
+              }
+            }
+
+            @media all and (max-width: 520px) {
+              width: 48px;
+              height: 48px;
+            }
+          }
+
+          body[data-slug="index"] .qgh-corner {
+            display: none !important;
+          }
+
+          @keyframes qgh-octocat-wave {
+            0%, 100% { transform: rotate(0); }
+            20%, 60% { transform: rotate(-25deg); }
+            40%, 80% { transform: rotate(10deg); }
+          }
           EOF
 
           printf '\n' >> quartz-site/quartz/components/scripts/popover.inline.ts
           cat my-note/.github/quartz-galaxy/lightbox.inline.ts >> quartz-site/quartz/components/scripts/popover.inline.ts
           printf '\n' >> quartz-site/quartz/components/scripts/popover.inline.ts
           cat my-note/.github/quartz-galaxy/prevnext.inline.ts >> quartz-site/quartz/components/scripts/popover.inline.ts
+          printf '\n' >> quartz-site/quartz/components/scripts/popover.inline.ts
+          cat my-note/.github/quartz-galaxy/github-corner.inline.ts >> quartz-site/quartz/components/scripts/popover.inline.ts
 
           grep -q 'includeEmptyFiles: false' quartz-site/quartz.config.yaml
           grep -q 'theme: Catppuccin' quartz-site/quartz.config.yaml
@@ -694,6 +740,7 @@ jobs:
           grep -q 'folderClickBehavior: collapse' quartz-site/quartz.config.yaml
           grep -q 'qlb-overlay' quartz-site/quartz/components/scripts/popover.inline.ts
           grep -q 'qpn-nav' quartz-site/quartz/components/scripts/popover.inline.ts
+          grep -q 'qgh-corner' quartz-site/quartz/components/scripts/popover.inline.ts
 
       - name: Install Quartz plugins
         working-directory: quartz-site
