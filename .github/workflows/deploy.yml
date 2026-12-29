@@ -674,7 +674,18 @@ jobs:
             }
           }
 
-          // Brighter article bold text & Catppuccin Mauve underlined links
+          // Softer dark-mode body text (Catppuccin Mocha Subtext1 #bac2de), bright bold (#ffffff), & Mauve underlined links
+          :root:not([saved-theme="light"]) {
+            article,
+            article .markdown-rendered {
+              color: #bac2de;
+
+              p, li, td, th, blockquote {
+                color: #bac2de;
+              }
+            }
+          }
+
           article,
           article .markdown-rendered {
             --bold-color: #ffffff;
