@@ -1,0 +1,82 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -12 1324 630" width="1324" height="630">
+  <rect x="8" y="-12" width="1324" height="630" fill="#ffffff" />
+  <text x="40.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">动态代理调用链路对比（JDK 动态代理 vs CGLIB）与自调用陷阱</text>
+  <text x="40.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">外部请求经代理外壳织入横切切面，而目标类内部 this.method() 会直接绕开代理导致 AOP 失效</text>
+  <rect x="40.0" y="88.0" width="1260.0" height="146.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="54.0" y="111.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">路径 A：JDK 动态代理（基于接口实现 · $ProxyN implements TargetInterface）</text>
+  <rect x="68.0" y="142.0" width="168.0" height="62.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="152.0" y="168.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">外部调用方</text>
+  <text x="152.0" y="185.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">TargetInterface</text>
+  <rect x="310.0" y="142.0" width="240.0" height="62.0" rx="8" ry="8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2" />
+  <text x="430.0" y="168.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">$ProxyN 代理对象</text>
+  <text x="430.0" y="185.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">运行期动态生成接口实现</text>
+  <rect x="624.0" y="142.0" width="258.0" height="62.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="753.0" y="168.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">InvocationHandler</text>
+  <text x="753.0" y="185.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">前置增强 / 反射 invoke / 后置</text>
+  <rect x="970.0" y="142.0" width="290.0" height="62.0" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="1115.0" y="168.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">Target 目标对象</text>
+  <text x="1115.0" y="185.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">真实业务方法（必须有接口）</text>
+  <path d="M 236.0 173.0 L 310.0 173.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="310.0,173.0 300.0,177.8 300.0,168.2" fill="#2563eb" />
+  <rect x="252.5" y="149.0" width="41.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="273.0" y="162.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">调用</text>
+  <path d="M 550.0 173.0 L 624.0 173.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="624.0,173.0 614.0,177.8 614.0,168.2" fill="#2563eb" />
+  <rect x="566.5" y="149.0" width="41.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="587.0" y="162.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">转发</text>
+  <path d="M 882.0 173.0 L 970.0 173.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="970.0,173.0 960.0,177.8 960.0,168.2" fill="#2563eb" />
+  <rect x="892.0" y="149.0" width="68.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="926.0" y="162.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">反射调用</text>
+  <rect x="40.0" y="260.0" width="1260.0" height="146.0" rx="10" ry="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="54.0" y="283.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#166534" text-anchor="start">路径 B：CGLIB 动态代理（基于 ASM 继承子类 · Target$$Enhancer extends Target）</text>
+  <rect x="68.0" y="314.0" width="168.0" height="62.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="152.0" y="340.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">外部调用方</text>
+  <text x="152.0" y="357.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">直接注入具体类</text>
+  <rect x="310.0" y="314.0" width="240.0" height="62.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+  <text x="430.0" y="340.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">CGLIB 代理子类</text>
+  <text x="430.0" y="357.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">重写非 final 方法拦截</text>
+  <rect x="624.0" y="314.0" width="258.0" height="62.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="753.0" y="340.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">MethodInterceptor</text>
+  <text x="753.0" y="357.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">切面织入 + FastClass 索引</text>
+  <rect x="970.0" y="314.0" width="290.0" height="62.0" rx="8" ry="8" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+  <text x="1115.0" y="340.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">Target 父类方法</text>
+  <text x="1115.0" y="357.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">invokeSuper（禁 final 类/方法）</text>
+  <path d="M 236.0 345.0 L 310.0 345.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="310.0,345.0 300.0,349.8 300.0,340.2" fill="#16a34a" />
+  <rect x="252.5" y="321.0" width="41.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="273.0" y="334.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">调用</text>
+  <path d="M 550.0 345.0 L 624.0 345.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="624.0,345.0 614.0,349.8 614.0,340.2" fill="#16a34a" />
+  <rect x="566.5" y="321.0" width="41.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="587.0" y="334.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">拦截</text>
+  <path d="M 882.0 345.0 L 970.0 345.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="970.0,345.0 960.0,349.8 960.0,340.2" fill="#16a34a" />
+  <rect x="892.0" y="321.0" width="68.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="926.0" y="334.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">索引直调</text>
+  <rect x="40.0" y="434.0" width="1260.0" height="152.0" rx="10" ry="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="54.0" y="457.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#991b1b" text-anchor="start">高发坑点：Spring AOP 同类内部自调用（this.deductStock()）绕过代理外壳</text>
+  <rect x="68.0" y="490.0" width="195.0" height="64.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="165.5" y="517.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">外部调用代理</text>
+  <text x="165.5" y="534.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">proxy.createOrder()</text>
+  <rect x="359.0" y="490.0" width="236.0" height="64.0" rx="8" ry="8" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+  <text x="477.0" y="517.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">目标对象 createOrder()</text>
+  <text x="477.0" y="534.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">已进入原始 target 内部</text>
+  <rect x="745.0" y="490.0" width="286.0" height="64.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+  <text x="888.0" y="517.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">目标对象 @Transactional</text>
+  <text x="888.0" y="534.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">deductStock()（切面彻底失效）</text>
+  <rect x="1089.0" y="490.0" width="174.0" height="64.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1176.0" y="517.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">正确解法</text>
+  <text x="1176.0" y="534.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">拆类 / 注入代理</text>
+  <path d="M 263.0 522.0 L 359.0 522.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="359.0,522.0 349.0,526.8 349.0,517.2" fill="#16a34a" />
+  <rect x="270.0" y="498.0" width="82.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="311.0" y="511.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">经代理进入</text>
+  <path d="M 595.0 522.0 L 745.0 522.0" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+  <polygon points="745.0,522.0 735.0,526.8 735.0,517.2" fill="#dc2626" />
+  <rect x="604.5" y="498.0" width="131.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="670.0" y="511.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#dc2626" text-anchor="middle">this 直调绕过代理!</text>
+  <path d="M 1031.0 522.0 L 1089.0 522.0" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" />
+  <polygon points="1089.0,522.0 1079.0,526.8 1079.0,517.2" fill="#475569" />
+</svg>

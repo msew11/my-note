@@ -1,0 +1,51 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -12 1276 646" width="1276" height="646">
+  <rect x="8" y="-12" width="1276" height="646" fill="#ffffff" />
+  <text x="40.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">高频易混设计模式选型决策树</text>
+  <text x="40.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">抛开撞脸的 UML 类图，用“解决什么变化痛点”和“谁掌握控制权”一秒精准定位模式</text>
+  <rect x="441.0" y="92.0" width="410.0" height="56.0" rx="8" ry="8" fill="#0f172a" stroke="#0f172a" stroke-width="2" />
+  <text x="646.0" y="124.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle">核心定位问题：你眼前最痛的变化点是什么？</text>
+  <rect x="73.0" y="206.0" width="310.0" height="59.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="228.0" y="230.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">A. 对象创建痛点</text>
+  <text x="228.0" y="248.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">（不想到处 new / 参数爆炸）</text>
+  <rect x="491.0" y="206.0" width="310.0" height="59.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="646.0" y="230.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">B. 对象包装与结构痛点</text>
+  <text x="646.0" y="248.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">（外壳包内核 / 接口不合）</text>
+  <rect x="909.0" y="206.0" width="310.0" height="59.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="1064.0" y="230.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#78350f" text-anchor="middle">C. 运行时分支与协作痛点</text>
+  <text x="1064.0" y="248.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#78350f" text-anchor="middle">（if-else 膨胀 / 网状互调）</text>
+  <path d="M 536.0 148.0 L 536.0 176.0 L 228.0 176.0 L 228.0 206.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="228.0,206.0 223.2,196.0 232.8,196.0" fill="#16a34a" />
+  <path d="M 646.0 148.0 L 646.0 206.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="646.0,206.0 641.2,196.0 650.8,196.0" fill="#2563eb" />
+  <path d="M 756.0 148.0 L 756.0 176.0 L 1064.0 176.0 L 1064.0 206.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="1064.0,206.0 1059.2,196.0 1068.8,196.0" fill="#d97706" />
+  <rect x="40.0" y="314.0" width="376.0" height="54.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="228.0" y="344.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">按类型造单个产品 → 工厂方法 / Map 工厂</text>
+  <rect x="40.0" y="392.0" width="376.0" height="54.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="228.0" y="422.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">造一整套兼容套件 → 抽象工厂</text>
+  <rect x="40.0" y="470.0" width="376.0" height="54.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="228.0" y="500.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">多参数分步校验装配 → 建造者（Builder）</text>
+  <path d="M 228.0 265.0 L 228.0 314.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="228.0,314.0 223.2,304.0 232.8,304.0" fill="#16a34a" />
+  <rect x="458.0" y="314.0" width="376.0" height="54.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="646.0" y="344.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">接口变了（翻译老接口） → 适配器（Adapter）</text>
+  <rect x="458.0" y="392.0" width="376.0" height="54.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="646.0" y="422.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">接口不变 + 控访问/AOP → 代理（Proxy）</text>
+  <rect x="458.0" y="470.0" width="376.0" height="54.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="646.0" y="500.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">接口不变 + 业务套娃增强 → 装饰器（Decorator）</text>
+  <rect x="458.0" y="548.0" width="376.0" height="54.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="646.0" y="578.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">对外隐藏一坨子系统 → 外观（Facade）</text>
+  <path d="M 646.0 265.0 L 646.0 314.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="646.0,314.0 641.2,304.0 650.8,304.0" fill="#2563eb" />
+  <rect x="876.0" y="314.0" width="376.0" height="54.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="1064.0" y="344.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">平级算法外部自选 → 策略（Strategy）</text>
+  <rect x="876.0" y="392.0" width="376.0" height="54.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="1064.0" y="422.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">生命周期有向自动流转 → 状态（State / FSM）</text>
+  <rect x="876.0" y="470.0" width="376.0" height="54.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="1064.0" y="500.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">串行关卡可短路/洋葱 → 责任链（CoR）</text>
+  <rect x="876.0" y="548.0" width="376.0" height="54.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="1064.0" y="578.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">1 对 N 广播 vs N 对 N 统筹 → 观察者 vs 中介者</text>
+  <path d="M 1064.0 265.0 L 1064.0 314.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="1064.0,314.0 1059.2,304.0 1068.8,304.0" fill="#d97706" />
+</svg>
