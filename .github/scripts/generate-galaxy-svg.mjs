@@ -1,7 +1,14 @@
 #!/usr/bin/env node
 /**
- * Generate a razor-sharp, CSS-animated vector SVG of the my-note Knowledge Galaxy
- * directly from Quartz's contentIndex.json (zero external npm dependencies).
+ * Generate a razor-sharp, true-3D perspective rotating vector SVG of the my-note
+ * Knowledge Galaxy directly from Quartz's contentIndex.json (zero npm dependencies).
+ *
+ * Uses 3D spherical force layout + perspective projection across K keyframes around
+ * a tilted Y-axis:
+ *   - Nodes & hub labels animate (px, py), perspective scale, and depth opacity via SMIL
+ *   - All graph edges are batched per domain into synchronized SMIL <path d> morphs
+ *   - Background micro-stars & hub halos animate via lightweight CSS @keyframes
+ *   - 100% compatible with GitHub README <img> rendering (no <script>, no <foreignObject>)
  *
  * Usage examples:
  *   # In CI (after Quartz build):
@@ -53,7 +60,9 @@ function parseArgs(argv) {
     output: path.resolve(process.cwd(), "knowledge-galaxy.svg"),
     width: 840,
     height: 440,
-    orbitSeconds: 90,
+    orbitSeconds: 24,
+    keyframes: 24,
+    tiltDeg: 18,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -80,6 +89,12 @@ function parseArgs(argv) {
       case "--orbit-seconds":
         opts.orbitSeconds = Number.parseFloat(next());
         break;
+      case "--keyframes":
+        opts.keyframes = Number.parseInt(next(), 10);
+        break;
+      case "--tilt-deg":
+        opts.tiltDeg = Number.parseFloat(next());
+        break;
       case "--help":
       case "-h":
         console.log(`Usage: node generate-galaxy-svg.mjs [options]
@@ -87,7 +102,9 @@ function parseArgs(argv) {
   --output, -o <file>        Output SVG file path (default: ./knowledge-galaxy.svg)
   --width <px>               SVG viewBox width (default: 840)
   --height <px>              SVG viewBox height (default: 440)
-  --orbit-seconds <sec>      Full 360-degree CSS rotation period (default: 90)`);
+  --orbit-seconds <sec>      Full 360-degree 3D Y-axis rotation period (default: 24)
+  --keyframes <n>            Number of 3D projection keyframes (default: 24)
+  --tilt-deg <deg>           Camera X-axis tilt angle in degrees (default: 18)`);
         process.exit(0);
       default:
         throw new Error(`Unknown argument: ${arg}`);
@@ -122,8 +139,18 @@ function escapeXml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function fmt(n) {
-  return Number(n.toFixed(2));
+function f1(n) {
+  const v = Math.round(n * 10) / 10;
+  return Object.is(v, -0) ? "0" : String(v);
+}
+
+function f2(n) {
+  const v = Math.round(n * 100) / 100;
+  return Object.is(v, -0) ? "0" : String(v);
+}
+
+function fInt(n) {
+  return String(Math.round(n));
 }
 
 function estimateTextWidth(text, fontSize = 11.5) {
@@ -373,191 +400,257 @@ function buildGraph(data) {
     }
     const scale = 286 / maxR;
     for (const n of nodes) {
-      n.x *= scale; n.y *= scale; n.z *= scale;
+      // Gently widen XZ slightly so the 3D galaxy fills the 840x440 widescreen frame nicely
+      n.x *= scale * 1.12;
+      n.y *= scale * 0.88;
+      n.z *= scale * 1.12;
     }
   }
 
   return { domains, domainMap, nodes, edges };
 }
 
+function project3D(x, y, z, rotY, cosX, sinX, fov) {
+  const cosY = Math.cos(rotY);
+  const sinY = Math.sin(rotY);
+  const x1 = x * cosY - z * sinY;
+  const z1 = x * sinY + z * cosY;
+  const y2 = y * cosX - z1 * sinX;
+  const z2 = y * sinX + z1 * cosX;
+  const s = fov / (fov + z2);
+  return { px: x1 * s, py: y2 * s, z: z2, s };
+}
+
+function build3DRingPath(radius, tiltZ, cosX, sinX, fov, fitScale, cx, cy, segs = 96) {
+  const pts = [];
+  for (let i = 0; i <= segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    const rx = Math.cos(a) * radius;
+    const ry = Math.sin(a) * radius * tiltZ;
+    const rz = Math.sin(a) * radius;
+    const p = project3D(rx, ry, rz, 0, cosX, sinX, fov);
+    const sx = cx + p.px * fitScale;
+    const sy = cy + p.py * fitScale;
+    pts.push(`${i === 0 ? "M" : "L"}${f1(sx)} ${f1(sy)}`);
+  }
+  return pts.join("");
+}
+
 function renderSvg({ domains, domainMap, nodes, edges }, opts) {
-  const { width, height, orbitSeconds } = opts;
+  const { width, height, orbitSeconds, keyframes, tiltDeg } = opts;
+  const K = Math.max(12, Math.min(36, keyframes));
   const cx = width * 0.5;
-  const cy = height * 0.5 + 16; // Slight downward shift for top HUD breathing room
+  const cy = height * 0.5 + 16; // Breathing room below top HUD
+  const fov = 780;
+  const rotX = (tiltDeg * Math.PI) / 180;
+  const cosX = Math.cos(rotX);
+  const sinX = Math.sin(rotX);
 
-  // Automatically choose the cleanest 3D projection angle that maximizes hub separation
-  const fov = 760;
+  // Pick optimal starting phase rotY0 so frame 0 (static preview / initial load) has clean hub separation
   const hubs = nodes.filter((n) => n.isHub);
-  let bestRotY = 0.52;
-  let bestRotX = 0.28;
-  let bestScore = -1;
-
-  for (const candX of [0.18, 0.32, 0.46]) {
-    const cxA = Math.cos(candX);
-    const sxA = Math.sin(candX);
-    for (let k = 0; k < 36; k++) {
-      const candY = (k / 36) * Math.PI * 2;
-      const cyA = Math.cos(candY);
-      const syA = Math.sin(candY);
-      const pts = hubs.map((n) => {
-        const x1 = n.x * cyA - n.z * syA;
-        const z1 = n.x * syA + n.z * cyA;
-        const y2 = n.y * cxA - z1 * sxA;
-        const z2 = n.y * sxA + z1 * cxA;
-        const s = fov / (fov + z2);
-        return [x1 * s, y2 * s];
-      });
-      let minDist = Infinity;
-      for (let i = 0; i < pts.length; i++) {
-        for (let j = i + 1; j < pts.length; j++) {
-          const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
-          if (d < minDist) minDist = d;
-        }
+  let startRotY = -0.35;
+  let bestMinDist = -1;
+  for (let k = 0; k < 36; k++) {
+    const candY = (k / 36) * Math.PI * 2;
+    const pts = hubs.map((n) => project3D(n.x, n.y, n.z, candY, cosX, sinX, fov));
+    let minDist = Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const d = Math.hypot(pts[i].px - pts[j].px, pts[i].py - pts[j].py);
+        if (d < minDist) minDist = d;
       }
-      if (minDist > bestScore) {
-        bestScore = minDist;
-        bestRotY = candY;
-        bestRotX = candX;
-      }
+    }
+    if (minDist > bestMinDist) {
+      bestMinDist = minDist;
+      startRotY = candY;
     }
   }
 
-  const cosY = Math.cos(bestRotY);
-  const sinY = Math.sin(bestRotY);
-  const cosX = Math.cos(bestRotX);
-  const sinX = Math.sin(bestRotX);
+  // Precompute 3D perspective projections for all nodes across K+1 keyframes (frame K === frame 0)
+  const frames = [];
+  let maxAbsX = 1;
+  let maxTopY = 1;
+  let maxBotY = 1;
 
-  const rawProjected = [];
-  for (const n of nodes) {
-    const x1 = n.x * cosY - n.z * sinY;
-    const z1 = n.x * sinY + n.z * cosY;
-    const y2 = n.y * cosX - z1 * sinX;
-    const z2 = n.y * sinX + z1 * cosX;
-    const s = fov / (fov + z2);
-    rawProjected.push({ node: n, px: x1 * s, py: y2 * s, z: z2, s });
+  for (let f = 0; f <= K; f++) {
+    const angle = startRotY + ((f % K) / K) * Math.PI * 2;
+    const frameMap = new Map();
+    for (const n of nodes) {
+      const p = project3D(n.x, n.y, n.z, angle, cosX, sinX, fov);
+      frameMap.set(n.id, p);
+      if (Math.abs(p.px) > maxAbsX) maxAbsX = Math.abs(p.px);
+      if (-p.py > maxTopY) maxTopY = -p.py;
+      if (p.py > maxBotY) maxBotY = p.py;
+    }
+    frames.push(frameMap);
   }
 
-  // Normalize so the entire galaxy fits cleanly within a circular orbit radius
-  // that never clips the top HUD or bottom edge during 360-degree CSS rotation
-  let maxDist = 1;
-  for (const p of rawProjected) {
-    const d = Math.hypot(p.px, p.py);
-    if (d > maxDist) maxDist = d;
-  }
-  const safeOrbitRadius = Math.min(cy - 68, height - cy - 28, width * 0.5 - 64);
-  const fitScale = safeOrbitRadius / maxDist;
+  // Fit scale so no star or hub label clips HUD or viewport borders at any point during 360° 3D rotation
+  const availX = width * 0.5 - 58;
+  const availTop = cy - 68;
+  const availBot = height - cy - 28;
+  const fitScale = Math.min(availX / maxAbsX, availTop / maxTopY, availBot / maxBotY);
 
-  const projMap = new Map();
-  const projected = rawProjected.map((p) => {
-    const sx = cx + p.px * fitScale;
-    const sy = cy + p.py * fitScale;
-    const baseR = p.node.isHub ? 6.8 : 2.7 + Math.min(2.3, Math.sqrt(p.node.degree) * 0.56);
-    const radius = Math.max(2.0, baseR * Math.pow(p.s, 0.7));
-    const item = { node: p.node, sx, sy, z: p.z, s: p.s, radius };
-    projMap.set(p.node.id, item);
-    return item;
-  });
+  // Depth opacity mapping: front (z < 0) bright ~1.0, back (z > 0) dim ~0.34
+  const depthOpacity = (z, isHub) => {
+    const norm = Math.max(-1, Math.min(1, z / 320)); // -1 = closest front, +1 = farthest back
+    const base = 0.72 - norm * 0.36; // ~1.08 front -> ~0.36 back
+    return Math.max(isHub ? 0.52 : 0.32, Math.min(1, base));
+  };
 
-  // Depth sort back-to-front
-  projected.sort((a, b) => b.z - a.z);
+  // Scale mapping: true perspective near-big / far-small
+  const depthScale = (s) => Math.max(0.62, Math.min(1.42, s));
 
   // Background twinkling micro-stars across full viewport
   const bgRand = createSeededRandom(20261229);
   const bgPalette = ["#cdd6f4", "#cba6f7", "#b4befe", "#89b4fa", "#a6adc8", "#f5c2e7"];
   const bgStars = [];
-  for (let i = 0; i < 150; i++) {
+  for (let i = 0; i < 140; i++) {
     const x = 10 + bgRand() * (width - 20);
     const y = 10 + bgRand() * (height - 20);
-    const r = 0.55 + bgRand() * 1.15;
-    const baseOpacity = 0.22 + bgRand() * 0.55;
+    const r = 0.55 + bgRand() * 1.1;
+    const baseOpacity = 0.2 + bgRand() * 0.55;
     const color = bgPalette[Math.floor(bgRand() * bgPalette.length)];
     const cls = `tw-${(i % 4) + 1}`;
-    const delay = -fmt(bgRand() * 6);
+    const delay = -Number((bgRand() * 6).toFixed(1));
     bgStars.push({ x, y, r, baseOpacity, color, cls, delay });
   }
 
-  // Build radial gradients for each domain glow
+  // Domain glow radial gradients
   const glowDefs = domains
     .map((d) => {
       const [r, g, b] = d.rgb;
-      return `    <radialGradient id="glow-${d.idx}" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="rgb(${r},${g},${b})" stop-opacity="0.72" />
-      <stop offset="42%" stop-color="rgb(${r},${g},${b})" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="rgb(${r},${g},${b})" stop-opacity="0" />
+      return `    <radialGradient id="g${d.idx}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgb(${r},${g},${b})" stop-opacity="0.72"/>
+      <stop offset="44%" stop-color="rgb(${r},${g},${b})" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="rgb(${r},${g},${b})" stop-opacity="0"/>
     </radialGradient>`;
     })
     .join("\n");
 
-  // Edges SVG
-  const edgeLines = [];
+  const dur = `${orbitSeconds}s`;
+
+  // Group edges by domain -> 1 synchronized SMIL <path> per domain (super compact & 60fps smooth!)
+  const edgesByDomain = new Map(domains.map((d) => [d.key, []]));
   for (const e of edges) {
-    const pa = projMap.get(e.source.id);
-    const pb = projMap.get(e.target.id);
-    if (!pa || !pb) continue;
-    const dom = domainMap.get(e.source.domain) || domains[0] || DEFAULT_DOMAIN;
-    const [r, g, b] = dom.rgb;
-    const isHubEdge = e.source.isHub || e.target.isHub;
-    edgeLines.push(
-      `      <line x1="${fmt(pa.sx)}" y1="${fmt(pa.sy)}" x2="${fmt(pb.sx)}" y2="${fmt(pb.sy)}" stroke="rgba(${r},${g},${b},${isHubEdge ? 0.34 : 0.22})" stroke-width="${isHubEdge ? 1.05 : 0.75}" />`,
+    const list = edgesByDomain.get(e.source.domain);
+    if (list) list.push(e);
+  }
+
+  const edgePathEls = [];
+  for (const d of domains) {
+    const domEdges = edgesByDomain.get(d.key) || [];
+    if (!domEdges.length) continue;
+    const [r, g, b] = d.rgb;
+    const framePaths = [];
+    for (let f = 0; f <= K; f++) {
+      const fm = frames[f];
+      const segs = [];
+      for (const e of domEdges) {
+        const pa = fm.get(e.source.id);
+        const pb = fm.get(e.target.id);
+        const ax = fInt(cx + pa.px * fitScale);
+        const ay = fInt(cy + pa.py * fitScale);
+        const bx = fInt(cx + pb.px * fitScale);
+        const by = fInt(cy + pb.py * fitScale);
+        segs.push(`M${ax} ${ay}L${bx} ${by}`);
+      }
+      framePaths.push(segs.join(""));
+    }
+    edgePathEls.push(
+      `      <path d="${framePaths[0]}" fill="none" stroke="rgba(${r},${g},${b},0.28)" stroke-width="0.95"><animate attributeName="d" dur="${dur}" repeatCount="indefinite" values="${framePaths.join(";")}"/></path>`,
     );
   }
 
-  // Star nodes SVG
-  const nodeEls = [];
-  const hubItems = [];
-  for (const item of projected) {
-    const { node, sx, sy, radius, z } = item;
-    const dom = domainMap.get(node.domain) || domains[0] || DEFAULT_DOMAIN;
-    const [r, g, b] = dom.rgb;
-    const depthAlpha = fmt(Math.max(0.58, Math.min(1, 0.9 - z / 780)));
-    const glowR = fmt(radius * (node.isHub ? 4.2 : 3.1));
-    const coreR = fmt(radius);
-    const pinR = fmt(Math.max(1.0, radius * 0.42));
+  // Sort nodes back-to-front at frame 0 (hubs last so hubs paint cleanly on top)
+  const sortedNodes = [...nodes].sort((a, b) => {
+    if (a.isHub !== b.isHub) return a.isHub ? 1 : -1;
+    return frames[0].get(b.id).z - frames[0].get(a.id).z;
+  });
 
-    if (node.isHub) {
-      hubItems.push({ item, dom });
-      const delay = -fmt(node.pulseOffset * 3.6);
-      nodeEls.push(
-        `      <g class="hub-pulse" style="transform-origin:${fmt(sx)}px ${fmt(sy)}px;animation-delay:${delay}s">
-        <circle cx="${fmt(sx)}" cy="${fmt(sy)}" r="${fmt(radius * 1.45)}" fill="none" stroke="rgba(${r},${g},${b},0.62)" stroke-width="1.2" />
-      </g>`,
-      );
+  // Animated 3D star nodes (SMIL translate + scale + opacity all locked to the exact same timeline as edges!)
+  const nodeEls = [];
+  for (const n of sortedNodes) {
+    const dom = domainMap.get(n.domain) || domains[0] || DEFAULT_DOMAIN;
+    const [r, g, b] = dom.rgb;
+    const baseR = n.isHub ? 6.6 : 2.7 + Math.min(2.2, Math.sqrt(n.degree) * 0.55);
+    const glowR = f1(baseR * (n.isHub ? 4.2 : 3.1));
+    const coreR = f1(baseR);
+    const pinR = f1(Math.max(1.0, baseR * 0.42));
+
+    const posVals = [];
+    const scaleVals = [];
+    const opVals = [];
+
+    for (let f = 0; f <= K; f++) {
+      const p = frames[f].get(n.id);
+      posVals.push(`${f1(cx + p.px * fitScale)} ${f1(cy + p.py * fitScale)}`);
+      scaleVals.push(f2(depthScale(p.s)));
+      opVals.push(f2(depthOpacity(p.z, n.isHub)));
     }
 
+    const p0 = posVals[0];
+    const s0 = scaleVals[0];
+    const o0 = opVals[0];
+
+    const hubHalo = n.isHub
+      ? `<g class="hub-pulse" style="animation-delay:${-Number((n.pulseOffset * 3.6).toFixed(2))}s"><circle r="${f1(baseR * 1.45)}" fill="none" stroke="rgba(${r},${g},${b},0.65)" stroke-width="1.2"/></g>`
+      : "";
+
     nodeEls.push(
-      `      <g opacity="${depthAlpha}">
-        <circle cx="${fmt(sx)}" cy="${fmt(sy)}" r="${glowR}" fill="url(#glow-${dom.idx})" />
-        <circle cx="${fmt(sx)}" cy="${fmt(sy)}" r="${coreR}" fill="${dom.color}" />
-        <circle cx="${fmt(sx)}" cy="${fmt(sy)}" r="${pinR}" fill="#f9f5ff" />
-      </g>`,
+      `      <g transform="translate(${p0}) scale(${s0})" opacity="${o0}">` +
+        `<animateTransform attributeName="transform" type="translate" dur="${dur}" repeatCount="indefinite" values="${posVals.join(";")}"/>` +
+        `<animateTransform attributeName="transform" type="scale" additive="sum" dur="${dur}" repeatCount="indefinite" values="${scaleVals.join(";")}"/>` +
+        `<animate attributeName="opacity" dur="${dur}" repeatCount="indefinite" values="${opVals.join(";")}"/>` +
+        `${hubHalo}<circle r="${glowR}" fill="url(#g${dom.idx})"/><circle r="${coreR}" fill="${dom.color}"/><circle r="${pinR}" fill="#f9f5ff"/></g>`,
     );
   }
 
-  // Hub labels (counter-rotated so they always remain upright & readable during orbit!)
+  // Animated 3D hub labels (always upright, perspective-scaled & depth-faded right above each hub star)
   const labelEls = [];
-  for (const { item, dom } of hubItems) {
-    const { node, sx, sy, radius } = item;
-    const text = node.shortLabel;
-    const fontSize = 11;
-    const textW = estimateTextWidth(text, fontSize);
-    const pillW = fmt(textW + 16);
-    const pillH = 20;
-    const ly = sy - radius - 14;
+  for (const n of hubs) {
+    const dom = domainMap.get(n.domain) || domains[0] || DEFAULT_DOMAIN;
     const [r, g, b] = dom.rgb;
+    const text = n.shortLabel;
+    const fontSize = 11;
+    const pillW = f1(estimateTextWidth(text, fontSize) + 16);
+    const pillH = 20;
+    const halfW = f1(Number(pillW) / 2);
+
+    const posVals = [];
+    const scaleVals = [];
+    const opVals = [];
+
+    for (let f = 0; f <= K; f++) {
+      const p = frames[f].get(n.id);
+      const sc = depthScale(p.s);
+      const lx = cx + p.px * fitScale;
+      const ly = cy + p.py * fitScale - (6.6 * sc + 14);
+      posVals.push(`${f1(lx)} ${f1(ly)}`);
+      // Gentle label scale so text stays crisp in back and prominent in front
+      scaleVals.push(f2(0.82 + (sc - 0.62) * 0.36));
+      opVals.push(f2(Math.max(0.45, Math.min(1, 0.78 - (p.z / 320) * 0.34))));
+    }
 
     labelEls.push(
-      `      <g class="label-counter" style="transform-origin:${fmt(sx)}px ${fmt(sy)}px">
-        <rect x="${fmt(sx - pillW / 2)}" y="${fmt(ly - pillH / 2)}" width="${pillW}" height="${pillH}" rx="10" fill="rgba(17,17,27,0.82)" stroke="rgba(${r},${g},${b},0.46)" stroke-width="1" />
-        <text x="${fmt(sx)}" y="${fmt(ly + 3.8)}" text-anchor="middle" fill="#f4eeff" font-size="${fontSize}" font-weight="600">${escapeXml(text)}</text>
-      </g>`,
+      `      <g transform="translate(${posVals[0]}) scale(${scaleVals[0]})" opacity="${opVals[0]}">` +
+        `<animateTransform attributeName="transform" type="translate" dur="${dur}" repeatCount="indefinite" values="${posVals.join(";")}"/>` +
+        `<animateTransform attributeName="transform" type="scale" additive="sum" dur="${dur}" repeatCount="indefinite" values="${scaleVals.join(";")}"/>` +
+        `<animate attributeName="opacity" dur="${dur}" repeatCount="indefinite" values="${opVals.join(";")}"/>` +
+        `<rect x="-${halfW}" y="-10" width="${pillW}" height="${pillH}" rx="10" fill="rgba(17,17,27,0.82)" stroke="rgba(${r},${g},${b},0.48)" stroke-width="1"/>` +
+        `<text x="0" y="3.8" text-anchor="middle" fill="#f4eeff" font-size="${fontSize}" font-weight="600">${escapeXml(text)}</text></g>`,
     );
   }
+
+  // Tilted 3D galactic orbital rings (matching quartz-galaxy/index.html)
+  const ring1Path = build3DRingPath(335, 0.16, cosX, sinX, fov, fitScale, cx, cy);
+  const ring2Path = build3DRingPath(240, -0.14, cosX, sinX, fov, fitScale, cx, cy);
 
   // Top-left brand pill
   const statsText = `· ${nodes.length} 篇笔记 · ${edges.length} 条关联`;
-  const brandPillW = fmt(30 + estimateTextWidth("my-note", 12) + 8 + estimateTextWidth(statsText, 11.5) + 14);
+  const brandPillW = f1(30 + estimateTextWidth("my-note", 12) + 8 + estimateTextWidth(statsText, 11.5) + 14);
 
-  // Top-right domain legend pills
+  // Top-right domain legend bar
   const activeDomains = domains.filter((d) => nodes.some((n) => n.domain === d.key));
   const legendItems = [];
   let legendCursor = 0;
@@ -566,14 +659,14 @@ function renderSvg({ domains, domainMap, nodes, edges }, opts) {
     legendItems.push({ domain: d, offsetX: legendCursor, width: itemW });
     legendCursor += itemW;
   }
-  const legendBarW = fmt(legendCursor + 12);
-  const legendBarX = fmt(width - 14 - legendBarW);
+  const legendBarW = f1(legendCursor + 12);
+  const legendBarX = f1(width - 14 - Number(legendBarW));
 
   const legendSvg = legendItems
     .map(({ domain, offsetX }) => {
-      const dotX = fmt(legendBarX + 12 + offsetX);
-      const textX = fmt(dotX + 8);
-      return `    <circle cx="${dotX}" cy="27" r="3.3" fill="${domain.color}" />
+      const dotX = f1(Number(legendBarX) + 12 + offsetX);
+      const textX = f1(Number(dotX) + 8);
+      return `    <circle cx="${dotX}" cy="27" r="3.3" fill="${domain.color}"/>
     <text x="${textX}" y="30.8" fill="#bac2de" font-size="11" font-weight="500">${escapeXml(domain.label)}</text>`;
     })
     .join("\n");
@@ -581,47 +674,44 @@ function renderSvg({ domains, domainMap, nodes, edges }, opts) {
   const bgStarSvg = bgStars
     .map(
       (s) =>
-        `    <circle class="${s.cls}" cx="${fmt(s.x)}" cy="${fmt(s.y)}" r="${fmt(s.r)}" fill="${s.color}" opacity="${fmt(s.baseOpacity)}" style="animation-delay:${s.delay}s" />`,
+        `    <circle class="${s.cls}" cx="${f1(s.x)}" cy="${f1(s.y)}" r="${f2(s.r)}" fill="${s.color}" opacity="${f2(s.baseOpacity)}" style="animation-delay:${s.delay}s"/>`,
     )
     .join("\n");
-
-  const ringR1 = fmt(safeOrbitRadius * 1.06);
-  const ringR2 = fmt(safeOrbitRadius * 0.78);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="my-note 3D 知识星空宇宙">
   <defs>
     <clipPath id="card-clip">
-      <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" ry="16" />
+      <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" ry="16"/>
     </clipPath>
     <radialGradient id="bg-space" cx="50%" cy="46%" r="76%">
-      <stop offset="0%" stop-color="#1e1e2e" />
-      <stop offset="55%" stop-color="#181825" />
-      <stop offset="100%" stop-color="#11111b" />
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="55%" stop-color="#181825"/>
+      <stop offset="100%" stop-color="#11111b"/>
     </radialGradient>
-    <radialGradient id="nebula-1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#cba6f7" stop-opacity="0.16" />
-      <stop offset="55%" stop-color="#cba6f7" stop-opacity="0.03" />
-      <stop offset="100%" stop-color="#11111b" stop-opacity="0" />
+    <radialGradient id="neb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#cba6f7" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#cba6f7" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#11111b" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="nebula-2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#b4befe" stop-opacity="0.12" />
-      <stop offset="55%" stop-color="#b4befe" stop-opacity="0.025" />
-      <stop offset="100%" stop-color="#11111b" stop-opacity="0" />
+    <radialGradient id="neb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b4befe" stop-opacity="0.12"/>
+      <stop offset="55%" stop-color="#b4befe" stop-opacity="0.025"/>
+      <stop offset="100%" stop-color="#11111b" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="nebula-3" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#89b4fa" stop-opacity="0.10" />
-      <stop offset="55%" stop-color="#89b4fa" stop-opacity="0.02" />
-      <stop offset="100%" stop-color="#11111b" stop-opacity="0" />
+    <radialGradient id="neb3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#89b4fa" stop-opacity="0.10"/>
+      <stop offset="55%" stop-color="#89b4fa" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#11111b" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="nebula-4" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f38ba8" stop-opacity="0.08" />
-      <stop offset="55%" stop-color="#f38ba8" stop-opacity="0.015" />
-      <stop offset="100%" stop-color="#11111b" stop-opacity="0" />
+    <radialGradient id="neb4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f38ba8" stop-opacity="0.08"/>
+      <stop offset="55%" stop-color="#f38ba8" stop-opacity="0.015"/>
+      <stop offset="100%" stop-color="#11111b" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="brand-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#cba6f7" stop-opacity="0.95" />
-      <stop offset="45%" stop-color="#cba6f7" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#cba6f7" stop-opacity="0" />
+      <stop offset="0%" stop-color="#cba6f7" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#cba6f7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#cba6f7" stop-opacity="0"/>
     </radialGradient>
 ${glowDefs}
   </defs>
@@ -630,16 +720,9 @@ ${glowDefs}
     text {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
     }
-    .galaxy-orbit {
-      transform-origin: ${fmt(cx)}px ${fmt(cy)}px;
-      animation: orbit-cw ${orbitSeconds}s linear infinite;
-    }
-    .label-counter {
-      animation: orbit-ccw ${orbitSeconds}s linear infinite;
-    }
-    .ring-spin-slow {
-      transform-origin: ${fmt(cx)}px ${fmt(cy)}px;
-      animation: orbit-ccw ${fmt(orbitSeconds * 1.6)}s linear infinite;
+    .ring-flow {
+      stroke-dasharray: 6 10;
+      animation: dash-flow 18s linear infinite;
     }
     .hub-pulse {
       animation: hub-breathe 3.6s ease-out infinite;
@@ -649,80 +732,69 @@ ${glowDefs}
     .tw-3 { animation: twinkle 5.6s ease-in-out infinite; }
     .tw-4 { animation: twinkle 6.8s ease-in-out infinite; }
 
-    @keyframes orbit-cw {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes orbit-ccw {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(-360deg); }
+    @keyframes dash-flow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -160; }
     }
     @keyframes hub-breathe {
-      0% { transform: scale(0.95); opacity: 0.7; }
+      0% { transform: scale(0.95); opacity: 0.72; }
       75% { transform: scale(2.25); opacity: 0.08; }
       100% { transform: scale(2.45); opacity: 0; }
     }
     @keyframes twinkle {
-      0%, 100% { opacity: 0.22; }
+      0%, 100% { opacity: 0.20; }
       50% { opacity: 0.92; }
     }
   </style>
 
   <g clip-path="url(#card-clip)">
     <!-- Catppuccin Mocha deep cosmic backdrop -->
-    <rect x="0" y="0" width="${width}" height="${height}" fill="url(#bg-space)" />
-    <circle cx="${fmt(width * 0.30)}" cy="${fmt(height * 0.38)}" r="${fmt(width * 0.40)}" fill="url(#nebula-1)" />
-    <circle cx="${fmt(width * 0.70)}" cy="${fmt(height * 0.34)}" r="${fmt(width * 0.38)}" fill="url(#nebula-2)" />
-    <circle cx="${fmt(width * 0.52)}" cy="${fmt(height * 0.72)}" r="${fmt(width * 0.42)}" fill="url(#nebula-3)" />
-    <circle cx="${fmt(width * 0.78)}" cy="${fmt(height * 0.68)}" r="${fmt(width * 0.30)}" fill="url(#nebula-4)" />
+    <rect x="0" y="0" width="${width}" height="${height}" fill="url(#bg-space)"/>
+    <circle cx="${f1(width * 0.30)}" cy="${f1(height * 0.38)}" r="${f1(width * 0.40)}" fill="url(#neb1)"/>
+    <circle cx="${f1(width * 0.70)}" cy="${f1(height * 0.34)}" r="${f1(width * 0.38)}" fill="url(#neb2)"/>
+    <circle cx="${f1(width * 0.52)}" cy="${f1(height * 0.72)}" r="${f1(width * 0.42)}" fill="url(#neb3)"/>
+    <circle cx="${f1(width * 0.78)}" cy="${f1(height * 0.68)}" r="${f1(width * 0.30)}" fill="url(#neb4)"/>
 
     <!-- Twinkling distant micro-stars -->
     <g id="bg-stars">
 ${bgStarSvg}
     </g>
 
-    <!-- Subtle wide galactic decorative ellipses -->
-    <g class="ring-spin-slow">
-      <ellipse cx="${fmt(cx)}" cy="${fmt(cy)}" rx="${fmt(ringR1 * 1.48)}" ry="${fmt(ringR1 * 0.52)}" fill="none" stroke="rgba(203,166,247,0.11)" stroke-width="1" stroke-dasharray="4 6" transform="rotate(-11 ${fmt(cx)} ${fmt(cy)})" />
-      <ellipse cx="${fmt(cx)}" cy="${fmt(cy)}" rx="${fmt(ringR2 * 1.38)}" ry="${fmt(ringR2 * 0.46)}" fill="none" stroke="rgba(180,190,254,0.09)" stroke-width="1" transform="rotate(14 ${fmt(cx)} ${fmt(cy)})" />
+    <!-- Tilted 3D galactic orbital rings -->
+    <g id="cosmic-rings">
+      <path class="ring-flow" d="${ring1Path}" fill="none" stroke="rgba(203,166,247,0.14)" stroke-width="1"/>
+      <path d="${ring2Path}" fill="none" stroke="rgba(180,190,254,0.10)" stroke-width="1"/>
     </g>
 
-    <!-- Slowly rotating real knowledge galaxy (labels counter-rotate to stay upright) -->
-    <g class="galaxy-orbit">
-      <circle cx="${fmt(cx)}" cy="${fmt(cy)}" r="${ringR1}" fill="none" stroke="rgba(203,166,247,0.08)" stroke-width="1" />
-      <circle cx="${fmt(cx)}" cy="${fmt(cy)}" r="${ringR2}" fill="none" stroke="rgba(180,190,254,0.06)" stroke-width="1" stroke-dasharray="2 8" />
-
-      <g id="edges">
-${edgeLines.join("\n")}
-      </g>
-
-      <g id="nodes">
+    <!-- True 3D perspective rotating knowledge galaxy (edges + nodes + hub labels) -->
+    <g id="edges">
+${edgePathEls.join("\n")}
+    </g>
+    <g id="nodes">
 ${nodeEls.join("\n")}
-      </g>
-
-      <g id="hub-labels">
+    </g>
+    <g id="hub-labels">
 ${labelEls.join("\n")}
-      </g>
     </g>
 
     <!-- Top-left Brand & Live Stats Pill -->
-    <rect x="14" y="12" width="${brandPillW}" height="30" rx="15" fill="rgba(24,24,37,0.74)" stroke="rgba(205,214,244,0.14)" stroke-width="1" />
-    <circle cx="29" cy="27" r="9" fill="url(#brand-glow)" />
-    <circle cx="29" cy="27" r="3.8" fill="#cba6f7" />
+    <rect x="14" y="12" width="${brandPillW}" height="30" rx="15" fill="rgba(24,24,37,0.74)" stroke="rgba(205,214,244,0.14)" stroke-width="1"/>
+    <circle cx="29" cy="27" r="9" fill="url(#brand-glow)"/>
+    <circle cx="29" cy="27" r="3.8" fill="#cba6f7"/>
     <text x="41" y="31" fill="#cba6f7" font-size="12" font-weight="700" letter-spacing="0.2">my-note</text>
-    <text x="${fmt(41 + estimateTextWidth("my-note", 12) + 6)}" y="31" fill="#a6adc8" font-size="11.5" font-weight="500">${escapeXml(statsText)}</text>
+    <text x="${f1(41 + estimateTextWidth("my-note", 12) + 6)}" y="31" fill="#a6adc8" font-size="11.5" font-weight="500">${escapeXml(statsText)}</text>
 
     <!-- Top-right Domain Legend Pill -->
-    <rect x="${legendBarX}" y="12" width="${legendBarW}" height="30" rx="15" fill="rgba(24,24,37,0.74)" stroke="rgba(205,214,244,0.14)" stroke-width="1" />
+    <rect x="${legendBarX}" y="12" width="${legendBarW}" height="30" rx="15" fill="rgba(24,24,37,0.74)" stroke="rgba(205,214,244,0.14)" stroke-width="1"/>
 ${legendSvg}
 
     <!-- Bottom-right Interactive CTA Hint -->
-    <rect x="${width - 178}" y="${height - 34}" width="164" height="22" rx="11" fill="rgba(24,24,37,0.62)" stroke="rgba(203,166,247,0.26)" stroke-width="1" />
+    <rect x="${width - 178}" y="${height - 34}" width="164" height="22" rx="11" fill="rgba(24,24,37,0.62)" stroke="rgba(203,166,247,0.26)" stroke-width="1"/>
     <text x="${width - 96}" y="${height - 19.5}" text-anchor="middle" fill="#cba6f7" font-size="10.5" font-weight="600">点击探索 3D 交互星空 →</text>
   </g>
 
   <!-- Crisp outer border -->
-  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" ry="16" fill="none" stroke="rgba(203,166,247,0.24)" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" ry="16" fill="none" stroke="rgba(203,166,247,0.24)" stroke-width="1"/>
 </svg>
 `;
 }
@@ -749,7 +821,7 @@ async function main() {
 
   const sizeKb = (Buffer.byteLength(svg, "utf8") / 1024).toFixed(1);
   console.log(
-    `[generate-galaxy-svg] Done in ${Date.now() - t0}ms! ${graph.nodes.length} nodes, ${graph.edges.length} edges, ${graph.domains.length} domains -> ${opts.output} (${sizeKb} KB)`,
+    `[generate-galaxy-svg] Done in ${Date.now() - t0}ms! ${graph.nodes.length} nodes, ${graph.edges.length} edges, ${graph.domains.length} domains, ${opts.keyframes} 3D keyframes -> ${opts.output} (${sizeKb} KB)`,
   );
 }
 
