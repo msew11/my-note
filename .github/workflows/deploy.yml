@@ -673,6 +673,14 @@ jobs:
               overflow-wrap: break-word;
             }
           }
+
+          // Clearer nested folder indentation & tree guide line in left Explorer sidebar
+          .explorer .explorer-content .folder-outer > ul.content,
+          .explorer .explorer-content ul.tree-item-children {
+            padding-left: 1.15rem !important;
+            margin-left: 0.35rem;
+            border-left: 1px solid var(--background-modifier-border, var(--lightgray));
+          }
           EOF
 
           printf '\n' >> quartz-site/quartz/components/scripts/popover.inline.ts
