@@ -593,6 +593,16 @@
     body.mode-capture .domain-chip {
       cursor: default;
     }
+
+    /* Full-viewport homepage hero mode (#home=1) */
+    body.mode-home #back-home-btn,
+    body.mode-home #fullscreen-btn {
+      display: none !important;
+    }
+
+    body.mode-home .hud-hint {
+      bottom: 64px;
+    }
   </style>
 </head>
 <body class="mode-embed">
@@ -650,16 +660,23 @@
       const isCapture =
         params.get("capture") === "1" ||
         window.location.hash.includes("capture=1");
+      const isHome =
+        !isCapture &&
+        (params.get("home") === "1" ||
+          window.location.hash.includes("home=1") ||
+          window.location.hash.includes("home1"));
       const isEmbed =
         isCapture ||
         params.get("embed") === "1" ||
         window.location.hash.includes("embed=1") ||
-        window.self !== window.top;
+        (!isHome && window.self !== window.top);
       document.body.className = isCapture
         ? "mode-embed mode-capture"
-        : isEmbed
-          ? "mode-embed"
-          : "mode-full";
+        : isHome
+          ? "mode-full mode-home"
+          : isEmbed
+            ? "mode-embed"
+            : "mode-full";
 
       const PRESET_DOMAINS = [
         { key: "MySQL", label: "MySQL", color: "#89b4fa", rgb: [137, 180, 250] },
@@ -959,9 +976,11 @@
         ? customZoom
         : isCapture
           ? 0.78
-          : isEmbed
-            ? 0.85
-            : 1.45;
+          : isHome
+            ? 1.24
+            : isEmbed
+              ? 0.85
+              : 1.45;
       let targetZoom = zoom;
 
       let isDragging = false;
@@ -1068,7 +1087,7 @@
       cardAction.addEventListener("click", (e) => {
         if (!selectedNode) return;
         const targetUrl = resolveNoteUrl(selectedNode.id);
-        if (isEmbed && window.top && window.top !== window) {
+        if ((isEmbed || isHome) && window.top && window.top !== window) {
           e.preventDefault();
           window.top.location.href = targetUrl;
         }
