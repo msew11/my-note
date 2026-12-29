@@ -727,6 +727,14 @@ ${glowDefs}
     .hub-pulse {
       animation: hub-breathe 3.6s ease-out infinite;
     }
+    .center-ripple {
+      transform-origin: ${f1(cx)}px ${f1(cy)}px;
+      animation: radar-ripple 5.6s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+    }
+    .center-ripple-2 {
+      transform-origin: ${f1(cx)}px ${f1(cy)}px;
+      animation: radar-ripple 5.6s cubic-bezier(0.2, 0.6, 0.35, 1) -2.8s infinite;
+    }
     .tw-1 { animation: twinkle 3.2s ease-in-out infinite; }
     .tw-2 { animation: twinkle 4.4s ease-in-out infinite; }
     .tw-3 { animation: twinkle 5.6s ease-in-out infinite; }
@@ -740,6 +748,11 @@ ${glowDefs}
       0% { transform: scale(0.95); opacity: 0.72; }
       75% { transform: scale(2.25); opacity: 0.08; }
       100% { transform: scale(2.45); opacity: 0; }
+    }
+    @keyframes radar-ripple {
+      0% { transform: scale(0.35); opacity: 0.24; }
+      70% { transform: scale(2.15); opacity: 0.06; }
+      100% { transform: scale(2.65); opacity: 0; }
     }
     @keyframes twinkle {
       0%, 100% { opacity: 0.20; }
@@ -760,8 +773,10 @@ ${glowDefs}
 ${bgStarSvg}
     </g>
 
-    <!-- Tilted 3D galactic orbital rings -->
+    <!-- Tilted 3D galactic orbital rings & subtle central radar ripple -->
     <g id="cosmic-rings">
+      <circle class="center-ripple" cx="${f1(cx)}" cy="${f1(cy)}" r="62" fill="none" stroke="rgba(203,166,247,0.42)" stroke-width="1"/>
+      <circle class="center-ripple-2" cx="${f1(cx)}" cy="${f1(cy)}" r="62" fill="none" stroke="rgba(180,190,254,0.34)" stroke-width="0.9"/>
       <path class="ring-flow" d="${ring1Path}" fill="none" stroke="rgba(203,166,247,0.14)" stroke-width="1"/>
       <path d="${ring2Path}" fill="none" stroke="rgba(180,190,254,0.10)" stroke-width="1"/>
     </g>

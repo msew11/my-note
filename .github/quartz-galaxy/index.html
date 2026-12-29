@@ -599,6 +599,18 @@
       display: none !important;
     }
 
+    body.mode-full .hud-top,
+    body.mode-full #domain-bar,
+    body.mode-full .help-fab {
+      transition: opacity 0.45s ease;
+    }
+
+    body.mode-full.hud-idle .hud-top,
+    body.mode-full.hud-idle #domain-bar,
+    body.mode-full.hud-idle .help-fab {
+      opacity: 0.15;
+    }
+
     body.mode-full #domain-bar {
       position: fixed;
       left: 50%;
@@ -612,13 +624,87 @@
       gap: 4px;
     }
 
-    body.mode-full .hud-hint {
-      left: 14px;
+    body.mode-full .preview-card {
       bottom: 60px;
     }
 
-    body.mode-full .preview-card {
-      bottom: 60px;
+    .help-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 14;
+      display: none;
+      pointer-events: auto;
+    }
+
+    body.mode-full .help-fab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .help-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border-soft);
+      background: rgba(24, 24, 37, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--subtext0);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.68;
+      transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .help-fab:hover .help-btn,
+    .help-btn:focus-visible {
+      opacity: 1;
+      border-color: rgba(203, 166, 247, 0.55);
+      background: rgba(49, 50, 68, 0.78);
+      color: var(--accent);
+      outline: none;
+    }
+
+    .help-tooltip {
+      position: absolute;
+      right: 0;
+      bottom: 38px;
+      width: 214px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(24, 24, 37, 0.88);
+      border: 1px solid rgba(203, 166, 247, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(17, 17, 27, 0.55);
+      color: var(--subtext1);
+      font-size: 11.5px;
+      line-height: 1.65;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    }
+
+    .help-tooltip strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .help-fab:hover .help-tooltip,
+    .help-fab:focus-within .help-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
 
     .home-pill,
@@ -635,7 +721,8 @@
       color: var(--accent);
     }
 
-    body.mode-capture #github-profile-btn {
+    body.mode-capture #github-profile-btn,
+    body.mode-capture .help-fab {
       display: none !important;
     }
   </style>
@@ -692,6 +779,16 @@
       </div>
       <a id="card-action" class="card-action" href="../">阅读这篇笔记 →</a>
     </aside>
+
+    <div class="help-fab">
+      <button class="help-btn" type="button" aria-label="交互操作说明">?</button>
+      <div class="help-tooltip" role="tooltip">
+        <div><strong>拖拽画布</strong> · 360° 自由旋转</div>
+        <div><strong>滚轮缩放</strong> · 拉近或拉远视角</div>
+        <div><strong>点击星点</strong> · 聚焦预览与直达笔记</div>
+        <div><strong>点空白 / Esc</strong> · 恢复全景自转</div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1035,6 +1132,50 @@
       let lastPointerY = 0;
       let pointerDownX = 0;
       let pointerDownY = 0;
+
+      // Immersive auto-hide HUD in fullscreen mode after 3s of pointer inactivity
+      let hudIdleTimer = null;
+      let pointerOverHud = false;
+
+      function shouldKeepHudVisible() {
+        return (
+          pointerOverHud ||
+          Boolean(selectedNode) ||
+          Boolean(searchQuery) ||
+          document.activeElement === searchInput
+        );
+      }
+
+      function wakeHud() {
+        if (!document.body.classList.contains("mode-full") || isCapture) return;
+        document.body.classList.remove("hud-idle");
+        if (hudIdleTimer) clearTimeout(hudIdleTimer);
+        hudIdleTimer = setTimeout(() => {
+          if (!shouldKeepHudVisible()) {
+            document.body.classList.add("hud-idle");
+          }
+        }, 3000);
+      }
+
+      if (document.body.classList.contains("mode-full") && !isCapture) {
+        for (const ev of ["pointermove", "pointerdown", "keydown", "wheel"]) {
+          window.addEventListener(ev, wakeHud, { passive: true });
+        }
+        const hudInteractive = document.querySelectorAll(".hud-top, #domain-bar, .help-fab");
+        for (const el of hudInteractive) {
+          el.addEventListener("pointerenter", () => {
+            pointerOverHud = true;
+            wakeHud();
+          });
+          el.addEventListener("pointerleave", () => {
+            pointerOverHud = false;
+            wakeHud();
+          });
+        }
+        searchInput.addEventListener("focus", wakeHud);
+        searchInput.addEventListener("blur", wakeHud);
+        wakeHud();
+      }
 
       function setAutoRotate(enabled) {
         autoRotate = Boolean(enabled);
