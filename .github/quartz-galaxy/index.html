@@ -228,9 +228,9 @@
     }
 
     .search-input {
-      width: 220px;
+      width: 280px;
       height: 34px;
-      padding: 0 30px 0 14px;
+      padding: 0 32px 0 14px;
       border-radius: 999px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border-soft);
@@ -248,7 +248,7 @@
     }
 
     .search-input:focus {
-      width: 260px;
+      width: 320px;
       border-color: rgba(203, 166, 247, 0.55);
       box-shadow: 0 0 0 3px rgba(203, 166, 247, 0.14);
     }
@@ -594,13 +594,39 @@
       cursor: default;
     }
 
-    /* Full-viewport homepage hero mode (#home=1) */
+    /* Full-viewport homepage hero mode (#home=1) & fullscreen HUD layout */
     body.mode-home #fullscreen-btn {
       display: none !important;
     }
 
+    body.mode-full #domain-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 12;
+      pointer-events: auto;
+      justify-content: center;
+      max-width: calc(100vw - 28px);
+      padding: 4px 6px;
+      gap: 4px;
+    }
+
+    body.mode-full .hud-hint {
+      left: 14px;
+      bottom: 60px;
+    }
+
+    body.mode-full .preview-card {
+      bottom: 60px;
+    }
+
+    .home-pill,
     .github-pill {
       gap: 6px;
+    }
+
+    .github-pill {
       font-weight: 500;
     }
 
@@ -620,7 +646,10 @@
   <div class="hud">
     <div class="hud-top">
       <div class="hud-left">
-        <a id="back-home-btn" class="glass-pill btn-cta only-full" href="../home">知识库主页 →</a>
+        <a id="back-home-btn" class="glass-pill btn-cta only-full home-pill" href="../home">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+          <span>知识库主页</span>
+        </a>
         <div class="glass-pill">
           <span class="brand-dot"></span>
           <span class="brand-name">my-note</span>
