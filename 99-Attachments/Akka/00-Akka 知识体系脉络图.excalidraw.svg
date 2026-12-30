@@ -1,59 +1,61 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10.0 -15.0 1123.0 570.0" width="1123.0" height="570.0">
-  <rect x="-10.0" y="-15.0" width="1123.0" height="570.0" fill="#ffffff" />
-  <text x="380.0" y="34.8" font-family="sans-serif" font-size="22" fill="#0f172a" text-anchor="start">Akka 知识体系核心因果脉络</text>
-  <rect x="20.0" y="60.0" width="310.0" height="330.0" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" stroke-dasharray="8,6" rx="8" ry="8" />
-  <text x="36.0" y="85.5" font-family="sans-serif" font-size="15" fill="#0369a1" text-anchor="start">01 Actor 并发基石</text>
-  <rect x="45.0" y="105.0" width="260.0" height="65.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
-  <text x="175.0" y="131.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">状态隔离 + 异步消息</text>
-  <text x="175.0" y="151.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(无锁高并发)</text>
-  <rect x="45.0" y="200.0" width="272.3" height="65.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
-  <text x="181.2" y="226.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Mailbox 排队串行</text>
-  <text x="181.2" y="246.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(tell / ask / 有界防OOM)</text>
-  <rect x="45.0" y="295.0" width="300.2" height="65.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
-  <text x="195.1" y="321.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Dispatcher + ForkJoin</text>
-  <text x="195.1" y="341.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(工作窃取 + Happens-Before)</text>
-  <rect x="390.0" y="60.0" width="310.0" height="330.0" fill="#fefce8" stroke="#ca8a04" stroke-width="2" stroke-dasharray="8,6" rx="8" ry="8" />
-  <text x="406.0" y="85.5" font-family="sans-serif" font-size="15" fill="#a16207" text-anchor="start">02 容错与编程范式</text>
-  <rect x="415.0" y="120.0" width="280.3" height="75.0" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" rx="8" ry="8" />
-  <text x="555.2" y="151.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">层级监督树</text>
-  <text x="555.2" y="171.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(Let It Crash / 四大指令)</text>
-  <rect x="415.0" y="240.0" width="307.8" height="75.0" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" rx="8" ry="8" />
-  <text x="568.9" y="271.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Akka Typed</text>
-  <text x="568.9" y="291.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(ActorRef[T] / Behavior[T])</text>
-  <rect x="770.0" y="60.0" width="310.0" height="330.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="8,6" rx="8" ry="8" />
-  <text x="786.0" y="85.5" font-family="sans-serif" font-size="15" fill="#15803d" text-anchor="start">03 分布式与持久化</text>
-  <rect x="795.0" y="105.0" width="284.2" height="65.0" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8" ry="8" />
-  <text x="937.1" y="131.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Akka Cluster</text>
-  <text x="937.1" y="151.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(Gossip / Phi / SBR 脑裂)</text>
-  <rect x="795.0" y="200.0" width="288.0" height="65.0" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8" ry="8" />
-  <text x="939.0" y="226.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Cluster Sharding</text>
-  <text x="939.0" y="246.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(Entity -&gt; Shard -&gt; Node)</text>
-  <rect x="795.0" y="295.0" width="266.6" height="65.0" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8" ry="8" />
-  <text x="928.3" y="321.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Akka Persistence</text>
-  <text x="928.3" y="341.9" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(事件溯源 / 快照 / CQRS)</text>
-  <rect x="20.0" y="420.0" width="1060.0" height="105.0" fill="#fdf2f8" stroke="#db2777" stroke-width="2" stroke-dasharray="8,6" rx="8" ry="8" />
-  <text x="36.0" y="445.5" font-family="sans-serif" font-size="15" fill="#be185d" text-anchor="start">04 工程实战与线上治理（游戏服务端）</text>
-  <rect x="60.0" y="455.0" width="980.0" height="50.0" fill="#fce7f3" stroke="#db2777" stroke-width="2" rx="8" ry="8" />
-  <text x="550.0" y="484.4" font-family="sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">阻塞 I/O 线程池隔离  |  热点/单例拆解  |  有界邮箱与背压  |  Coordinated Shutdown 优雅停服</text>
-  <polyline points="175.0,170.0 181.2,200.0" fill="none" stroke="#0284c7" stroke-width="2" />
-  <polygon points="181.2,200.0 184.0,189.2 174.3,191.2" fill="#0284c7" />
-  <polyline points="181.2,265.0 195.1,295.0" fill="none" stroke="#0284c7" stroke-width="2" />
-  <polygon points="195.1,295.0 195.4,283.8 186.3,288.0" fill="#0284c7" />
-  <polyline points="305.0,137.5 415.0,157.5" fill="none" stroke="#ca8a04" stroke-width="2" />
-  <polygon points="415.0,157.5 406.1,150.8 404.3,160.6" fill="#ca8a04" />
-  <text x="360.0" y="137.2" font-family="sans-serif" font-size="13" fill="#ca8a04" text-anchor="middle">故障局部化</text>
-  <polyline points="555.2,195.0 568.9,240.0" fill="none" stroke="#ca8a04" stroke-width="2" />
-  <polygon points="568.9,240.0 570.8,229.0 561.2,231.9" fill="#ca8a04" />
-  <polyline points="695.3,157.5 795.0,137.5" fill="none" stroke="#16a34a" stroke-width="2" />
-  <polygon points="795.0,137.5 784.2,134.6 786.2,144.4" fill="#16a34a" />
-  <text x="745.2" y="137.2" font-family="sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">位置透明</text>
-  <polyline points="937.1,170.0 939.0,200.0" fill="none" stroke="#16a34a" stroke-width="2" />
-  <polygon points="939.0,200.0 943.4,189.7 933.4,190.3" fill="#16a34a" />
-  <polyline points="939.0,265.0 928.3,295.0" fill="none" stroke="#16a34a" stroke-width="2" />
-  <polygon points="928.3,295.0 936.4,287.3 926.9,283.9" fill="#16a34a" />
-  <polyline points="195.1,360.0 195.1,455.0" fill="none" stroke="#db2777" stroke-width="2" />
-  <polygon points="195.1,455.0 200.1,445.0 190.1,445.0" fill="#db2777" />
-  <polyline points="928.3,360.0 928.3,455.0" fill="none" stroke="#db2777" stroke-width="2" />
-  <polygon points="928.3,455.0 933.3,445.0 923.3,445.0" fill="#db2777" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.0 -10.0 1420.0 662.0" width="1420.0" height="662.0">
+  <rect x="0.0" y="-10.0" width="1420.0" height="662.0" fill="#ffffff" />
+  <text x="710.0" y="43.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="middle">Akka 知识体系核心因果脉络</text>
+  <rect x="30.0" y="72.0" width="380.0" height="368.0" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" stroke-dasharray="8,6" rx="10" ry="10" />
+  <text x="50.0" y="103.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#0369a1" text-anchor="start">01 Actor 并发基石</text>
+  <rect x="60.0" y="124.0" width="320.0" height="72.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="220.0" y="154.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">状态隔离 + 异步消息</text>
+  <text x="220.0" y="174.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(无锁高并发)</text>
+  <rect x="60.0" y="232.0" width="320.0" height="72.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="220.0" y="262.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Mailbox 排队串行</text>
+  <text x="220.0" y="282.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(tell / ask / 有界防OOM)</text>
+  <rect x="60.0" y="340.0" width="320.0" height="72.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8" ry="8" />
+  <text x="220.0" y="370.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Dispatcher + ForkJoin</text>
+  <text x="220.0" y="390.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(工作窃取 + Happens-Before)</text>
+  <rect x="520.0" y="72.0" width="380.0" height="368.0" fill="#fefce8" stroke="#ca8a04" stroke-width="2" stroke-dasharray="8,6" rx="10" ry="10" />
+  <text x="540.0" y="103.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#a16207" text-anchor="start">02 容错与编程范式</text>
+  <rect x="550.0" y="124.0" width="320.0" height="72.0" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" rx="8" ry="8" />
+  <text x="710.0" y="154.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">层级监督树</text>
+  <text x="710.0" y="174.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(Let It Crash / 四大指令)</text>
+  <rect x="550.0" y="286.0" width="320.0" height="72.0" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" rx="8" ry="8" />
+  <text x="710.0" y="316.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Akka Typed</text>
+  <text x="710.0" y="336.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(ActorRef[T] / Behavior[T])</text>
+  <rect x="1010.0" y="72.0" width="380.0" height="368.0" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="8,6" rx="10" ry="10" />
+  <text x="1030.0" y="103.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#15803d" text-anchor="start">03 分布式与持久化</text>
+  <rect x="1040.0" y="124.0" width="320.0" height="72.0" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8" ry="8" />
+  <text x="1200.0" y="154.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Akka Cluster</text>
+  <text x="1200.0" y="174.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(Gossip / Phi / SBR 脑裂)</text>
+  <rect x="1040.0" y="232.0" width="320.0" height="72.0" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8" ry="8" />
+  <text x="1200.0" y="262.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Cluster Sharding</text>
+  <text x="1200.0" y="282.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(Entity -&gt; Shard -&gt; Node)</text>
+  <rect x="1040.0" y="340.0" width="320.0" height="72.0" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8" ry="8" />
+  <text x="1200.0" y="370.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">Akka Persistence</text>
+  <text x="1200.0" y="390.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">(事件溯源 / 快照 / CQRS)</text>
+  <rect x="30.0" y="492.0" width="1360.0" height="130.0" fill="#fdf2f8" stroke="#db2777" stroke-width="2" stroke-dasharray="8,6" rx="10" ry="10" />
+  <text x="50.0" y="523.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#be185d" text-anchor="start">04 工程实战与线上治理（游戏服务端）</text>
+  <rect x="60.0" y="540.0" width="1300.0" height="58.0" fill="#fce7f3" stroke="#db2777" stroke-width="2" rx="8" ry="8" />
+  <text x="710.0" y="573.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">阻塞 I/O 线程池隔离  |  热点/单例拆解  |  有界邮箱与背压  |  Coordinated Shutdown 优雅停服</text>
+  <polyline points="220.0,196.0 220.0,232.0" fill="none" stroke="#0284c7" stroke-width="2" />
+  <polygon points="220.0,232.0 215.0,222.0 225.0,222.0" fill="#0284c7" />
+  <polyline points="220.0,304.0 220.0,340.0" fill="none" stroke="#0284c7" stroke-width="2" />
+  <polygon points="220.0,340.0 215.0,330.0 225.0,330.0" fill="#0284c7" />
+  <polyline points="710.0,196.0 710.0,286.0" fill="none" stroke="#ca8a04" stroke-width="2" />
+  <polygon points="710.0,286.0 705.0,276.0 715.0,276.0" fill="#ca8a04" />
+  <polyline points="1200.0,196.0 1200.0,232.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1200.0,232.0 1195.0,222.0 1205.0,222.0" fill="#16a34a" />
+  <polyline points="1200.0,304.0 1200.0,340.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1200.0,340.0 1195.0,330.0 1205.0,330.0" fill="#16a34a" />
+  <polyline points="380.0,160.0 550.0,160.0" fill="none" stroke="#ca8a04" stroke-width="2" />
+  <polygon points="550.0,160.0 540.0,165.0 540.0,155.0" fill="#ca8a04" />
+  <text x="465.0" y="147.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#ca8a04" text-anchor="middle">故障局部化</text>
+  <polyline points="870.0,160.0 1040.0,160.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1040.0,160.0 1030.0,165.0 1030.0,155.0" fill="#16a34a" />
+  <text x="955.0" y="147.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">位置透明</text>
+  <polyline points="220.0,440.0 220.0,492.0" fill="none" stroke="#db2777" stroke-width="2" />
+  <polygon points="220.0,492.0 215.0,482.0 225.0,482.0" fill="#db2777" />
+  <polyline points="710.0,440.0 710.0,492.0" fill="none" stroke="#db2777" stroke-width="2" />
+  <polygon points="710.0,492.0 705.0,482.0 715.0,482.0" fill="#db2777" />
+  <polyline points="1200.0,440.0 1200.0,492.0" fill="none" stroke="#db2777" stroke-width="2" />
+  <polygon points="1200.0,492.0 1195.0,482.0 1205.0,482.0" fill="#db2777" />
 </svg>

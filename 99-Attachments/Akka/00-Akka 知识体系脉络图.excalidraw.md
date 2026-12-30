@@ -6,10 +6,11 @@ tags: [excalidraw]
 ---
 ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠==
 
-# Text Elements
-Akka 知识体系核心因果脉络 ^tx000001
+# Excalidraw Data
+## Text Elements
+Akka 知识体系核心因果脉络 ^tt000001
 
-01 Actor 并发基石 ^tx000003
+01 Actor 并发基石 ^zt000003
 
 状态隔离 + 异步消息
 (无锁高并发) ^bt000005
@@ -20,7 +21,7 @@ Mailbox 排队串行
 Dispatcher + ForkJoin
 (工作窃取 + Happens-Before) ^bt000009
 
-02 容错与编程范式 ^tx000011
+02 容错与编程范式 ^zt000011
 
 层级监督树
 (Let It Crash / 四大指令) ^bt000013
@@ -28,7 +29,7 @@ Dispatcher + ForkJoin
 Akka Typed
 (ActorRef[T] / Behavior[T]) ^bt000015
 
-03 分布式与持久化 ^tx000017
+03 分布式与持久化 ^zt000017
 
 Akka Cluster
 (Gossip / Phi / SBR 脑裂) ^bt000019
@@ -39,16 +40,16 @@ Cluster Sharding
 Akka Persistence
 (事件溯源 / 快照 / CQRS) ^bt000023
 
-04 工程实战与线上治理（游戏服务端） ^tx000025
+04 工程实战与线上治理（游戏服务端） ^zt000025
 
 阻塞 I/O 线程池隔离  |  热点/单例拆解  |  有界邮箱与背压  |  Coordinated Shutdown 优雅停服 ^bt000027
 
-故障局部化 ^tx000031
+故障局部化 ^lt000034
 
-位置透明 ^tx000034
+位置透明 ^lt000036
 
 %%
-# Drawing
+## Drawing
 ```json
 {
   "type": "excalidraw",
@@ -56,11 +57,11 @@ Akka Persistence
   "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin/releases/tag/2.0.0",
   "elements": [
     {
-      "id": "tx000001",
+      "id": "tt000001",
       "type": "text",
-      "x": 380,
-      "y": 15,
-      "width": 314.5999999999999,
+      "x": 555.67,
+      "y": 20.0,
+      "width": 308.66,
       "height": 27.5,
       "angle": 0,
       "strokeColor": "#0f172a",
@@ -73,9 +74,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 58,
+      "seed": 137,
       "version": 1,
-      "versionNonce": 86,
+      "versionNonce": 418,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -86,7 +87,7 @@ Akka Persistence
       "originalText": "Akka 知识体系核心因果脉络",
       "fontSize": 22,
       "fontFamily": 2,
-      "textAlign": "left",
+      "textAlign": "center",
       "verticalAlign": "top",
       "containerId": null,
       "autoResize": true,
@@ -95,10 +96,10 @@ Akka Persistence
     {
       "id": "zn000002",
       "type": "rectangle",
-      "x": 20,
-      "y": 60,
-      "width": 310,
-      "height": 330,
+      "x": 30.0,
+      "y": 72.0,
+      "width": 380.0,
+      "height": 368.0,
       "angle": 0,
       "strokeColor": "#0284c7",
       "backgroundColor": "#f0f9ff",
@@ -112,9 +113,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 51,
+      "seed": 174,
       "version": 1,
-      "versionNonce": 93,
+      "versionNonce": 529,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -122,11 +123,11 @@ Akka Persistence
       "locked": false
     },
     {
-      "id": "tx000003",
+      "id": "zt000003",
       "type": "text",
-      "x": 36,
-      "y": 72,
-      "width": 150.9,
+      "x": 50.0,
+      "y": 88.0,
+      "width": 142.8,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#0369a1",
@@ -139,9 +140,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 116,
+      "seed": 211,
       "version": 1,
-      "versionNonce": 172,
+      "versionNonce": 640,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -161,10 +162,10 @@ Akka Persistence
     {
       "id": "bx000004",
       "type": "rectangle",
-      "x": 45,
-      "y": 105,
-      "width": 260,
-      "height": 65,
+      "x": 60.0,
+      "y": 124.0,
+      "width": 320.0,
+      "height": 72.0,
       "angle": 0,
       "strokeColor": "#0284c7",
       "backgroundColor": "#e0f2fe",
@@ -178,9 +179,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 114,
+      "seed": 285,
       "version": 1,
-      "versionNonce": 222,
+      "versionNonce": 862,
       "isDeleted": false,
       "boundElements": [
         {
@@ -195,9 +196,9 @@ Akka Persistence
     {
       "id": "bt000005",
       "type": "text",
-      "x": 88.43999999999997,
-      "y": 117.5,
-      "width": 173.12000000000006,
+      "x": 137.76,
+      "y": 140.0,
+      "width": 164.48,
       "height": 40.0,
       "angle": 0,
       "strokeColor": "#0f172a",
@@ -210,9 +211,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 138,
+      "seed": 285,
       "version": 1,
-      "versionNonce": 246,
+      "versionNonce": 862,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -232,10 +233,10 @@ Akka Persistence
     {
       "id": "bx000006",
       "type": "rectangle",
-      "x": 45,
-      "y": 200,
-      "width": 272.32,
-      "height": 65,
+      "x": 60.0,
+      "y": 232.0,
+      "width": 320.0,
+      "height": 72.0,
       "angle": 0,
       "strokeColor": "#0284c7",
       "backgroundColor": "#e0f2fe",
@@ -249,9 +250,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 152,
+      "seed": 359,
       "version": 1,
-      "versionNonce": 296,
+      "versionNonce": 1084,
       "isDeleted": false,
       "boundElements": [
         {
@@ -266,9 +267,9 @@ Akka Persistence
     {
       "id": "bt000007",
       "type": "text",
-      "x": 65.0,
-      "y": 212.5,
-      "width": 232.32,
+      "x": 112.48,
+      "y": 248.0,
+      "width": 215.04,
       "height": 40.0,
       "angle": 0,
       "strokeColor": "#0f172a",
@@ -281,9 +282,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 184,
+      "seed": 359,
       "version": 1,
-      "versionNonce": 328,
+      "versionNonce": 1084,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -303,10 +304,10 @@ Akka Persistence
     {
       "id": "bx000008",
       "type": "rectangle",
-      "x": 45,
-      "y": 295,
-      "width": 300.15999999999985,
-      "height": 65,
+      "x": 60.0,
+      "y": 340.0,
+      "width": 320.0,
+      "height": 72.0,
       "angle": 0,
       "strokeColor": "#0284c7",
       "backgroundColor": "#e0f2fe",
@@ -320,9 +321,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 190,
+      "seed": 433,
       "version": 1,
-      "versionNonce": 370,
+      "versionNonce": 1306,
       "isDeleted": false,
       "boundElements": [
         {
@@ -337,9 +338,9 @@ Akka Persistence
     {
       "id": "bt000009",
       "type": "text",
-      "x": 65.0,
-      "y": 307.5,
-      "width": 260.15999999999985,
+      "x": 94.24,
+      "y": 356.0,
+      "width": 251.52,
       "height": 40.0,
       "angle": 0,
       "strokeColor": "#0f172a",
@@ -352,9 +353,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 230,
+      "seed": 433,
       "version": 1,
-      "versionNonce": 410,
+      "versionNonce": 1306,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -374,10 +375,10 @@ Akka Persistence
     {
       "id": "zn000010",
       "type": "rectangle",
-      "x": 390,
-      "y": 60,
-      "width": 310,
-      "height": 330,
+      "x": 520.0,
+      "y": 72.0,
+      "width": 380.0,
+      "height": 368.0,
       "angle": 0,
       "strokeColor": "#ca8a04",
       "backgroundColor": "#fefce8",
@@ -391,9 +392,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 187,
+      "seed": 470,
       "version": 1,
-      "versionNonce": 341,
+      "versionNonce": 1417,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -401,11 +402,11 @@ Akka Persistence
       "locked": false
     },
     {
-      "id": "tx000011",
+      "id": "zt000011",
       "type": "text",
-      "x": 406,
-      "y": 72,
-      "width": 145.5,
+      "x": 540.0,
+      "y": 88.0,
+      "width": 141.45,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#a16207",
@@ -418,9 +419,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 348,
+      "seed": 507,
       "version": 1,
-      "versionNonce": 516,
+      "versionNonce": 1528,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -440,10 +441,10 @@ Akka Persistence
     {
       "id": "bx000012",
       "type": "rectangle",
-      "x": 415,
-      "y": 120,
-      "width": 280.32000000000005,
-      "height": 75,
+      "x": 550.0,
+      "y": 124.0,
+      "width": 320.0,
+      "height": 72.0,
       "angle": 0,
       "strokeColor": "#ca8a04",
       "backgroundColor": "#fef9c3",
@@ -457,9 +458,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 266,
+      "seed": 581,
       "version": 1,
-      "versionNonce": 518,
+      "versionNonce": 1750,
       "isDeleted": false,
       "boundElements": [
         {
@@ -474,9 +475,9 @@ Akka Persistence
     {
       "id": "bt000013",
       "type": "text",
-      "x": 435.0,
-      "y": 137.5,
-      "width": 240.32000000000002,
+      "x": 598.48,
+      "y": 140.0,
+      "width": 223.04,
       "height": 40.0,
       "angle": 0,
       "strokeColor": "#0f172a",
@@ -489,9 +490,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 322,
+      "seed": 581,
       "version": 1,
-      "versionNonce": 574,
+      "versionNonce": 1750,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -511,10 +512,10 @@ Akka Persistence
     {
       "id": "bx000014",
       "type": "rectangle",
-      "x": 415,
-      "y": 240,
-      "width": 307.83999999999986,
-      "height": 75,
+      "x": 550.0,
+      "y": 286.0,
+      "width": 320.0,
+      "height": 72.0,
       "angle": 0,
       "strokeColor": "#ca8a04",
       "backgroundColor": "#fef9c3",
@@ -528,9 +529,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 304,
+      "seed": 655,
       "version": 1,
-      "versionNonce": 592,
+      "versionNonce": 1972,
       "isDeleted": false,
       "boundElements": [
         {
@@ -545,9 +546,9 @@ Akka Persistence
     {
       "id": "bt000015",
       "type": "text",
-      "x": 435.0,
-      "y": 257.5,
-      "width": 267.83999999999986,
+      "x": 580.4,
+      "y": 302.0,
+      "width": 259.2,
       "height": 40.0,
       "angle": 0,
       "strokeColor": "#0f172a",
@@ -560,9 +561,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 368,
+      "seed": 655,
       "version": 1,
-      "versionNonce": 656,
+      "versionNonce": 1972,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -582,10 +583,10 @@ Akka Persistence
     {
       "id": "zn000016",
       "type": "rectangle",
-      "x": 770,
-      "y": 60,
-      "width": 310,
-      "height": 330,
+      "x": 1010.0,
+      "y": 72.0,
+      "width": 380.0,
+      "height": 368.0,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "#f0fdf4",
@@ -599,9 +600,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 289,
+      "seed": 692,
       "version": 1,
-      "versionNonce": 527,
+      "versionNonce": 2083,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -609,11 +610,11 @@ Akka Persistence
       "locked": false
     },
     {
-      "id": "tx000017",
+      "id": "zt000017",
       "type": "text",
-      "x": 786,
-      "y": 72,
-      "width": 145.5,
+      "x": 1030.0,
+      "y": 88.0,
+      "width": 141.45,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#15803d",
@@ -626,9 +627,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 522,
+      "seed": 729,
       "version": 1,
-      "versionNonce": 774,
+      "versionNonce": 2194,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -648,10 +649,10 @@ Akka Persistence
     {
       "id": "bx000018",
       "type": "rectangle",
-      "x": 795,
-      "y": 105,
-      "width": 284.15999999999997,
-      "height": 65,
+      "x": 1040.0,
+      "y": 124.0,
+      "width": 320.0,
+      "height": 72.0,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "#dcfce7",
@@ -665,9 +666,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 380,
+      "seed": 803,
       "version": 1,
-      "versionNonce": 740,
+      "versionNonce": 2416,
       "isDeleted": false,
       "boundElements": [
         {
@@ -682,9 +683,9 @@ Akka Persistence
     {
       "id": "bt000019",
       "type": "text",
-      "x": 815.0,
-      "y": 117.5,
-      "width": 244.15999999999994,
+      "x": 1088.72,
+      "y": 140.0,
+      "width": 222.56,
       "height": 40.0,
       "angle": 0,
       "strokeColor": "#0f172a",
@@ -697,9 +698,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 460,
+      "seed": 803,
       "version": 1,
-      "versionNonce": 820,
+      "versionNonce": 2416,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -719,10 +720,10 @@ Akka Persistence
     {
       "id": "bx000020",
       "type": "rectangle",
-      "x": 795,
-      "y": 200,
-      "width": 287.9999999999999,
-      "height": 65,
+      "x": 1040.0,
+      "y": 232.0,
+      "width": 320.0,
+      "height": 72.0,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "#dcfce7",
@@ -736,9 +737,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 418,
+      "seed": 877,
       "version": 1,
-      "versionNonce": 814,
+      "versionNonce": 2638,
       "isDeleted": false,
       "boundElements": [
         {
@@ -753,9 +754,9 @@ Akka Persistence
     {
       "id": "bt000021",
       "type": "text",
-      "x": 815.0,
-      "y": 212.5,
-      "width": 247.99999999999986,
+      "x": 1084.64,
+      "y": 248.0,
+      "width": 230.72,
       "height": 40.0,
       "angle": 0,
       "strokeColor": "#0f172a",
@@ -768,9 +769,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 506,
+      "seed": 877,
       "version": 1,
-      "versionNonce": 902,
+      "versionNonce": 2638,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -790,10 +791,10 @@ Akka Persistence
     {
       "id": "bx000022",
       "type": "rectangle",
-      "x": 795,
-      "y": 295,
-      "width": 266.55999999999995,
-      "height": 65,
+      "x": 1040.0,
+      "y": 340.0,
+      "width": 320.0,
+      "height": 72.0,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "#dcfce7",
@@ -807,9 +808,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 456,
+      "seed": 951,
       "version": 1,
-      "versionNonce": 888,
+      "versionNonce": 2860,
       "isDeleted": false,
       "boundElements": [
         {
@@ -824,9 +825,9 @@ Akka Persistence
     {
       "id": "bt000023",
       "type": "text",
-      "x": 815.0,
-      "y": 307.5,
-      "width": 226.55999999999995,
+      "x": 1095.36,
+      "y": 356.0,
+      "width": 209.28,
       "height": 40.0,
       "angle": 0,
       "strokeColor": "#0f172a",
@@ -839,9 +840,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 552,
+      "seed": 951,
       "version": 1,
-      "versionNonce": 984,
+      "versionNonce": 2860,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -861,10 +862,10 @@ Akka Persistence
     {
       "id": "zn000024",
       "type": "rectangle",
-      "x": 20,
-      "y": 420,
-      "width": 1060,
-      "height": 105,
+      "x": 30.0,
+      "y": 492.0,
+      "width": 1360.0,
+      "height": 130.0,
       "angle": 0,
       "strokeColor": "#db2777",
       "backgroundColor": "#fdf2f8",
@@ -878,9 +879,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 425,
+      "seed": 988,
       "version": 1,
-      "versionNonce": 775,
+      "versionNonce": 2971,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -888,11 +889,11 @@ Akka Persistence
       "locked": false
     },
     {
-      "id": "tx000025",
+      "id": "zt000025",
       "type": "text",
-      "x": 36,
-      "y": 432,
-      "width": 296.7000000000001,
+      "x": 50.0,
+      "y": 508.0,
+      "width": 292.65,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#be185d",
@@ -905,9 +906,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 754,
+      "seed": 1025,
       "version": 1,
-      "versionNonce": 1118,
+      "versionNonce": 3082,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -927,10 +928,10 @@ Akka Persistence
     {
       "id": "bx000026",
       "type": "rectangle",
-      "x": 60,
-      "y": 455,
-      "width": 980,
-      "height": 50,
+      "x": 60.0,
+      "y": 540.0,
+      "width": 1300.0,
+      "height": 58.0,
       "angle": 0,
       "strokeColor": "#db2777",
       "backgroundColor": "#fce7f3",
@@ -944,9 +945,9 @@ Akka Persistence
       "roundness": {
         "type": 3
       },
-      "seed": 532,
+      "seed": 1099,
       "version": 1,
-      "versionNonce": 1036,
+      "versionNonce": 3304,
       "isDeleted": false,
       "boundElements": [
         {
@@ -961,9 +962,9 @@ Akka Persistence
     {
       "id": "bt000027",
       "type": "text",
-      "x": 126.6400000000005,
-      "y": 470.0,
-      "width": 846.719999999999,
+      "x": 321.2,
+      "y": 559.0,
+      "width": 777.6,
       "height": 20.0,
       "angle": 0,
       "strokeColor": "#0f172a",
@@ -976,9 +977,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 644,
+      "seed": 1099,
       "version": 1,
-      "versionNonce": 1148,
+      "versionNonce": 3304,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -998,10 +999,10 @@ Akka Persistence
     {
       "id": "ar000028",
       "type": "arrow",
-      "x": 175.0,
-      "y": 170,
-      "width": 6.159999999999997,
-      "height": 30,
+      "x": 220.0,
+      "y": 196.0,
+      "width": 0.0,
+      "height": 36.0,
       "angle": 0,
       "strokeColor": "#0284c7",
       "backgroundColor": "transparent",
@@ -1015,9 +1016,9 @@ Akka Persistence
       "roundness": {
         "type": 2
       },
-      "seed": 899,
+      "seed": 1136,
       "version": 1,
-      "versionNonce": 1363,
+      "versionNonce": 3415,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -1026,11 +1027,11 @@ Akka Persistence
       "points": [
         [
           0.0,
-          0
+          0.0
         ],
         [
-          6.159999999999997,
-          30
+          0.0,
+          36.0
         ]
       ],
       "lastCommittedPoint": null,
@@ -1042,10 +1043,10 @@ Akka Persistence
     {
       "id": "ar000029",
       "type": "arrow",
-      "x": 181.16,
-      "y": 265,
-      "width": 13.91999999999993,
-      "height": 30,
+      "x": 220.0,
+      "y": 304.0,
+      "width": 0.0,
+      "height": 36.0,
       "angle": 0,
       "strokeColor": "#0284c7",
       "backgroundColor": "transparent",
@@ -1059,9 +1060,9 @@ Akka Persistence
       "roundness": {
         "type": 2
       },
-      "seed": 930,
+      "seed": 1173,
       "version": 1,
-      "versionNonce": 1410,
+      "versionNonce": 3526,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -1070,11 +1071,11 @@ Akka Persistence
       "points": [
         [
           0.0,
-          0
+          0.0
         ],
         [
-          13.91999999999993,
-          30
+          0.0,
+          36.0
         ]
       ],
       "lastCommittedPoint": null,
@@ -1086,10 +1087,10 @@ Akka Persistence
     {
       "id": "ar000030",
       "type": "arrow",
-      "x": 305,
-      "y": 137.5,
-      "width": 110,
-      "height": 20.0,
+      "x": 710.0,
+      "y": 196.0,
+      "width": 0.0,
+      "height": 90.0,
       "angle": 0,
       "strokeColor": "#ca8a04",
       "backgroundColor": "transparent",
@@ -1103,9 +1104,9 @@ Akka Persistence
       "roundness": {
         "type": 2
       },
-      "seed": 961,
+      "seed": 1210,
       "version": 1,
-      "versionNonce": 1457,
+      "versionNonce": 3637,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -1113,12 +1114,12 @@ Akka Persistence
       "locked": false,
       "points": [
         [
-          0,
+          0.0,
           0.0
         ],
         [
-          110,
-          20.0
+          0.0,
+          90.0
         ]
       ],
       "lastCommittedPoint": null,
@@ -1128,11 +1129,143 @@ Akka Persistence
       "endArrowhead": "arrow"
     },
     {
-      "id": "tx000031",
+      "id": "ar000031",
+      "type": "arrow",
+      "x": 1200.0,
+      "y": 196.0,
+      "width": 0.0,
+      "height": 36.0,
+      "angle": 0,
+      "strokeColor": "#16a34a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1247,
+      "version": 1,
+      "versionNonce": 3748,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1700000000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          36.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "ar000032",
+      "type": "arrow",
+      "x": 1200.0,
+      "y": 304.0,
+      "width": 0.0,
+      "height": 36.0,
+      "angle": 0,
+      "strokeColor": "#16a34a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1284,
+      "version": 1,
+      "versionNonce": 3859,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1700000000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          36.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "ar000033",
+      "type": "arrow",
+      "x": 380.0,
+      "y": 160.0,
+      "width": 170.0,
+      "height": 0.0,
+      "angle": 0,
+      "strokeColor": "#ca8a04",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1321,
+      "version": 1,
+      "versionNonce": 3970,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1700000000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          170.0,
+          0.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "lt000034",
       "type": "text",
-      "x": 323.6,
-      "y": 125.5,
-      "width": 72.80000000000001,
+      "x": 428.6,
+      "y": 134.0,
+      "width": 72.8,
       "height": 16.25,
       "angle": 0,
       "strokeColor": "#ca8a04",
@@ -1145,9 +1278,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 928,
+      "seed": 1358,
       "version": 1,
-      "versionNonce": 1376,
+      "versionNonce": 4081,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -1165,56 +1298,12 @@ Akka Persistence
       "lineHeight": 1.25
     },
     {
-      "id": "ar000032",
+      "id": "ar000035",
       "type": "arrow",
-      "x": 555.1600000000001,
-      "y": 195,
-      "width": 13.759999999999877,
-      "height": 45,
-      "angle": 0,
-      "strokeColor": "#ca8a04",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1023,
-      "version": 1,
-      "versionNonce": 1551,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1700000000000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0.0,
-          0
-        ],
-        [
-          13.759999999999877,
-          45
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "ar000033",
-      "type": "arrow",
-      "x": 695.32,
-      "y": 157.5,
-      "width": 99.67999999999995,
-      "height": 20.0,
+      "x": 870.0,
+      "y": 160.0,
+      "width": 170.0,
+      "height": 0.0,
       "angle": 0,
       "strokeColor": "#16a34a",
       "backgroundColor": "transparent",
@@ -1228,9 +1317,9 @@ Akka Persistence
       "roundness": {
         "type": 2
       },
-      "seed": 1054,
+      "seed": 1395,
       "version": 1,
-      "versionNonce": 1598,
+      "versionNonce": 4192,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -1242,8 +1331,8 @@ Akka Persistence
           0.0
         ],
         [
-          99.67999999999995,
-          -20.0
+          170.0,
+          0.0
         ]
       ],
       "lastCommittedPoint": null,
@@ -1253,11 +1342,11 @@ Akka Persistence
       "endArrowhead": "arrow"
     },
     {
-      "id": "tx000034",
+      "id": "lt000036",
       "type": "text",
-      "x": 716.0400000000001,
-      "y": 125.5,
-      "width": 58.24000000000001,
+      "x": 925.88,
+      "y": 134.0,
+      "width": 58.24,
       "height": 16.25,
       "angle": 0,
       "strokeColor": "#16a34a",
@@ -1270,9 +1359,9 @@ Akka Persistence
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 1015,
+      "seed": 1432,
       "version": 1,
-      "versionNonce": 1505,
+      "versionNonce": 4303,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -1290,100 +1379,12 @@ Akka Persistence
       "lineHeight": 1.25
     },
     {
-      "id": "ar000035",
-      "type": "arrow",
-      "x": 937.0799999999999,
-      "y": 170,
-      "width": 1.9200000000000728,
-      "height": 30,
-      "angle": 0,
-      "strokeColor": "#16a34a",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1116,
-      "version": 1,
-      "versionNonce": 1692,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1700000000000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0.0,
-          0
-        ],
-        [
-          1.9200000000000728,
-          30
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
-      "id": "ar000036",
-      "type": "arrow",
-      "x": 939.0,
-      "y": 265,
-      "width": 10.720000000000027,
-      "height": 30,
-      "angle": 0,
-      "strokeColor": "#16a34a",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": {
-        "type": 2
-      },
-      "seed": 1147,
-      "version": 1,
-      "versionNonce": 1739,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1700000000000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0.0,
-          0
-        ],
-        [
-          -10.720000000000027,
-          30
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow"
-    },
-    {
       "id": "ar000037",
       "type": "arrow",
-      "x": 195.07999999999993,
-      "y": 360,
-      "width": 1,
-      "height": 95,
+      "x": 220.0,
+      "y": 440.0,
+      "width": 0.0,
+      "height": 52.0,
       "angle": 0,
       "strokeColor": "#db2777",
       "backgroundColor": "transparent",
@@ -1397,9 +1398,9 @@ Akka Persistence
       "roundness": {
         "type": 2
       },
-      "seed": 1178,
+      "seed": 1469,
       "version": 1,
-      "versionNonce": 1786,
+      "versionNonce": 4414,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -1408,11 +1409,11 @@ Akka Persistence
       "points": [
         [
           0.0,
-          0
+          0.0
         ],
         [
           0.0,
-          95
+          52.0
         ]
       ],
       "lastCommittedPoint": null,
@@ -1424,10 +1425,10 @@ Akka Persistence
     {
       "id": "ar000038",
       "type": "arrow",
-      "x": 928.28,
-      "y": 360,
-      "width": 1,
-      "height": 95,
+      "x": 710.0,
+      "y": 440.0,
+      "width": 0.0,
+      "height": 52.0,
       "angle": 0,
       "strokeColor": "#db2777",
       "backgroundColor": "transparent",
@@ -1441,9 +1442,9 @@ Akka Persistence
       "roundness": {
         "type": 2
       },
-      "seed": 1209,
+      "seed": 1506,
       "version": 1,
-      "versionNonce": 1833,
+      "versionNonce": 4525,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1700000000000,
@@ -1452,11 +1453,55 @@ Akka Persistence
       "points": [
         [
           0.0,
-          0
+          0.0
         ],
         [
           0.0,
-          95
+          52.0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "ar000039",
+      "type": "arrow",
+      "x": 1200.0,
+      "y": 440.0,
+      "width": 0.0,
+      "height": 52.0,
+      "angle": 0,
+      "strokeColor": "#db2777",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1543,
+      "version": 1,
+      "versionNonce": 4636,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1700000000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          52.0
         ]
       ],
       "lastCommittedPoint": null,
