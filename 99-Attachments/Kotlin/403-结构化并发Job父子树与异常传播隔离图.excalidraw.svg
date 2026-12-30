@@ -1,0 +1,67 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -12 1332 738" width="1332" height="738">
+  <rect x="8" y="-12" width="1332" height="738" fill="#ffffff" />
+  <text x="40.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">结构化并发：Job 父子树异常传播与 SupervisorJob 故障隔离</text>
+  <text x="40.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">左：普通 Job / coroutineScope 双向连坐取消；右：SupervisorJob / supervisorScope 单向隔离；下：协作取消三铁律</text>
+  <rect x="40.0" y="92.0" width="608.0" height="434.0" rx="10" ry="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="115.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#991b1b" text-anchor="start">1. 普通 Job / coroutineScope（默认双向传播）</text>
+  <rect x="164.0" y="142.0" width="360.0" height="68.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="344.0" y="171.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">Parent Job / coroutineScope</text>
+  <text x="344.0" y="188.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">父等全子完成 · 父取消必级联全子</text>
+  <rect x="66.0" y="306.0" width="256.0" height="76.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="194.0" y="331.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">Child 1（launch / async）</text>
+  <text x="194.0" y="347.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">抛出未捕获业务异常 ✕</text>
+  <text x="194.0" y="364.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">立即向上通知父 Job 失败</text>
+  <rect x="366.0" y="306.0" width="256.0" height="76.0" rx="8" ry="8" fill="#fecaca" stroke="#b91c1c" stroke-width="2" />
+  <text x="494.0" y="331.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">Child 2（兄弟协程）</text>
+  <text x="494.0" y="347.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">被父级联取消（Cancelling）</text>
+  <text x="494.0" y="364.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">收到 CancellationException</text>
+  <path d="M 194.0 306.0 L 194.0 256.0 L 254.0 256.0 L 254.0 210.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="254.0,210.0 258.8,220.0 249.2,220.0" fill="#dc2626" />
+  <rect x="125.0" y="230.0" width="118.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="184.0" y="243.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#dc2626" text-anchor="middle">① 异常向上反噬父</text>
+  <path d="M 434.0 210.0 L 434.0 256.0 L 494.0 256.0 L 494.0 306.0" fill="none" stroke="#b91c1c" stroke-width="2" />
+  <polygon points="494.0,306.0 489.2,296.0 498.8,296.0" fill="#b91c1c" />
+  <rect x="439.5" y="230.0" width="105.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="492.0" y="243.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#b91c1c" text-anchor="middle">② 级联取消兄弟</text>
+  <rect x="66.0" y="420.0" width="556.0" height="82.0" rx="8" ry="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+  <text x="344.0" y="448.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="middle">高频误区提醒：作为普通子协程的 async 失败时，</text>
+  <text x="344.0" y="464.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="middle">即使外层不调用 await() 或包了 try-catch(await)，</text>
+  <text x="344.0" y="481.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="middle">异常仍会第一时间向上反噬父 Job 并干掉全部兄弟协程！</text>
+  <rect x="700.0" y="92.0" width="608.0" height="434.0" rx="10" ry="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="716.0" y="115.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#166534" text-anchor="start">2. SupervisorJob / supervisorScope（故障域单向隔离）</text>
+  <rect x="824.0" y="142.0" width="360.0" height="68.0" rx="8" ry="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+  <text x="1004.0" y="171.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#312e81" text-anchor="middle">SupervisorJob / supervisorScope</text>
+  <text x="1004.0" y="188.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#312e81" text-anchor="middle">拦截子异常向上传播 · 父取消仍向下级联</text>
+  <rect x="726.0" y="306.0" width="256.0" height="76.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="854.0" y="331.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">Child 1（失败子任务）</text>
+  <text x="854.0" y="347.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">异常被 Supervisor 隔离拦截</text>
+  <text x="854.0" y="364.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">交由自身 CEH 或 await() 处理</text>
+  <rect x="1026.0" y="306.0" width="256.0" height="76.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1154.0" y="331.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">Child 2（兄弟协程）</text>
+  <text x="1154.0" y="347.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">完全不受 Child 1 影响 ✓</text>
+  <text x="1154.0" y="364.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">继续正常运行直至完成</text>
+  <path d="M 854.0 306.0 L 854.0 256.0 L 914.0 256.0 L 914.0 210.0" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4" />
+  <polygon points="914.0,210.0 918.8,220.0 909.2,220.0" fill="#d97706" />
+  <rect x="785.0" y="230.0" width="118.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="844.0" y="243.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#d97706" text-anchor="middle">① 隔离拦截不反噬</text>
+  <path d="M 1094.0 210.0 L 1094.0 256.0 L 1154.0 256.0 L 1154.0 306.0" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,4" />
+  <polygon points="1154.0,306.0 1149.2,296.0 1158.8,296.0" fill="#16a34a" />
+  <rect x="1093.0" y="230.0" width="118.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="1152.0" y="243.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">② 仅父取消时级联</text>
+  <rect x="726.0" y="420.0" width="556.0" height="82.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="1004.0" y="448.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">致命错法避坑：严禁写 scope.launch(SupervisorJob()) { ... }！</text>
+  <text x="1004.0" y="464.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">它会切断与外层 scope 的父子树，且外层 launch 自身仍是普通 Job，</text>
+  <text x="1004.0" y="481.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">内部兄弟依然互相连坐。正解：supervisorScope 或 Scope 构造传参</text>
+  <rect x="40.0" y="560.0" width="1268.0" height="134.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="583.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">3. 协作式取消（Cooperative Cancellation）三大线上防坑铁律</text>
+  <rect x="66.0" y="606.0" width="384.0" height="68.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="258.0" y="635.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">① 纯 CPU 循环必须主动检查取消</text>
+  <text x="258.0" y="652.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">定期检查 isActive / ensureActive() / yield()</text>
+  <rect x="482.0" y="606.0" width="384.0" height="68.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="674.0" y="635.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">② 严禁吞掉 CancellationException</text>
+  <text x="674.0" y="652.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">catch (e: Exception) 与 runCatching 须先重抛</text>
+  <rect x="898.0" y="606.0" width="384.0" height="68.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="1090.0" y="635.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">③ finally 异步清理必须包 NonCancellable</text>
+  <text x="1090.0" y="652.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">withContext(NonCancellable) 防再次挂起取消</text>
+</svg>

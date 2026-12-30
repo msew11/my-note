@@ -1,0 +1,91 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -12 1412 628" width="1412" height="628">
+  <rect x="8" y="-12" width="1412" height="628" fill="#ffffff" />
+  <text x="40.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">Kotlin 与 Java 双向互操作：注解桥梁与 JVM 字节码映射全景</text>
+  <text x="40.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">左：Kotlin 源码特性；中：@Jvm* 注解与编译器合成桥梁；右：Java 调用视角、二进制 ABI 边界与字节码真相</text>
+  <rect x="40.0" y="92.0" width="404.0" height="492.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="115.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">1. Kotlin 源码特性</text>
+  <rect x="512.0" y="92.0" width="404.0" height="492.0" rx="10" ry="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="528.0" y="115.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#6b21a8" text-anchor="start">2. 注解治理与编译器合成桥梁</text>
+  <rect x="984.0" y="92.0" width="404.0" height="492.0" rx="10" ry="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1000.0" y="115.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#166534" text-anchor="start">3. Java 调用视角与字节码形态</text>
+  <rect x="62.0" y="142.0" width="360.0" height="84.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="242.0" y="179.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">companion / object 静态成员</text>
+  <text x="242.0" y="196.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">const val / 属性与工厂方法</text>
+  <rect x="534.0" y="142.0" width="360.0" height="84.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="714.0" y="171.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">@JvmStatic / @JvmField</text>
+  <text x="714.0" y="187.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">宿主类生成真实 static 桥接方法</text>
+  <text x="714.0" y="204.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">或直接暴露 public 字段（无 getter）</text>
+  <rect x="1006.0" y="142.0" width="360.0" height="84.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1186.0" y="171.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">Config.of() / Config.MAX</text>
+  <text x="1186.0" y="187.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">原生静态调用与字段直访</text>
+  <text x="1186.0" y="204.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">免写繁琐的 Companion.getINSTANCE()</text>
+  <path d="M 422.0 184.0 L 534.0 184.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="534.0,184.0 524.0,188.8 524.0,179.2" fill="#2563eb" />
+  <rect x="445.0" y="158.0" width="66.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="478.0" y="171.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">静态桥接</text>
+  <path d="M 894.0 184.0 L 1006.0 184.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1006.0,184.0 996.0,188.8 996.0,179.2" fill="#16a34a" />
+  <rect x="930.5" y="158.0" width="39.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="950.0" y="171.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">直调</text>
+  <rect x="62.0" y="248.0" width="360.0" height="84.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="242.0" y="277.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">默认参数与顶层扩展函数</text>
+  <text x="242.0" y="293.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">fun connect(host, port = 8080)</text>
+  <text x="242.0" y="310.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">StringExt.kt 顶层工具函数</text>
+  <rect x="534.0" y="248.0" width="360.0" height="84.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="714.0" y="277.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">@JvmOverloads / @file:JvmName</text>
+  <text x="714.0" y="293.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">从右向左生成重载 + 位掩码 $default</text>
+  <text x="714.0" y="310.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">自定义工具类名（免暴露 XxxKt）</text>
+  <rect x="1006.0" y="248.0" width="360.0" height="84.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1186.0" y="277.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">connect(host) / StringHelper.xxx()</text>
+  <text x="1186.0" y="293.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">ABI 红线：末尾新增默认参数会令旧签名</text>
+  <text x="1186.0" y="310.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">消失，未重编下游报 NoSuchMethodError</text>
+  <path d="M 422.0 290.0 L 534.0 290.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="534.0,290.0 524.0,294.8 524.0,285.2" fill="#2563eb" />
+  <rect x="442.5" y="264.0" width="71.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="478.0" y="277.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">重载/改名</text>
+  <path d="M 894.0 290.0 L 1006.0 290.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1006.0,290.0 996.0,294.8 996.0,285.2" fill="#16a34a" />
+  <rect x="916.0" y="264.0" width="68.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="950.0" y="277.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">防破 ABI</text>
+  <rect x="62.0" y="354.0" width="360.0" height="84.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="242.0" y="383.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">泛型擦除扩展与 @JvmInline 值类</text>
+  <text x="242.0" y="399.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">List&lt;Int&gt;.sum() / List&lt;Double&gt;.sum()</text>
+  <text x="242.0" y="416.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">value class UserId(val raw: Long)</text>
+  <rect x="534.0" y="354.0" width="360.0" height="84.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="714.0" y="383.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">@JvmName 签名解冲突</text>
+  <text x="714.0" y="399.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">为擦除后同签名函数指定独立字节码名</text>
+  <text x="714.0" y="416.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">覆盖值类哈希混淆名（Mangling）</text>
+  <rect x="1006.0" y="354.0" width="360.0" height="84.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1186.0" y="383.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">sumDoubleList(list)</text>
+  <text x="1186.0" y="399.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">loadByUserId(long raw)</text>
+  <text x="1186.0" y="416.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">Java 侧零签名碰撞顺滑调用</text>
+  <path d="M 422.0 396.0 L 534.0 396.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="534.0,396.0 524.0,400.8 524.0,391.2" fill="#2563eb" />
+  <rect x="445.0" y="370.0" width="66.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="478.0" y="383.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">重写签名</text>
+  <path d="M 894.0 396.0 L 1006.0 396.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1006.0,396.0 996.0,400.8 996.0,391.2" fill="#16a34a" />
+  <rect x="923.5" y="370.0" width="53.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="950.0" y="383.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">无碰撞</text>
+  <rect x="62.0" y="460.0" width="360.0" height="84.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="242.0" y="489.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">无受检异常与跨语言空安全边界</text>
+  <text x="242.0" y="505.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">Kotlin 函数抛 IOException</text>
+  <text x="242.0" y="522.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">调用无注解 Java 返回值（T!）</text>
+  <rect x="534.0" y="460.0" width="360.0" height="84.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="714.0" y="489.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">@Throws + 空安全注解互认</text>
+  <text x="714.0" y="505.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">写入字节码 throws 异常表</text>
+  <text x="714.0" y="522.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">JSpecify / JSR-305 消除平台类型 T!</text>
+  <rect x="1006.0" y="460.0" width="360.0" height="84.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1186.0" y="489.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">Java 合法 catch (IOException e)</text>
+  <text x="1186.0" y="505.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">入口自动插桩 checkNotNullParameter</text>
+  <text x="1186.0" y="522.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">反编译 javap / Decompile 一键排雷</text>
+  <path d="M 422.0 502.0 L 534.0 502.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="534.0,502.0 524.0,506.8 524.0,497.2" fill="#2563eb" />
+  <rect x="445.0" y="476.0" width="66.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="478.0" y="489.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">契约对齐</text>
+  <path d="M 894.0 502.0 L 1006.0 502.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1006.0,502.0 996.0,506.8 996.0,497.2" fill="#16a34a" />
+  <rect x="913.5" y="476.0" width="73.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="950.0" y="489.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">Fail-Fast</text>
+</svg>

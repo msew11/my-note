@@ -1,0 +1,54 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -12 1344 720" width="1344" height="720">
+  <rect x="8" y="-12" width="1344" height="720" fill="#ffffff" />
+  <text x="40.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">suspend 函数 CPS 变换与有限状态机挂起恢复流转</text>
+  <text x="40.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">无栈协程本质：编译器将顺序挂起代码改写为 label 状态机，挂起时返回哨兵弹栈释放线程，就绪后回调 resumeWith 重入</text>
+  <rect x="40.0" y="92.0" width="1280.0" height="160.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="115.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">1. 编译期 CPS 变换（JVM 无感知，纯 Kotlin 编译器重写字节码）</text>
+  <rect x="68.0" y="142.0" width="520.0" height="88.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="328.0" y="173.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">Kotlin 源码（直观顺序写法）</text>
+  <text x="328.0" y="189.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">suspend fun fetchProfile(id: Long): String</text>
+  <text x="328.0" y="206.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">顺序调用 fetchToken(id) → fetchUserName(token)</text>
+  <rect x="716.0" y="142.0" width="576.0" height="88.0" rx="8" ry="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+  <text x="1004.0" y="173.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#312e81" text-anchor="middle">JVM 字节码签名 + ContinuationImpl 状态机对象</text>
+  <text x="1004.0" y="189.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#312e81" text-anchor="middle">Object fetchProfile(long id, Continuation&lt;? super String&gt; cont)</text>
+  <text x="1004.0" y="206.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#312e81" text-anchor="middle">堆字段保存：int label | Object result | String token（跨挂起点存活）</text>
+  <path d="M 588.0 186.0 L 716.0 186.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="716.0,186.0 706.0,190.8 706.0,181.2" fill="#2563eb" />
+  <rect x="604.5" y="158.0" width="95.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="652.0" y="171.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">CPS 编译改写</text>
+  <rect x="40.0" y="290.0" width="1280.0" height="386.0" rx="10" ry="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="313.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#166534" text-anchor="start">2. 运行时状态机挂起与恢复闭环（单状态机对象复用，全程零 OS 线程阻塞）</text>
+  <rect x="68.0" y="344.0" width="530.0" height="106.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="333.0" y="376.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">阶段 0：首次进入（label = 0，线程 A）</text>
+  <text x="333.0" y="392.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">创建 FetchProfileSM 状态机，设置 sm.label = 1</text>
+  <text x="333.0" y="409.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">调用 fetchToken(id, sm) 发起非阻塞异步 IO</text>
+  <text x="333.0" y="425.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">若尚未回包 → 收到 COROUTINE_SUSPENDED 哨兵</text>
+  <rect x="762.0" y="344.0" width="530.0" height="106.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="1027.0" y="376.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">挂起态：弹出调用栈，彻底释放线程 A</text>
+  <text x="1027.0" y="392.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">一路 return COROUTINE_SUSPENDED 退出当前栈帧</text>
+  <text x="1027.0" y="409.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">线程 A 立刻去服务其他协程/请求（零线程阻塞）</text>
+  <text x="1027.0" y="425.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">堆上仅保留几十字节的 sm 状态机对象等待回调</text>
+  <rect x="762.0" y="542.0" width="530.0" height="106.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="1027.0" y="574.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">阶段 1：异步回包恢复（label = 1，线程 B）</text>
+  <text x="1027.0" y="590.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">IO 回调调用 sm.resumeWith(Result.success(token))</text>
+  <text x="1027.0" y="607.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">invokeSuspend 重入 fetchProfile，switch 跳至 case 1</text>
+  <text x="1027.0" y="623.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">ResultKt.throwOnFailure 校验异常并取出 token</text>
+  <rect x="68.0" y="542.0" width="530.0" height="106.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="333.0" y="574.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">阶段 2：继续执行与完成（label = 2 → 终态）</text>
+  <text x="333.0" y="590.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">设置 sm.label = 2，继续调用 fetchUserName(token, sm)</text>
+  <text x="333.0" y="607.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">拿到最终 String 后回调外层 completion.resumeWith</text>
+  <text x="333.0" y="623.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">（任何挂起点抛出的异常都可被外层 try-catch 自然捕获）</text>
+  <path d="M 598.0 397.0 L 762.0 397.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="762.0,397.0 752.0,401.8 752.0,392.2" fill="#d97706" />
+  <rect x="633.5" y="370.0" width="93.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="680.0" y="383.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#d97706" text-anchor="middle">返回哨兵弹栈</text>
+  <path d="M 1027.0 450.0 L 1027.0 542.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="1027.0,542.0 1022.2,532.0 1031.8,532.0" fill="#9333ea" />
+  <rect x="1038.0" y="486.0" width="162.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="1119.0" y="499.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9333ea" text-anchor="middle">IO 就绪回调 resumeWith</text>
+  <path d="M 762.0 595.0 L 598.0 595.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="598.0,595.0 608.0,590.2 608.0,599.8" fill="#2563eb" />
+  <rect x="633.5" y="568.0" width="93.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="680.0" y="581.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">推进至下阶段</text>
+</svg>

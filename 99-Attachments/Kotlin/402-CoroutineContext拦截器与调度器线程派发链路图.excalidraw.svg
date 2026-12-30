@@ -1,0 +1,87 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -12 1344 708" width="1344" height="708">
+  <rect x="8" y="-12" width="1344" height="708" fill="#ffffff" />
+  <text x="40.0" y="40.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">CoroutineContext 拦截器与调度器线程派发全链路</text>
+  <text x="40.0" y="64.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569" text-anchor="start">展示不可变上下文链表、DispatchedContinuation 拦截切线程机制，以及 Default 与 IO 共享 CoroutineScheduler 协作模型</text>
+  <rect x="40.0" y="92.0" width="1280.0" height="134.0" rx="10" ry="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="115.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">1. CoroutineContext 不可变索引集合（+ 合并右侧覆盖，Interceptor 永置最外层实现 O(1) 命中）</text>
+  <rect x="68.0" y="140.0" width="260.0" height="64.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="198.0" y="167.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">Job</text>
+  <text x="198.0" y="184.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">生命周期与父子树</text>
+  <rect x="388.0" y="140.0" width="260.0" height="64.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="518.0" y="167.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">CoroutineName</text>
+  <text x="518.0" y="184.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">日志与调试标识</text>
+  <rect x="708.0" y="140.0" width="260.0" height="64.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="838.0" y="167.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">ExceptionHandler</text>
+  <text x="838.0" y="184.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">根协程未捕获兜底</text>
+  <rect x="1028.0" y="140.0" width="264.0" height="64.0" rx="8" ry="8" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2" />
+  <text x="1160.0" y="167.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#312e81" text-anchor="middle">ContinuationInterceptor</text>
+  <text x="1160.0" y="184.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#312e81" text-anchor="middle">调度器（链表头 O(1) 查找）</text>
+  <path d="M 328.0 172.0 L 388.0 172.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="388.0,172.0 378.0,176.8 378.0,167.2" fill="#2563eb" />
+  <rect x="348.5" y="146.0" width="19.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="358.0" y="159.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">+</text>
+  <path d="M 648.0 172.0 L 708.0 172.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="708.0,172.0 698.0,176.8 698.0,167.2" fill="#2563eb" />
+  <rect x="668.5" y="146.0" width="19.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="678.0" y="159.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">+</text>
+  <path d="M 968.0 172.0 L 1028.0 172.0" fill="none" stroke="#4f46e5" stroke-width="2" />
+  <polygon points="1028.0,172.0 1018.0,176.8 1018.0,167.2" fill="#4f46e5" />
+  <rect x="988.5" y="146.0" width="19.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="998.0" y="159.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#4f46e5" text-anchor="middle">+</text>
+  <rect x="40.0" y="264.0" width="1280.0" height="166.0" rx="10" ry="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="287.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#6b21a8" text-anchor="start">2. 线程切换本质：挂起恢复时把 Continuation 包装为 Runnable 投递到目标调度器</text>
+  <rect x="68.0" y="316.0" width="240.0" height="88.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="188.0" y="347.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">原始状态机对象</text>
+  <text x="188.0" y="363.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">ContinuationImpl</text>
+  <text x="188.0" y="380.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">（挂起等待恢复）</text>
+  <rect x="396.0" y="316.0" width="240.0" height="88.0" rx="8" ry="8" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2" />
+  <text x="516.0" y="347.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">拦截包装层</text>
+  <text x="516.0" y="363.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">DispatchedContinuation</text>
+  <text x="516.0" y="380.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">（同时实现 Runnable）</text>
+  <rect x="724.0" y="316.0" width="240.0" height="88.0" rx="8" ry="8" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2" />
+  <text x="844.0" y="347.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">resumeWith 判定</text>
+  <text x="844.0" y="363.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">isDispatchNeeded()</text>
+  <text x="844.0" y="380.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#581c87" text-anchor="middle">dispatch(ctx, this)</text>
+  <rect x="1052.0" y="316.0" width="240.0" height="88.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1172.0" y="347.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">目标工作线程执行</text>
+  <text x="1172.0" y="363.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">worker 取出 run()</text>
+  <text x="1172.0" y="380.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">恢复状态机下一段</text>
+  <path d="M 308.0 360.0 L 396.0 360.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="396.0,360.0 386.0,364.8 386.0,355.2" fill="#9333ea" />
+  <rect x="315.5" y="334.0" width="73.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="352.0" y="347.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9333ea" text-anchor="middle">intercept</text>
+  <path d="M 636.0 360.0 L 724.0 360.0" fill="none" stroke="#7e22ce" stroke-width="2" />
+  <polygon points="724.0,360.0 714.0,364.8 714.0,355.2" fill="#7e22ce" />
+  <rect x="650.0" y="334.0" width="60.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="680.0" y="347.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#7e22ce" text-anchor="middle">IO 唤醒</text>
+  <path d="M 964.0 360.0 L 1052.0 360.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1052.0,360.0 1042.0,364.8 1042.0,355.2" fill="#16a34a" />
+  <rect x="975.0" y="334.0" width="66.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="1008.0" y="347.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#16a34a" text-anchor="middle">投递队列</text>
+  <rect x="40.0" y="468.0" width="1280.0" height="196.0" rx="10" ry="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="491.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#166534" text-anchor="start">3. JVM 底层共享调度池 CoroutineScheduler：Default 与 IO 共享物理线程，减少 OS 切换</text>
+  <rect x="68.0" y="518.0" width="344.0" height="120.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="240.0" y="557.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">Dispatchers.Default</text>
+  <text x="240.0" y="573.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">标记：TASK_NON_BLOCKING</text>
+  <text x="240.0" y="590.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">并行上限：max(2, CPU 核数)</text>
+  <text x="240.0" y="606.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">适用 CPU 计算 · 严禁跑阻塞 IO</text>
+  <rect x="498.0" y="518.0" width="364.0" height="120.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="680.0" y="557.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">共享工作窃取池（CoroutineScheduler）</text>
+  <text x="680.0" y="573.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">withContext(Default ↔ IO) 协作优化：</text>
+  <text x="680.0" y="590.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">尽量原地复用当前物理线程，仅划转配额</text>
+  <text x="680.0" y="606.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">避免无谓 OS 上下文切换与缓存冷启动</text>
+  <rect x="948.0" y="518.0" width="344.0" height="120.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="1120.0" y="557.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">Dispatchers.IO / limitedParallelism(n)</text>
+  <text x="1120.0" y="573.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">标记：TASK_PROBABLY_BLOCKING</text>
+  <text x="1120.0" y="590.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">默认弹性上限 max(64, CPU 核数)</text>
+  <text x="1120.0" y="606.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">支持虚拟限流视图隔离慢依赖（免关池）</text>
+  <path d="M 412.0 578.0 L 498.0 578.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="498.0,578.0 488.0,582.8 488.0,573.2" fill="#2563eb" />
+  <rect x="428.5" y="552.0" width="53.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="455.0" y="565.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563eb" text-anchor="middle">共享池</text>
+  <path d="M 948.0 578.0 L 862.0 578.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="862.0,578.0 872.0,573.2 872.0,582.8" fill="#d97706" />
+  <rect x="878.5" y="552.0" width="53.0" height="19.0" rx="4" ry="4" fill="#ffffff" fill-opacity="0.94" />
+  <text x="905.0" y="565.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#d97706" text-anchor="middle">共享池</text>
+</svg>
