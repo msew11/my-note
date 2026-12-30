@@ -436,11 +436,152 @@ function build3DRingPath(radius, tiltZ, cosX, sinX, fov, fitScale, cx, cy, segs 
   return pts.join("");
 }
 
+function layoutDomainLegend(activeDomains, width, height) {
+  const fontSize = 11;
+  const dotR = 3.3;
+  const dotToText = 7.5;
+  const itemGap = 13;
+  const padX = 14;
+  const sideMargin = 14;
+  const bottomMargin = 12;
+  const maxBarW = Math.max(220, width - sideMargin * 2);
+  const innerMaxW = maxBarW - padX * 2;
+
+  const items = activeDomains.map((domain) => {
+    const textW = estimateTextWidth(domain.label, fontSize);
+    return { domain, width: dotR + dotToText + textW };
+  });
+
+  if (items.length === 0) {
+    return {
+      rows: [],
+      barX: width * 0.5,
+      barY: height - bottomMargin,
+      barW: 0,
+      barH: 0,
+      rx: 15,
+    };
+  }
+
+  const rowWidthOf = (arr) =>
+    arr.reduce((sum, it) => sum + it.width, 0) + itemGap * Math.max(0, arr.length - 1);
+
+  const totalSingleW = rowWidthOf(items);
+  let rows;
+
+  if (totalSingleW <= innerMaxW) {
+    rows = [items];
+  } else {
+    let minRows = 1;
+    let curW = 0;
+    for (const it of items) {
+      const add = curW === 0 ? it.width : itemGap + it.width;
+      if (curW > 0 && curW + add > innerMaxW) {
+        minRows++;
+        curW = it.width;
+      } else {
+        curW += add;
+      }
+    }
+
+    const n = items.length;
+    const prefix = [0];
+    for (const it of items) prefix.push(prefix[prefix.length - 1] + it.width);
+    const spanW = (start, end) =>
+      prefix[end] - prefix[start] + itemGap * Math.max(0, end - start - 1);
+    const avgW = (totalSingleW - itemGap * (minRows - 1)) / minRows;
+
+    const dp = Array.from({ length: minRows + 1 }, () => Array(n + 1).fill(Infinity));
+    const prev = Array.from({ length: minRows + 1 }, () => Array(n + 1).fill(-1));
+    dp[0][0] = 0;
+
+    for (let r = 1; r <= minRows; r++) {
+      for (let i = r; i <= n; i++) {
+        for (let j = r - 1; j < i; j++) {
+          if (!Number.isFinite(dp[r - 1][j])) continue;
+          const rw = spanW(j, i);
+          if (rw > innerMaxW && i - j > 1) continue;
+          const diff = rw - avgW;
+          const cost = dp[r - 1][j] + diff * diff;
+          if (cost < dp[r][i]) {
+            dp[r][i] = cost;
+            prev[r][i] = j;
+          }
+        }
+      }
+    }
+
+    rows = [];
+    if (Number.isFinite(dp[minRows][n])) {
+      let idx = n;
+      for (let r = minRows; r >= 1; r--) {
+        const start = prev[r][idx];
+        rows.unshift(items.slice(start, idx));
+        idx = start;
+      }
+    } else {
+      let current = [];
+      let w = 0;
+      for (const it of items) {
+        const add = current.length === 0 ? it.width : itemGap + it.width;
+        if (current.length > 0 && w + add > innerMaxW) {
+          rows.push(current);
+          current = [it];
+          w = it.width;
+        } else {
+          current.push(it);
+          w += add;
+        }
+      }
+      if (current.length) rows.push(current);
+    }
+  }
+
+  const rowWidths = rows.map(rowWidthOf);
+  const maxRowW = Math.max(...rowWidths);
+  const barW = Math.min(maxBarW, maxRowW + padX * 2);
+  const barX = (width - barW) / 2;
+
+  const isMultiRow = rows.length > 1;
+  const rowH = 21;
+  const padY = 7;
+  const barH = isMultiRow ? padY * 2 + rows.length * rowH : 30;
+  const rx = isMultiRow ? 14 : 15;
+  const barY = height - bottomMargin - barH;
+
+  const positionedRows = rows.map((row, rIdx) => {
+    const rw = rowWidths[rIdx];
+    const centerY = isMultiRow ? barY + padY + rowH * (rIdx + 0.5) : barY + barH * 0.5;
+    let cursorX = barX + (barW - rw) / 2;
+    return row.map((it) => {
+      const dotCx = cursorX + dotR;
+      const textX = dotCx + dotToText;
+      const textY = centerY + 3.8;
+      cursorX += it.width + itemGap;
+      return { domain: it.domain, dotCx, dotCy: centerY, textX, textY };
+    });
+  });
+
+  return {
+    rows: positionedRows,
+    barX,
+    barY,
+    barW,
+    barH,
+    rx,
+  };
+}
+
 function renderSvg({ domains, domainMap, nodes, edges }, opts) {
   const { width, height, orbitSeconds, keyframes, tiltDeg } = opts;
   const K = Math.max(12, Math.min(36, keyframes));
+  const activeDomains = domains.filter((d) => nodes.some((n) => n.domain === d.key));
+  const legend = layoutDomainLegend(activeDomains, width, height);
+
+  const topSafe = 60;
+  const botSafe = legend.barH > 0 ? height - legend.barY + 20 : 28;
   const cx = width * 0.5;
-  const cy = height * 0.5 + 16; // Breathing room below top HUD
+  const cy = (topSafe + (height - botSafe)) * 0.5 + 4;
   const fov = 780;
   const rotX = (tiltDeg * Math.PI) / 180;
   const cosX = Math.cos(rotX);
@@ -487,8 +628,8 @@ function renderSvg({ domains, domainMap, nodes, edges }, opts) {
 
   // Fit scale so no star or hub label clips HUD or viewport borders at any point during 360° 3D rotation
   const availX = width * 0.5 - 58;
-  const availTop = cy - 68;
-  const availBot = height - cy - 28;
+  const availTop = cy - topSafe;
+  const availBot = height - botSafe - cy;
   const fitScale = Math.min(availX / maxAbsX, availTop / maxTopY, availBot / maxBotY);
 
   // Depth opacity mapping: front (z < 0) bright ~1.0, back (z > 0) dim ~0.34
@@ -650,26 +791,22 @@ function renderSvg({ domains, domainMap, nodes, edges }, opts) {
   const statsText = `· ${nodes.length} 篇笔记 · ${edges.length} 条关联`;
   const brandPillW = f1(30 + estimateTextWidth("my-note", 12) + 8 + estimateTextWidth(statsText, 11.5) + 14);
 
-  // Top-right domain legend bar
-  const activeDomains = domains.filter((d) => nodes.some((n) => n.domain === d.key));
-  const legendItems = [];
-  let legendCursor = 0;
-  for (const d of activeDomains) {
-    const itemW = 14 + estimateTextWidth(d.label, 11) + 10;
-    legendItems.push({ domain: d, offsetX: legendCursor, width: itemW });
-    legendCursor += itemW;
-  }
-  const legendBarW = f1(legendCursor + 12);
-  const legendBarX = f1(width - 14 - Number(legendBarW));
-
-  const legendSvg = legendItems
-    .map(({ domain, offsetX }) => {
-      const dotX = f1(Number(legendBarX) + 12 + offsetX);
-      const textX = f1(Number(dotX) + 8);
-      return `    <circle cx="${dotX}" cy="27" r="3.3" fill="${domain.color}"/>
-    <text x="${textX}" y="30.8" fill="#bac2de" font-size="11" font-weight="500">${escapeXml(domain.label)}</text>`;
-    })
+  // Bottom-centered adaptive domain legend pill
+  const legendSvg = legend.rows
+    .flat()
+    .map(
+      ({ domain, dotCx, dotCy, textX, textY }) =>
+        `    <circle cx="${f1(dotCx)}" cy="${f1(dotCy)}" r="3.3" fill="${domain.color}"/>
+    <text x="${f1(textX)}" y="${f1(textY)}" fill="#bac2de" font-size="11" font-weight="500">${escapeXml(domain.label)}</text>`,
+    )
     .join("\n");
+  const legendBlockSvg =
+    legend.barW > 0
+      ? `
+    <!-- Bottom-centered Adaptive Domain Legend Pill -->
+    <rect x="${f1(legend.barX)}" y="${f1(legend.barY)}" width="${f1(legend.barW)}" height="${f1(legend.barH)}" rx="${f1(legend.rx)}" fill="rgba(24,24,37,0.74)" stroke="rgba(205,214,244,0.14)" stroke-width="1"/>
+${legendSvg}`
+      : "";
 
   const bgStarSvg = bgStars
     .map(
@@ -797,11 +934,7 @@ ${labelEls.join("\n")}
     <circle cx="29" cy="27" r="9" fill="url(#brand-glow)"/>
     <circle cx="29" cy="27" r="3.8" fill="#cba6f7"/>
     <text x="41" y="31" fill="#cba6f7" font-size="12" font-weight="700" letter-spacing="0.2">my-note</text>
-    <text x="${f1(41 + estimateTextWidth("my-note", 12) + 6)}" y="31" fill="#a6adc8" font-size="11.5" font-weight="500">${escapeXml(statsText)}</text>
-
-    <!-- Top-right Domain Legend Pill -->
-    <rect x="${legendBarX}" y="12" width="${legendBarW}" height="30" rx="15" fill="rgba(24,24,37,0.74)" stroke="rgba(205,214,244,0.14)" stroke-width="1"/>
-${legendSvg}
+    <text x="${f1(41 + estimateTextWidth("my-note", 12) + 6)}" y="31" fill="#a6adc8" font-size="11.5" font-weight="500">${escapeXml(statsText)}</text>${legendBlockSvg}
   </g>
 
   <!-- Crisp outer border -->
