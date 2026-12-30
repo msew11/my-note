@@ -42,9 +42,11 @@ public abstract class AbstractCallbackTemplate {
         if (isDuplicate(req)) {
             return buildAck(req);
         }
-        OrderEvent event = parseChannelPayload(req); // 抽象步骤：子类必须实现
+        // 抽象步骤：子类必须实现
+        OrderEvent event = parseChannelPayload(req);
         updateOrder(event);
-        afterOrderUpdated(event);                    // 钩子方法（Hook）：子类按需可选覆盖
+        // 钩子方法（Hook）：子类按需可选覆盖
+        afterOrderUpdated(event);
         return buildAck(req);
     }
 
@@ -84,7 +86,9 @@ public abstract class AbstractCallbackTemplate {
      ```java
      Map<String, UnaryOperator<BigDecimal>> discountRules = Map.of(
          "VIP", price -> price.multiply(new BigDecimal("0.85")),
-         "NEW_USER", price -> price.subtract(new BigDecimal("20")).max(BigDecimal.ZERO)
+         "NEW_USER", price -> price
+             .subtract(new BigDecimal("20"))
+             .max(BigDecimal.ZERO)
      );
      ```
 2. **回调模式（Callback）替代模板方法继承**

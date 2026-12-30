@@ -58,7 +58,8 @@ GoF 原书只强调了“找到第一个能处理的节点就停下”，但在�
       public void proceed(OrderContext ctx) {
           if (index < validators.size()) {
               OrderValidator current = validators.get(index++);
-              current.validate(ctx, this); // 节点可决定调用 chain.proceed(ctx) 放行，或直接短路返回
+              // 节点可决定调用 chain.proceed(ctx) 放行，或直接短路返回
+              current.validate(ctx, this);
           }
       }
   }

@@ -50,9 +50,11 @@ public class DclSingleton {
     private DclSingleton() {}
 
     public static DclSingleton getInstance() {
-        if (instance == null) {                      // 第一次检查：避免初始化后还走加锁路径
+        // 第一次检查：避免初始化后还走加锁路径
+        if (instance == null) {
             synchronized (DclSingleton.class) {
-                if (instance == null) {              // 第二次检查：防止多条线程同时穿过第一层后重复创建
+                // 第二次检查：防止多条线程同时穿过第一层后重复创建
+                if (instance == null) {
                     instance = new DclSingleton();
                 }
             }

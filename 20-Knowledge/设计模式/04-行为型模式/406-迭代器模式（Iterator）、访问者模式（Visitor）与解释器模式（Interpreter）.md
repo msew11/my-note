@@ -43,20 +43,21 @@ module: 行为型模式
 List<ResourceFile> files = List.of(new PdfFile(), new WordFile());
 Extractor extractor = new Extractor();
 for (ResourceFile file : files) {
-    // 编译报错！Java 是“单分派”语言：方法重载在【编译期】只看参数的静态类型 ResourceFile，
-    // 根本不会在运行期根据 file 的真实类型动态匹配 extract(PdfFile)！
+    // 编译报错！Java 是“单分派”语言：方法重载在【编译期】只看参数的静态类型
+    // ResourceFile，不会在运行期根据 file 真实类型动态匹配 extract(PdfFile)！
     extractor.extract(file);
 }
 ```
 - **单分派（Single Dispatch）**：Java / C++ / C# 只根据**方法调用者（接收者）的运行时类型**做一次动态多态分发（`override`），而**方法参数的类型绑定在编译期就写死了**（`overload`）。
 - **双分派（Double Dispatch）——访问者模式的灵魂黑魔法**：既然一次动态分发不够，那就**主动来回踢两脚球，做两次多态分发**！
   ```java
-  // 第一脚（第一次动态分发）：根据 file 的真实运行时类型，动态进入 PdfFile.accept()
+  // 第一脚（第一次动态分发）：
+  // 根据 file 的真实运行时类型，动态进入 PdfFile.accept()
   public class PdfFile implements ResourceFile {
       @Override
       public void accept(FileVisitor visitor) {
-          // 第二脚（第二次动态分发）：此时 this 的编译期静态类型已经是精准的 PdfFile！
-          // 同时结合 visitor 的运行时具体类型（压缩器 or 扫描器），精准落到目标方法！
+          // 第二脚（第二次动态分发）：此时 this 的编译期静态类型已是精准的 PdfFile，
+          // 再结合 visitor 运行时具体类型（压缩器 or 扫描器），精准落到目标方法！
           visitor.visit(this);
       }
   }

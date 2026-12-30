@@ -46,15 +46,26 @@ Netty 在高并发下的极致性能，离不开三个核心基础设施：**`Fa
 2. **游戏实时连接必配参数**：在服务端 `childOption` 中显式开启 `ChannelOption.TCP_NODELAY = true` 禁用 Nagle 算法，防止高频小包被内核攒批拖慢响应；同时配合 `SO_BACKLOG` 应对开服连接洪峰：
 ```kotlin
 val useEpoll = Epoll.isAvailable()
-val factory = if (useEpoll) EpollIoHandler.newFactory() else NioIoHandler.newFactory()
+val factory = if (useEpoll) {
+    EpollIoHandler.newFactory()
+} else {
+    NioIoHandler.newFactory()
+}
+val channelClass = if (useEpoll) {
+    EpollServerSocketChannel::class.java
+} else {
+    NioServerSocketChannel::class.java
+}
 val bossGroup = MultiThreadIoEventLoopGroup(1, factory)
 val workerGroup = MultiThreadIoEventLoopGroup(factory)
 
 ServerBootstrap()
     .group(bossGroup, workerGroup)
-    .channel(if (useEpoll) EpollServerSocketChannel::class.java else NioServerSocketChannel::class.java)
-    .option(ChannelOption.SO_BACKLOG, 1024)         // 增大全连接队列应对开服洪峰
-    .childOption(ChannelOption.TCP_NODELAY, true)   // 禁用 Nagle，游戏低延迟必开
+    .channel(channelClass)
+    // 增大全连接队列应对开服洪峰
+    .option(ChannelOption.SO_BACKLOG, 1024)
+    // 禁用 Nagle，游戏低延迟必开
+    .childOption(ChannelOption.TCP_NODELAY, true)
     .childOption(ChannelOption.ALLOCATOR, PooledByteBufAllocator.DEFAULT)
 ```
 

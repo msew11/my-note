@@ -45,7 +45,8 @@ module: Reactor 线程模型与事件流水线
 override fun initChannel(ch: SocketChannel) {
     val p = ch.pipeline()
 
-    // ① 握手与帧转换：先解 HTTP 握手并提取真实 IP 存入 Channel.attr，升级后再转二进制 ByteBuf
+    // ① 握手与帧转换：先解 HTTP 握手并提取真实 IP 存入 Channel.attr，
+    //    协议升级后再转二进制 ByteBuf
     p.addLast(HttpServerCodec(), HttpObjectAggregator(65536))
     p.addLast(ProxyIpExtractHandler())
     p.addLast(WebSocketServerProtocolHandler("/ws", null, true))
@@ -55,8 +56,10 @@ override fun initChannel(ch: SocketChannel) {
     p.addLast(IdleStateHandler(60, 0, 0), HeartBeatHandler())
 
     // ③ 协议安全与编解码：
-    //    入站 (Head → Tail)：CrcDecoder(验签) → CryptoDecoder(解密) → ProtobufDecoder(反序列化)
-    //    出站 (Tail → Head)：ProtobufEncoder(序列化) → CrcEncoder(加签/广播零拷贝透传) → BinaryToWebSocketEncoder
+    //    入站 (Head → Tail)：
+    //      CrcDecoder(验签) → CryptoDecoder(解密) → ProtobufDecoder(反序列化)
+    //    出站 (Tail → Head)：
+    //      ProtobufEncoder → CrcEncoder(加签/广播零拷贝) → BinaryToWebSocketEncoder
     p.addLast("crcDecoder", CrcDecoder())
     p.addLast("cryptoDecoder", CryptoDecoder())
     p.addLast("protobufDecoder", ProtobufDecoder())
@@ -76,10 +79,14 @@ class GateDispatchHandler : SimpleChannelInboundHandler<ClientPacket>() {
 
     // 1. TCP 建连：若集群处于维护态直接拒连，否则记录客户端 IP
     override fun channelActive(ctx: ChannelHandlerContext) {
-        if (!cluster.isRunning()) { ctx.close(); return }
+        if (!cluster.isRunning()) {
+            ctx.close()
+            return
+        }
     }
 
-    // 2. WebSocket 握手真正完成后，才创建后端会话 Actor 并绑定到 Channel.attr（防空连接白耗资源）
+    // 2. WebSocket 握手真正完成后，才创建后端会话 Actor 并绑定到 Channel.attr
+    //    （防空连接白耗资源）
     override fun userEventTriggered(ctx: ChannelHandlerContext, evt: Any) {
         if (evt is WebSocketServerProtocolHandler.HandshakeComplete) {
             val sessionActor = actorSystem.actorOf(SessionActor.props(ctx))
@@ -88,14 +95,17 @@ class GateDispatchHandler : SimpleChannelInboundHandler<ClientPacket>() {
         super.userEventTriggered(ctx, evt)
     }
 
-    // 3. 收包转发：Netty I/O 线程不执行任何重业务逻辑，直接 tell 给会话 Actor 后立刻释放线程
+    // 3. 收包转发：Netty I/O 线程不执行任何重业务逻辑，
+    //    直接 tell 给会话 Actor 后立刻释放线程
     override fun channelRead0(ctx: ChannelHandlerContext, msg: ClientPacket) {
-        ctx.channel().attr(sessionKey).get()?.actor?.tell(msg, ActorRef.noSender())
+        ctx.channel().attr(sessionKey).get()
+            ?.actor?.tell(msg, ActorRef.noSender())
     }
 
     // 4. 断连清理：通知会话 Actor 保存状态并退出
     override fun channelInactive(ctx: ChannelHandlerContext) {
-        ctx.channel().attr(sessionKey).get()?.actor?.tell(ClientDisconnected, ActorRef.noSender())
+        ctx.channel().attr(sessionKey).get()
+            ?.actor?.tell(ClientDisconnected, ActorRef.noSender())
     }
 }
 ```

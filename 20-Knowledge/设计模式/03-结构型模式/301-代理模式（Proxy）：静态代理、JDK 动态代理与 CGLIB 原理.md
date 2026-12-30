@@ -66,7 +66,8 @@ module: 结构型模式
 @Service
 public class OrderService {
     public void createOrder() {
-        // 坑！这里调的是 this.deductStock()，走的是原始目标对象，彻底绕开了代理外壳！
+        // 坑！这里调的是 this.deductStock()，走的是原始目标对象，
+        // 彻底绕开了代理外壳！
         this.deductStock();
     }
 

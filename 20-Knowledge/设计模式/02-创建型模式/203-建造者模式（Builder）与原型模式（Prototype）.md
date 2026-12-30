@@ -37,26 +37,47 @@ public final class HttpClientConfig {
         this.proxyPort = b.proxyPort;
     }
 
-    public static Builder builder(String baseUrl) { return new Builder(baseUrl); }
+    public static Builder builder(String baseUrl) {
+        return new Builder(baseUrl);
+    }
 
     public static final class Builder {
-        private final String baseUrl;        // 必填项放 Builder 构造器，编译期强制约束
-        private int connectTimeoutMs = 3000; // 选填项给合理默认值
+        // 必填项放 Builder 构造器，编译期强制约束
+        private final String baseUrl;
+        // 选填项给合理默认值
+        private int connectTimeoutMs = 3000;
         private int readTimeoutMs = 5000;
         private String proxyHost;
         private int proxyPort;
 
         private Builder(String baseUrl) {
-            if (baseUrl == null || baseUrl.isBlank()) throw new IllegalArgumentException("baseUrl required");
+            if (baseUrl == null || baseUrl.isBlank()) {
+                throw new IllegalArgumentException("baseUrl required");
+            }
             this.baseUrl = baseUrl;
         }
-        public Builder connectTimeoutMs(int ms) { this.connectTimeoutMs = ms; return this; }
-        public Builder readTimeoutMs(int ms) { this.readTimeoutMs = ms; return this; }
-        public Builder proxy(String host, int port) { this.proxyHost = host; this.proxyPort = port; return this; }
+
+        public Builder connectTimeoutMs(int ms) {
+            this.connectTimeoutMs = ms;
+            return this;
+        }
+
+        public Builder readTimeoutMs(int ms) {
+            this.readTimeoutMs = ms;
+            return this;
+        }
+
+        public Builder proxy(String host, int port) {
+            this.proxyHost = host;
+            this.proxyPort = port;
+            return this;
+        }
 
         public HttpClientConfig build() {
             if (readTimeoutMs < connectTimeoutMs) {
-                throw new IllegalArgumentException("readTimeoutMs must >= connectTimeoutMs");
+                throw new IllegalArgumentException(
+                    "readTimeoutMs must >= connectTimeoutMs"
+                );
             }
             if (proxyHost != null && (proxyPort <= 0 || proxyPort > 65535)) {
                 throw new IllegalArgumentException("Invalid proxyPort");

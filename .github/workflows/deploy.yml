@@ -333,13 +333,154 @@ jobs:
           cat << 'EOF' > quartz-site/quartz/styles/custom.scss
           @use "./variables.scss" as *;
 
-          // Prevent wide Excalidraw SVGs / images from overflowing article column
+          // Prevent wide Excalidraw SVGs, images, or code blocks from overflowing article column
+          .page {
+            max-width: 1580px;
+          }
+
+          @media all and (min-width: 1201px) {
+            .page:not([data-frame="full-width"]):not([data-frame="minimal"]) > #quartz-body {
+              grid-template-columns: clamp(320px, 24vw, 360px) minmax(0, 1fr) clamp(260px, 20vw, 300px);
+            }
+
+            .page > #quartz-body .sidebar.left {
+              padding: 5.5rem 1rem 2rem 1.25rem;
+            }
+          }
+
+          @media all and (min-width: 801px) and (max-width: 1200px) {
+            .page:not([data-frame="full-width"]):not([data-frame="minimal"]) > #quartz-body {
+              grid-template-columns: min(340px, 34vw) minmax(0, 1fr);
+            }
+
+            .page > #quartz-body .sidebar.left {
+              padding: 5.5rem 0.85rem 2rem 1rem;
+            }
+          }
+
+          .page > #quartz-body .page-header,
+          .page > #quartz-body footer,
           .page > #quartz-body div.center,
           .page > #quartz-body div.center > article {
             min-width: 0;
             max-width: 100%;
             box-sizing: border-box;
+          }
+
+          .page > #quartz-body div.center,
+          .page > #quartz-body div.center > article {
             overflow-x: clip;
+          }
+
+          // Code blocks: horizontal scroll inside block, fixed non-wrapping line numbers, zero page blow-out
+          :root,
+          body,
+          .markdown-rendered {
+            --code-white-space: pre;
+          }
+
+          article figure[data-rehype-pretty-code-figure],
+          article .el-pre,
+          article li,
+          article blockquote,
+          article .callout {
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+          }
+
+          article pre:not(:has(> code.mermaid)),
+          .markdown-rendered pre:not(:has(> code.mermaid)) {
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box;
+            white-space: pre !important;
+            word-break: normal !important;
+            overflow-wrap: normal !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+            position: relative;
+
+            &:has(> code) {
+              padding: 0 !important;
+              overflow: hidden !important;
+            }
+
+            > button.clipboard-button {
+              z-index: 2;
+            }
+
+            > code {
+              display: grid;
+              width: 100%;
+              max-width: 100%;
+              min-width: 0;
+              box-sizing: border-box;
+              padding: 0.85rem 0.75rem 0.85rem 0.5rem !important;
+              overflow-x: auto !important;
+              overflow-y: hidden;
+              -webkit-overflow-scrolling: touch;
+              white-space: pre !important;
+              word-break: normal !important;
+              overflow-wrap: normal !important;
+              scrollbar-width: thin;
+              scrollbar-color: rgba(186, 194, 222, 0.28) transparent;
+
+              &::-webkit-scrollbar {
+                height: 6px;
+              }
+
+              &::-webkit-scrollbar-track {
+                background: transparent;
+              }
+
+              &::-webkit-scrollbar-thumb {
+                background-color: rgba(186, 194, 222, 0.26);
+                border-radius: 999px;
+              }
+
+              &::-webkit-scrollbar-thumb:hover {
+                background-color: rgba(203, 166, 247, 0.58);
+              }
+
+              > [data-line] {
+                white-space: pre !important;
+                word-break: normal !important;
+                overflow-wrap: normal !important;
+                padding: 0 0.75rem 0 0.25rem;
+                box-sizing: border-box;
+
+                &::before {
+                  content: counter(line);
+                  counter-increment: line;
+                  display: inline-block;
+                  width: 2.8ch !important;
+                  min-width: 2.8ch !important;
+                  margin-right: 0.9rem !important;
+                  text-align: right;
+                  white-space: nowrap !important;
+                  word-break: keep-all !important;
+                  font-variant-numeric: tabular-nums;
+                  user-select: none;
+                  opacity: 0.55;
+                }
+              }
+            }
+          }
+
+          :root[saved-theme="light"] {
+            article pre:not(:has(> code.mermaid)) > code,
+            .markdown-rendered pre:not(:has(> code.mermaid)) > code {
+              scrollbar-color: rgba(76, 79, 105, 0.26) transparent;
+
+              &::-webkit-scrollbar-thumb {
+                background-color: rgba(76, 79, 105, 0.24);
+              }
+
+              &::-webkit-scrollbar-thumb:hover {
+                background-color: rgba(136, 57, 239, 0.52);
+              }
+            }
           }
 
           article img,
@@ -577,12 +718,27 @@ jobs:
           @media all and (min-width: 801px) {
             :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left {
               opacity: 0;
-              transition: opacity 0.25s ease;
+              transition: opacity 0.25s ease, width 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
             }
 
             :root[reader-mode="on"]:not([data-autohide-fresh="1"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:hover,
             :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:has(input:focus, textarea:focus, .search-container.active) {
               opacity: 1;
+              width: min(380px, calc(100vw - 2rem));
+              max-width: calc(100vw - 2rem);
+              z-index: 40;
+              background-color: var(--background-primary, var(--light));
+              border-right: 1px solid var(--background-modifier-border, var(--lightgray));
+              box-shadow: 10px 0 28px rgba(0, 0, 0, 0.24);
+            }
+
+            :root[reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:has(.search-container.active) {
+              z-index: 200;
+            }
+
+            :root[saved-theme="light"][reader-mode="on"]:not([data-autohide-fresh="1"]) body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:hover,
+            :root[saved-theme="light"][reader-mode="on"] body[data-slug] div#quartz-root.page div#quartz-body .sidebar.left:has(input:focus, textarea:focus, .search-container.active) {
+              box-shadow: 8px 0 24px rgba(17, 17, 27, 0.1);
             }
 
             :root[reader-mode="on"] button.readermode {
@@ -739,7 +895,12 @@ jobs:
             }
           }
 
-          // Uniform, compact nested folder indentation in left Explorer sidebar
+          // Full-title wrapping & uniform compact nested folder indentation in left Explorer sidebar
+          :root,
+          body {
+            --nav-item-white-space: normal;
+          }
+
           .explorer .explorer-content > ul.explorer-ul,
           .explorer .explorer-content > ul.nav-files-container {
             padding-left: 0 !important;
@@ -748,26 +909,71 @@ jobs:
             margin-inline-start: 0 !important;
           }
 
+          .explorer .explorer-content .tree-item {
+            margin-bottom: 2px;
+          }
+
           .explorer .explorer-content .nav-folder-title.tree-item-self {
-            padding-left: 18px !important;
+            position: relative;
+            height: auto !important;
+            min-height: 1.75rem;
+            align-items: flex-start !important;
+            padding: 4px 6px 4px 18px !important;
             padding-inline-start: 18px !important;
-            padding-right: 4px !important;
+            padding-inline-end: 6px !important;
             margin-inline-start: 0 !important;
+            line-height: 1.42 !important;
+            white-space: normal !important;
 
             > .tree-item-icon {
               position: absolute !important;
               left: 2px !important;
+              top: 0.42rem !important;
               margin: 0 !important;
               width: 14px !important;
               min-width: 14px !important;
             }
+
+            > div:not(.tree-item-icon) {
+              min-width: 0;
+              flex: 1 1 auto;
+              width: 100%;
+            }
+
+            .folder-button {
+              width: 100%;
+              max-width: 100%;
+              min-width: 0;
+              align-items: flex-start;
+              text-align: left;
+            }
           }
 
           .explorer .explorer-content .nav-file-title.tree-item-self {
-            padding-left: 6px !important;
+            height: auto !important;
+            min-height: 1.7rem;
+            align-items: flex-start !important;
+            padding: 4px 6px !important;
             padding-inline-start: 6px !important;
-            padding-right: 4px !important;
+            padding-inline-end: 6px !important;
             margin-inline-start: 0 !important;
+            line-height: 1.42 !important;
+            white-space: normal !important;
+          }
+
+          .explorer .explorer-content .nav-file-title-content,
+          .explorer .explorer-content .nav-folder-title-content,
+          .explorer .explorer-content .nav-file-title-content:not([contenteditable="true"]),
+          .explorer .explorer-content .nav-folder-title-content:not([contenteditable="true"]),
+          .explorer .explorer-content .folder-container div > button span,
+          .explorer .explorer-content .folder-container div > a,
+          .explorer .explorer-content ul li > a {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            overflow-wrap: break-word !important;
+            word-break: break-word !important;
+            line-height: 1.42 !important;
           }
 
           .explorer .explorer-content .folder-outer > ul.content,

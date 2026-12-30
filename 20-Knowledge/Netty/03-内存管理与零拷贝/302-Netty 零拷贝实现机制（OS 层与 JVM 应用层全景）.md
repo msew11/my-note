@@ -62,7 +62,10 @@ module: 内存管理与零拷贝
 2. **出站原地追加校验码**
    - 在出站编码器向数据包末尾追加 2 字节 CRC 时，先检查当前 `ByteBuf` 非包装视图、非 `CompositeByteBuf` 且尾部有足够可写空间，满足条件即原地写入，省去新分配缓冲区和整包数组拷贝：
    ```kotlin
-   if (msg.unwrap() == null && msg !is CompositeByteBuf && msg.writableBytes() >= 2) {
+   if (msg.unwrap() == null
+       && msg !is CompositeByteBuf
+       && msg.writableBytes() >= 2
+   ) {
        msg.writeShort(crc)
        out.add(msg.retain())
    } else {
