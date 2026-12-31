@@ -1,30 +1,78 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -10 1147 360" width="1147" height="360">
-  <rect x="10" y="-10" width="1147" height="360" fill="#ffffff" />
-  <text x="40.0" y="39.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">IdleStateHandler 心跳保活与游戏弱网断线重连恢复</text>
-  <rect x="40.0" y="70.0" width="500.0" height="250.0" rx="8" ry="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
-  <text x="54.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#166534" text-anchor="start">1. 正常保活：客户端写空闲发 Ping，服务端只做读空闲检测</text>
-  <rect x="60.0" y="125.0" width="214.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-  <text x="167.0" y="152.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">客户端</text>
-  <text x="167.0" y="170.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">writerIdleTime 超时</text>
-  <rect x="325.0" y="125.0" width="214.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-  <text x="432.0" y="152.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">服务端</text>
-  <text x="432.0" y="170.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">readerIdleTime 检测</text>
-  <path d="M 274.0 157.5 L 325.0 157.5" fill="none" stroke="#16a34a" stroke-width="2" />
-  <polygon points="325.0,157.5 315.0,152.5 315.0,162.5" fill="#16a34a" />
-  <text x="299.5" y="148.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">Ping 心跳</text>
-  <rect x="60.0" y="230.0" width="510.0" height="60.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-  <text x="315.0" y="264.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">连续 N 次读空闲未收包 → 服务端 ctx.close() 清理死连接</text>
-  <rect x="570.0" y="70.0" width="540.0" height="250.0" rx="8" ry="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="6,4" />
-  <text x="584.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#92400e" text-anchor="start">2. 弱网断线重连与状态恢复</text>
-  <rect x="590.0" y="125.0" width="290.0" height="70.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
-  <text x="735.0" y="154.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">channelInactive</text>
-  <text x="735.0" y="173.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">指数退避 (1s→2s→4s)+Jitter</text>
-  <rect x="880.0" y="125.0" width="247.0" height="70.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-  <text x="1003.5" y="154.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">重连新 Channel</text>
-  <text x="1003.5" y="173.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">Token 鉴权 + 携带 SeqId</text>
-  <path d="M 880.0 160.0 L 880.0 160.0" fill="none" stroke="#2563eb" stroke-width="2" />
-  <polygon points="880.0,160.0 870.0,155.0 870.0,165.0" fill="#2563eb" />
-  <rect x="590.0" y="230.0" width="500.0" height="60.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-  <text x="840.0" y="264.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">服务端会话保留窗口内：绑定新 Channel 并补发遗漏状态帧</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -12 1520 1116" width="1520" height="1116">
+  <rect x="10" y="-12" width="1520" height="1116" fill="#ffffff" />
+  <text x="40.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">长连接心跳检测（IdleStateHandler）与游戏弱网断线重连时序图</text>
+  <rect x="40.0" y="152.0" width="1460.0" height="228.0" rx="8" ry="8" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="176.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#166534" text-anchor="start">阶段 ① 正常保活：业务包自动续命 + 客户端单向轻量心跳</text>
+  <rect x="40.0" y="400.0" width="1460.0" height="278.0" rx="8" ry="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="424.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#991b1b" text-anchor="start">阶段 ② 弱网半开假活（Half-Open）与服务端兜底清理</text>
+  <rect x="40.0" y="698.0" width="1460.0" height="304.0" rx="8" ry="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="722.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e40af" text-anchor="start">阶段 ③ 指数退避重连与无感状态恢复（新 Channel 绑定 + 增量补帧）</text>
+  <path d="M 240.0 132.0 L 240.0 1002.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <path d="M 770.0 132.0 L 770.0 1002.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <path d="M 1300.0 132.0 L 1300.0 1002.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <rect x="100.0" y="72.0" width="280.0" height="60.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="240.0" y="96.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">客户端</text>
+  <text x="240.0" y="114.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">（手游 / App · writerIdleTime）</text>
+  <rect x="595.0" y="72.0" width="350.0" height="60.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="770.0" y="96.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">网关 Netty Pipeline</text>
+  <text x="770.0" y="114.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">（IdleStateHandler + HeartBeatHandler）</text>
+  <rect x="1155.0" y="72.0" width="290.0" height="60.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="1300.0" y="96.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#78350f" text-anchor="middle">游戏会话 Actor</text>
+  <text x="1300.0" y="114.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#78350f" text-anchor="middle">（对局 / 房间状态管理）</text>
+  <rect x="622.0" y="196.0" width="296.0" height="52.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="770.0" y="217.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">自动重置 readerIdleTime 计时</text>
+  <text x="770.0" y="233.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">读空闲容错计数清零（= 0）</text>
+  <path d="M 240.0 222.0 L 622.0 222.0" fill="none" stroke="#16a34a" stroke-width="2.0" />
+  <polygon points="622.0,222.0 612.0,227.0 612.0,217.0" fill="#16a34a" />
+  <polygon points="240.0,222.0 250.0,217.0 250.0,227.0" fill="#16a34a" />
+  <text x="431.0" y="209.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#15803d" text-anchor="middle">1. 正常业务数据包往返（无需额外发心跳）</text>
+  <rect x="100.0" y="292.0" width="280.0" height="58.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="240.0" y="316.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">写空闲超时（writerIdleTime）</text>
+  <text x="240.0" y="332.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">一段时间内无业务消息发出</text>
+  <rect x="622.0" y="295.0" width="296.0" height="52.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="770.0" y="316.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">收到 Ping：刷新 readerIdleTime</text>
+  <text x="770.0" y="332.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">清空容错计数（被动检测省资源）</text>
+  <path d="M 380.0 321.0 L 622.0 321.0" fill="none" stroke="#0d9488" stroke-width="2.0" />
+  <polygon points="622.0,321.0 612.0,326.0 612.0,316.0" fill="#0d9488" />
+  <text x="501.0" y="307.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f766e" text-anchor="middle">2. 单向轻量 Ping 心跳</text>
+  <text x="501.0" y="339.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569" text-anchor="middle">（省去服务端群发开销）</text>
+  <path d="M 240.0 466.0 L 770.0 466.0" fill="none" stroke="#ef4444" stroke-width="2.0" stroke-dasharray="6,4" />
+  <rect x="335.0" y="438.0" width="340.0" height="56.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.0" />
+  <text x="505.0" y="461.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#991b1b" text-anchor="middle">✕ 电梯 / 地铁弱网断开（无 FIN / RST）</text>
+  <text x="505.0" y="477.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#991b1b" text-anchor="middle">TCP 陷入半开假活，服务端仍 ESTABLISHED</text>
+  <rect x="555.0" y="516.0" width="430.0" height="58.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.0" />
+  <text x="770.0" y="540.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#991b1b" text-anchor="middle">连续 3 次 READER_IDLE（如 15s × 3 = 45s）</text>
+  <text x="770.0" y="556.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#991b1b" text-anchor="middle">userEventTriggered → 容错满，ctx.close() 关旧 Channel</text>
+  <rect x="1130.0" y="594.0" width="340.0" height="58.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.0" />
+  <text x="1300.0" y="618.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">进入 30s~60s 断线保留窗口</text>
+  <text x="1300.0" y="634.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">保留对局 / 位置状态，暂不踢下线</text>
+  <path d="M 770.0 623.0 L 1130.0 623.0" fill="none" stroke="#d97706" stroke-width="2.0" />
+  <polygon points="1130.0,623.0 1120.0,628.0 1120.0,618.0" fill="#d97706" />
+  <text x="950.0" y="610.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#b45309" text-anchor="middle">3. channelInactive 通知玩家掉线</text>
+  <rect x="72.0" y="738.0" width="336.0" height="58.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.0" />
+  <text x="240.0" y="762.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">感知 channelInactive 触发指数退避</text>
+  <text x="240.0" y="778.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">1s → 2s → 4s → 8s + Jitter（防重连风暴）</text>
+  <path d="M 408.0 767.0 L 770.0 767.0" fill="none" stroke="#2563eb" stroke-width="2.0" />
+  <polygon points="770.0,767.0 760.0,772.0 760.0,762.0" fill="#2563eb" />
+  <text x="588.9" y="754.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1d4ed8" text-anchor="middle">4. 网络恢复，TCP 建连创建新 Channel</text>
+  <rect x="615.0" y="826.0" width="310.0" height="56.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.0" />
+  <text x="770.0" y="849.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">Token 鉴权通过</text>
+  <text x="770.0" y="865.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">将新 Channel 上下文转交会话 Actor</text>
+  <rect x="1130.0" y="826.0" width="340.0" height="56.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.0" />
+  <text x="1300.0" y="849.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="middle">绑定新 Channel，取消超时清理</text>
+  <text x="1300.0" y="865.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="middle">检索 lastSeqId 之后遗漏的状态帧</text>
+  <path d="M 240.0 854.0 L 615.0 854.0" fill="none" stroke="#2563eb" stroke-width="2.0" />
+  <polygon points="615.0,854.0 605.0,859.0 605.0,849.0" fill="#2563eb" />
+  <text x="427.5" y="841.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1d4ed8" text-anchor="middle">5. 发送 Token + lastSeqId（最后已收序号）</text>
+  <path d="M 925.0 854.0 L 1130.0 854.0" fill="none" stroke="#0d9488" stroke-width="2.0" />
+  <polygon points="1130.0,854.0 1120.0,859.0 1120.0,849.0" fill="#0d9488" />
+  <text x="1027.5" y="841.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f766e" text-anchor="middle">6. 转发鉴权重连请求</text>
+  <rect x="86.0" y="922.0" width="308.0" height="52.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.0" />
+  <text x="240.0" y="951.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">重放增量状态帧 → 对局无缝恢复</text>
+  <path d="M 1300.0 948.0 L 394.0 948.0" fill="none" stroke="#16a34a" stroke-width="2.5" />
+  <polygon points="394.0,948.0 404.0,943.0 404.0,953.0" fill="#16a34a" />
+  <text x="1035.0" y="934.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#15803d" text-anchor="middle">7. 经新 Channel 补发 lastSeqId 之后的增量状态帧（房间同步 / 结算）</text>
+  <rect x="40.0" y="1028.0" width="1460.0" height="46.0" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+  <text x="770.0" y="1054.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#334155" text-anchor="middle">为何不能只靠 TCP KeepAlive？默认 2 小时过慢且无法感知应用层假死；生产标配 = 秒级单向心跳 + 连续 N 次容错 + 退避 Jitter + 会话保留补帧</text>
 </svg>
