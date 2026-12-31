@@ -18,8 +18,8 @@ module: Reactor 线程模型与事件流水线
 | **主从 Reactor 多线程** | Boss 专注 `accept`，Worker 专注 `read/write` | **Netty 默认推荐**，天然支持多核扩展，连接建立与数据读写彻底解耦 |
 
 Netty 将主从 Reactor 精准映射为两个 `EventLoopGroup`：
-- **BossGroup（MainReactor）**：监听单个端口时通常只需 **1 个线程**，内部 `EventLoop` 专门轮询 `OP_ACCEPT` 事件。收到新连接后，将其封装为 `NioSocketChannel` 并通过轮询策略（`PowerOfTwoEventExecutorChooser` 等）分配给 `WorkerGroup` 中的某一个 `EventLoop`。
-- **WorkerGroup（SubReactor）**：默认线程数为 `CPU 核心数 * 2`。每个 `EventLoop` 内部独占一个 `Selector` 和一个异步任务队列，负责监听绑定到自己身上的所有 `Channel` 的 `OP_READ` / `OP_WRITE` 事件，并驱动 [[202-Channel、Pipeline 与 ChannelHandler 责任链传播机制#1. Head/Tail 双向链表与事件传播方向|Pipeline 责任链]] 执行编解码与事件分发。
+- **BossGroup（MainReactor）**：监听单个端口时通常只需 **1 个线程**，内部 `EventLoop` 专门轮询 [[101-Java BIO、NIO 与 Linux epoll 多路复用原理（LT 与 ET）#`SelectionKey` 的四种就绪事件|OP_ACCEPT]] 事件。收到新连接后，将其封装为 `NioSocketChannel` 并通过轮询策略（`PowerOfTwoEventExecutorChooser` 等）分配给 `WorkerGroup` 中的某一个 `EventLoop`。
+- **WorkerGroup（SubReactor）**：默认线程数为 `CPU 核心数 * 2`。每个 `EventLoop` 内部独占一个 `Selector` 和一个异步任务队列，负责监听绑定到自己身上的所有 `Channel` 的 [[101-Java BIO、NIO 与 Linux epoll 多路复用原理（LT 与 ET）#`SelectionKey` 的四种就绪事件|OP_READ / OP_WRITE]] 事件，并驱动 [[202-Channel、Pipeline 与 ChannelHandler 责任链传播机制#1. Head/Tail 双向链表与事件传播方向|Pipeline 责任链]] 执行编解码与事件分发。
 
 ## 2. 单线程无锁化：`inEventLoop()` 与 `MpscQueue`
 

@@ -15,6 +15,20 @@ module: I/O 模型与底层基础
   - **Buffer（缓冲区）**：数据读写的中转站，底层通过 `position`、`limit`、`capacity` 三个指针控制读写模式切换（`flip()`）。
   - **Selector（多路复用器）**：单线程轮询注册在其上的所有 `Channel`，操作系统只在连接真正**就绪（Ready）**时返回对应的 `SelectionKey` 集合。
 
+### `SelectionKey` 的四种就绪事件
+
+把 `Channel` 注册到 `Selector` 时，需要声明自己关心哪些**就绪事件**（常量定义在 `SelectionKey` 中），`Selector` 后续也只会在对应事件就绪时通知应用线程：
+
+| 事件常量 | 触发时机（通俗含义） | 常见监听角色 |
+| :--- | :--- | :--- |
+| **`OP_ACCEPT`** | 服务端端口收到新的客户端连接请求，可以调用 `accept()` 接收 | 服务端监听通道（Netty 中的 `BossGroup`） |
+| **`OP_CONNECT`** | 客户端主动发起连接后，TCP 三次握手完成、连接已建立 | 客户端通道 |
+| **`OP_READ`** | 内核接收缓冲区已有数据到达（或收到对端关闭信号），可以调用 `read()` 读取 | 已建立连接的通信通道（Netty 中的 `WorkerGroup`） |
+| **`OP_WRITE`** | 内核发送缓冲区还有空闲空间，可以继续调用 `write()` 写入 | 仅在写缓冲满时临时监听 |
+
+- **工程避坑：为什么平时只注册 `OP_READ`，而不常驻注册 `OP_WRITE`？**
+  只要操作系统的发送缓冲区没写满，连接几乎每时每刻都处于“可写”状态。如果一直注册 `OP_WRITE`，`Selector.select()` 会不断立即返回，导致线程空转把 CPU 打满。工程上的标准做法（也是 Netty 的实现方式）是：**常态下只关注 `OP_READ`**；只有当一次 `write()` 写不完（内核发送缓冲区已满、发生半写）时，才临时注册 `OP_WRITE`，等缓冲区腾出空位把剩余数据发完后**立刻取消注册**。
+
 ## 2. 操作系统多路复用：`select`、`poll` 与 `epoll`
 
 Java NIO 的 `Selector` 在 Linux 底层默认基于 `epoll` 实现。理解 `epoll` 为什么快，需要先看清 `select` 与 `poll` 的结构性瓶颈：
