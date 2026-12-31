@@ -1,36 +1,118 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -10 997 420" width="997" height="420">
-  <rect x="10" y="-10" width="997" height="420" fill="#ffffff" />
-  <text x="40.0" y="39.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">自定义二进制协议帧结构与 LengthFieldBasedFrameDecoder 拆包</text>
-  <rect x="40.0" y="70.0" width="920.0" height="140.0" rx="8" ry="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="6,4" />
-  <text x="54.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#92400e" text-anchor="start">自定义二进制协议帧结构（解决 TCP 无边界字节流粘包/拆包）</text>
-  <rect x="70.0" y="115.0" width="110.0" height="65.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
-  <text x="125.0" y="142.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">魔数</text>
-  <text x="125.0" y="160.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">2B</text>
-  <rect x="210.0" y="115.0" width="100.0" height="65.0" rx="8" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
-  <text x="260.0" y="142.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">版本</text>
-  <text x="260.0" y="160.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">1B</text>
-  <rect x="340.0" y="115.0" width="147.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-  <text x="413.5" y="142.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">协议号 MsgId</text>
-  <text x="413.5" y="160.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">2B / 4B</text>
-  <rect x="510.0" y="115.0" width="120.0" height="65.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-  <text x="570.0" y="142.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">Length</text>
-  <text x="570.0" y="160.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">4B</text>
-  <rect x="660.0" y="115.0" width="260.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-  <text x="790.0" y="142.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">Protobuf 二进制包体</text>
-  <text x="790.0" y="160.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">(Varint 变长编码)</text>
-  <rect x="40.0" y="240.0" width="920.0" height="140.0" rx="8" ry="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
-  <text x="54.0" y="263.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">LengthFieldBasedFrameDecoder 核心参数映射</text>
-  <rect x="70.0" y="285.0" width="199.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-  <text x="169.5" y="312.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">lengthFieldOffset</text>
-  <text x="169.5" y="330.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">长度字段起始偏移</text>
-  <rect x="295.0" y="285.0" width="199.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-  <text x="394.5" y="312.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">lengthFieldLength</text>
-  <text x="394.5" y="330.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">长度字段自身字节数</text>
-  <rect x="525.0" y="285.0" width="225.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-  <text x="637.5" y="312.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">lengthAdjustment</text>
-  <text x="637.5" y="330.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">长度后到包体的偏移调整</text>
-  <rect x="760.0" y="285.0" width="217.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-  <text x="868.5" y="312.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">initialBytesToStrip</text>
-  <text x="868.5" y="330.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">解码后跳过字节数</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 -10 1556 874" width="1556" height="874">
+  <rect x="12" y="-10" width="1556" height="874" fill="#ffffff" />
+  <text x="40.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">TCP 无边界字节流拆包与 LengthFieldBasedFrameDecoder 五大参数映射</text>
+  <rect x="40.0" y="62.0" width="1500.0" height="178.0" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="85.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#334155" text-anchor="start">① TCP 无边界字节流：粘包与拆包现场 → 经 LengthFieldBasedFrameDecoder 按长度字段精准定界</text>
+  <rect x="64.0" y="146.0" width="156.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="142.0" y="174.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">Frame 1 (消息 A)</text>
+  <rect x="220.0" y="146.0" width="156.0" height="50.0" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+  <text x="298.0" y="174.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#312e81" text-anchor="middle">Frame 2 (消息 B)</text>
+  <rect x="376.0" y="146.0" width="168.0" height="50.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="460.0" y="174.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">Frame 3 前半 (C1)</text>
+  <path d="M 554.0 140.0 L 554.0 202.0" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+  <rect x="564.0" y="146.0" width="168.0" height="50.0" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="648.0" y="174.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#7c2d12" text-anchor="middle">Frame 3 后半 (C2)</text>
+  <path d="M 64.0 140.0 L 64.0 126.0 L 376.0 126.0 L 376.0 140.0" fill="none" stroke="#d97706" stroke-width="1.5" />
+  <text x="219.9" y="112.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#b45309" text-anchor="middle">粘包：A + B 粘连（发送缓冲 / Nagle 攒批）</text>
+  <path d="M 376.0 140.0 L 376.0 126.0 L 732.0 126.0 L 732.0 140.0" fill="none" stroke="#dc2626" stroke-width="1.5" />
+  <text x="554.0" y="112.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#b91c1c" text-anchor="middle">拆包：大包 C 超 MSS (~1460B) 被拆为 C1 / C2</text>
+  <text x="398.0" y="218.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#64748b" text-anchor="middle">TCP 只保证字节按序到达，无应用层消息边界</text>
+  <path d="M 732.0 171.0 L 820.0 171.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="820.0,171.0 810.0,176.0 810.0,166.0" fill="#2563eb" />
+  <text x="776.0" y="156.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8" text-anchor="middle">入站字节流</text>
+  <rect x="820.0" y="124.0" width="274.0" height="88.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="957.0" y="155.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">LengthFieldBasedFrameDecoder</text>
+  <text x="957.0" y="171.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">按长度字段切分完整单帧</text>
+  <text x="957.0" y="187.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">不足暂存累加 · 多出保留下轮</text>
+  <path d="M 1094.0 171.0 L 1146.0 171.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1146.0,171.0 1136.0,176.0 1136.0,166.0" fill="#16a34a" />
+  <text x="1334.0" y="118.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#15803d" text-anchor="middle">定界输出：逐个完整单帧 → 交由 ProtobufDecoder</text>
+  <rect x="1146.0" y="144.0" width="114.0" height="52.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1203.0" y="165.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">完整</text>
+  <text x="1203.0" y="180.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">Frame 1</text>
+  <rect x="1276.0" y="144.0" width="114.0" height="52.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1333.0" y="165.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">完整</text>
+  <text x="1333.0" y="180.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">Frame 2</text>
+  <rect x="1406.0" y="144.0" width="114.0" height="52.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1463.0" y="165.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">完整</text>
+  <text x="1463.0" y="180.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">Frame 3</text>
+  <text x="1334.0" y="218.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#15803d" text-anchor="middle">互不粘连 · 零半包残帧</text>
+  <path d="M 957.0 212.0 L 957.0 272.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="957.0,272.0 952.0,262.0 962.0,262.0" fill="#d97706" />
+  <text x="972.0" y="256.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#b45309" text-anchor="start">放大解剖单帧字节结构与 5 大参数</text>
+  <rect x="40.0" y="274.0" width="1500.0" height="562.0" rx="8" ry="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="297.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#075985" text-anchor="start">② 自定义游戏协议单帧字节结构（连续无缝字节条）与五大核心参数精确映射</text>
+  <rect x="260.0" y="314.0" width="1060.0" height="50.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="790.0" y="334.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="middle">⑤ maxFrameLength（安全护栏，如 64KB / 1MB）：整帧字节上限 [0 .. 9+N-1]</text>
+  <text x="790.0" y="349.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="middle">防恶意伪造超大 Length（如 2GB）撑爆堆外内存 → 超限立即抛 TooLongFrameException / 无栈异常断连</text>
+  <path d="M 80.0 390.0 L 80.0 376.0 L 1500.0 376.0 L 1500.0 390.0" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+  <rect x="130.0" y="396.0" width="410.0" height="42.0" rx="8" ry="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5" />
+  <text x="335.0" y="412.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#312e81" text-anchor="middle">① lengthFieldOffset = 5</text>
+  <text x="335.0" y="427.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#312e81" text-anchor="middle">长度字段前的头部偏移：魔数 2B + 版本 1B + MsgId 2B</text>
+  <path d="M 80.0 456.0 L 80.0 446.0 L 590.0 446.0 L 590.0 456.0" fill="none" stroke="#4f46e5" stroke-width="2" />
+  <rect x="594.0" y="396.0" width="222.0" height="42.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="705.0" y="412.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#78350f" text-anchor="middle">② lengthFieldLength = 4</text>
+  <text x="705.0" y="427.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#78350f" text-anchor="middle">Length 字段自身占 4 Bytes</text>
+  <path d="M 590.0 456.0 L 590.0 446.0 L 820.0 446.0 L 820.0 456.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <rect x="920.0" y="396.0" width="480.0" height="42.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1160.0" y="412.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">有效载荷读取长度 = Length 字段值 (N) + lengthAdjustment</text>
+  <text x="1160.0" y="427.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">本例 Length 紧贴 Body 且仅计 Body 字节数 → 精准读取 N Bytes</text>
+  <path d="M 820.0 456.0 L 820.0 446.0 L 1500.0 446.0 L 1500.0 456.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <rect x="80.0" y="458.0" width="180.0" height="80.0" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+  <text x="170.0" y="485.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e1b4b" text-anchor="middle">魔数 (Magic)</text>
+  <text x="170.0" y="501.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e1b4b" text-anchor="middle">2 Bytes</text>
+  <text x="170.0" y="517.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e1b4b" text-anchor="middle">防非法请求 (如 0xCAFE)</text>
+  <rect x="260.0" y="458.0" width="140.0" height="80.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+  <text x="330.0" y="485.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0c4a6e" text-anchor="middle">版本号 (Ver)</text>
+  <text x="330.0" y="501.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0c4a6e" text-anchor="middle">1 Byte</text>
+  <text x="330.0" y="517.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0c4a6e" text-anchor="middle">协议兼容演进</text>
+  <rect x="400.0" y="458.0" width="190.0" height="80.0" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+  <text x="495.0" y="485.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#134e4a" text-anchor="middle">协议号 (MsgId)</text>
+  <text x="495.0" y="501.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#134e4a" text-anchor="middle">2 Bytes (或 4B)</text>
+  <text x="495.0" y="517.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#134e4a" text-anchor="middle">路由到具体业务 Handler</text>
+  <rect x="590.0" y="458.0" width="230.0" height="80.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+  <text x="705.0" y="485.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">长度 (Length)</text>
+  <text x="705.0" y="501.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">4 Bytes (大端 int)</text>
+  <text x="705.0" y="517.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">记录包体字节数：值 = N</text>
+  <rect x="820.0" y="458.0" width="680.0" height="80.0" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1160.0" y="485.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">Protobuf Body（二进制消息体 · Varint 变长编码）</text>
+  <text x="1160.0" y="501.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">N Bytes</text>
+  <text x="1160.0" y="517.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="middle">体积小 · 编解码极快 · 跨语言（游戏/RPC 首选）</text>
+  <path d="M 80.0 538.0 L 80.0 548.0" fill="none" stroke="#475569" stroke-width="1.5" />
+  <path d="M 260.0 538.0 L 260.0 548.0" fill="none" stroke="#475569" stroke-width="1.5" />
+  <path d="M 400.0 538.0 L 400.0 548.0" fill="none" stroke="#475569" stroke-width="1.5" />
+  <path d="M 590.0 538.0 L 590.0 548.0" fill="none" stroke="#475569" stroke-width="1.5" />
+  <path d="M 820.0 538.0 L 820.0 548.0" fill="none" stroke="#475569" stroke-width="1.5" />
+  <path d="M 1500.0 538.0 L 1500.0 548.0" fill="none" stroke="#475569" stroke-width="1.5" />
+  <text x="170.0" y="560.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#4338ca" text-anchor="middle">字节 [0 .. 1]</text>
+  <text x="330.0" y="560.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0369a1" text-anchor="middle">字节 [2]</text>
+  <text x="495.0" y="560.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f766e" text-anchor="middle">字节 [3 .. 4]</text>
+  <text x="705.0" y="560.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#b45309" text-anchor="middle">字节 [5 .. 8]</text>
+  <text x="1160.0" y="560.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#15803d" text-anchor="middle">字节 [9 .. 9 + N - 1]</text>
+  <path d="M 80.0 574.0 L 80.0 586.0 L 816.0 586.0 L 816.0 574.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4" />
+  <path d="M 448.0 586.0 L 448.0 618.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4" />
+  <polygon points="448.0,618.0 443.0,608.0 453.0,608.0" fill="#7c3aed" />
+  <text x="462.0" y="603.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#6d28d9" text-anchor="start">✂ 帧首剥离区 [0..8]（共 9 Bytes）</text>
+  <rect x="80.0" y="620.0" width="690.0" height="108.0" rx="8" ry="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5" />
+  <text x="425.0" y="654.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#4c1d95" text-anchor="middle">④ initialBytesToStrip（解码后从帧首剥离的字节数）</text>
+  <text x="425.0" y="669.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#4c1d95" text-anchor="middle">• 设为 9：直接剥离全部协议头 [0..8]，下游 ProtobufDecoder 只收到纯净 Body</text>
+  <text x="425.0" y="684.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#4c1d95" text-anchor="middle">• 设为 0 或 3：保留协议号 MsgId [3..4] 供后续业务路由器分发（常配合自定义 FrameDecoder）</text>
+  <text x="425.0" y="699.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#4c1d95" text-anchor="middle">• 效果：控制下游 Handler 拿到的是“净载荷”还是“带路由头的完整业务帧”</text>
+  <path d="M 824.0 572.0 L 824.0 590.0 L 1155.0 590.0 L 1155.0 618.0" fill="none" stroke="#0d9488" stroke-width="2" />
+  <polygon points="1155.0,618.0 1150.0,608.0 1160.0,608.0" fill="#0d9488" />
+  <text x="838.0" y="578.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f766e" text-anchor="start">锚定 Length 末尾与 Body 起点接缝（偏移基准点）</text>
+  <rect x="810.0" y="620.0" width="690.0" height="108.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+  <text x="1155.0" y="654.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#134e4a" text-anchor="middle">③ lengthAdjustment = 0（长度字段末尾到包体起点的修正偏移）</text>
+  <text x="1155.0" y="669.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#134e4a" text-anchor="middle">• 本例 Length 紧贴 Body 且值仅含 Body 长度 N → 无需修正，设为 0</text>
+  <text x="1155.0" y="684.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#134e4a" text-anchor="middle">• 若 Length 与 Body 间夹有附加字段（如 4B CRC 校验码）→ 设为 +4</text>
+  <text x="1155.0" y="699.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#134e4a" text-anchor="middle">• 若 Length 记录的是“含协议头的整帧总长” → 设为 -(offset + length) = -9</text>
+  <rect x="80.0" y="746.0" width="690.0" height="70.0" rx="8" ry="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="425.0" y="769.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#92400e" text-anchor="middle">典型 Netty 编解码链</text>
+  <text x="425.0" y="784.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#92400e" text-anchor="middle">入站：LengthFieldBasedFrameDecoder（拆包） → ProtobufDecoder（反序列化）</text>
+  <text x="425.0" y="799.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#92400e" text-anchor="middle">出站：LengthFieldPrepender（自动补长度头） → ProtobufEncoder（序列化）</text>
+  <rect x="810.0" y="746.0" width="690.0" height="70.0" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+  <text x="1155.0" y="769.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155" text-anchor="middle">工程实战补充：WebSocket 二进制帧（BinaryWebSocketFrame）自带帧边界</text>
+  <text x="1155.0" y="784.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155" text-anchor="middle">若网关统一走 WebSocket，可省去长度拆包器，直接接 CRC / 加密 / Protobuf 编解码</text>
+  <text x="1155.0" y="799.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155" text-anchor="middle">并在业务分发前按协议号（MsgId）做滑动/计数限流防外挂刷包</text>
 </svg>
