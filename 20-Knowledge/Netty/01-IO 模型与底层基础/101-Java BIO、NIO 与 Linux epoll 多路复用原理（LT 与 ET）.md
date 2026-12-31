@@ -57,11 +57,28 @@ Java NIO 的 `Selector` 在 Linux 底层默认基于 `epoll` 实现。理解 `ep
 
 `epoll` 支持两种事件触发模式，直接决定了上层框架的系统调用频率与编码复杂度：
 
-- **LT（Level-Triggered，水平触发，默认）**：只要接收缓冲区还有数据未读完，每次调用 `epoll_wait` 都会持续通知。容错率高，即使一次没读完下次还会提醒，不易漏读。
-- **ET（Edge-Triggered，边缘触发）**：仅在状态发生变化时（如缓冲区从无数据变为有数据）通知**一次**。要求应用层必须配合**非阻塞 I/O + 循环 `read()` 直到返回 `EAGAIN`**，否则剩余数据将再也收不到通知。
-- **JDK NIO vs Netty Native Epoll**：
-  - JDK NIO 的 `Selector` 为了跨平台兼容，在 Linux 上默认使用 **LT 模式**，且需要经过 JVM 层的多重封装。
-  - Netty 自研了 `EpollEventLoopGroup`（基于 JNI 直接调用 Linux 原生 `epoll`），默认采用 **ET 模式**，大幅减少了 `epoll_wait` 的系统调用次数，并支持 `TCP_CORK`、`SO_REUSEPORT` 等 Linux 特有参数，进一步压榨极限吞吐。
+### LT（水平触发）与 ET（边缘触发）
+
+- **LT（Level-Triggered，水平触发，默认）**：只要接收缓冲区还有数据未读完，每次调用 `epoll_wait` 都会持续通知。容错率高，即使一次没读完下次还会提醒，不易漏读，但可能带来多余的重复唤醒。
+- **ET（Edge-Triggered，边缘触发）**：仅在状态发生变化时（如缓冲区从无数据变为有数据）通知**一次**。它大幅减少了 `epoll_wait` 的触发与系统调用次数，但要求应用层必须配合**非阻塞 I/O + 循环 `read()` 直到返回 `EAGAIN`**，否则剩余数据将再也收不到通知。
+
+### Netty 的两套传输实现：JDK NIO vs Native Epoll
+
+理解了 LT 与 ET 的取舍，就能看懂 Netty 为什么在封装 JDK NIO 之外，还专门为 Linux 打造了一套原生 `epoll` 传输层。在 Netty 中，两者分别对应一套完整的 `EventLoopGroup` / `EventLoop` 与 `Channel` 体系：
+
+- **JDK NIO 体系**：`NioEventLoopGroup` / `NioEventLoop`（配合 `NioServerSocketChannel`、`NioSocketChannel`），底层封装 JDK 标准的 `java.nio.channels.Selector`，再由 JVM 适配到各操作系统的多路复用接口。
+- **Netty Native Epoll 体系**：`EpollEventLoopGroup` / `EpollEventLoop`（配合 `EpollServerSocketChannel`、`EpollSocketChannel`），绕过 JDK NIO 层，直接通过 **JNI** 调用 Linux 原生 `epoll` 系统调用。
+
+| 对比维度 | JDK NIO（`NioEventLoop` / `NioEventLoopGroup`） | Netty Native Epoll（`EpollEventLoop` / `EpollEventLoopGroup`） |
+| :--- | :--- | :--- |
+| **底层实现链路** | Netty → JDK NIO `Selector` → 操作系统多路复用 | Netty → **JNI 直调** Linux 原生 `epoll` |
+| **平台兼容性** | **跨平台**（Windows / macOS / Linux 通用） | **仅限 Linux**（macOS / BSD 可用对应的 `KQueue`） |
+| **默认触发模式** | Linux 下默认 **LT（水平触发）** | 默认 **ET（边缘触发）**，减少 `epoll_wait` 唤醒与系统调用次数 |
+| **内存与 GC 开销** | 经过 JVM 层 `SelectionKey` 等对象封装，存在额外对象分配与 GC 压力 | 绕过 JDK NIO 包装，直接面向原生结构与堆外内存，**GC 开销更低** |
+| **Linux 原生特性** | 受限于 JDK 标准 Socket API，无法开启 | 原生支持 **`SO_REUSEPORT`**（多监听内核级负载均衡）、**`TCP_CORK`**（聚合小包）等参数 |
+| **空轮询 Bug** | 受 JDK NIO `Selector` 空轮询 Bug 影响，需 Netty 计数重建兜底 | 绕开 JDK `Selector`，天然不受该 Bug 影响 |
+
+- **工程选型建议**：日常跨平台开发（Windows / macOS）默认使用 `NioEventLoopGroup`；Linux 生产环境追求更低 GC 与极限吞吐时，优先引入 `netty-transport-native-epoll` 切换为 `EpollEventLoopGroup`。实际项目中常用 `Epoll.isAvailable()` 动态判断：Linux 线上自动启用 Native Epoll，本地非 Linux 环境平滑回退到 JDK NIO。
 
 ## 常见面试追问与坑点
 
