@@ -1,32 +1,32 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -10 1119 370" width="1119" height="370">
-  <rect x="10" y="-10" width="1119" height="370" fill="#ffffff" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -10 1200 370" width="1200" height="370">
+  <rect x="10" y="-10" width="1200" height="370" fill="#ffffff" />
   <text x="40.0" y="39.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">OS 层 sendfile 零拷贝 vs Netty 应用层视图零拷贝</text>
-  <rect x="40.0" y="70.0" width="440.0" height="260.0" rx="8" ry="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <rect x="40.0" y="70.0" width="450.0" height="260.0" rx="8" ry="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
   <text x="54.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">OS 层：FileRegion (sendfile + DMA)</text>
-  <rect x="70.0" y="130.0" width="140.0" height="70.0" rx="8" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
-  <text x="140.0" y="159.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">磁盘文件</text>
-  <text x="140.0" y="178.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">PageCache</text>
-  <rect x="290.0" y="130.0" width="150.0" height="70.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-  <text x="365.0" y="159.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">网卡缓冲区</text>
-  <text x="365.0" y="178.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">DMA Gather</text>
-  <path d="M 210.0 165.0 L 290.0 165.0" fill="none" stroke="#2563eb" stroke-width="2" />
-  <polygon points="290.0,165.0 280.0,160.0 280.0,170.0" fill="#2563eb" />
-  <text x="250.0" y="155.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#2563eb" text-anchor="middle">CPU 0 拷贝</text>
-  <rect x="100.0" y="240.0" width="310.0" height="62.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-  <text x="255.0" y="265.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">完全绕过用户态 (JVM)</text>
-  <text x="255.0" y="284.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">上下文切换 4 次 → 2 次</text>
-  <rect x="520.0" y="70.0" width="560.0" height="260.0" rx="8" ry="8" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" stroke-dasharray="6,4" />
-  <text x="534.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#6b21a8" text-anchor="start">JVM 应用层：视图共享与轻量套壳</text>
-  <rect x="545.0" y="120.0" width="210.0" height="70.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-  <text x="650.0" y="149.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">不可变 ByteString</text>
-  <text x="650.0" y="168.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">(EventBus 群发共享)</text>
-  <rect x="830.0" y="120.0" width="269.0" height="70.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
-  <text x="964.5" y="149.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#581c87" text-anchor="middle">wrappedBuffer 视图</text>
-  <text x="964.5" y="168.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#581c87" text-anchor="middle">独立 readerIndex + refCnt</text>
-  <path d="M 755.0 155.0 L 830.0 155.0" fill="none" stroke="#9333ea" stroke-width="2" />
-  <polygon points="830.0,155.0 820.0,150.0 820.0,160.0" fill="#9333ea" />
-  <text x="792.5" y="145.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#9333ea" text-anchor="middle">套壳不拷贝</text>
-  <rect x="545.0" y="235.0" width="547.0" height="60.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-  <text x="818.5" y="269.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">CompositeByteBuf (逻辑拼装) / retainedSlice() (安全切片)</text>
+  <rect x="70.0" y="125.0" width="140.0" height="70.0" rx="8" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+  <text x="140.0" y="154.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">磁盘文件</text>
+  <text x="140.0" y="173.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">PageCache</text>
+  <rect x="310.0" y="125.0" width="150.0" height="70.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="385.0" y="154.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">网卡缓冲区</text>
+  <text x="385.0" y="173.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">DMA Gather</text>
+  <path d="M 210.0 160.0 L 310.0 160.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="310.0,160.0 300.0,155.0 300.0,165.0" fill="#2563eb" />
+  <text x="260.0" y="148.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#2563eb" text-anchor="middle">CPU 0 拷贝</text>
+  <rect x="70.0" y="235.0" width="390.0" height="64.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="265.0" y="261.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">完全绕过用户态 (JVM)</text>
+  <text x="265.0" y="280.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">上下文切换 4 次 → 2 次</text>
+  <rect x="530.0" y="70.0" width="650.0" height="260.0" rx="8" ry="8" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="544.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#6b21a8" text-anchor="start">JVM 应用层：视图共享与轻量套壳</text>
+  <rect x="560.0" y="125.0" width="215.0" height="70.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="667.5" y="154.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">不可变 ByteString</text>
+  <text x="667.5" y="173.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">(EventBus 群发共享)</text>
+  <rect x="875.0" y="125.0" width="275.0" height="70.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="1012.5" y="154.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#581c87" text-anchor="middle">wrappedBuffer 视图</text>
+  <text x="1012.5" y="173.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#581c87" text-anchor="middle">独立 readerIndex + refCnt</text>
+  <path d="M 775.0 160.0 L 875.0 160.0" fill="none" stroke="#9333ea" stroke-width="2" />
+  <polygon points="875.0,160.0 865.0,155.0 865.0,165.0" fill="#9333ea" />
+  <text x="825.0" y="148.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#9333ea" text-anchor="middle">套壳不拷贝</text>
+  <rect x="560.0" y="235.0" width="590.0" height="64.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="855.0" y="272.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">CompositeByteBuf (逻辑拼装) / retainedSlice() (安全切片)</text>
 </svg>
