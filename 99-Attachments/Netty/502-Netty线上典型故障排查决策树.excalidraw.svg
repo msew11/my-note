@@ -1,57 +1,108 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -10 1011 450" width="1011" height="450">
-  <rect x="10" y="-10" width="1011" height="450" fill="#ffffff" />
-  <text x="40.0" y="39.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#0f172a" text-anchor="start">Netty 线上四大典型故障排查决策树</text>
-  <rect x="40.0" y="70.0" width="200.0" height="340.0" rx="8" ry="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4" />
-  <text x="54.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#334155" text-anchor="start">症状入口</text>
-  <rect x="60.0" y="120.0" width="160.0" height="70.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
-  <text x="140.0" y="149.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">RSS 内存暴涨</text>
-  <text x="140.0" y="168.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">Heap 正常</text>
-  <rect x="60.0" y="260.0" width="160.0" height="70.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-  <text x="140.0" y="289.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">单核 CPU 100%</text>
-  <text x="140.0" y="308.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">或连接批量超时</text>
-  <rect x="290.0" y="70.0" width="330.0" height="340.0" rx="8" ry="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
-  <text x="304.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e40af" text-anchor="start">定位与根因</text>
-  <rect x="320.0" y="100.0" width="282.0" height="65.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
-  <text x="461.0" y="127.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">堆外内存泄漏</text>
-  <text x="461.0" y="145.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#7f1d1d" text-anchor="middle">ResourceLeakDetector + NMT</text>
-  <rect x="320.0" y="185.0" width="279.0" height="65.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-  <text x="459.5" y="212.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">写队列积压 OOM</text>
-  <text x="459.5" y="230.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#78350f" text-anchor="middle">ChannelOutboundBuffer 膨胀</text>
-  <rect x="320.0" y="270.0" width="270.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-  <text x="455.0" y="297.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">EventLoop 阻塞</text>
-  <text x="455.0" y="315.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e3a8a" text-anchor="middle">jstack 见 WAITING/查库</text>
-  <rect x="320.0" y="345.0" width="270.0" height="62.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
-  <text x="455.0" y="370.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#581c87" text-anchor="middle">JDK Epoll 空轮询</text>
-  <text x="455.0" y="389.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#581c87" text-anchor="middle">select() 返回 0 死循环</text>
-  <rect x="670.0" y="70.0" width="310.0" height="340.0" rx="8" ry="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
-  <text x="684.0" y="93.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#166534" text-anchor="start">工程解法</text>
-  <rect x="695.0" y="100.0" width="296.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-  <text x="843.0" y="127.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">SimpleChannelInboundHandler</text>
-  <text x="843.0" y="145.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">或手动 try-finally release()</text>
-  <rect x="695.0" y="185.0" width="260.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-  <text x="825.0" y="212.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">判断 isWritable() 限流</text>
-  <text x="825.0" y="230.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">丢弃非关键帧或踢掉慢连接</text>
-  <rect x="695.0" y="270.0" width="270.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-  <text x="830.0" y="297.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">耗时逻辑剥离出 WorkerGroup</text>
-  <text x="830.0" y="315.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">投递业务线程池或 Actor</text>
-  <rect x="695.0" y="345.0" width="288.0" height="62.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-  <text x="839.0" y="370.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">空轮询超 512 次重建 Selector</text>
-  <text x="839.0" y="389.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#14532d" text-anchor="middle">或升级 Native Epoll</text>
-  <path d="M 220.0 155.0 L 320.0 132.5" fill="none" stroke="#dc2626" stroke-width="2" />
-  <polygon points="320.0,132.5 309.1,129.8 311.3,139.6" fill="#dc2626" />
-  <path d="M 220.0 155.0 L 320.0 217.5" fill="none" stroke="#d97706" stroke-width="2" />
-  <polygon points="320.0,217.5 314.2,208.0 308.9,216.4" fill="#d97706" />
-  <path d="M 220.0 295.0 L 320.0 302.5" fill="none" stroke="#2563eb" stroke-width="2" />
-  <polygon points="320.0,302.5 310.4,296.8 309.7,306.7" fill="#2563eb" />
-  <path d="M 220.0 295.0 L 320.0 376.0" fill="none" stroke="#9333ea" stroke-width="2" />
-  <polygon points="320.0,376.0 315.4,365.8 309.1,373.6" fill="#9333ea" />
-  <path d="M 602.0 132.5 L 695.0 132.5" fill="none" stroke="#16a34a" stroke-width="2" />
-  <polygon points="695.0,132.5 685.0,127.5 685.0,137.5" fill="#16a34a" />
-  <path d="M 599.0 217.5 L 695.0 217.5" fill="none" stroke="#16a34a" stroke-width="2" />
-  <polygon points="695.0,217.5 685.0,212.5 685.0,222.5" fill="#16a34a" />
-  <path d="M 590.0 302.5 L 695.0 302.5" fill="none" stroke="#16a34a" stroke-width="2" />
-  <polygon points="695.0,302.5 685.0,297.5 685.0,307.5" fill="#16a34a" />
-  <path d="M 590.0 376.0 L 695.0 376.0" fill="none" stroke="#16a34a" stroke-width="2" />
-  <polygon points="695.0,376.0 685.0,371.0 685.0,381.0" fill="#16a34a" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -6 1718 792" width="1718" height="792">
+  <rect x="8" y="-6" width="1718" height="792" fill="#ffffff" />
+  <text x="40.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#0f172a" text-anchor="start">Netty 线上四大典型故障排查决策树</text>
+  <text x="40.0" y="61.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#64748b" text-anchor="start">按「告警症状 → 诊断判据 → 根因定位 → 工程解法」顺藤摸瓜，覆盖堆外泄漏、写队列 OOM、EventLoop 阻塞与 Epoll 空轮询</text>
+  <rect x="40.0" y="84.0" width="316.0" height="572.0" rx="8" ry="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="109.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600" fill="#334155" text-anchor="start">① 线上告警症状</text>
+  <text x="571.0" y="108.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">诊断判据（分叉依据）</text>
+  <rect x="758.0" y="84.0" width="404.0" height="572.0" rx="8" ry="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="774.0" y="109.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600" fill="#1e40af" text-anchor="start">② 根因定位</text>
+  <rect x="1218.0" y="84.0" width="476.0" height="572.0" rx="8" ry="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1234.0" y="109.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600" fill="#166534" text-anchor="start">③ 工程解法</text>
+  <rect x="60.0" y="195.0" width="276.0" height="104.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="198.0" y="233.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">症状 ①：内存持续上涨</text>
+  <text x="198.0" y="250.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">RSS 持续上涨 / Direct OOM</text>
+  <text x="198.0" y="268.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">（Heap 正常）</text>
+  <rect x="60.0" y="398.0" width="276.0" height="104.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="198.0" y="436.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">症状 ②：响应批量卡死</text>
+  <text x="198.0" y="453.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">大量连接批量超时</text>
+  <text x="198.0" y="471.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">同组玩家集体卡顿</text>
+  <rect x="60.0" y="528.0" width="276.0" height="104.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="198.0" y="566.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="middle">症状 ③：CPU 异常打满</text>
+  <text x="198.0" y="583.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="middle">单核或少数核 CPU 飙升 100%</text>
+  <text x="198.0" y="601.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="middle">（业务量正常）</text>
+  <rect x="434.0" y="150.0" width="274.0" height="68.0" rx="8" ry="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="571.0" y="179.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#991b1b" text-anchor="middle">NMT 堆外涨 +</text>
+  <text x="571.0" y="195.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#991b1b" text-anchor="middle">LeakDetector 报泄漏栈</text>
+  <rect x="434.0" y="276.0" width="274.0" height="68.0" rx="8" ry="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="571.0" y="305.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#92400e" text-anchor="middle">无泄漏告警 + Heap Dump 见</text>
+  <text x="571.0" y="321.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#92400e" text-anchor="middle">ChannelOutboundBuffer 堆积</text>
+  <rect x="434.0" y="416.0" width="274.0" height="68.0" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="571.0" y="445.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e40af" text-anchor="middle">jstack 见 EventLoop 停在</text>
+  <text x="571.0" y="461.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e40af" text-anchor="middle">WAITING / 同步 I/O / 锁等待</text>
+  <rect x="434.0" y="546.0" width="274.0" height="68.0" rx="8" ry="8" fill="#ffffff" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="571.0" y="575.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#6b21a8" text-anchor="middle">jstack 见 NioEventLoop</text>
+  <text x="571.0" y="591.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#6b21a8" text-anchor="middle">停在 epollWait 死循环</text>
+  <rect x="778.0" y="132.0" width="364.0" height="104.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="960.0" y="170.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">根因 1：堆外 ByteBuf 内存泄漏</text>
+  <text x="960.0" y="187.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">未调 release() 归零 refCnt</text>
+  <text x="960.0" y="205.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#7f1d1d" text-anchor="middle">或异常分支提前 return 漏释放</text>
+  <rect x="778.0" y="258.0" width="364.0" height="104.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="960.0" y="296.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#78350f" text-anchor="middle">根因 2：慢客户端引发写队列 OOM</text>
+  <text x="960.0" y="313.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#78350f" text-anchor="middle">只管 writeAndFlush 不判可写</text>
+  <text x="960.0" y="331.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#78350f" text-anchor="middle">待发帧在写缓冲区持续堆积</text>
+  <rect x="778.0" y="398.0" width="364.0" height="104.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="960.0" y="436.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">根因 3：EventLoop 线程阻塞</text>
+  <text x="960.0" y="453.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">在 IO 线程查库或做重计算</text>
+  <text x="960.0" y="471.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">连坐同线程百余连接集体卡死</text>
+  <rect x="778.0" y="528.0" width="364.0" height="104.0" rx="8" ry="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2" />
+  <text x="960.0" y="566.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="middle">根因 4：JDK NIO Epoll 空轮询 Bug</text>
+  <text x="960.0" y="583.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="middle">Selector.select() 异常返回 0 空转</text>
+  <text x="960.0" y="601.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="middle">while(true) 死循环打满单核</text>
+  <rect x="1238.0" y="132.0" width="436.0" height="104.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1456.0" y="170.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">继承 SimpleChannelInboundHandler 自动释放</text>
+  <text x="1456.0" y="187.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">手动管理须 try-finally release() 兜底</text>
+  <text x="1456.0" y="205.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">线上开启 ADVANCED 采样定位泄漏栈</text>
+  <rect x="1238.0" y="258.0" width="436.0" height="104.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1456.0" y="296.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">配置 WriteBufferWaterMark 高低水位线</text>
+  <text x="1456.0" y="313.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">写前判 channel.isWritable() 降级限流</text>
+  <text x="1456.0" y="331.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">丢弃非关键帧或主动踢掉慢连接</text>
+  <rect x="1238.0" y="398.0" width="436.0" height="104.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1456.0" y="436.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">严禁在 WorkerGroup 执行同步阻塞逻辑</text>
+  <text x="1456.0" y="453.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">重业务异步剥离至独立业务线程池</text>
+  <text x="1456.0" y="471.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">或投递至游戏会话 Actor 串行处理</text>
+  <rect x="1238.0" y="528.0" width="436.0" height="104.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1456.0" y="566.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">依赖 Netty 512 次阈值自动重建 Selector</text>
+  <text x="1456.0" y="583.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">生产 Linux 优先切换 EpollEventLoopGroup</text>
+  <text x="1456.0" y="601.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#14532d" text-anchor="middle">（采用 Native Epoll，彻底绕开 JDK Bug）</text>
+  <path d="M 336.0 229.0 L 392.0 229.0 L 392.0 184.0 L 434.0 184.0" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="434.0,184.0 423.5,189.0 423.5,179.0" fill="#dc2626" />
+  <path d="M 336.0 265.0 L 392.0 265.0 L 392.0 310.0 L 434.0 310.0" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="434.0,310.0 423.5,315.0 423.5,305.0" fill="#d97706" />
+  <path d="M 336.0 450.0 L 434.0 450.0" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="434.0,450.0 423.5,455.0 423.5,445.0" fill="#2563eb" />
+  <path d="M 336.0 580.0 L 434.0 580.0" fill="none" stroke="#9333ea" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="434.0,580.0 423.5,585.0 423.5,575.0" fill="#9333ea" />
+  <path d="M 708.0 184.0 L 778.0 184.0" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="778.0,184.0 767.5,189.0 767.5,179.0" fill="#dc2626" />
+  <path d="M 708.0 310.0 L 778.0 310.0" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="778.0,310.0 767.5,315.0 767.5,305.0" fill="#d97706" />
+  <path d="M 708.0 450.0 L 778.0 450.0" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="778.0,450.0 767.5,455.0 767.5,445.0" fill="#2563eb" />
+  <path d="M 708.0 580.0 L 778.0 580.0" fill="none" stroke="#9333ea" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="778.0,580.0 767.5,585.0 767.5,575.0" fill="#9333ea" />
+  <path d="M 1142.0 184.0 L 1238.0 184.0" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1238.0,184.0 1227.5,189.0 1227.5,179.0" fill="#16a34a" />
+  <path d="M 1142.0 310.0 L 1238.0 310.0" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1238.0,310.0 1227.5,315.0 1227.5,305.0" fill="#16a34a" />
+  <path d="M 1142.0 450.0 L 1238.0 450.0" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1238.0,450.0 1227.5,455.0 1227.5,445.0" fill="#16a34a" />
+  <path d="M 1142.0 580.0 L 1238.0 580.0" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="1238.0,580.0 1227.5,585.0 1227.5,575.0" fill="#16a34a" />
+  <rect x="40.0" y="678.0" width="1654.0" height="80.0" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="60.0" y="712.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="start">一线排障工具</text>
+  <text x="60.0" y="729.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="start">速查清单</text>
+  <rect x="190.0" y="691.0" width="356.0" height="54.0" rx="8" ry="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+  <text x="368.0" y="713.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="middle">NMT（Native Memory Tracking）</text>
+  <text x="368.0" y="728.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="middle">jcmd &lt;pid&gt; VM.native_memory summary</text>
+  <rect x="566.0" y="691.0" width="356.0" height="54.0" rx="8" ry="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+  <text x="744.0" y="713.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9a3412" text-anchor="middle">ResourceLeakDetector 采样</text>
+  <text x="744.0" y="728.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#9a3412" text-anchor="middle">-Dio.netty.leakDetection.level=ADVANCED</text>
+  <rect x="942.0" y="691.0" width="356.0" height="54.0" rx="8" ry="8" fill="#fefce8" stroke="#fcd34d" stroke-width="1.5" />
+  <text x="1120.0" y="713.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#854d0e" text-anchor="middle">jmap Heap Dump 查写堆积</text>
+  <text x="1120.0" y="728.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#854d0e" text-anchor="middle">定位 ChannelOutboundBuffer 持有对象</text>
+  <rect x="1318.0" y="691.0" width="356.0" height="54.0" rx="8" ry="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="1496.0" y="713.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">jstack -l &lt;pid&gt; 连续采样 2~3 次</text>
+  <text x="1496.0" y="728.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">看 EventLoop 阻塞栈 / epollWait 空转</text>
 </svg>
