@@ -1,35 +1,138 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 1018.0 350.0" width="1018.0" height="350.0">
-<rect x="10.0" y="-10.0" width="1018.0" height="350.0" fill="#ffffff"/>
-<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">Kafka 事务消息与 TransactionCoordinator 两阶段提交（2PC）</text>
-<rect x="40.0" y="90.0" width="195.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="137.5" y="117.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Producer</text>
-<text x="137.5" y="137.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">transactional.id</text>
-<rect x="330.0" y="90.0" width="254.0" height="65.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-<text x="457.0" y="117.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">TransactionCoordinator</text>
-<text x="457.0" y="137.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">管理状态与 Epoch 递增</text>
-<rect x="690.0" y="90.0" width="278.0" height="65.0" rx="8" ry="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
-<text x="829.0" y="117.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">__transaction_state</text>
-<text x="829.0" y="137.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">持久化 PREPARE / COMPLETE</text>
-<rect x="330.0" y="240.0" width="266.0" height="70.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="463.0" y="270.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">业务 Partition</text>
-<text x="463.0" y="290.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">写入数据 + COMMIT Marker</text>
-<rect x="690.0" y="240.0" width="308.0" height="70.0" rx="8" ry="8" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
-<text x="844.0" y="270.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Consumer (read_committed)</text>
-<text x="844.0" y="290.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">受 LSO 控制，见 Marker 后消费</text>
-<path d="M 235.0 122.5 L 330.0 122.5" fill="none" stroke="#2563eb" stroke-width="2"/>
-<polygon points="330.0,122.5 321.6,127.9 321.6,117.1" fill="#2563eb"/>
-<text x="282.5" y="110.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#2563eb" text-anchor="middle">1. 注册 PID+Epoch</text>
-<path d="M 137.5 155.0 L 330.0 275.0" fill="none" stroke="#16a34a" stroke-width="2"/>
-<polygon points="330.0,275.0 320.0,275.1 325.7,266.0" fill="#16a34a"/>
-<text x="233.8" y="203.3" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">2. 写业务消息</text>
-<path d="M 584.0 122.5 L 690.0 122.5" fill="none" stroke="#4f46e5" stroke-width="2"/>
-<polygon points="690.0,122.5 681.6,127.9 681.6,117.1" fill="#4f46e5"/>
-<text x="637.0" y="110.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#4f46e5" text-anchor="middle">3. PREPARE_COMMIT</text>
-<path d="M 457.0 155.0 L 463.0 240.0" fill="none" stroke="#d97706" stroke-width="2"/>
-<polygon points="463.0,240.0 457.1,232.0 467.8,231.2" fill="#d97706"/>
-<text x="460.0" y="185.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#d97706" text-anchor="middle">4. 写 COMMIT Marker</text>
-<path d="M 596.0 275.0 L 690.0 275.0" fill="none" stroke="#db2777" stroke-width="2"/>
-<polygon points="690.0,275.0 681.6,280.4 681.6,269.6" fill="#db2777"/>
-<text x="643.0" y="263.4" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#db2777" text-anchor="middle">5. 可见</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -8 1652 1164" width="1652" height="1164">
+  <rect x="14" y="-8" width="1652" height="1164" fill="#ffffff" />
+  <text x="40.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21.5" fill="#0f172a" text-anchor="start" font-weight="600">Kafka 单分区幂等性（PID + SequenceNumber）与跨分区事务两阶段提交（2PC）时序图</text>
+  <rect x="40.0" y="58.0" width="1600.0" height="234.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="80.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#1e3a8a" text-anchor="start" font-weight="600">① 单分区幂等性（enable.idempotence=true，Kafka 3.0+ 默认开启）：解决单会话、单分区内重试重复与乱序</text>
+  <rect x="62.0" y="102.0" width="336.0" height="134.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+  <text x="80.0" y="144.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#1e3a8a" text-anchor="start">Producer 单会话幂等状态</text>
+  <text x="80.0" y="158.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#1e3a8a" text-anchor="start">• 启动自动向 Broker 申请唯一 PID（如 1001）</text>
+  <text x="80.0" y="172.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#1e3a8a" text-anchor="start">• 按 &lt;Topic, Partition&gt; 单调递增 Seq = 0,1,2...</text>
+  <text x="80.0" y="186.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#1e3a8a" text-anchor="start">• 硬前置：acks=all + retries&gt;0</text>
+  <text x="80.0" y="200.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#1e3a8a" text-anchor="start">  + max.in.flight.requests.per.connection &lt;= 5</text>
+  <path d="M 398.0 169.0 L 500.0 169.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="500.0,169.0 489.5,174.0 489.5,164.0" fill="#2563eb" />
+  <text x="449.0" y="139.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#2563eb" text-anchor="middle">携带三元组</text>
+  <text x="449.0" y="152.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#2563eb" text-anchor="middle">&lt;PID,P0,Seq&gt;</text>
+  <rect x="500.0" y="98.0" width="494.0" height="142.0" rx="8" ry="8" fill="#ffffff" stroke="#475569" stroke-width="1.6" />
+  <text x="514.0" y="116.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" text-anchor="start" font-weight="600">Broker 内存序列号缓存表（每 &lt;PID, Partition&gt; 仅保留最近 5 批）</text>
+  <rect x="518.0" y="136.0" width="84.0" height="46.0" rx="5" ry="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" />
+  <text x="560.0" y="155.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">Batch 0</text>
+  <text x="560.0" y="168.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">Seq = 0</text>
+  <rect x="612.0" y="136.0" width="84.0" height="46.0" rx="5" ry="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" />
+  <text x="654.0" y="155.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">Batch 1</text>
+  <text x="654.0" y="168.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">Seq = 1</text>
+  <rect x="706.0" y="136.0" width="84.0" height="46.0" rx="5" ry="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" />
+  <text x="748.0" y="155.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">Batch 2</text>
+  <text x="748.0" y="168.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">Seq = 2</text>
+  <rect x="800.0" y="136.0" width="84.0" height="46.0" rx="5" ry="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" />
+  <text x="842.0" y="155.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">Batch 3</text>
+  <text x="842.0" y="168.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">Seq = 3</text>
+  <rect x="894.0" y="136.0" width="84.0" height="46.0" rx="5" ry="5" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="936.0" y="155.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">Batch 4</text>
+  <text x="936.0" y="168.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">Seq = 4</text>
+  <text x="747.0" y="203.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155" text-anchor="middle">当前最大序列号 maxSeq = 4  |  为何 &lt;= 5？内存中仅保留 5 批元数据用于重排保序</text>
+  <path d="M 994.0 169.0 L 1024.0 169.0" fill="none" stroke="#475569" stroke-width="2" />
+  <path d="M 1024.0 117.0 L 1024.0 223.0" fill="none" stroke="#475569" stroke-width="2" />
+  <path d="M 1024.0 117.0 L 1058.0 117.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1058.0,117.0 1047.5,122.0 1047.5,112.0" fill="#16a34a" />
+  <path d="M 1024.0 169.0 L 1058.0 169.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="1058.0,169.0 1047.5,174.0 1047.5,164.0" fill="#d97706" />
+  <path d="M 1024.0 223.0 L 1058.0 223.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="1058.0,223.0 1047.5,228.0 1047.5,218.0" fill="#dc2626" />
+  <rect x="1058.0" y="94.0" width="560.0" height="46.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1076.0" y="120.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#14532d" text-anchor="start">Seq == maxSeq + 1（如 Seq=5）→ 正常落盘接收，滑动推进 maxSeq</text>
+  <rect x="1058.0" y="146.0" width="560.0" height="46.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="1076.0" y="172.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#92400e" text-anchor="start">Seq &lt;= maxSeq（如 ACK 丢失重试 Seq=4）→ 判定重复，直接丢弃并回成功 ACK</text>
+  <rect x="1058.0" y="200.0" width="560.0" height="46.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="1076.0" y="226.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#991b1b" text-anchor="start">Seq &gt; maxSeq + 1（如 Seq=7 跳号）→ 中间缺失/乱序，抛 OutOfOrderSequenceException</text>
+  <text x="840.0" y="270.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="middle">幂等性局限：Producer 重启后 PID 变更失效 + 无法保证跨多 Partition（含 __consumer_offsets）原子写 → 需引入跨分区事务（2PC）</text>
+  <text x="40.0" y="322.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="600">② 跨分区事务两阶段提交（2PC）标准 5 泳道时序图与消费端 LSO 可见性隔离</text>
+  <rect x="40.0" y="412.0" width="1600.0" height="152.0" rx="8" ry="8" fill="#f8fbff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="431.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#1e40af" text-anchor="start" font-weight="600">阶段 ① 初始化注册与僵尸隔离（Zombie Fencing）：跨重启找回事务状态，递增 Epoch 封杀旧实例</text>
+  <rect x="40.0" y="578.0" width="1600.0" height="142.0" rx="8" ry="8" fill="#f4fdf7" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="597.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#166534" text-anchor="start" font-weight="600">阶段 ② 开启事务与写入业务数据（含消费位点）：先登记分区再落盘，日志标记为未提交</text>
+  <rect x="40.0" y="734.0" width="1600.0" height="184.0" rx="8" ry="8" fill="#fffdf5" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="753.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#92400e" text-anchor="start" font-weight="600">阶段 ③ 两阶段提交（2PC Prepare → Marker → Complete）：持久化决议并向各分区写控制标记</text>
+  <rect x="40.0" y="932.0" width="1600.0" height="134.0" rx="8" ry="8" fill="#f2fcfe" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="951.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#155e75" text-anchor="start" font-weight="600">阶段 ④ 消费端事务隔离与 LSO（Last Stable Offset）可见性屏障</text>
+  <rect x="58.0" y="338.0" width="256.0" height="56.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+  <text x="186.0" y="362.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">Producer</text>
+  <text x="186.0" y="376.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">(transactional.id="tx-order")</text>
+  <path d="M 186.0 394.0 L 186.0 1060.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <rect x="384.0" y="338.0" width="260.0" height="56.0" rx="8" ry="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8" />
+  <text x="514.0" y="362.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="middle">TransactionCoordinator</text>
+  <text x="514.0" y="376.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="middle">(Broker 事务协调器)</text>
+  <path d="M 514.0 394.0 L 514.0 1060.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <rect x="714.0" y="338.0" width="256.0" height="56.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="842.0" y="362.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#92400e" text-anchor="middle">__transaction_state</text>
+  <text x="842.0" y="376.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#92400e" text-anchor="middle">(内部事务状态日志 Topic)</text>
+  <path d="M 842.0 394.0 L 842.0 1060.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <rect x="1036.0" y="338.0" width="268.0" height="56.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1170.0" y="362.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">业务 Partition 集群</text>
+  <text x="1170.0" y="376.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">(+ __consumer_offsets)</text>
+  <path d="M 1170.0 394.0 L 1170.0 1060.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <rect x="1365.0" y="338.0" width="258.0" height="56.0" rx="8" ry="8" fill="#cffafe" stroke="#0891b2" stroke-width="1.8" />
+  <text x="1494.0" y="362.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#155e75" text-anchor="middle">Consumer</text>
+  <text x="1494.0" y="376.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#155e75" text-anchor="middle">(read_committed 隔离)</text>
+  <path d="M 1494.0 394.0 L 1494.0 1060.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <path d="M 186.0 464.0 L 514.0 464.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="514.0,464.0 503.5,469.0 503.5,459.0" fill="#2563eb" />
+  <text x="350.0" y="452.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#2563eb" text-anchor="middle">1. InitProducerId(transactional.id)</text>
+  <path d="M 514.0 492.0 L 842.0 492.0" fill="none" stroke="#7e22ce" stroke-width="2" />
+  <polygon points="842.0,492.0 831.5,497.0 831.5,487.0" fill="#7e22ce" />
+  <text x="678.0" y="480.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7e22ce" text-anchor="middle">2. 持久化 PID=1001, Epoch++ (1→2)</text>
+  <path d="M 514.0 524.0 L 186.0 524.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="186.0,524.0 196.4,519.0 196.4,529.0" fill="#2563eb" />
+  <text x="350.0" y="512.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#2563eb" text-anchor="middle">3. 返回 PID=1001 + 新 Epoch=2</text>
+  <rect x="966.0" y="448.0" width="652.0" height="98.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="984.0" y="479.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#991b1b" text-anchor="start">⚡ Zombie Fencing（僵尸隔离防脑裂）</text>
+  <text x="984.0" y="493.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#991b1b" text-anchor="start">• 旧 Producer 因网络分区假死未退出，仍持旧 Epoch=1 试图写入数据</text>
+  <text x="984.0" y="507.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#991b1b" text-anchor="start">• Broker 校验 Epoch &lt; 当前最新 Epoch=2，直接拒绝并抛 ProducerFencedException</text>
+  <text x="984.0" y="521.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#991b1b" text-anchor="start">• 即使重启换新进程，只要 transactional.id 不变即可接管并清理旧未决事务</text>
+  <path d="M 186.0 632.0 L 514.0 632.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="514.0,632.0 503.5,637.0 503.5,627.0" fill="#16a34a" />
+  <text x="350.0" y="620.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#16a34a" text-anchor="middle">4. AddPartitionsToTxn / AddOffsetsToTxn</text>
+  <path d="M 514.0 632.0 L 842.0 632.0" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="842.0,632.0 831.6,637.0 831.6,627.0" fill="#15803d" />
+  <text x="678.0" y="620.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#15803d" text-anchor="middle">登记 Ongoing 涉及分区列表</text>
+  <path d="M 186.0 682.0 L 1170.0 682.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1170.0,682.0 1159.5,687.0 1159.5,677.0" fill="#16a34a" />
+  <text x="678.0" y="670.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#16a34a" text-anchor="middle">5. 写多分区业务消息 + sendOffsetsToTransaction()</text>
+  <rect x="1228.0" y="624.0" width="390.0" height="78.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1246.0" y="652.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="start">业务 .log 已追加落盘（标记 Uncommitted）</text>
+  <text x="1246.0" y="666.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="start">• 此时 read_committed 消费者不可见</text>
+  <text x="1246.0" y="680.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="start">• 若中途失败回滚，后续写 ABORT Marker 废弃</text>
+  <path d="M 186.0 786.0 L 514.0 786.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="514.0,786.0 503.5,791.0 503.5,781.0" fill="#d97706" />
+  <text x="350.0" y="774.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#d97706" text-anchor="middle">6. commitTransaction() / abortTransaction()</text>
+  <path d="M 514.0 818.0 L 842.0 818.0" fill="none" stroke="#b45309" stroke-width="2.2" />
+  <polygon points="842.0,818.0 831.4,823.1 831.4,812.9" fill="#b45309" />
+  <text x="678.0" y="806.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" text-anchor="middle">7. [阶段一 Prepare] 写 PREPARE_COMMIT</text>
+  <path d="M 514.0 860.0 L 1170.0 860.0" fill="none" stroke="#d97706" stroke-width="2.2" />
+  <polygon points="1170.0,860.0 1159.4,865.1 1159.4,854.9" fill="#d97706" />
+  <text x="1006.0" y="848.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#d97706" text-anchor="middle">8. [阶段二 Marker] 写 COMMIT/ABORT Marker</text>
+  <path d="M 514.0 896.0 L 842.0 896.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="842.0,896.0 831.5,901.0 831.5,891.0" fill="#16a34a" />
+  <text x="678.0" y="884.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#16a34a" text-anchor="middle">9. 写 COMPLETE_COMMIT（事务终态）</text>
+  <rect x="1228.0" y="774.0" width="390.0" height="126.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="1246.0" y="812.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#92400e" text-anchor="start">2PC 容灾与原子性保证</text>
+  <text x="1246.0" y="826.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#92400e" text-anchor="start">• PREPARE_COMMIT 落盘后即进入“提交点”</text>
+  <text x="1246.0" y="840.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#92400e" text-anchor="start">• 即使 Coordinator 此时宕机，新接管者</text>
+  <text x="1246.0" y="854.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#92400e" text-anchor="start">  读取 __transaction_state 自动补发 Marker</text>
+  <text x="1246.0" y="867.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#92400e" text-anchor="start">• 写入 Marker 为异步高吞吐批量控制消息</text>
+  <rect x="62.0" y="968.0" width="724.0" height="82.0" rx="8" ry="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" />
+  <text x="80.0" y="998.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#155e75" text-anchor="start">LSO（Last Stable Offset）可见性屏障：第一条未决（Ongoing）事务消息之前的 Offset</text>
+  <text x="80.0" y="1012.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#155e75" text-anchor="start">• Broker 仅向 read_committed 消费者暴露 Offset &lt; LSO 的数据，并过滤掉带 ABORT Marker 的消息</text>
+  <text x="80.0" y="1026.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#155e75" text-anchor="start">• 对比：read_uncommitted（默认）读全部消息（含未提交与已回滚）；read_committed 仅读已提交事务与普通消息</text>
+  <rect x="1044.0" y="974.0" width="252.0" height="70.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1170.0" y="998.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle">Partition 推进 LSO 边界</text>
+  <text x="1170.0" y="1012.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle">收到 COMMIT Marker 后</text>
+  <text x="1170.0" y="1026.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle">释放客户端缓冲中的事务消息</text>
+  <path d="M 1296.0 1009.0 L 1494.0 1009.0" fill="none" stroke="#0891b2" stroke-width="2.2" />
+  <polygon points="1494.0,1009.0 1483.4,1014.1 1483.4,1003.9" fill="#0891b2" />
+  <text x="1395.0" y="979.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0891b2" text-anchor="middle">10. 拉取 &lt;= LSO</text>
+  <text x="1395.0" y="993.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0891b2" text-anchor="middle">见 COMMIT 才可见</text>
+  <rect x="40.0" y="1082.0" width="1600.0" height="48.0" rx="8" ry="8" fill="#f8fafc" stroke="#475569" stroke-width="1.4" />
+  <text x="840.0" y="1109.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#334155" text-anchor="middle">核心取舍：单分区幂等轻量无额外网络开销，适合常规防重；事务仅保证 Kafka 内部多 Partition（含 __consumer_offsets）原子写，无法跨 MySQL/Redis 做分布式 2PC</text>
 </svg>

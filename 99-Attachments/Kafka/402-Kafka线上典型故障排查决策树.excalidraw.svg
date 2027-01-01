@@ -1,24 +1,157 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 1031.0 405.0" width="1031.0" height="405.0">
-<rect x="10.0" y="-10.0" width="1031.0" height="405.0" fill="#ffffff"/>
-<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">Kafka 线上四大典型故障排查决策树</text>
-<rect x="40.0" y="175.0" width="205.0" height="70.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-<text x="142.5" y="205.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">线上异常告警</text>
-<text x="142.5" y="225.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">(Lag/重复/乱序/丢)</text>
-<rect x="280.0" y="65.0" width="650.0" height="60.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-<text x="605.0" y="100.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">1. 消息积压 (Lag 涨)：查慢 SQL/Rebalance → 临时多分区 Topic 泄洪</text>
-<rect x="280.0" y="145.0" width="660.0" height="60.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="610.0" y="180.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">2. 重复消费：Rebalance/未提交 Offset → 开启幂等 + 消费端唯一键去重</text>
-<rect x="280.0" y="225.0" width="684.0" height="60.0" rx="8" ry="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
-<text x="622.0" y="260.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">3. 消息乱序：未传 Key/异步线程池 → 指定 Key + InFlight&lt;=5 + 线程路由</text>
-<rect x="280.0" y="305.0" width="731.0" height="60.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-<text x="645.5" y="340.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">4. 数据丢失：查 acks/min.isr/自动提交 → acks=all + min.isr&gt;=2 + 手动提交</text>
-<path d="M 245.0 190.0 L 280.0 95.0" fill="none" stroke="#d97706" stroke-width="2"/>
-<polygon points="280.0,95.0 282.1,104.8 272.1,101.1" fill="#d97706"/>
-<path d="M 245.0 205.0 L 280.0 175.0" fill="none" stroke="#2563eb" stroke-width="2"/>
-<polygon points="280.0,175.0 277.1,184.6 270.1,176.4" fill="#2563eb"/>
-<path d="M 245.0 215.0 L 280.0 255.0" fill="none" stroke="#4f46e5" stroke-width="2"/>
-<polygon points="280.0,255.0 270.4,252.2 278.5,245.1" fill="#4f46e5"/>
-<path d="M 245.0 230.0 L 280.0 335.0" fill="none" stroke="#dc2626" stroke-width="2"/>
-<polygon points="280.0,335.0 272.2,328.7 282.4,325.3" fill="#dc2626"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -8 1672 1080" width="1672" height="1080">
+  <rect x="14" y="-8" width="1672" height="1080" fill="#ffffff" />
+  <text x="40.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21.5" fill="#0f172a" text-anchor="start" font-weight="600">Kafka 线上四大典型故障排查决策树</text>
+  <text x="40.0" y="60.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#475569" text-anchor="start">沿「Producer → Broker → Consumer」三段链路，按「告警症状 → 诊断判据 → 根因归因 → 应急止损与长期根治」顺藤摸瓜</text>
+  <rect x="40.0" y="80.0" width="244.0" height="774.0" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="102.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#0f172a" text-anchor="start" font-weight="600">① 线上告警症状</text>
+  <text x="504.0" y="102.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#0f172a" text-anchor="middle" font-weight="600">② 诊断判据（分叉依据）</text>
+  <rect x="724.0" y="80.0" width="428.0" height="774.0" rx="8" ry="8" fill="#f8fbff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="740.0" y="102.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#1e3a8a" text-anchor="start" font-weight="600">③ 三段链路根因归因（P / B / C）</text>
+  <rect x="1200.0" y="80.0" width="460.0" height="774.0" rx="8" ry="8" fill="#f4fdf7" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1216.0" y="102.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#166534" text-anchor="start" font-weight="600">④ 应急止损与长期根治</text>
+  <rect x="56.0" y="172.0" width="212.0" height="106.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="162.0" y="213.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="middle">症状 ①：消息积压</text>
+  <text x="162.0" y="228.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="middle">Consumer Lag 飙升</text>
+  <text x="162.0" y="243.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="middle">消费速度远低于生产</text>
+  <path d="M 268.0 225.0 L 302.0 225.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <path d="M 302.0 171.0 L 302.0 279.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <path d="M 302.0 171.0 L 332.0 171.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="332.0,171.0 321.5,176.0 321.5,166.0" fill="#dc2626" />
+  <path d="M 302.0 279.0 L 332.0 279.0" fill="none" stroke="#ea580c" stroke-width="2" />
+  <polygon points="332.0,279.0 321.5,284.0 321.5,274.0" fill="#ea580c" />
+  <rect x="332.0" y="124.0" width="344.0" height="94.0" rx="8" ry="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4" />
+  <text x="504.0" y="167.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#991b1b" text-anchor="middle">查单条消费耗时 / Full GC / Rebalance 频率</text>
+  <text x="504.0" y="181.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#991b1b" text-anchor="middle">消费端吞吐骤降或单分区长期停滞</text>
+  <rect x="740.0" y="124.0" width="396.0" height="94.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="938.0" y="160.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#991b1b" text-anchor="middle">[Consumer] 慢 SQL / 外调超时 / Full GC</text>
+  <text x="938.0" y="174.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#991b1b" text-anchor="middle">频繁触发 Rebalance 停顿</text>
+  <text x="938.0" y="188.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#991b1b" text-anchor="middle">或单条“毒丸消息”无限重试卡死分区</text>
+  <rect x="1216.0" y="124.0" width="428.0" height="94.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1430.0" y="160.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">长期：批量写库、异步解耦、调优 max.poll.interval</text>
+  <text x="1430.0" y="174.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">毒丸隔离：捕获永久异常写入死信队列（DLQ）</text>
+  <text x="1430.0" y="188.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">或告警落库后提交 Offset 跳过，严禁卡死分区</text>
+  <path d="M 676.0 171.0 L 740.0 171.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="740.0,171.0 729.5,176.0 729.5,166.0" fill="#dc2626" />
+  <path d="M 1136.0 171.0 L 1216.0 171.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1216.0,171.0 1205.5,176.0 1205.5,166.0" fill="#16a34a" />
+  <rect x="332.0" y="232.0" width="344.0" height="94.0" rx="8" ry="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6,4" />
+  <text x="504.0" y="275.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#9a3412" text-anchor="middle">查 Partition 饱和度（--describe）</text>
+  <text x="504.0" y="289.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#9a3412" text-anchor="middle">Consumer 数已等于 Partition 数，加机器空转</text>
+  <rect x="740.0" y="232.0" width="396.0" height="94.0" rx="8" ry="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8" />
+  <text x="938.0" y="268.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#9a3412" text-anchor="middle">[Producer + Broker] 上游流量突发</text>
+  <text x="938.0" y="282.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#9a3412" text-anchor="middle">原有 Topic Partition 数量不足</text>
+  <text x="938.0" y="296.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#9a3412" text-anchor="middle">消费组水平扩展已触达并发上限</text>
+  <rect x="1216.0" y="232.0" width="428.0" height="94.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1430.0" y="268.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">应急泄洪（不丢数）：新建更多分区临时 Topic</text>
+  <text x="1430.0" y="282.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">轻量转发 Consumer 搬运（不做业务逻辑）</text>
+  <text x="1430.0" y="296.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">再起多倍 Consumer 并发消费临时 Topic</text>
+  <path d="M 676.0 279.0 L 740.0 279.0" fill="none" stroke="#ea580c" stroke-width="2" />
+  <polygon points="740.0,279.0 729.5,284.0 729.5,274.0" fill="#ea580c" />
+  <path d="M 1136.0 279.0 L 1216.0 279.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1216.0,279.0 1205.5,284.0 1205.5,274.0" fill="#16a34a" />
+  <rect x="56.0" y="382.0" width="212.0" height="100.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="162.0" y="420.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#92400e" text-anchor="middle">症状 ②：重复消费</text>
+  <text x="162.0" y="435.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#92400e" text-anchor="middle">下游同一单据/事件</text>
+  <text x="162.0" y="450.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#92400e" text-anchor="middle">被重复执行多次</text>
+  <path d="M 268.0 432.0 L 302.0 432.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <path d="M 302.0 386.0 L 302.0 478.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <path d="M 302.0 386.0 L 332.0 386.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="332.0,386.0 321.5,391.0 321.5,381.0" fill="#d97706" />
+  <path d="M 302.0 478.0 L 332.0 478.0" fill="none" stroke="#b45309" stroke-width="2" />
+  <polygon points="332.0,478.0 321.5,483.0 321.5,473.0" fill="#b45309" />
+  <rect x="332.0" y="346.0" width="344.0" height="80.0" rx="8" ry="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4" />
+  <text x="504.0" y="382.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#92400e" text-anchor="middle">查消费端重启与 Rebalance 日志</text>
+  <text x="504.0" y="396.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#92400e" text-anchor="middle">业务已落库但 Offset 未提交即中断</text>
+  <rect x="740.0" y="346.0" width="396.0" height="80.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="938.0" y="382.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#92400e" text-anchor="middle">[Consumer] At-least-once 先处理后提交</text>
+  <text x="938.0" y="396.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#92400e" text-anchor="middle">提交前进程崩溃或触发 Rebalance，从旧位点重放</text>
+  <rect x="1216.0" y="346.0" width="428.0" height="80.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1430.0" y="382.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">消费端必做业务幂等：DB 唯一索引 / Redis 去重表</text>
+  <text x="1430.0" y="396.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">或状态机前置校验（无法仅靠 Kafka 端根除）</text>
+  <path d="M 676.0 386.0 L 740.0 386.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="740.0,386.0 729.5,391.0 729.5,381.0" fill="#d97706" />
+  <path d="M 1136.0 386.0 L 1216.0 386.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1216.0,386.0 1205.5,391.0 1205.5,381.0" fill="#16a34a" />
+  <rect x="332.0" y="438.0" width="344.0" height="80.0" rx="8" ry="8" fill="#ffffff" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6,4" />
+  <text x="504.0" y="474.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">查 Producer 重试监控与幂等参数</text>
+  <text x="504.0" y="488.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">同消息存在两条不同 Offset 落盘记录</text>
+  <rect x="740.0" y="438.0" width="396.0" height="80.0" rx="8" ry="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text x="938.0" y="474.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">[Producer] Broker 已落盘但 ACK 丢失</text>
+  <text x="938.0" y="488.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">未开启幂等性，Producer 超时重试写重复消息</text>
+  <rect x="1216.0" y="438.0" width="428.0" height="80.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1430.0" y="474.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">开启 enable.idempotence=true（Kafka 3.0+ 默认）</text>
+  <text x="1430.0" y="488.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">配合下游业务幂等形成双层防重保障</text>
+  <path d="M 676.0 478.0 L 740.0 478.0" fill="none" stroke="#b45309" stroke-width="2" />
+  <polygon points="740.0,478.0 729.5,483.0 729.5,473.0" fill="#b45309" />
+  <path d="M 1136.0 478.0 L 1216.0 478.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1216.0,478.0 1205.5,483.0 1205.5,473.0" fill="#16a34a" />
+  <rect x="56.0" y="552.0" width="212.0" height="106.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+  <text x="162.0" y="593.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">症状 ③：消息乱序</text>
+  <text x="162.0" y="608.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">同一业务实体状态</text>
+  <text x="162.0" y="623.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">更新先后顺序颠倒</text>
+  <path d="M 268.0 605.0 L 332.0 605.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="332.0,605.0 321.5,610.0 321.5,600.0" fill="#2563eb" />
+  <rect x="332.0" y="538.0" width="344.0" height="134.0" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4" />
+  <text x="350.0" y="586.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="start">三项顺序边界核查：</text>
+  <text x="350.0" y="601.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="start">① 同业务实体是否指定相同 Key</text>
+  <text x="350.0" y="615.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="start">② 关幂等且 max.in.flight &gt; 1？</text>
+  <text x="350.0" y="630.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="start">③ Consumer 是否直丢多线程池？</text>
+  <rect x="740.0" y="538.0" width="396.0" height="134.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+  <text x="758.0" y="586.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="start">[Producer] 无 Key 散落多分区 / 重试乱序</text>
+  <text x="758.0" y="601.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="start">[Broker] Kafka 仅保单 Partition 局部有序</text>
+  <text x="758.0" y="615.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="start">[Consumer] 拉取后丢多线程池异步调度</text>
+  <text x="758.0" y="630.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="start">导致原本有序的同分区消息乱序执行</text>
+  <rect x="1216.0" y="538.0" width="428.0" height="134.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1234.0" y="586.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="start">① 发送端指定业务 Key（如 orderId）落入同分区</text>
+  <text x="1234.0" y="601.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="start">② 开幂等性 + max.in.flight.requests &lt;= 5</text>
+  <text x="1234.0" y="615.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="start">③ 消费端多线程按 hash(key) % 线程数</text>
+  <text x="1234.0" y="630.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="start">   路由至固定内存队列串行处理保序</text>
+  <path d="M 676.0 605.0 L 740.0 605.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="740.0,605.0 729.5,610.0 729.5,600.0" fill="#2563eb" />
+  <path d="M 1136.0 605.0 L 1216.0 605.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1216.0,605.0 1205.5,610.0 1205.5,600.0" fill="#16a34a" />
+  <rect x="56.0" y="710.0" width="212.0" height="110.0" rx="8" ry="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8" />
+  <text x="162.0" y="753.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#581c87" text-anchor="middle">症状 ④：数据丢失</text>
+  <text x="162.0" y="768.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#581c87" text-anchor="middle">上游已发送但下游</text>
+  <text x="162.0" y="783.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#581c87" text-anchor="middle">查无对应消息记录</text>
+  <path d="M 268.0 765.0 L 332.0 765.0" fill="none" stroke="#7e22ce" stroke-width="2" />
+  <polygon points="332.0,765.0 321.5,770.0 321.5,760.0" fill="#7e22ce" />
+  <rect x="332.0" y="692.0" width="344.0" height="146.0" rx="8" ry="8" fill="#ffffff" stroke="#7e22ce" stroke-width="1.8" stroke-dasharray="6,4" />
+  <text x="350.0" y="746.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="start">核对三段可靠性参数：</text>
+  <text x="350.0" y="761.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="start">① Producer acks 与回调异常日志</text>
+  <text x="350.0" y="775.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="start">② Broker ISR 副本数与脏选举开关</text>
+  <text x="350.0" y="790.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="start">③ Consumer 是否开启自动提交</text>
+  <rect x="740.0" y="692.0" width="396.0" height="146.0" rx="8" ry="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8" />
+  <text x="758.0" y="746.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="start">[Producer] acks=0/1 切主丢数、异步吞异常</text>
+  <text x="758.0" y="761.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="start">[Broker] 副本不足或 unclean.leader.election</text>
+  <text x="758.0" y="775.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="start">  允许落后副本上位丢未同步数据</text>
+  <text x="758.0" y="790.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="start">[Consumer] 自动提交先提交后崩溃直接丢消息</text>
+  <rect x="1216.0" y="692.0" width="428.0" height="146.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1234.0" y="740.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="start">端到端四段防丢清单：</text>
+  <text x="1234.0" y="754.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="start">① Producer：acks=all + 带回调 send() 捕异常重试</text>
+  <text x="1234.0" y="768.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="start">② Broker：replication.factor&gt;=3, min.insync.replicas&gt;=2</text>
+  <text x="1234.0" y="782.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="start">③ Broker：unclean.leader.election.enable=false</text>
+  <text x="1234.0" y="796.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="start">④ Consumer：关自动提交，处理成功后再手动提交</text>
+  <path d="M 676.0 765.0 L 740.0 765.0" fill="none" stroke="#7e22ce" stroke-width="2" />
+  <polygon points="740.0,765.0 729.5,770.0 729.5,760.0" fill="#7e22ce" />
+  <path d="M 1136.0 765.0 L 1216.0 765.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1216.0,765.0 1205.5,770.0 1205.5,760.0" fill="#16a34a" />
+  <rect x="40.0" y="874.0" width="1620.0" height="172.0" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="60.0" y="913.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="start" font-weight="600">一线排障命令</text>
+  <text x="60.0" y="930.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="start" font-weight="600">速查清单</text>
+  <rect x="176.0" y="890.0" width="472.0" height="74.0" rx="8" ry="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="194.0" y="916.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="start">① 查看消费组 Lag 积压与分区分配</text>
+  <text x="194.0" y="930.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="start">kafka-consumer-groups.sh --bootstrap-server &lt;host:9092&gt;</text>
+  <text x="194.0" y="944.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="start">  --describe --group &lt;group_id&gt;</text>
+  <rect x="664.0" y="890.0" width="468.0" height="74.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+  <text x="682.0" y="916.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">② 查看 Topic 分区 Leader、Replicas 与 ISR 状态</text>
+  <text x="682.0" y="930.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">kafka-topics.sh --bootstrap-server &lt;host:9092&gt;</text>
+  <text x="682.0" y="944.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">  --describe --topic &lt;topic_name&gt;</text>
+  <rect x="1148.0" y="890.0" width="492.0" height="74.0" rx="8" ry="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.4" />
+  <text x="1166.0" y="916.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#581c87" text-anchor="start">③ 重置消费位点（如回溯重放）</text>
+  <text x="1166.0" y="930.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#581c87" text-anchor="start">kafka-consumer-groups.sh ... --group &lt;g&gt; --topic &lt;t&gt;</text>
+  <text x="1166.0" y="944.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#581c87" text-anchor="start">  --reset-offsets --to-earliest --execute</text>
+  <rect x="60.0" y="978.0" width="1580.0" height="52.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" />
+  <text x="850.0" y="1007.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#92400e" text-anchor="middle">⚠ 高频陷阱「监控显示 Lag = 0，但业务方没收到最新消息」双原因：① 开启自动提交且消费逻辑异步丢进内存队列，队列阻塞/进程重启丢失；② 生产者事务未提交（ABORT/挂起），read_committed 消费端被 LSO 阻塞</text>
 </svg>
