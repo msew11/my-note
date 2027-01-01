@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Dynamically generate the "核心知识体系" domain list in index.md
+ * Dynamically generate the grouped "核心知识体系" domain list in home.md
  * by scanning <content-dir>/20-Knowledge/.
  *
  * Usage:
  *   node .github/scripts/generate-home-domains.mjs --content-dir quartz-site/content
- *   node .github/scripts/generate-home-domains.mjs   # updates repo root index.md
+ *   node .github/scripts/generate-home-domains.mjs   # updates repo root home.md
  */
 
 import fs from "node:fs";
@@ -16,16 +16,37 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 
-const PREFERRED_ORDER = [
-  "MySQL",
-  "Redis",
-  "Kafka",
-  "Netty",
-  "Akka",
-  "Java并发",
-  "网络协议",
-  "计算机基础",
+const DOMAIN_GROUPS = [
+  {
+    name: "基础与语言",
+    domains: ["计算机基础", "网络协议", "Java并发", "Kotlin", "设计模式"],
+  },
+  {
+    name: "核心中间件与框架",
+    domains: ["MySQL", "Redis", "Kafka", "Netty", "Akka"],
+  },
+  {
+    name: "架构与系统设计",
+    domains: ["系统设计"],
+  },
+  {
+    name: "工程演进与 AI",
+    domains: ["软件工程", "AI工程化"],
+  },
 ];
+
+const FALLBACK_GROUP_NAME = "其他领域";
+
+const DOMAIN_TO_GROUP = new Map();
+for (let gIdx = 0; gIdx < DOMAIN_GROUPS.length; gIdx++) {
+  const group = DOMAIN_GROUPS[gIdx];
+  for (let dIdx = 0; dIdx < group.domains.length; dIdx++) {
+    DOMAIN_TO_GROUP.set(group.domains[dIdx].toLowerCase(), {
+      groupIndex: gIdx,
+      orderIndex: dIdx,
+    });
+  }
+}
 
 function parseArgs(argv) {
   const opts = {
@@ -56,6 +77,10 @@ function cleanLabel(name) {
     .replace(/^\d+[-_\s]*/, "")
     .replace(/（[^）]*）|\([^)]*\)/g, "")
     .trim();
+}
+
+function compareZh(a, b) {
+  return a.localeCompare(b, "zh-CN", { numeric: true, sensitivity: "base" });
 }
 
 async function collectMarkdownFiles(dir, relPrefix = "") {
@@ -91,7 +116,7 @@ async function scanKnowledgeDomains(knowledgeDir) {
     const moduleDirs = children
       .filter((c) => c.isDirectory() && !c.name.startsWith("."))
       .map((c) => c.name)
-      .sort((a, b) => a.localeCompare(b, "zh-CN", { numeric: true, sensitivity: "base" }));
+      .sort(compareZh);
 
     const allNotes = await collectMarkdownFiles(domainDir);
     if (allNotes.length === 0) continue;
@@ -104,7 +129,7 @@ async function scanKnowledgeDomains(knowledgeDir) {
 
     const nonHubNotes = allNotes
       .filter((f) => f.rel !== hub.rel)
-      .sort((a, b) => a.rel.localeCompare(b.rel, "zh-CN", { numeric: true, sensitivity: "base" }));
+      .sort((a, b) => compareZh(a.rel, b.rel));
 
     const hubRelNoExt = hub.rel.replace(/\.md$/i, "");
     const wikilink = `[[20-Knowledge/${domainName}/${hubRelNoExt}|${domainName}]]`;
@@ -132,27 +157,68 @@ async function scanKnowledgeDomains(knowledgeDir) {
     });
   }
 
-  const orderIndex = new Map(PREFERRED_ORDER.map((k, idx) => [k.toLowerCase(), idx]));
-  domains.sort((a, b) => {
-    const ia = orderIndex.has(a.domainName.toLowerCase()) ? orderIndex.get(a.domainName.toLowerCase()) : 999;
-    const ib = orderIndex.has(b.domainName.toLowerCase()) ? orderIndex.get(b.domainName.toLowerCase()) : 999;
-    if (ia !== ib) return ia - ib;
-    return a.domainName.localeCompare(b.domainName, "zh-CN", { numeric: true, sensitivity: "base" });
-  });
-
   return domains;
+}
+
+function groupDomains(domains) {
+  const buckets = DOMAIN_GROUPS.map((g) => ({
+    name: g.name,
+    items: [],
+  }));
+  const fallbackBucket = {
+    name: FALLBACK_GROUP_NAME,
+    items: [],
+  };
+
+  for (const domain of domains) {
+    const mapping = DOMAIN_TO_GROUP.get(domain.domainName.toLowerCase());
+    if (mapping) {
+      buckets[mapping.groupIndex].items.push({
+        domain,
+        orderIndex: mapping.orderIndex,
+      });
+    } else {
+      fallbackBucket.items.push({
+        domain,
+        orderIndex: Number.MAX_SAFE_INTEGER,
+      });
+    }
+  }
+
+  const allBuckets = [...buckets, fallbackBucket]
+    .filter((bucket) => bucket.items.length > 0)
+    .map((bucket) => {
+      bucket.items.sort((a, b) => {
+        if (a.orderIndex !== b.orderIndex) return a.orderIndex - b.orderIndex;
+        return compareZh(a.domain.domainName, b.domain.domainName);
+      });
+      return {
+        name: bucket.name,
+        domains: bucket.items.map((it) => it.domain),
+      };
+    });
+
+  return allBuckets;
+}
+
+function formatGroupedMarkdown(groups) {
+  const sections = groups.map((group) =>
+    [`### ${group.name}`, ...group.domains.map((d) => d.line)].join("\n"),
+  );
+  return [
+    "<!-- QUARTZ_KNOWLEDGE_DOMAINS:START -->",
+    sections.join("\n\n"),
+    "<!-- QUARTZ_KNOWLEDGE_DOMAINS:END -->",
+  ].join("\n");
 }
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const knowledgeDir = path.join(opts.contentDir, "20-Knowledge");
   const domains = await scanKnowledgeDomains(knowledgeDir);
+  const groups = groupDomains(domains);
 
-  const generatedBlock = [
-    "<!-- QUARTZ_KNOWLEDGE_DOMAINS:START -->",
-    ...domains.map((d) => d.line),
-    "<!-- QUARTZ_KNOWLEDGE_DOMAINS:END -->",
-  ].join("\n");
+  const generatedBlock = formatGroupedMarkdown(groups);
 
   const rawIndex = await fsp.readFile(opts.indexFile, "utf8");
   const normalized = rawIndex.replace(/\r\n/g, "\n");
@@ -165,10 +231,14 @@ async function main() {
   }
 
   const updated = normalized.replace(markerRegex, generatedBlock);
-  await fsp.writeFile(opts.indexFile, updated, "utf8");
+  const finalContent = updated.endsWith("\n") ? updated : `${updated}\n`;
+  await fsp.writeFile(opts.indexFile, finalContent, "utf8");
 
+  const groupSummary = groups
+    .map((g) => `${g.name}(${g.domains.map((d) => d.domainName).join(", ")})`)
+    .join(" | ");
   console.log(
-    `[generate-home-domains] Updated ${opts.indexFile} with ${domains.length} domains: ${domains.map((d) => d.domainName).join(", ")}`,
+    `[generate-home-domains] Updated ${opts.indexFile} with ${domains.length} domains across ${groups.length} groups: ${groupSummary}`,
   );
 }
 

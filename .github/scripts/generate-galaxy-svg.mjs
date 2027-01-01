@@ -3,11 +3,11 @@
  * Generate a razor-sharp, true-3D perspective rotating vector SVG of the my-note
  * Knowledge Galaxy directly from Quartz's contentIndex.json (zero npm dependencies).
  *
- * Uses 3D spherical force layout + perspective projection across K keyframes around
- * a tilted Y-axis:
- *   - Nodes & hub labels animate (px, py), perspective scale, and depth opacity via SMIL
- *   - All graph edges are batched per domain into synchronized SMIL <path d> morphs
- *   - Background micro-stars & hub halos animate via lightweight CSS @keyframes
+ * Designed as a scalable "macro galaxy business card":
+ *   - Groups domains into Catppuccin Mocha super-clusters with 3D spherical neighborhood clustering
+ *   - Keeps authentic full-vault stats in the top-left HUD while capping rendered stars/edges for visual clarity
+ *   - Smoothly fades out back-hemisphere hub labels (z > 0) so front & back labels never collide
+ *   - Renders an always-single-row super-cluster legend at the bottom
  *   - 100% compatible with GitHub README <img> rendering (no <script>, no <foreignObject>)
  *
  * Usage examples:
@@ -23,36 +23,66 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
 
-const PRESET_DOMAINS = [
-  { key: "MySQL", label: "MySQL", color: "#89b4fa", rgb: [137, 180, 250] },
-  { key: "Redis", label: "Redis", color: "#f38ba8", rgb: [243, 139, 168] },
-  { key: "Kafka", label: "Kafka", color: "#cba6f7", rgb: [203, 166, 247] },
-  { key: "Netty", label: "Netty", color: "#a6e3a1", rgb: [166, 227, 161] },
-  { key: "Akka", label: "Akka", color: "#fab387", rgb: [250, 179, 135] },
-  { key: "计算机基础", label: "计算机基础", color: "#f9e2af", rgb: [249, 226, 175] },
+// Catppuccin Mocha official accent palette assigned per logical super-cluster
+const SUPER_CLUSTERS = [
+  {
+    id: "foundation",
+    label: "基础与语言",
+    color: "#89b4fa", // Blue
+    rgb: [137, 180, 250],
+    domains: ["计算机基础", "网络协议", "Java并发", "Kotlin", "设计模式"],
+  },
+  {
+    id: "middleware",
+    label: "核心中间件与框架",
+    color: "#f38ba8", // Red
+    rgb: [243, 139, 168],
+    domains: ["MySQL", "Redis", "Kafka", "Netty", "Akka"],
+  },
+  {
+    id: "architecture",
+    label: "架构与系统设计",
+    color: "#a6e3a1", // Green
+    rgb: [166, 227, 161],
+    domains: ["系统设计"],
+  },
+  {
+    id: "engineering",
+    label: "工程演进与 AI",
+    color: "#cba6f7", // Mauve
+    rgb: [203, 166, 247],
+    domains: ["软件工程", "AI工程化"],
+  },
 ];
 
-const DYNAMIC_PALETTE = [
-  { color: "#94e2d5", rgb: [148, 226, 213] }, // Teal
-  { color: "#f5c2e7", rgb: [245, 194, 231] }, // Pink
-  { color: "#89dceb", rgb: [137, 220, 235] }, // Sky
-  { color: "#eba0ac", rgb: [235, 160, 172] }, // Maroon
-  { color: "#b4befe", rgb: [180, 190, 254] }, // Lavender
-  { color: "#74c7ec", rgb: [116, 199, 236] }, // Sapphire
-  { color: "#f2cdcd", rgb: [242, 205, 205] }, // Flamingo
-  { color: "#f5e0dc", rgb: [245, 224, 220] }, // Rosewater
-];
-
-const PRESET_BY_LOWER = new Map(
-  PRESET_DOMAINS.map((d, idx) => [d.key.toLowerCase(), { ...d, order: idx }]),
-);
-const DEFAULT_DOMAIN = {
-  key: "未分类",
-  label: "未分类",
-  color: "#cba6f7",
-  rgb: [203, 166, 247],
-  anchor: [0, 0, 0],
+const FALLBACK_CLUSTER = {
+  id: "other",
+  label: "其他领域",
+  color: "#f9e2af", // Yellow
+  rgb: [249, 226, 175],
+  domains: [],
 };
+
+const ALL_CLUSTERS = [...SUPER_CLUSTERS, FALLBACK_CLUSTER];
+const CLUSTER_BY_ID = new Map(ALL_CLUSTERS.map((c, idx) => [c.id, { ...c, order: idx }]));
+
+const DOMAIN_META_BY_LOWER = new Map();
+for (let cIdx = 0; cIdx < SUPER_CLUSTERS.length; cIdx++) {
+  const cluster = SUPER_CLUSTERS[cIdx];
+  for (let dIdx = 0; dIdx < cluster.domains.length; dIdx++) {
+    const key = cluster.domains[dIdx];
+    DOMAIN_META_BY_LOWER.set(key.toLowerCase(), {
+      key,
+      label: key,
+      clusterId: cluster.id,
+      clusterOrder: cIdx,
+      domainOrder: dIdx,
+    });
+  }
+}
+
+const DEFAULT_MAX_NODES = 84;
+const DEFAULT_MAX_EDGES = 140;
 
 function parseArgs(argv) {
   const opts = {
@@ -61,8 +91,9 @@ function parseArgs(argv) {
     width: 840,
     height: 440,
     orbitSeconds: 24,
-    keyframes: 24,
+    keyframes: 18,
     tiltDeg: 18,
+    maxNodes: DEFAULT_MAX_NODES,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -95,6 +126,9 @@ function parseArgs(argv) {
       case "--tilt-deg":
         opts.tiltDeg = Number.parseFloat(next());
         break;
+      case "--max-nodes":
+        opts.maxNodes = Number.parseInt(next(), 10);
+        break;
       case "--help":
       case "-h":
         console.log(`Usage: node generate-galaxy-svg.mjs [options]
@@ -103,8 +137,9 @@ function parseArgs(argv) {
   --width <px>               SVG viewBox width (default: 840)
   --height <px>              SVG viewBox height (default: 440)
   --orbit-seconds <sec>      Full 360-degree 3D Y-axis rotation period (default: 24)
-  --keyframes <n>            Number of 3D projection keyframes (default: 24)
-  --tilt-deg <deg>           Camera X-axis tilt angle in degrees (default: 18)`);
+  --keyframes <n>            Number of 3D projection keyframes (default: 18)
+  --tilt-deg <deg>           Camera X-axis tilt angle in degrees (default: 18)
+  --max-nodes <n>            Max rendered star nodes budget (default: 84)`);
         process.exit(0);
       default:
         throw new Error(`Unknown argument: ${arg}`);
@@ -119,6 +154,10 @@ function createSeededRandom(seed) {
     s = (s * 1664525 + 1013904223) >>> 0;
     return s / 4294967296;
   };
+}
+
+function compareZh(a, b) {
+  return String(a).localeCompare(String(b), "zh-CN", { numeric: true, sensitivity: "base" });
 }
 
 function decodeEntities(str) {
@@ -153,6 +192,28 @@ function fInt(n) {
   return String(Math.round(n));
 }
 
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function smoothstep(edge0, edge1, x) {
+  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
+function normalize3(v) {
+  const len = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / len, v[1] / len, v[2] / len];
+}
+
+function cross3(a, b) {
+  return [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ];
+}
+
 function estimateTextWidth(text, fontSize = 11.5) {
   let units = 0;
   for (const ch of String(text)) {
@@ -169,22 +230,145 @@ function estimateTextWidth(text, fontSize = 11.5) {
   return units * fontSize;
 }
 
-function computeSphereAnchors(count, radius = 195) {
-  if (count <= 0) return [];
-  if (count === 1) return [[0, 0, 0]];
-  const anchors = [];
-  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < count; i++) {
-    const y = 1 - ((i + 0.5) / count) * 2;
-    const r = Math.sqrt(Math.max(0, 1 - y * y));
-    const theta = goldenAngle * i + 0.55;
-    anchors.push([
-      Math.round(Math.cos(theta) * r * radius),
-      Math.round(y * radius * 0.85),
-      Math.round(Math.sin(theta) * r * radius),
-    ]);
+/**
+ * Place super-clusters evenly around the 3D sphere at moderate latitudes (so every
+ * super-cluster sweeps cleanly through front and back hemispheres during Y-axis rotation),
+ * then cluster each super-cluster's domains inside a spherical neighborhood cap with
+ * tethered spherical relaxation so sibling domains form a cohesive nebula without crowding.
+ */
+function computeClusteredSphereAnchors(orderedDomains, activeClusters, radius = 205) {
+  const G = activeClusters.length;
+  if (G === 0 || orderedDomains.length === 0) return [];
+
+  // 1. Compute super-cluster center directions on unit sphere
+  const clusterCenters = new Map();
+  const latPresets = {
+    1: [0],
+    2: [0.16, -0.16],
+    3: [0.22, -0.22, 0.04],
+    4: [0.36, -0.34, 0.32, -0.36],
+    5: [0.32, -0.32, 0.30, -0.34, 0.02],
+  };
+  const lats = latPresets[G] || activeClusters.map((_, i) => (i % 2 === 0 ? 0.32 : -0.32));
+
+  for (let g = 0; g < G; g++) {
+    const az = (g / G) * Math.PI * 2 + 0.32;
+    const lat = lats[g] ?? 0;
+    const cosL = Math.cos(lat);
+    clusterCenters.set(activeClusters[g].id, normalize3([
+      Math.cos(az) * cosL,
+      Math.sin(lat),
+      Math.sin(az) * cosL,
+    ]));
   }
-  return anchors;
+
+  // 2. Initialize domain unit vectors within each super-cluster's spherical cap
+  const domainsByCluster = new Map(activeClusters.map((c) => [c.id, []]));
+  for (let i = 0; i < orderedDomains.length; i++) {
+    domainsByCluster.get(orderedDomains[i].clusterId).push(i);
+  }
+
+  const dirs = new Array(orderedDomains.length);
+  const domClusterCenter = new Array(orderedDomains.length);
+
+  for (let g = 0; g < G; g++) {
+    const cId = activeClusters[g].id;
+    const idxs = domainsByCluster.get(cId) || [];
+    const U = clusterCenters.get(cId);
+    const refUp = Math.abs(U[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+    const T1 = normalize3(cross3(refUp, U));
+    const T2 = normalize3(cross3(U, T1));
+
+    const m = idxs.length;
+    const baseCap = G <= 2 ? 0.86 : clamp(0.32 + 0.055 * m, 0.34, 0.56);
+
+    for (let k = 0; k < m; k++) {
+      const domIdx = idxs[k];
+      domClusterCenter[domIdx] = U;
+
+      if (m === 1) {
+        dirs[domIdx] = [...U];
+      } else if (m >= 5 && k === 0) {
+        // Place one domain near the super-cluster heart, slight offset so it orbits smoothly
+        const a = g * 1.1 + 0.4;
+        const r = G <= 2 ? 0.24 : 0.16;
+        dirs[domIdx] = normalize3([
+          U[0] + r * (Math.cos(a) * T1[0] + Math.sin(a) * T2[0]),
+          U[1] + r * (Math.cos(a) * T1[1] + Math.sin(a) * T2[1]),
+          U[2] + r * (Math.cos(a) * T1[2] + Math.sin(a) * T2[2]),
+        ]);
+      } else {
+        const ringCount = m >= 5 ? m - 1 : m;
+        const ringPos = m >= 5 ? k - 1 : k;
+        const angle = (ringPos / ringCount) * Math.PI * 2 + g * 0.65 + 0.45;
+        const sinA = Math.sin(baseCap);
+        const cosA = Math.cos(baseCap);
+        const tx = Math.cos(angle) * T1[0] + Math.sin(angle) * T2[0];
+        const ty = Math.cos(angle) * T1[1] + Math.sin(angle) * T2[1];
+        const tz = Math.cos(angle) * T1[2] + Math.sin(angle) * T2[2];
+        dirs[domIdx] = normalize3([
+          U[0] * cosA + tx * sinA,
+          U[1] * cosA + ty * sinA,
+          U[2] * cosA + tz * sinA,
+        ]);
+      }
+    }
+  }
+
+  // 3. Tethered spherical relaxation: strong nebula cohesion + comfortable hub spacing
+  const N = orderedDomains.length;
+  const tetherStrength = G <= 2 ? 0.055 : 0.18;
+  const sameClusterRepulse = G <= 2 ? 0.036 : 0.018;
+  const diffClusterRepulse = G <= 2 ? 0.048 : 0.034;
+
+  for (let step = 0; step < 75; step++) {
+    const forces = Array.from({ length: N }, () => [0, 0, 0]);
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        const dx = dirs[i][0] - dirs[j][0];
+        const dy = dirs[i][1] - dirs[j][1];
+        const dz = dirs[i][2] - dirs[j][2];
+        const d2 = dx * dx + dy * dy + dz * dz + 0.02;
+        const d = Math.sqrt(d2);
+        const same = orderedDomains[i].clusterId === orderedDomains[j].clusterId;
+        const rep = (same ? sameClusterRepulse : diffClusterRepulse) / d2;
+        const fx = (dx / d) * rep;
+        const fy = (dy / d) * rep;
+        const fz = (dz / d) * rep;
+        forces[i][0] += fx;
+        forces[i][1] += fy;
+        forces[i][2] += fz;
+        forces[j][0] -= fx;
+        forces[j][1] -= fy;
+        forces[j][2] -= fz;
+      }
+    }
+
+    const damping = 0.35 * (1 - step / 90);
+    for (let i = 0; i < N; i++) {
+      const U = domClusterCenter[i];
+      forces[i][0] += (U[0] - dirs[i][0]) * tetherStrength;
+      forces[i][1] += (U[1] - dirs[i][1]) * tetherStrength;
+      forces[i][2] += (U[2] - dirs[i][2]) * tetherStrength;
+
+      // Gently nudge away from exact Y-poles so every hub orbits through front/back hemispheres
+      if (Math.abs(dirs[i][1]) > 0.72) {
+        forces[i][1] -= Math.sign(dirs[i][1]) * (Math.abs(dirs[i][1]) - 0.72) * 0.55;
+      }
+
+      dirs[i] = normalize3([
+        dirs[i][0] + forces[i][0] * damping,
+        dirs[i][1] + forces[i][1] * damping,
+        dirs[i][2] + forces[i][2] * damping,
+      ]);
+    }
+  }
+
+  return dirs.map(([vx, vy, vz]) => [
+    Math.round(vx * radius),
+    Math.round(vy * radius * 0.66),
+    Math.round(vz * radius),
+  ]);
 }
 
 function extractDomainFromEntry(slug, meta) {
@@ -208,23 +392,279 @@ function extractDomainFromEntry(slug, meta) {
   if (!rawLabel) return null;
 
   const preset =
-    PRESET_BY_LOWER.get(slugSeg.toLowerCase()) ||
-    PRESET_BY_LOWER.get(rawLabel.toLowerCase());
+    DOMAIN_META_BY_LOWER.get(slugSeg.toLowerCase()) ||
+    DOMAIN_META_BY_LOWER.get(rawLabel.toLowerCase());
   if (preset) {
-    return { normKey: preset.key.toLowerCase(), key: preset.key, label: preset.label, preset };
+    return {
+      normKey: preset.key.toLowerCase(),
+      key: preset.key,
+      label: preset.label,
+      clusterId: preset.clusterId,
+      clusterOrder: preset.clusterOrder,
+      domainOrder: preset.domainOrder,
+    };
   }
-  return { normKey: slugSeg.toLowerCase(), key: rawLabel, label: rawLabel, preset: null };
+
+  return {
+    normKey: slugSeg.toLowerCase(),
+    key: rawLabel,
+    label: rawLabel,
+    clusterId: FALLBACK_CLUSTER.id,
+    clusterOrder: SUPER_CLUSTERS.length,
+    domainOrder: Number.MAX_SAFE_INTEGER,
+  };
 }
 
-function makeShortLabel(title, domain, isHub) {
+function makeShortLabel(title, domainLabel, isHub) {
+  if (isHub) return domainLabel;
   const t = decodeEntities(title || "");
-  if (isHub) return domain === "计算机基础" ? "计算机基础" : `${domain} 总览`;
   let s = t.replace(/^\d+[-_\s]*/, "").replace(/（[^）]*）|\([^)]*\)/g, "").trim();
   if (s.length > 15) s = `${s.slice(0, 14)}…`;
   return s || t;
 }
 
-function buildGraph(data) {
+function hubRadiusFor(noteCount) {
+  return 5.0 + Math.min(3.0, Math.sqrt(Math.max(1, noteCount)) * 0.54);
+}
+
+/**
+ * Select a representative display subset of nodes (<= maxNodes) and edges (<= maxEdges)
+ * while preserving every active domain's Hub and fair proportional coverage across domains & modules.
+ */
+function selectDisplaySubgraph(fullNodes, fullEdges, domains, maxNodes, maxEdges) {
+  const hubs = fullNodes.filter((n) => n.isHub);
+  const effectiveMaxNodes = Math.max(hubs.length, maxNodes);
+
+  let selectedNodes;
+  if (fullNodes.length <= effectiveMaxNodes) {
+    selectedNodes = [...fullNodes];
+  } else {
+    const selected = [...hubs];
+    const remainingBudget = effectiveMaxNodes - selected.length;
+
+    const nonHubByDomain = new Map(domains.map((d) => [d.key, []]));
+    for (const n of fullNodes) {
+      if (!n.isHub) nonHubByDomain.get(n.domain)?.push(n);
+    }
+
+    const activeNonHubDomains = domains.filter((d) => (nonHubByDomain.get(d.key)?.length || 0) > 0);
+    const quotas = new Map(domains.map((d) => [d.key, 0]));
+    let rem = remainingBudget;
+
+    if (rem > 0 && activeNonHubDomains.length > 0) {
+      // Guarantee a fair floor for every domain that has non-Hub notes
+      const floor =
+        rem >= activeNonHubDomains.length * 2 ? 2 : rem >= activeNonHubDomains.length ? 1 : 0;
+      if (floor > 0) {
+        for (const d of activeNonHubDomains) {
+          const cap = nonHubByDomain.get(d.key).length;
+          const give = Math.min(cap, floor);
+          quotas.set(d.key, give);
+          rem -= give;
+        }
+      }
+
+      // Distribute remaining slots proportionally by remaining non-Hub note count (Hamilton method)
+      while (rem > 0) {
+        const eligible = activeNonHubDomains.filter(
+          (d) => quotas.get(d.key) < nonHubByDomain.get(d.key).length,
+        );
+        if (eligible.length === 0) break;
+
+        const totalPool = eligible.reduce(
+          (sum, d) => sum + (nonHubByDomain.get(d.key).length - quotas.get(d.key)),
+          0,
+        );
+        if (totalPool <= 0) break;
+
+        const shares = eligible.map((d) => {
+          const avail = nonHubByDomain.get(d.key).length - quotas.get(d.key);
+          const exact = (rem * avail) / totalPool;
+          const whole = Math.min(avail, Math.floor(exact));
+          return { d, avail, whole, frac: exact - Math.floor(exact) };
+        });
+
+        let assigned = 0;
+        for (const s of shares) {
+          if (s.whole > 0) {
+            quotas.set(s.d.key, quotas.get(s.d.key) + s.whole);
+            assigned += s.whole;
+            rem -= s.whole;
+          }
+        }
+
+        if (rem > 0) {
+          shares.sort((a, b) => {
+            if (b.frac !== a.frac) return b.frac - a.frac;
+            if (b.avail !== a.avail) return b.avail - a.avail;
+            return a.d.idx - b.d.idx;
+          });
+          let progressed = false;
+          for (const s of shares) {
+            if (rem <= 0) break;
+            if (quotas.get(s.d.key) < nonHubByDomain.get(s.d.key).length) {
+              quotas.set(s.d.key, quotas.get(s.d.key) + 1);
+              rem--;
+              progressed = true;
+            }
+          }
+          if (!progressed && assigned === 0) break;
+        }
+      }
+    }
+
+    // Within each domain, pick top representative nodes round-robin across modules
+    for (const d of domains) {
+      const q = quotas.get(d.key) || 0;
+      if (q <= 0) continue;
+      const pool = nonHubByDomain.get(d.key) || [];
+      if (pool.length <= q) {
+        selected.push(...pool);
+        continue;
+      }
+
+      const byModule = new Map();
+      for (const n of pool) {
+        const mod = n.module || "__root__";
+        if (!byModule.has(mod)) byModule.set(mod, []);
+        byModule.get(mod).push(n);
+      }
+
+      const scoreOf = (n) =>
+        (n.connectedToHub ? 6 : 0) + n.degree * 2 + n.crossDomainDegree * 3;
+
+      const buckets = [];
+      for (const [mod, list] of byModule.entries()) {
+        list.sort((a, b) => {
+          const ds = scoreOf(b) - scoreOf(a);
+          if (ds !== 0) return ds;
+          if (b.degree !== a.degree) return b.degree - a.degree;
+          return compareZh(a.id, b.id);
+        });
+        buckets.push({ mod, list, topScore: scoreOf(list[0]), cursor: 0 });
+      }
+
+      buckets.sort((a, b) => {
+        if (b.topScore !== a.topScore) return b.topScore - a.topScore;
+        if (b.list.length !== a.list.length) return b.list.length - a.list.length;
+        return compareZh(a.mod, b.mod);
+      });
+
+      let picked = 0;
+      while (picked < q) {
+        let anyInPass = false;
+        for (const bucket of buckets) {
+          if (picked >= q) break;
+          if (bucket.cursor < bucket.list.length) {
+            selected.push(bucket.list[bucket.cursor++]);
+            picked++;
+            anyInPass = true;
+          }
+        }
+        if (!anyInPass) break;
+      }
+    }
+
+    selectedNodes = selected;
+  }
+
+  const selectedIds = new Set(selectedNodes.map((n) => n.id));
+  const candidateEdges = fullEdges.filter(
+    (e) => selectedIds.has(e.source.id) && selectedIds.has(e.target.id),
+  );
+
+  let selectedEdges;
+  if (candidateEdges.length <= maxEdges) {
+    selectedEdges = candidateEdges;
+  } else {
+    const hubEdges = [];
+    const otherEdges = [];
+    for (const e of candidateEdges) {
+      if (e.source.isHub || e.target.isHub) hubEdges.push(e);
+      else otherEdges.push(e);
+    }
+
+    const renderDeg = new Map(selectedNodes.map((n) => [n.id, 0]));
+    const addEdge = (e, out) => {
+      out.push(e);
+      renderDeg.set(e.source.id, (renderDeg.get(e.source.id) || 0) + 1);
+      renderDeg.set(e.target.id, (renderDeg.get(e.target.id) || 0) + 1);
+    };
+
+    selectedEdges = [];
+    // 1. Prioritize Hub radial backbone edges (with fair round-robin per hub if hubEdges > maxEdges)
+    hubEdges.sort((a, b) => {
+      const aOther = a.source.isHub ? a.target : a.source;
+      const bOther = b.source.isHub ? b.target : b.source;
+      const crossA = a.source.domain !== a.target.domain ? 1 : 0;
+      const crossB = b.source.domain !== b.target.domain ? 1 : 0;
+      if (crossB !== crossA) return crossB - crossA;
+      if (bOther.degree !== aOther.degree) return bOther.degree - aOther.degree;
+      return compareZh(a.source.id + a.target.id, b.source.id + b.target.id);
+    });
+
+    const hubEdgeCap = Math.min(hubEdges.length, Math.max(Math.floor(maxEdges * 0.78), maxEdges - 24));
+    if (hubEdges.length <= hubEdgeCap) {
+      for (const e of hubEdges) addEdge(e, selectedEdges);
+    } else {
+      const byHub = new Map();
+      for (const e of hubEdges) {
+        const hid = e.source.isHub ? e.source.id : e.target.id;
+        if (!byHub.has(hid)) byHub.set(hid, []);
+        byHub.get(hid).push(e);
+      }
+      const hubBuckets = [...byHub.values()].map((list) => ({ list, idx: 0 }));
+      while (selectedEdges.length < hubEdgeCap) {
+        let progressed = false;
+        for (const b of hubBuckets) {
+          if (selectedEdges.length >= hubEdgeCap) break;
+          if (b.idx < b.list.length) {
+            addEdge(b.list[b.idx++], selectedEdges);
+            progressed = true;
+          }
+        }
+        if (!progressed) break;
+      }
+    }
+
+    // 2. Fill remaining edge budget with highest-value skeleton / bridge edges
+    const remainingPool = [...otherEdges];
+    while (selectedEdges.length < maxEdges && remainingPool.length > 0) {
+      let bestIdx = -1;
+      let bestScore = -Infinity;
+      for (let i = 0; i < remainingPool.length; i++) {
+        const e = remainingPool[i];
+        const da = renderDeg.get(e.source.id) || 0;
+        const db = renderDeg.get(e.target.id) || 0;
+        const crossDomain = e.source.domain !== e.target.domain;
+        const crossCluster = e.source.clusterId !== e.target.clusterId;
+        const crossModule =
+          !crossDomain && e.source.module && e.target.module && e.source.module !== e.target.module;
+
+        let score = (e.source.degree + e.target.degree) * 0.45;
+        if (da === 0 || db === 0) score += 18;
+        if (da === 0 && db === 0) score += 8;
+        if (crossCluster) score += 12;
+        else if (crossDomain) score += 9;
+        else if (crossModule) score += 4.5;
+        // Penalize dense local hairballs so edges stay crisp and airy
+        score -= (da + db) * 3.4 + Math.max(0, Math.min(da, db) - 1) * 5.0;
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestIdx = i;
+        }
+      }
+      if (bestIdx < 0) break;
+      const [chosen] = remainingPool.splice(bestIdx, 1);
+      addEdge(chosen, selectedEdges);
+    }
+  }
+
+  return { selectedNodes, selectedEdges };
+}
+
+function buildGraph(data, opts) {
   const rawEntries = Object.entries(data);
   const discovered = new Map();
   for (const [slug, meta] of rawEntries) {
@@ -234,33 +674,38 @@ function buildGraph(data) {
     }
   }
 
-  const presetList = [];
-  const extraList = [];
-  for (const info of discovered.values()) {
-    if (info.preset) presetList.push(info);
-    else extraList.push(info);
-  }
-  presetList.sort((a, b) => a.preset.order - b.preset.order);
-  extraList.sort((a, b) => a.label.localeCompare(b.label, "zh-CN", { numeric: true, sensitivity: "base" }));
+  const orderedInfo = [...discovered.values()].sort((a, b) => {
+    if (a.clusterOrder !== b.clusterOrder) return a.clusterOrder - b.clusterOrder;
+    if (a.domainOrder !== b.domainOrder) return a.domainOrder - b.domainOrder;
+    return compareZh(a.label, b.label);
+  });
 
-  const ordered = [...presetList, ...extraList];
-  const anchors = computeSphereAnchors(ordered.length, 195);
+  const activeClusterIds = new Set(orderedInfo.map((d) => d.clusterId));
+  const activeClusters = ALL_CLUSTERS.filter((c) => activeClusterIds.has(c.id)).map((c, idx) => ({
+    ...c,
+    idx,
+  }));
+  const activeClusterMap = new Map(activeClusters.map((c) => [c.id, c]));
+
+  const anchors = computeClusteredSphereAnchors(orderedInfo, activeClusters, 205);
 
   const domains = [];
   const domainMap = new Map();
   const domainKeyByNorm = new Map();
-  let paletteIdx = 0;
 
-  for (let i = 0; i < ordered.length; i++) {
-    const info = ordered[i];
-    const style = info.preset || DYNAMIC_PALETTE[paletteIdx++ % DYNAMIC_PALETTE.length];
+  for (let i = 0; i < orderedInfo.length; i++) {
+    const info = orderedInfo[i];
+    const cluster = activeClusterMap.get(info.clusterId) || CLUSTER_BY_ID.get(FALLBACK_CLUSTER.id);
     const domainObj = {
       idx: i,
       key: info.key,
       label: info.label,
-      color: style.color,
-      rgb: style.rgb,
+      clusterId: cluster.id,
+      clusterIdx: cluster.idx ?? 0,
+      color: cluster.color,
+      rgb: cluster.rgb,
       anchor: anchors[i],
+      noteCount: 0,
     };
     domains.push(domainObj);
     domainMap.set(domainObj.key, domainObj);
@@ -268,34 +713,54 @@ function buildGraph(data) {
   }
 
   const rand = createSeededRandom(20261227);
-  const nodes = [];
+  const fullNodes = [];
   const nodeById = new Map();
+  const nodesByDomain = new Map(domains.map((d) => [d.key, []]));
 
   for (const [slug, meta] of rawEntries) {
     const info = extractDomainFromEntry(slug, meta);
     if (!info) continue;
-    const domain = domainKeyByNorm.get(info.normKey);
-    if (!domain || !domainMap.has(domain)) continue;
-    const parts = slug.split("/");
-    const title = decodeEntities(meta.title || parts[parts.length - 1]);
-    const isHub = /^00-/.test(parts[parts.length - 1]) || title.includes("知识体系总览");
+    const domainKey = domainKeyByNorm.get(info.normKey);
+    const domObj = domainMap.get(domainKey);
+    if (!domObj) continue;
+
+    const parts = slug.split("/").filter(Boolean);
+    const fileSeg = parts[parts.length - 1];
+    const title = decodeEntities(meta.title || fileSeg);
+    const isTopLevel = parts.length === 3;
+    const hubCandidateRank =
+      isTopLevel && (/^00-/.test(fileSeg) || title.includes("知识体系总览"))
+        ? 3
+        : /^00-/.test(fileSeg) || title.includes("知识体系总览")
+          ? 2
+          : 0;
+
     const node = {
       id: slug,
-      domain,
+      domain: domObj.key,
+      domainLabel: domObj.label,
+      clusterId: domObj.clusterId,
+      clusterIdx: domObj.clusterIdx,
+      module: parts.length >= 4 ? parts[2] : "",
       title,
-      shortLabel: makeShortLabel(title, domain, isHub),
-      isHub,
+      shortLabel: makeShortLabel(title, domObj.label, false),
+      isHub: false,
+      hubCandidateRank,
+      domainNoteCount: 0,
       degree: 0,
+      crossDomainDegree: 0,
+      connectedToHub: false,
       pulseOffset: rand(),
       x: 0,
       y: 0,
       z: 0,
     };
-    nodes.push(node);
+    fullNodes.push(node);
     nodeById.set(slug, node);
+    nodesByDomain.get(domObj.key).push(node);
   }
 
-  const edges = [];
+  const fullEdges = [];
   const edgeKeySet = new Set();
   for (const [slug, meta] of rawEntries) {
     const src = nodeById.get(slug);
@@ -306,25 +771,67 @@ function buildGraph(data) {
       const k = src.id < dst.id ? `${src.id}::${dst.id}` : `${dst.id}::${src.id}`;
       if (edgeKeySet.has(k)) continue;
       edgeKeySet.add(k);
-      edges.push({ source: src, target: dst });
+      fullEdges.push({ source: src, target: dst });
       src.degree++;
       dst.degree++;
+      if (src.domain !== dst.domain) {
+        src.crossDomainDegree++;
+        dst.crossDomainDegree++;
+      }
     }
   }
 
-  // Deterministic 3D force-directed layout matching quartz-galaxy/index.html
+  // Pick exactly one canonical Hub per active domain & attach real domain note count
+  const hubByDomain = new Map();
+  for (const dom of domains) {
+    const list = nodesByDomain.get(dom.key) || [];
+    dom.noteCount = list.length;
+    if (list.length === 0) continue;
+
+    const sorted = [...list].sort((a, b) => {
+      if (b.hubCandidateRank !== a.hubCandidateRank) return b.hubCandidateRank - a.hubCandidateRank;
+      if (b.degree !== a.degree) return b.degree - a.degree;
+      return compareZh(a.id, b.id);
+    });
+    const hub = sorted[0];
+    hub.isHub = true;
+    hub.shortLabel = dom.label;
+    hub.domainNoteCount = list.length;
+    hubByDomain.set(dom.key, hub);
+  }
+
+  for (const e of fullEdges) {
+    if (e.source.domain === e.target.domain) {
+      if (e.source.isHub) e.target.connectedToHub = true;
+      if (e.target.isHub) e.source.connectedToHub = true;
+    }
+  }
+
+  // Display dimensionality reduction: cap rendered stars & edges while keeping authentic totals
+  const { selectedNodes: nodes, selectedEdges: edges } = selectDisplaySubgraph(
+    fullNodes,
+    fullEdges,
+    domains,
+    opts.maxNodes,
+    DEFAULT_MAX_EDGES,
+  );
+
+  // Deterministic 3D force-directed layout on the curated display constellation
   const N = nodes.length;
   if (N > 0) {
     const lRand = createSeededRandom(952711);
+    const domainCount = Math.max(1, domains.length);
+    const satSpread = domainCount >= 12 ? 32 : 44;
+
     for (const n of nodes) {
-      const dom = domainMap.get(n.domain) || domains[0] || DEFAULT_DOMAIN;
+      const dom = domainMap.get(n.domain) || domains[0];
       const [ax, ay, az] = dom.anchor;
       if (n.isHub) {
         n.x = ax;
         n.y = ay;
         n.z = az;
       } else {
-        const r = 42 + lRand() * 68;
+        const r = 24 + lRand() * satSpread;
         const u = lRand() * 2 - 1;
         const theta = lRand() * Math.PI * 2;
         const f = Math.sqrt(1 - u * u);
@@ -338,6 +845,10 @@ function buildGraph(data) {
     }
 
     const STEPS = 140;
+    const sameDomRepulse = domainCount >= 12 ? 1150 : 1650;
+    const sameClusterRepulse = domainCount >= 12 ? 850 : 1050;
+    const diffClusterRepulse = domainCount >= 12 ? 1450 : 1250;
+
     for (let step = 0; step < STEPS; step++) {
       const cooling = 1 - step / (STEPS + 20);
       for (let i = 0; i < N; i++) {
@@ -347,14 +858,25 @@ function buildGraph(data) {
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const dz = a.z - b.z;
-          const d2 = dx * dx + dy * dy + dz * dz + 16;
+          const d2 = dx * dx + dy * dy + dz * dz + 18;
           const d = Math.sqrt(d2);
-          const repulse = (a.domain === b.domain ? 2100 : 1200) / d2;
+          let kRep;
+          if (a.domain === b.domain) kRep = sameDomRepulse;
+          else if (a.clusterId === b.clusterId) kRep = sameClusterRepulse;
+          else kRep = diffClusterRepulse;
+          // Extra hub-hub spacing so domain cores stay cleanly separated
+          if (a.isHub && b.isHub) kRep *= 1.35;
+
+          const repulse = kRep / d2;
           const fx = (dx / d) * repulse;
           const fy = (dy / d) * repulse;
           const fz = (dz / d) * repulse;
-          a.vx += fx; a.vy += fy; a.vz += fz;
-          b.vx -= fx; b.vy -= fy; b.vz -= fz;
+          a.vx += fx;
+          a.vy += fy;
+          a.vz += fz;
+          b.vx -= fx;
+          b.vy -= fy;
+          b.vz -= fz;
         }
       }
 
@@ -365,49 +887,76 @@ function buildGraph(data) {
         const dy = b.y - a.y;
         const dz = b.z - a.z;
         const d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
-        const rest = a.isHub || b.isHub ? 72 : 60;
-        const force = (d - rest) * 0.032;
+        const sameDom = a.domain === b.domain;
+        const rest = sameDom ? (a.isHub || b.isHub ? 54 : 46) : 135;
+        const spring = sameDom ? 0.032 : 0.008;
+        const force = (d - rest) * spring;
         const fx = (dx / d) * force;
         const fy = (dy / d) * force;
         const fz = (dz / d) * force;
-        a.vx += fx; a.vy += fy; a.vz += fz;
-        b.vx -= fx; b.vy -= fy; b.vz -= fz;
+        a.vx += fx;
+        a.vy += fy;
+        a.vz += fz;
+        b.vx -= fx;
+        b.vy -= fy;
+        b.vz -= fz;
       }
 
       for (const n of nodes) {
-        const dom = domainMap.get(n.domain) || domains[0] || DEFAULT_DOMAIN;
+        const dom = domainMap.get(n.domain) || domains[0];
         const [ax, ay, az] = dom.anchor;
-        const pull = n.isHub ? 0.14 : 0.042;
+        const pull = n.isHub ? 0.22 : 0.068;
         n.vx += (ax - n.x) * pull;
         n.vy += (ay - n.y) * pull;
         n.vz += (az - n.z) * pull;
-        n.vx *= 0.82; n.vy *= 0.82; n.vz *= 0.82;
+        n.vx *= 0.82;
+        n.vy *= 0.82;
+        n.vz *= 0.82;
         n.x += n.vx * cooling;
         n.y += n.vy * cooling;
         n.z += n.vz * cooling;
       }
     }
 
-    let cx = 0, cy = 0, cz = 0;
-    for (const n of nodes) { cx += n.x; cy += n.y; cz += n.z; }
-    cx /= N; cy /= N; cz /= N;
+    let cx = 0;
+    let cy = 0;
+    let cz = 0;
+    for (const n of nodes) {
+      cx += n.x;
+      cy += n.y;
+      cz += n.z;
+    }
+    cx /= N;
+    cy /= N;
+    cz /= N;
 
     let maxR = 1;
     for (const n of nodes) {
-      n.x -= cx; n.y -= cy; n.z -= cz;
+      n.x -= cx;
+      n.y -= cy;
+      n.z -= cz;
       const r = Math.hypot(n.x, n.y, n.z);
       if (r > maxR) maxR = r;
     }
-    const scale = 286 / maxR;
+    const scale = 290 / maxR;
     for (const n of nodes) {
-      // Gently widen XZ slightly so the 3D galaxy fills the 840x440 widescreen frame nicely
-      n.x *= scale * 1.12;
-      n.y *= scale * 0.88;
-      n.z *= scale * 1.12;
+      // Sculpt into a widescreen 3D galactic spheroid so the 840x440 frame feels rich and balanced
+      n.x *= scale * 1.32;
+      n.y *= scale * 0.66;
+      n.z *= scale * 1.32;
     }
   }
 
-  return { domains, domainMap, nodes, edges };
+  return {
+    activeClusters,
+    activeClusterMap,
+    domains,
+    domainMap,
+    nodes,
+    edges,
+    totalNotes: fullNodes.length,
+    totalEdges: fullEdges.length,
+  };
 }
 
 function project3D(x, y, z, rotY, cosX, sinX, fov) {
@@ -436,25 +985,18 @@ function build3DRingPath(radius, tiltZ, cosX, sinX, fov, fitScale, cx, cy, segs 
   return pts.join("");
 }
 
-function layoutDomainLegend(activeDomains, width, height) {
-  const fontSize = 11;
-  const dotR = 3.3;
-  const dotToText = 7.5;
-  const itemGap = 13;
-  const padX = 14;
+/**
+ * Always render active super-clusters in a single compact bottom pill (<= 5 items).
+ */
+function layoutClusterLegend(activeClusters, width, height) {
   const sideMargin = 14;
   const bottomMargin = 12;
   const maxBarW = Math.max(220, width - sideMargin * 2);
-  const innerMaxW = maxBarW - padX * 2;
 
-  const items = activeDomains.map((domain) => {
-    const textW = estimateTextWidth(domain.label, fontSize);
-    return { domain, width: dotR + dotToText + textW };
-  });
-
-  if (items.length === 0) {
+  if (activeClusters.length === 0) {
     return {
-      rows: [],
+      items: [],
+      fontSize: 11,
       barX: width * 0.5,
       barY: height - bottomMargin,
       barW: 0,
@@ -463,205 +1005,264 @@ function layoutDomainLegend(activeDomains, width, height) {
     };
   }
 
-  const rowWidthOf = (arr) =>
-    arr.reduce((sum, it) => sum + it.width, 0) + itemGap * Math.max(0, arr.length - 1);
+  let fontSize = 11;
+  let dotR = 3.5;
+  let dotToText = 7.5;
+  let itemGap = 16;
+  let padX = 16;
 
-  const totalSingleW = rowWidthOf(items);
-  let rows;
+  const measure = () => {
+    const measured = activeClusters.map((cluster) => {
+      const textW = estimateTextWidth(cluster.label, fontSize);
+      return { cluster, width: dotR + dotToText + textW };
+    });
+    const contentW =
+      measured.reduce((sum, it) => sum + it.width, 0) +
+      itemGap * Math.max(0, measured.length - 1);
+    return { measured, contentW, totalW: contentW + padX * 2 };
+  };
 
-  if (totalSingleW <= innerMaxW) {
-    rows = [items];
-  } else {
-    let minRows = 1;
-    let curW = 0;
-    for (const it of items) {
-      const add = curW === 0 ? it.width : itemGap + it.width;
-      if (curW > 0 && curW + add > innerMaxW) {
-        minRows++;
-        curW = it.width;
-      } else {
-        curW += add;
-      }
-    }
-
-    const n = items.length;
-    const prefix = [0];
-    for (const it of items) prefix.push(prefix[prefix.length - 1] + it.width);
-    const spanW = (start, end) =>
-      prefix[end] - prefix[start] + itemGap * Math.max(0, end - start - 1);
-    const avgW = (totalSingleW - itemGap * (minRows - 1)) / minRows;
-
-    const dp = Array.from({ length: minRows + 1 }, () => Array(n + 1).fill(Infinity));
-    const prev = Array.from({ length: minRows + 1 }, () => Array(n + 1).fill(-1));
-    dp[0][0] = 0;
-
-    for (let r = 1; r <= minRows; r++) {
-      for (let i = r; i <= n; i++) {
-        for (let j = r - 1; j < i; j++) {
-          if (!Number.isFinite(dp[r - 1][j])) continue;
-          const rw = spanW(j, i);
-          if (rw > innerMaxW && i - j > 1) continue;
-          const diff = rw - avgW;
-          const cost = dp[r - 1][j] + diff * diff;
-          if (cost < dp[r][i]) {
-            dp[r][i] = cost;
-            prev[r][i] = j;
-          }
-        }
-      }
-    }
-
-    rows = [];
-    if (Number.isFinite(dp[minRows][n])) {
-      let idx = n;
-      for (let r = minRows; r >= 1; r--) {
-        const start = prev[r][idx];
-        rows.unshift(items.slice(start, idx));
-        idx = start;
-      }
-    } else {
-      let current = [];
-      let w = 0;
-      for (const it of items) {
-        const add = current.length === 0 ? it.width : itemGap + it.width;
-        if (current.length > 0 && w + add > innerMaxW) {
-          rows.push(current);
-          current = [it];
-          w = it.width;
-        } else {
-          current.push(it);
-          w += add;
-        }
-      }
-      if (current.length) rows.push(current);
-    }
+  let layout = measure();
+  // Gracefully tighten spacing only if caller passes a very narrow custom --width
+  if (layout.totalW > maxBarW) {
+    itemGap = 10;
+    padX = 12;
+    fontSize = 10;
+    dotToText = 6;
+    layout = measure();
   }
 
-  const rowWidths = rows.map(rowWidthOf);
-  const maxRowW = Math.max(...rowWidths);
-  const barW = Math.min(maxBarW, maxRowW + padX * 2);
+  const barW = Math.min(maxBarW, layout.totalW);
+  const barH = 30;
+  const rx = 15;
   const barX = (width - barW) / 2;
-
-  const isMultiRow = rows.length > 1;
-  const rowH = 21;
-  const padY = 7;
-  const barH = isMultiRow ? padY * 2 + rows.length * rowH : 30;
-  const rx = isMultiRow ? 14 : 15;
   const barY = height - bottomMargin - barH;
+  const centerY = barY + barH * 0.5;
 
-  const positionedRows = rows.map((row, rIdx) => {
-    const rw = rowWidths[rIdx];
-    const centerY = isMultiRow ? barY + padY + rowH * (rIdx + 0.5) : barY + barH * 0.5;
-    let cursorX = barX + (barW - rw) / 2;
-    return row.map((it) => {
-      const dotCx = cursorX + dotR;
-      const textX = dotCx + dotToText;
-      const textY = centerY + 3.8;
-      cursorX += it.width + itemGap;
-      return { domain: it.domain, dotCx, dotCy: centerY, textX, textY };
-    });
+  let cursorX = barX + (barW - layout.contentW) / 2;
+  const items = layout.measured.map((it) => {
+    const dotCx = cursorX + dotR;
+    const textX = dotCx + dotToText;
+    const textY = centerY + 3.8;
+    cursorX += it.width + itemGap;
+    return { cluster: it.cluster, dotCx, dotCy: centerY, textX, textY, dotR };
   });
 
-  return {
-    rows: positionedRows,
-    barX,
-    barY,
-    barW,
-    barH,
-    rx,
-  };
+  return { items, fontSize, barX, barY, barW, barH, rx };
 }
 
-function renderSvg({ domains, domainMap, nodes, edges }, opts) {
+function renderSvg(graph, opts) {
+  const { activeClusters, domainMap, nodes, edges, totalNotes, totalEdges } = graph;
   const { width, height, orbitSeconds, keyframes, tiltDeg } = opts;
-  const K = Math.max(12, Math.min(36, keyframes));
-  const activeDomains = domains.filter((d) => nodes.some((n) => n.domain === d.key));
-  const legend = layoutDomainLegend(activeDomains, width, height);
+  const K = clamp(keyframes, 12, 36);
+  const legend = layoutClusterLegend(activeClusters, width, height);
 
-  const topSafe = 60;
-  const botSafe = legend.barH > 0 ? height - legend.barY + 20 : 28;
+  const topSafe = 58;
+  const botSafe = legend.barH > 0 ? height - legend.barY + 18 : 26;
   const cx = width * 0.5;
-  const cy = (topSafe + (height - botSafe)) * 0.5 + 4;
+  const cy = (topSafe + (height - botSafe)) * 0.5 + 3;
   const fov = 780;
   const rotX = (tiltDeg * Math.PI) / 180;
   const cosX = Math.cos(rotX);
   const sinX = Math.sin(rotX);
 
-  // Pick optimal starting phase rotY0 so frame 0 (static preview / initial load) has clean hub separation
+  // Top-left brand pill dimensions (authentic full-vault totals)
+  const statsText = `· ${totalNotes} 篇笔记 · ${totalEdges} 条关联`;
+  const brandPillW = Number(
+    f1(30 + estimateTextWidth("my-note", 12) + 8 + estimateTextWidth(statsText, 11.5) + 14),
+  );
+
   const hubs = nodes.filter((n) => n.isHub);
+  const hubMetrics = new Map();
+  for (const h of hubs) {
+    const baseR = hubRadiusFor(h.domainNoteCount);
+    const pillW = Number(f1(estimateTextWidth(h.shortLabel, 11) + 16));
+    hubMetrics.set(h.id, { baseR, pillW, halfW: pillW / 2, pillH: 20 });
+  }
+
+  // Approximate radial z extent for normalized depth curves
+  let maxNodeZ = 180;
+  for (const n of nodes) {
+    const r = Math.hypot(n.x, n.y, n.z);
+    if (r > maxNodeZ) maxNodeZ = r;
+  }
+
+  // Scale mapping: true perspective near-big / far-small
+  const depthScale = (s) => clamp(s, 0.62, 1.40);
+
+  // Node depth opacity: stars remain subtly translucent in back so 3D volume reads clearly
+  const nodeDepthOpacity = (z, isHub) => {
+    const norm = clamp(z / maxNodeZ, -1, 1);
+    const base = 0.72 - norm * 0.38;
+    return clamp(base, isHub ? 0.46 : 0.28, 1);
+  };
+
+  // Hub label opacity: crisp up to 0.98 in front hemisphere, smoothly fading to 0 in back hemisphere (z > 0)
+  const labelDepthOpacity = (z) => {
+    const zn = z / Math.max(180, maxNodeZ);
+    if (zn >= 0.08) return 0;
+    if (zn <= -0.52) return 0.98;
+    if (zn <= -0.10) {
+      const t = (zn + 0.52) / 0.42;
+      return 0.98 - t * 0.08;
+    }
+    return 0.90 * (1 - smoothstep(-0.10, 0.08, zn));
+  };
+
+  // Estimate preliminary fitScale to score candidate starting phases in real pixel coordinates
+  let prelimMaxX = 1;
+  let prelimMaxY = 1;
+  for (const n of nodes) {
+    const r = Math.hypot(n.x, n.z);
+    if (r > prelimMaxX) prelimMaxX = r;
+    if (Math.abs(n.y) > prelimMaxY) prelimMaxY = Math.abs(n.y);
+  }
+  const prelimFit = Math.min(
+    (width * 0.5 - 70) / (prelimMaxX * 1.15),
+    ((height - topSafe - botSafe) * 0.5 - 24) / Math.max(1, prelimMaxY * 1.15),
+  );
+
+  // Pick optimal Frame-0 starting phase rotY so visible front-hemisphere hub labels never overlap
   let startRotY = -0.35;
-  let bestMinDist = -1;
-  for (let k = 0; k < 36; k++) {
-    const candY = (k / 36) * Math.PI * 2;
-    const pts = hubs.map((n) => project3D(n.x, n.y, n.z, candY, cosX, sinX, fov));
-    let minDist = Infinity;
-    for (let i = 0; i < pts.length; i++) {
-      for (let j = i + 1; j < pts.length; j++) {
-        const d = Math.hypot(pts[i].px - pts[j].px, pts[i].py - pts[j].py);
-        if (d < minDist) minDist = d;
+  let bestScore = -Infinity;
+
+  for (let k = 0; k < 72; k++) {
+    const candY = (k / 72) * Math.PI * 2;
+    const vis = [];
+    const visClusters = new Set();
+
+    for (const h of hubs) {
+      const p = project3D(h.x, h.y, h.z, candY, cosX, sinX, fov);
+      const op = labelDepthOpacity(p.z);
+      if (op <= 0.12) continue;
+      const m = hubMetrics.get(h.id);
+      const sc = depthScale(p.s);
+      const lblSc = 0.84 + (sc - 0.62) * 0.34;
+      const lx = cx + p.px * prelimFit;
+      const ly = cy + p.py * prelimFit - (m.baseR * sc + 14);
+      const hw = m.halfW * lblSc + 5;
+      const hh = (m.pillH * 0.5) * lblSc + 4;
+      vis.push({ h, p, op, lx, ly, hw, hh });
+      if (op >= 0.42) visClusters.add(h.clusterId);
+    }
+
+    let overlapPenalty = 0;
+    let minGap = Infinity;
+    for (let i = 0; i < vis.length; i++) {
+      const a = vis[i];
+      // Avoid intruding onto the top-left HUD brand pill
+      if (a.lx - a.hw < brandPillW + 20 && a.ly - a.hh < 48) {
+        overlapPenalty += 6000;
+      }
+      // Avoid colliding with bottom legend bar
+      if (legend.barH > 0 && a.ly + a.hh > legend.barY - 6) {
+        overlapPenalty += 4000;
+      }
+      for (let j = i + 1; j < vis.length; j++) {
+        const b = vis[j];
+        const ox = a.hw + b.hw - Math.abs(a.lx - b.lx);
+        const oy = a.hh + b.hh - Math.abs(a.ly - b.ly);
+        if (ox > 0 && oy > 0) {
+          overlapPenalty += 12000 + ox * oy * 10;
+        } else {
+          const gap = Math.hypot(Math.max(0, -ox), Math.max(0, -oy));
+          if (gap < minGap) minGap = gap;
+        }
       }
     }
-    if (minDist > bestMinDist) {
-      bestMinDist = minDist;
+
+    const idealCount = Math.max(2, hubs.length * 0.52);
+    const balancePenalty = Math.abs(vis.length - idealCount) * 18;
+    const clampedMinGap = Number.isFinite(minGap) ? Math.min(minGap, 95) : 45;
+    const score =
+      visClusters.size * 220 + clampedMinGap * 6 - balancePenalty - overlapPenalty;
+
+    if (score > bestScore) {
+      bestScore = score;
       startRotY = candY;
     }
   }
 
-  // Precompute 3D perspective projections for all nodes across K+1 keyframes (frame K === frame 0)
+  // Precompute 3D perspective projections across K+1 keyframes (frame K === frame 0)
   const frames = [];
-  let maxAbsX = 1;
-  let maxTopY = 1;
-  let maxBotY = 1;
-
   for (let f = 0; f <= K; f++) {
     const angle = startRotY + ((f % K) / K) * Math.PI * 2;
     const frameMap = new Map();
     for (const n of nodes) {
-      const p = project3D(n.x, n.y, n.z, angle, cosX, sinX, fov);
-      frameMap.set(n.id, p);
-      if (Math.abs(p.px) > maxAbsX) maxAbsX = Math.abs(p.px);
-      if (-p.py > maxTopY) maxTopY = -p.py;
-      if (p.py > maxBotY) maxBotY = p.py;
+      frameMap.set(n.id, project3D(n.x, n.y, n.z, angle, cosX, sinX, fov));
     }
     frames.push(frameMap);
   }
 
-  // Fit scale so no star or hub label clips HUD or viewport borders at any point during 360° 3D rotation
-  const availX = width * 0.5 - 58;
-  const availTop = cy - topSafe;
-  const availBot = height - botSafe - cy;
-  const fitScale = Math.min(availX / maxAbsX, availTop / maxTopY, availBot / maxBotY);
+  // Exact fitScale across all K keyframes so no star or visible hub label clips borders or HUD
+  let fitScale = Infinity;
+  const maxRightX = width - 16;
+  const minLeftX = 16;
+  const minTopY = 48;
+  const maxBotY = legend.barH > 0 ? legend.barY - 12 : height - 16;
 
-  // Depth opacity mapping: front (z < 0) bright ~1.0, back (z > 0) dim ~0.34
-  const depthOpacity = (z, isHub) => {
-    const norm = Math.max(-1, Math.min(1, z / 320)); // -1 = closest front, +1 = farthest back
-    const base = 0.72 - norm * 0.36; // ~1.08 front -> ~0.36 back
-    return Math.max(isHub ? 0.52 : 0.32, Math.min(1, base));
-  };
+  for (let f = 0; f < K; f++) {
+    const fm = frames[f];
+    for (const n of nodes) {
+      const p = fm.get(n.id);
+      const sc = depthScale(p.s);
+      const baseR = n.isHub ? hubMetrics.get(n.id).baseR : 4.2;
+      const starPad = baseR * sc * 1.9 + 6;
 
-  // Scale mapping: true perspective near-big / far-small
-  const depthScale = (s) => Math.max(0.62, Math.min(1.42, s));
+      if (Math.abs(p.px) > 1e-3) {
+        const horizAvail = Math.min(cx - (minLeftX + starPad), maxRightX - starPad - cx);
+        fitScale = Math.min(fitScale, horizAvail / Math.abs(p.px));
+      }
+      if (p.py < -1e-3) {
+        const topAvail = cy - (minTopY + starPad);
+        fitScale = Math.min(fitScale, topAvail / -p.py);
+      }
+      if (p.py > 1e-3) {
+        const botAvail = maxBotY - starPad - cy;
+        fitScale = Math.min(fitScale, botAvail / p.py);
+      }
+
+      if (n.isHub) {
+        const op = labelDepthOpacity(p.z);
+        if (op > 0.05) {
+          const m = hubMetrics.get(n.id);
+          const lblSc = 0.84 + (sc - 0.62) * 0.34;
+          const lblHalfW = m.halfW * lblSc + 4;
+          const lblTopOffset = m.baseR * sc + 14 + (m.pillH * 0.5) * lblSc + 4;
+          if (Math.abs(p.px) > 1e-3) {
+            const availX = Math.min(cx - (minLeftX + lblHalfW), maxRightX - lblHalfW - cx);
+            fitScale = Math.min(fitScale, availX / Math.abs(p.px));
+          }
+          if (p.py < -1e-3) {
+            const availTop = cy - (minTopY + lblTopOffset);
+            fitScale = Math.min(fitScale, availTop / -p.py);
+          }
+        }
+      }
+    }
+  }
+  if (!Number.isFinite(fitScale) || fitScale <= 0) fitScale = 0.55;
 
   // Background twinkling micro-stars across full viewport
   const bgRand = createSeededRandom(20261229);
   const bgPalette = ["#cdd6f4", "#cba6f7", "#b4befe", "#89b4fa", "#a6adc8", "#f5c2e7"];
   const bgStars = [];
-  for (let i = 0; i < 140; i++) {
+  for (let i = 0; i < 120; i++) {
     const x = 10 + bgRand() * (width - 20);
     const y = 10 + bgRand() * (height - 20);
-    const r = 0.55 + bgRand() * 1.1;
-    const baseOpacity = 0.2 + bgRand() * 0.55;
+    const r = 0.55 + bgRand() * 1.05;
+    const baseOpacity = 0.20 + bgRand() * 0.52;
     const color = bgPalette[Math.floor(bgRand() * bgPalette.length)];
     const cls = `tw-${(i % 4) + 1}`;
     const delay = -Number((bgRand() * 6).toFixed(1));
     bgStars.push({ x, y, r, baseOpacity, color, cls, delay });
   }
 
-  // Domain glow radial gradients
-  const glowDefs = domains
-    .map((d) => {
-      const [r, g, b] = d.rgb;
-      return `    <radialGradient id="g${d.idx}" cx="50%" cy="50%" r="50%">
+  // Super-cluster glow radial gradients (at most 5 gradients)
+  const glowDefs = activeClusters
+    .map((c) => {
+      const [r, g, b] = c.rgb;
+      return `    <radialGradient id="g${c.idx}" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="rgb(${r},${g},${b})" stop-opacity="0.72"/>
       <stop offset="44%" stop-color="rgb(${r},${g},${b})" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="rgb(${r},${g},${b})" stop-opacity="0"/>
@@ -671,23 +1272,23 @@ function renderSvg({ domains, domainMap, nodes, edges }, opts) {
 
   const dur = `${orbitSeconds}s`;
 
-  // Group edges by domain -> 1 synchronized SMIL <path> per domain (super compact & 60fps smooth!)
-  const edgesByDomain = new Map(domains.map((d) => [d.key, []]));
+  // Group edges by super-cluster -> at most 5 synchronized SMIL <path> elements
+  const edgesByCluster = new Map(activeClusters.map((c) => [c.id, []]));
   for (const e of edges) {
-    const list = edgesByDomain.get(e.source.domain);
+    const list = edgesByCluster.get(e.source.clusterId);
     if (list) list.push(e);
   }
 
   const edgePathEls = [];
-  for (const d of domains) {
-    const domEdges = edgesByDomain.get(d.key) || [];
-    if (!domEdges.length) continue;
-    const [r, g, b] = d.rgb;
+  for (const c of activeClusters) {
+    const clusterEdges = edgesByCluster.get(c.id) || [];
+    if (!clusterEdges.length) continue;
+    const [r, g, b] = c.rgb;
     const framePaths = [];
     for (let f = 0; f <= K; f++) {
       const fm = frames[f];
       const segs = [];
-      for (const e of domEdges) {
+      for (const e of clusterEdges) {
         const pa = fm.get(e.source.id);
         const pb = fm.get(e.target.id);
         const ax = fInt(cx + pa.px * fitScale);
@@ -699,25 +1300,27 @@ function renderSvg({ domains, domainMap, nodes, edges }, opts) {
       framePaths.push(segs.join(""));
     }
     edgePathEls.push(
-      `      <path d="${framePaths[0]}" fill="none" stroke="rgba(${r},${g},${b},0.28)" stroke-width="0.95"><animate attributeName="d" dur="${dur}" repeatCount="indefinite" values="${framePaths.join(";")}"/></path>`,
+      `      <path d="${framePaths[0]}" fill="none" stroke="rgba(${r},${g},${b},0.30)" stroke-width="0.95"><animate attributeName="d" dur="${dur}" repeatCount="indefinite" values="${framePaths.join(";")}"/></path>`,
     );
   }
 
-  // Sort nodes back-to-front at frame 0 (hubs last so hubs paint cleanly on top)
+  // Sort nodes back-to-front at frame 0 (hubs last so domain stars paint cleanly on top)
   const sortedNodes = [...nodes].sort((a, b) => {
     if (a.isHub !== b.isHub) return a.isHub ? 1 : -1;
     return frames[0].get(b.id).z - frames[0].get(a.id).z;
   });
 
-  // Animated 3D star nodes (SMIL translate + scale + opacity all locked to the exact same timeline as edges!)
+  // Animated 3D star nodes
   const nodeEls = [];
   for (const n of sortedNodes) {
-    const dom = domainMap.get(n.domain) || domains[0] || DEFAULT_DOMAIN;
+    const dom = domainMap.get(n.domain);
     const [r, g, b] = dom.rgb;
-    const baseR = n.isHub ? 6.6 : 2.7 + Math.min(2.2, Math.sqrt(n.degree) * 0.55);
-    const glowR = f1(baseR * (n.isHub ? 4.2 : 3.1));
+    const baseR = n.isHub
+      ? hubMetrics.get(n.id).baseR
+      : 2.5 + Math.min(2.1, Math.sqrt(n.degree) * 0.52);
+    const glowR = f1(baseR * (n.isHub ? 4.1 : 3.0));
     const coreR = f1(baseR);
-    const pinR = f1(Math.max(1.0, baseR * 0.42));
+    const pinR = f1(Math.max(0.95, baseR * (n.isHub ? 0.34 : 0.40)));
 
     const posVals = [];
     const scaleVals = [];
@@ -727,36 +1330,35 @@ function renderSvg({ domains, domainMap, nodes, edges }, opts) {
       const p = frames[f].get(n.id);
       posVals.push(`${f1(cx + p.px * fitScale)} ${f1(cy + p.py * fitScale)}`);
       scaleVals.push(f2(depthScale(p.s)));
-      opVals.push(f2(depthOpacity(p.z, n.isHub)));
+      opVals.push(f2(nodeDepthOpacity(p.z, n.isHub)));
     }
 
-    const p0 = posVals[0];
-    const s0 = scaleVals[0];
-    const o0 = opVals[0];
-
     const hubHalo = n.isHub
-      ? `<g class="hub-pulse" style="animation-delay:${-Number((n.pulseOffset * 3.6).toFixed(2))}s"><circle r="${f1(baseR * 1.45)}" fill="none" stroke="rgba(${r},${g},${b},0.65)" stroke-width="1.2"/></g>`
+      ? `<g class="hub-pulse" style="animation-delay:${-Number((n.pulseOffset * 3.6).toFixed(2))}s"><circle r="${f1(baseR * 1.48)}" fill="none" stroke="rgba(${r},${g},${b},0.65)" stroke-width="1.2"/></g>`
       : "";
 
     nodeEls.push(
-      `      <g transform="translate(${p0}) scale(${s0})" opacity="${o0}">` +
+      `      <g transform="translate(${posVals[0]}) scale(${scaleVals[0]})" opacity="${opVals[0]}">` +
         `<animateTransform attributeName="transform" type="translate" dur="${dur}" repeatCount="indefinite" values="${posVals.join(";")}"/>` +
         `<animateTransform attributeName="transform" type="scale" additive="sum" dur="${dur}" repeatCount="indefinite" values="${scaleVals.join(";")}"/>` +
         `<animate attributeName="opacity" dur="${dur}" repeatCount="indefinite" values="${opVals.join(";")}"/>` +
-        `${hubHalo}<circle r="${glowR}" fill="url(#g${dom.idx})"/><circle r="${coreR}" fill="${dom.color}"/><circle r="${pinR}" fill="#f9f5ff"/></g>`,
+        `${hubHalo}<circle r="${glowR}" fill="url(#g${dom.clusterIdx})"/><circle r="${coreR}" fill="${dom.color}"/><circle r="${pinR}" fill="#f9f5ff"/></g>`,
     );
   }
 
-  // Animated 3D hub labels (always upright, perspective-scaled & depth-faded right above each hub star)
+  // Sort hub labels back-to-front at frame 0 so closer front-hemisphere labels paint on top
+  const sortedHubs = [...hubs].sort((a, b) => frames[0].get(b.id).z - frames[0].get(a.id).z);
+
+  // Animated 3D hub labels (concise domain name, back-hemisphere smoothly fades to 0)
   const labelEls = [];
-  for (const n of hubs) {
-    const dom = domainMap.get(n.domain) || domains[0] || DEFAULT_DOMAIN;
+  for (const n of sortedHubs) {
+    const dom = domainMap.get(n.domain);
     const [r, g, b] = dom.rgb;
     const text = n.shortLabel;
     const fontSize = 11;
-    const pillW = f1(estimateTextWidth(text, fontSize) + 16);
-    const pillH = 20;
-    const halfW = f1(Number(pillW) / 2);
+    const m = hubMetrics.get(n.id);
+    const pillW = f1(m.pillW);
+    const halfW = f1(m.halfW);
 
     const posVals = [];
     const scaleVals = [];
@@ -766,11 +1368,10 @@ function renderSvg({ domains, domainMap, nodes, edges }, opts) {
       const p = frames[f].get(n.id);
       const sc = depthScale(p.s);
       const lx = cx + p.px * fitScale;
-      const ly = cy + p.py * fitScale - (6.6 * sc + 14);
+      const ly = cy + p.py * fitScale - (m.baseR * sc + 14);
       posVals.push(`${f1(lx)} ${f1(ly)}`);
-      // Gentle label scale so text stays crisp in back and prominent in front
-      scaleVals.push(f2(0.82 + (sc - 0.62) * 0.36));
-      opVals.push(f2(Math.max(0.45, Math.min(1, 0.78 - (p.z / 320) * 0.34))));
+      scaleVals.push(f2(0.84 + (sc - 0.62) * 0.34));
+      opVals.push(f2(labelDepthOpacity(p.z)));
     }
 
     labelEls.push(
@@ -778,32 +1379,28 @@ function renderSvg({ domains, domainMap, nodes, edges }, opts) {
         `<animateTransform attributeName="transform" type="translate" dur="${dur}" repeatCount="indefinite" values="${posVals.join(";")}"/>` +
         `<animateTransform attributeName="transform" type="scale" additive="sum" dur="${dur}" repeatCount="indefinite" values="${scaleVals.join(";")}"/>` +
         `<animate attributeName="opacity" dur="${dur}" repeatCount="indefinite" values="${opVals.join(";")}"/>` +
-        `<rect x="-${halfW}" y="-10" width="${pillW}" height="${pillH}" rx="10" fill="rgba(17,17,27,0.82)" stroke="rgba(${r},${g},${b},0.48)" stroke-width="1"/>` +
+        `<rect x="-${halfW}" y="-10" width="${pillW}" height="${m.pillH}" rx="10" fill="rgba(17,17,27,0.84)" stroke="rgba(${r},${g},${b},0.52)" stroke-width="1"/>` +
         `<text x="0" y="3.8" text-anchor="middle" fill="#f4eeff" font-size="${fontSize}" font-weight="600">${escapeXml(text)}</text></g>`,
     );
   }
 
-  // Tilted 3D galactic orbital rings (matching quartz-galaxy/index.html)
-  const ring1Path = build3DRingPath(335, 0.16, cosX, sinX, fov, fitScale, cx, cy);
-  const ring2Path = build3DRingPath(240, -0.14, cosX, sinX, fov, fitScale, cx, cy);
+  // Tilted 3D galactic orbital rings
+  const ring1Path = build3DRingPath(385, 0.12, cosX, sinX, fov, fitScale, cx, cy);
+  const ring2Path = build3DRingPath(275, -0.10, cosX, sinX, fov, fitScale, cx, cy);
 
-  // Top-left brand pill
-  const statsText = `· ${nodes.length} 篇笔记 · ${edges.length} 条关联`;
-  const brandPillW = f1(30 + estimateTextWidth("my-note", 12) + 8 + estimateTextWidth(statsText, 11.5) + 14);
-
-  // Bottom-centered adaptive domain legend pill
-  const legendSvg = legend.rows
-    .flat()
+  // Bottom-centered single-row Super-Cluster legend pill
+  const legendSvg = legend.items
     .map(
-      ({ domain, dotCx, dotCy, textX, textY }) =>
-        `    <circle cx="${f1(dotCx)}" cy="${f1(dotCy)}" r="3.3" fill="${domain.color}"/>
-    <text x="${f1(textX)}" y="${f1(textY)}" fill="#bac2de" font-size="11" font-weight="500">${escapeXml(domain.label)}</text>`,
+      ({ cluster, dotCx, dotCy, textX, textY, dotR }) =>
+        `    <circle cx="${f1(dotCx)}" cy="${f1(dotCy)}" r="${f1(dotR)}" fill="${cluster.color}"/>
+    <text x="${f1(textX)}" y="${f1(textY)}" fill="#bac2de" font-size="${legend.fontSize}" font-weight="500">${escapeXml(cluster.label)}</text>`,
     )
     .join("\n");
+
   const legendBlockSvg =
     legend.barW > 0
       ? `
-    <!-- Bottom-centered Adaptive Domain Legend Pill -->
+    <!-- Bottom-centered Single-Row Super-Cluster Legend Pill -->
     <rect x="${f1(legend.barX)}" y="${f1(legend.barY)}" width="${f1(legend.barW)}" height="${f1(legend.barH)}" rx="${f1(legend.rx)}" fill="rgba(24,24,37,0.74)" stroke="rgba(205,214,244,0.14)" stroke-width="1"/>
 ${legendSvg}`
       : "";
@@ -930,7 +1527,7 @@ ${labelEls.join("\n")}
     </g>
 
     <!-- Top-left Brand & Live Stats Pill -->
-    <rect x="14" y="12" width="${brandPillW}" height="30" rx="15" fill="rgba(24,24,37,0.74)" stroke="rgba(205,214,244,0.14)" stroke-width="1"/>
+    <rect x="14" y="12" width="${f1(brandPillW)}" height="30" rx="15" fill="rgba(24,24,37,0.74)" stroke="rgba(205,214,244,0.14)" stroke-width="1"/>
     <circle cx="29" cy="27" r="9" fill="url(#brand-glow)"/>
     <circle cx="29" cy="27" r="3.8" fill="#cba6f7"/>
     <text x="41" y="31" fill="#cba6f7" font-size="12" font-weight="700" letter-spacing="0.2">my-note</text>
@@ -957,7 +1554,7 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const t0 = Date.now();
   const data = await loadContentIndex(opts.contentIndex);
-  const graph = buildGraph(data);
+  const graph = buildGraph(data, opts);
   const svg = renderSvg(graph, opts);
 
   await fsp.mkdir(path.dirname(opts.output), { recursive: true });
@@ -965,7 +1562,7 @@ async function main() {
 
   const sizeKb = (Buffer.byteLength(svg, "utf8") / 1024).toFixed(1);
   console.log(
-    `[generate-galaxy-svg] Done in ${Date.now() - t0}ms! ${graph.nodes.length} nodes, ${graph.edges.length} edges, ${graph.domains.length} domains, ${opts.keyframes} 3D keyframes -> ${opts.output} (${sizeKb} KB)`,
+    `[generate-galaxy-svg] Done in ${Date.now() - t0}ms! Rendered ${graph.nodes.length}/${graph.totalNotes} nodes, ${graph.edges.length}/${graph.totalEdges} edges, ${graph.domains.length} domains across ${graph.activeClusters.length} clusters, ${opts.keyframes} 3D keyframes -> ${opts.output} (${sizeKb} KB)`,
   );
 }
 
