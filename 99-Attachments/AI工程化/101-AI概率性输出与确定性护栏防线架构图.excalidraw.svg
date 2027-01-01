@@ -1,0 +1,85 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 920" width="1640" height="920">
+  <rect x="0" y="0" width="1640" height="920" fill="#ffffff" />
+  <text x="40.0" y="43.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">AI 概率性输出与确定性工程护栏防线对比架构图</text>
+  <rect x="40.0" y="72.0" width="470.0" height="756.0" rx="10" ry="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="97.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#9f1239" text-anchor="start">反模式：纯双模型概率互审（无法兜底资损红线）</text>
+  <rect x="70.0" y="126.0" width="410.0" height="110.0" rx="8" ry="8" fill="#ffffff" stroke="#f43f5e" stroke-width="2" />
+  <text x="88.0" y="167.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#881337" text-anchor="start">模型 A 生成业务代码</text>
+  <text x="88.0" y="184.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#881337" text-anchor="start">• 语法整洁、甚至自带快乐路径单测</text>
+  <text x="88.0" y="200.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#881337" text-anchor="start">• 隐含竞态超卖 / 负数金额 / 状态漏判</text>
+  <rect x="70.0" y="286.0" width="410.0" height="110.0" rx="8" ry="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+  <text x="88.0" y="327.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#881337" text-anchor="start">模型 B 执行 AI Code Review</text>
+  <text x="88.0" y="344.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#881337" text-anchor="start">• 共享相似语料与推理盲区（同源幻觉）</text>
+  <text x="88.0" y="360.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#881337" text-anchor="start">• 缺少线上脏数据与上下游真实契约</text>
+  <rect x="70.0" y="446.0" width="410.0" height="110.0" rx="8" ry="8" fill="#fecdd3" stroke="#be123c" stroke-width="2" />
+  <text x="88.0" y="487.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#881337" text-anchor="start">概率性校验的本质死穴</text>
+  <text x="88.0" y="504.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#881337" text-anchor="start">• 既当裁判又当运动员，互相合理化放行</text>
+  <text x="88.0" y="520.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#881337" text-anchor="start">• 90% 检出率叠乘 ≠ 100% 确定性保证</text>
+  <rect x="70.0" y="626.0" width="410.0" height="114.0" rx="8" ry="8" fill="#9f1239" stroke="#881337" stroke-width="2" />
+  <text x="88.0" y="669.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">漏网缺陷直通生产 → 资损事故</text>
+  <text x="88.0" y="686.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="start">• 重复发奖 / 负库存 / 资金账实不平</text>
+  <text x="88.0" y="702.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#ffffff" text-anchor="start">• 编码越快，爆炸半径反而越大</text>
+  <path d="M 275.0 236.0 L 275.0 286.0" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="275.0,286.0 270.0,276.0 280.0,276.0" fill="#e11d48" />
+  <path d="M 275.0 396.0 L 275.0 446.0" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="275.0,446.0 270.0,436.0 280.0,436.0" fill="#e11d48" />
+  <path d="M 275.0 556.0 L 275.0 626.0" fill="none" stroke="#be123c" stroke-width="2.4" stroke-linejoin="round" />
+  <polygon points="275.0,626.0 270.0,616.0 280.0,616.0" fill="#be123c" />
+  <text x="288.0" y="582.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#be123c" text-anchor="start">残余 3%~10% 漏网概率</text>
+  <text x="288.0" y="597.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#be123c" text-anchor="start">在百万调用下必然爆发</text>
+  <rect x="560.0" y="72.0" width="1040.0" height="756.0" rx="10" ry="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="578.0" y="97.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#1e40af" text-anchor="start">工程正解：四层确定性工程护栏漏斗 + 人类红线终审（100% 硬拦截）</text>
+  <rect x="590.0" y="122.0" width="650.0" height="56.0" rx="8" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+  <text x="915.0" y="153.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">AI 生成代码（待验概率性产物） → 逐层通过确定性拦截漏斗</text>
+  <rect x="590.0" y="214.0" width="650.0" height="92.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="608.0" y="246.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="start">第一层：编译期与类型系统硬约束  ［毫秒级 · 零漏判］</text>
+  <text x="608.0" y="263.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#1e3a8a" text-anchor="start">• 值对象包装防传反（PlayerId / CoinAmount） · 封闭枚举穷尽匹配</text>
+  <text x="608.0" y="279.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#1e3a8a" text-anchor="start">• 强规则静态 Lint 阻断浮点算钱、空指针与跨层越界访问</text>
+  <rect x="606.0" y="342.0" width="618.0" height="92.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+  <text x="624.0" y="374.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#115e59" text-anchor="start">第二层：业务不变量断言与契约 / 属性测试  ［秒级 · 死守账实红线］</text>
+  <text x="624.0" y="391.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#115e59" text-anchor="start">• 余额与库存恒 ≥ 0 · 单人单日上限硬阻断 · 扣减 = 入账守恒</text>
+  <text x="624.0" y="407.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#115e59" text-anchor="start">• 属性测试随机生成千组极端边界与重复幂等请求自动轰炸</text>
+  <rect x="622.0" y="470.0" width="586.0" height="92.0" rx="8" ry="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+  <text x="640.0" y="502.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#4c1d95" text-anchor="start">第三层：双跑比对、仿真压测与影响面门禁  ［分钟级 · 真实世界校验］</text>
+  <text x="640.0" y="519.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#4c1d95" text-anchor="start">• 线上真实流量影子双跑 Diff 归零 · 并发抢购/发奖重放压测</text>
+  <text x="640.0" y="535.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#4c1d95" text-anchor="start">• 静态调用链变更影响面分析，防“改 A 炸 B”连锁破坏</text>
+  <rect x="638.0" y="598.0" width="554.0" height="92.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="656.0" y="630.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#14532d" text-anchor="start">第四层：灰度放量、业务对账与熔断兜底  ［运行时 · 锁死爆炸半径］</text>
+  <text x="656.0" y="647.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 白名单 → 1% → 10% 分级灰度 · 资金异动 P0 实时告警</text>
+  <text x="656.0" y="663.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 内置热开关 Kill Switch，出现资损苗头秒级熔断止血</text>
+  <rect x="590.0" y="734.0" width="650.0" height="62.0" rx="8" ry="8" fill="#15803d" stroke="#166534" stroke-width="2" />
+  <text x="915.0" y="768.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">确定性安全交付 + AI 产能反哺上下游（契约 Mock · 边界造数脚本 · 回归用例）</text>
+  <path d="M 915.0 178.0 L 915.0 214.0" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="915.0,214.0 910.0,204.0 920.0,204.0" fill="#2563eb" />
+  <path d="M 915.0 306.0 L 915.0 342.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="915.0,342.0 910.0,332.0 920.0,332.0" fill="#0d9488" />
+  <path d="M 915.0 434.0 L 915.0 470.0" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="915.0,470.0 910.0,460.0 920.0,460.0" fill="#7c3aed" />
+  <path d="M 915.0 562.0 L 915.0 598.0" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="915.0,598.0 910.0,588.0 920.0,588.0" fill="#16a34a" />
+  <path d="M 915.0 690.0 L 915.0 734.0" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round" />
+  <polygon points="915.0,734.0 910.0,724.0 920.0,724.0" fill="#15803d" />
+  <rect x="1292.0" y="214.0" width="282.0" height="476.0" rx="10" ry="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1310.0" y="238.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#92400e" text-anchor="start">人工终审三条核心红线</text>
+  <rect x="1312.0" y="268.0" width="242.0" height="108.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="1330.0" y="308.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#78350f" text-anchor="start">① 状态机跃迁图</text>
+  <text x="1330.0" y="325.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 合法流转与非法拦截</text>
+  <text x="1330.0" y="341.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 终态不可逆约束</text>
+  <rect x="1312.0" y="404.0" width="242.0" height="108.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="1330.0" y="444.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#78350f" text-anchor="start">② 资金与资产流向</text>
+  <text x="1330.0" y="461.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 扣减/入账对账闭环</text>
+  <text x="1330.0" y="477.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 中间态挂断补偿策略</text>
+  <rect x="1312.0" y="540.0" width="242.0" height="108.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="1330.0" y="580.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#78350f" text-anchor="start">③ 并发与分布式边界</text>
+  <text x="1330.0" y="597.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 锁粒度与事务隔离</text>
+  <text x="1330.0" y="613.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 乱序重放幂等键设计</text>
+  <path d="M 1292.0 286.0 L 1240.0 286.0" fill="none" stroke="#d97706" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6,4" />
+  <polygon points="1240.0,286.0 1250.0,281.0 1250.0,291.0" fill="#d97706" />
+  <path d="M 1292.0 418.0 L 1224.0 418.0" fill="none" stroke="#d97706" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6,4" />
+  <polygon points="1224.0,418.0 1234.0,413.0 1234.0,423.0" fill="#d97706" />
+  <path d="M 1292.0 550.0 L 1208.0 550.0" fill="none" stroke="#d97706" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6,4" />
+  <polygon points="1208.0,550.0 1218.0,545.0 1218.0,555.0" fill="#d97706" />
+  <rect x="40.0" y="852.0" width="1560.0" height="48.0" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4" />
+  <text x="820.0" y="879.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">核心原则：AI 适合做初筛雷达与提效加速器，绝不能做资损红线的最终裁判；L4 核心交易必须四层护栏全拉满 + 人工把关状态机、资金流与并发边界</text>
+</svg>
