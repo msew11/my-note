@@ -1,48 +1,221 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 1080.0 430.0" width="1080.0" height="430.0">
-<rect x="10.0" y="-10.0" width="1080.0" height="430.0" fill="#ffffff"/>
-<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">Kafka 核心架构与 Topic-Partition-Replica 拓扑</text>
-<rect x="40.0" y="180.0" width="175.0" height="80.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="127.5" y="215.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Producer</text>
-<text x="127.5" y="235.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">按 Key/黏性分区</text>
-<rect x="240.0" y="70.0" width="560.0" height="320.0" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="254.0" y="94.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#334155" text-anchor="start">Kafka Cluster (KRaft / Brokers)</text>
-<rect x="265.0" y="115.0" width="155.0" height="250.0" rx="8" ry="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="279.0" y="139.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#334155" text-anchor="start">Broker 1</text>
-<rect x="280.0" y="160.0" width="145.0" height="55.0" rx="8" ry="8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
-<text x="352.5" y="192.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">P0 (Leader)</text>
-<rect x="280.0" y="250.0" width="165.0" height="55.0" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
-<text x="362.5" y="282.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">P1 (Follower)</text>
-<rect x="445.0" y="115.0" width="155.0" height="250.0" rx="8" ry="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="459.0" y="139.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#334155" text-anchor="start">Broker 2</text>
-<rect x="460.0" y="160.0" width="145.0" height="55.0" rx="8" ry="8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
-<text x="532.5" y="192.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">P1 (Leader)</text>
-<rect x="460.0" y="250.0" width="165.0" height="55.0" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
-<text x="542.5" y="282.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">P0 (Follower)</text>
-<rect x="625.0" y="115.0" width="155.0" height="250.0" rx="8" ry="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="639.0" y="139.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#334155" text-anchor="start">Broker 3</text>
-<rect x="640.0" y="160.0" width="145.0" height="55.0" rx="8" ry="8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
-<text x="712.5" y="192.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">P2 (Leader)</text>
-<rect x="640.0" y="250.0" width="165.0" height="55.0" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
-<text x="722.5" y="282.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">P0 (Follower)</text>
-<path d="M 215.0 205.0 L 280.0 187.5" fill="none" stroke="#16a34a" stroke-width="2"/>
-<polygon points="280.0,187.5 273.2,194.9 270.5,184.5" fill="#16a34a"/>
-<text x="247.5" y="184.6" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">Write</text>
-<path d="M 425.0 202.5 L 460.0 277.5" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
-<polygon points="460.0,277.5 451.6,272.1 461.3,267.6" fill="#64748b"/>
-<text x="442.5" y="228.3" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">Sync</text>
-<rect x="850.0" y="90.0" width="210.0" height="280.0" rx="8" ry="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="864.0" y="114.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#334155" text-anchor="start">Consumer Group A</text>
-<rect x="875.0" y="140.0" width="160.0" height="60.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-<text x="955.0" y="165.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Consumer 1</text>
-<text x="955.0" y="185.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">消费 P0, P1</text>
-<rect x="875.0" y="240.0" width="160.0" height="60.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-<text x="955.0" y="265.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Consumer 2</text>
-<text x="955.0" y="285.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">消费 P2</text>
-<path d="M 352.5 160.0 L 352.5 130.0 L 830.0 130.0 L 875.0 170.0" fill="none" stroke="#d97706" stroke-width="2"/>
-<polygon points="875.0,170.0 865.1,168.4 872.2,160.4" fill="#d97706"/>
-<text x="613.8" y="155.3" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#d97706" text-anchor="middle">Pull</text>
-<path d="M 785.0 202.5 L 875.0 270.0" fill="none" stroke="#d97706" stroke-width="2"/>
-<polygon points="875.0,270.0 865.0,269.2 871.5,260.6" fill="#d97706"/>
-<text x="830.0" y="224.6" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#d97706" text-anchor="middle">Pull</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -8 1628 944" width="1628" height="944">
+  <rect x="14" y="-8" width="1628" height="944" fill="#ffffff" />
+  <text x="40.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21.5" fill="#0f172a" text-anchor="start">Kafka 核心架构全景：Topic 分区副本拓扑、多消费者组与 KRaft 元数据协调</text>
+  <rect x="40.0" y="62.0" width="274.0" height="620.0" rx="8" ry="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="85.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="start">Producer 生产端</text>
+  <rect x="60.0" y="108.0" width="234.0" height="96.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="177.0" y="144.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">Producer A（订单服务）</text>
+  <text x="177.0" y="159.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">按 Key(orderId) 哈希路由</text>
+  <text x="177.0" y="174.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">同订单严格落入同一 Partition</text>
+  <rect x="60.0" y="224.0" width="234.0" height="96.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="177.0" y="260.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">Producer B（日志采集）</text>
+  <text x="177.0" y="275.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">无 Key 黏性分区 (Sticky)</text>
+  <text x="177.0" y="290.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">攒满 Batch 后切换下一分区</text>
+  <rect x="60.0" y="344.0" width="234.0" height="136.0" rx="8" ry="8" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+  <text x="76.0" y="393.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="start">Topic 逻辑视图：order-events</text>
+  <text x="76.0" y="408.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="start">拆分为 3 个物理分片 × 3 副本</text>
+  <text x="76.0" y="422.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="start">• 分片分散存储，突破单机瓶颈</text>
+  <text x="76.0" y="437.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="start">• 仅保证单 Partition 内严格有序</text>
+  <rect x="60.0" y="502.0" width="234.0" height="158.0" rx="8" ry="8" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="76.0" y="555.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="start">写入路由与负载均衡原则</text>
+  <text x="76.0" y="570.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="start">• 写请求只发往目标 Leader 副本</text>
+  <text x="76.0" y="584.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="start">• 批量打包追加，不直写 Follower</text>
+  <text x="76.0" y="598.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="start">• 3 个 Partition Leader 均匀</text>
+  <text x="76.0" y="613.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="start">  打散在 3 台 Broker 分担压力</text>
+  <rect x="390.0" y="62.0" width="738.0" height="620.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="406.0" y="85.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#166534" text-anchor="start">Kafka Cluster（3 Broker · 3 Partition × 3 Replica 对称高可用拓扑）</text>
+  <rect x="446.0" y="104.0" width="626.0" height="174.0" rx="8" ry="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5" />
+  <text x="460.0" y="123.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="start">Broker 1（Node 1）</text>
+  <rect x="462.0" y="140.0" width="594.0" height="64.0" rx="6" ry="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="476.0" y="163.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">P0（Leader）</text>
+  <text x="476.0" y="184.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8" text-anchor="start">读写唯一入口 · Append-Only</text>
+  <rect x="684.0" y="156.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="704.0" y="175.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">0</text>
+  <rect x="727.0" y="156.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="747.0" y="175.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">1</text>
+  <rect x="770.0" y="156.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="790.0" y="175.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">2</text>
+  <rect x="813.0" y="156.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="833.0" y="175.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">3</text>
+  <rect x="856.0" y="156.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="876.0" y="175.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">4</text>
+  <path d="M 901.0 172.0 L 941.0 172.0" fill="none" stroke="#1d4ed8" stroke-width="1.8" />
+  <polygon points="941.0,172.0 930.6,177.0 930.6,167.0" fill="#1d4ed8" />
+  <text x="947.0" y="173.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8" text-anchor="start">Offset 递增</text>
+  <rect x="462.0" y="214.0" width="286.0" height="50.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="474.0" y="232.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="start">P1 (Follower)</text>
+  <text x="474.0" y="250.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">异步 Fetch 同步</text>
+  <rect x="594.0" y="225.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="610.0" y="242.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">0</text>
+  <rect x="628.0" y="225.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="644.0" y="242.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">1</text>
+  <rect x="662.0" y="225.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="678.0" y="242.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">2</text>
+  <rect x="696.0" y="225.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="712.0" y="242.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">3</text>
+  <rect x="770.0" y="214.0" width="286.0" height="50.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="782.0" y="232.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="start">P2 (Follower)</text>
+  <text x="782.0" y="250.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">异步 Fetch 同步</text>
+  <rect x="902.0" y="225.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="918.0" y="242.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">0</text>
+  <rect x="936.0" y="225.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="952.0" y="242.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">1</text>
+  <rect x="970.0" y="225.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="986.0" y="242.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">2</text>
+  <rect x="446.0" y="298.0" width="626.0" height="174.0" rx="8" ry="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5" />
+  <text x="460.0" y="317.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="start">Broker 2（Node 2）</text>
+  <rect x="462.0" y="334.0" width="594.0" height="64.0" rx="6" ry="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="476.0" y="357.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">P1（Leader）</text>
+  <text x="476.0" y="378.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8" text-anchor="start">读写唯一入口 · Append-Only</text>
+  <rect x="684.0" y="350.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="704.0" y="369.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">0</text>
+  <rect x="727.0" y="350.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="747.0" y="369.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">1</text>
+  <rect x="770.0" y="350.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="790.0" y="369.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">2</text>
+  <rect x="813.0" y="350.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="833.0" y="369.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">3</text>
+  <path d="M 858.0 366.0 L 898.0 366.0" fill="none" stroke="#1d4ed8" stroke-width="1.8" />
+  <polygon points="898.0,366.0 887.6,371.0 887.6,361.0" fill="#1d4ed8" />
+  <text x="904.0" y="367.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8" text-anchor="start">Offset 递增</text>
+  <rect x="462.0" y="408.0" width="286.0" height="50.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="474.0" y="426.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="start">P0 (Follower)</text>
+  <text x="474.0" y="444.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">异步 Fetch 同步</text>
+  <rect x="594.0" y="419.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="610.0" y="436.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">0</text>
+  <rect x="628.0" y="419.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="644.0" y="436.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">1</text>
+  <rect x="662.0" y="419.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="678.0" y="436.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">2</text>
+  <rect x="696.0" y="419.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="712.0" y="436.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">3</text>
+  <rect x="770.0" y="408.0" width="286.0" height="50.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="782.0" y="426.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="start">P2 (Follower)</text>
+  <text x="782.0" y="444.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">异步 Fetch 同步</text>
+  <rect x="902.0" y="419.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="918.0" y="436.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">0</text>
+  <rect x="936.0" y="419.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="952.0" y="436.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">1</text>
+  <rect x="970.0" y="419.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="986.0" y="436.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">2</text>
+  <rect x="446.0" y="492.0" width="626.0" height="174.0" rx="8" ry="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5" />
+  <text x="460.0" y="511.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="start">Broker 3（Node 3）</text>
+  <rect x="462.0" y="528.0" width="594.0" height="64.0" rx="6" ry="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="476.0" y="551.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">P2（Leader）</text>
+  <text x="476.0" y="572.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8" text-anchor="start">读写唯一入口 · Append-Only</text>
+  <rect x="684.0" y="544.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="704.0" y="563.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">0</text>
+  <rect x="727.0" y="544.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="747.0" y="563.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">1</text>
+  <rect x="770.0" y="544.0" width="40.0" height="32.0" rx="4" ry="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="790.0" y="563.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">2</text>
+  <path d="M 815.0 560.0 L 855.0 560.0" fill="none" stroke="#1d4ed8" stroke-width="1.8" />
+  <polygon points="855.0,560.0 844.6,565.0 844.6,555.0" fill="#1d4ed8" />
+  <text x="861.0" y="561.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8" text-anchor="start">Offset 递增</text>
+  <rect x="462.0" y="602.0" width="286.0" height="50.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="474.0" y="620.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="start">P0 (Follower)</text>
+  <text x="474.0" y="638.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">异步 Fetch 同步</text>
+  <rect x="594.0" y="613.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="610.0" y="630.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">0</text>
+  <rect x="628.0" y="613.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="644.0" y="630.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">1</text>
+  <rect x="662.0" y="613.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="678.0" y="630.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">2</text>
+  <rect x="696.0" y="613.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="712.0" y="630.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">3</text>
+  <rect x="770.0" y="602.0" width="286.0" height="50.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="782.0" y="620.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="start">P1 (Follower)</text>
+  <text x="782.0" y="638.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">异步 Fetch 同步</text>
+  <rect x="902.0" y="613.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="918.0" y="630.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">0</text>
+  <rect x="936.0" y="613.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="952.0" y="630.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">1</text>
+  <rect x="970.0" y="613.0" width="32.0" height="28.0" rx="4" ry="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="986.0" y="630.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">2</text>
+  <path d="M 294.0 156.0 L 352.0 156.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <path d="M 294.0 272.0 L 352.0 272.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <path d="M 352.0 156.0 L 352.0 560.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <path d="M 352.0 172.0 L 462.0 172.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="462.0,172.0 451.5,177.0 451.5,167.0" fill="#2563eb" />
+  <path d="M 352.0 366.0 L 462.0 366.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="462.0,366.0 451.5,371.0 451.5,361.0" fill="#2563eb" />
+  <path d="M 352.0 560.0 L 462.0 560.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="462.0,560.0 451.5,565.0 451.5,555.0" fill="#2563eb" />
+  <text x="352.0" y="123.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8" text-anchor="middle">Write</text>
+  <text x="352.0" y="137.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8" text-anchor="middle">写 Leader</text>
+  <path d="M 462.0 186.0 L 408.0 186.0 L 408.0 433.0 L 462.0 433.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="462.0,433.0 451.6,438.0 451.6,428.0" fill="#ea580c" />
+  <path d="M 408.0 433.0 L 408.0 627.0 L 462.0 627.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="462.0,627.0 451.6,632.0 451.6,622.0" fill="#ea580c" />
+  <path d="M 462.0 352.0 L 428.0 352.0 L 428.0 239.0 L 462.0 239.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="462.0,239.0 451.6,244.0 451.6,234.0" fill="#ea580c" />
+  <path d="M 1056.0 546.0 L 1110.0 546.0 L 1110.0 433.0 L 1056.0 433.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="1056.0,433.0 1066.4,428.0 1066.4,438.0" fill="#ea580c" />
+  <path d="M 1110.0 433.0 L 1110.0 239.0 L 1056.0 239.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="1056.0,239.0 1066.4,234.0 1066.4,244.0" fill="#ea580c" />
+  <path d="M 1056.0 380.0 L 1090.0 380.0 L 1090.0 627.0 L 1056.0 627.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="1056.0,627.0 1066.4,622.0 1066.4,632.0" fill="#ea580c" />
+  <text x="1098.0" y="82.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#c2410c" text-anchor="end">橙虚线 = Follower 异步 Fetch 拉取同步</text>
+  <rect x="1222.0" y="62.0" width="394.0" height="620.0" rx="8" ry="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1238.0" y="85.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#581c87" text-anchor="start">Consumer Groups（排他竞争 vs 广播订阅）</text>
+  <rect x="1242.0" y="104.0" width="354.0" height="276.0" rx="8" ry="8" fill="#ffffff" stroke="#9333ea" stroke-width="1.5" />
+  <text x="1256.0" y="125.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#6b21a8" text-anchor="start">Consumer Group A（订单处理 · 组内排他）</text>
+  <rect x="1260.0" y="146.0" width="318.0" height="102.0" rx="8" ry="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2" />
+  <text x="1419.0" y="178.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="middle">Consumer A1</text>
+  <text x="1419.0" y="193.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="middle">独占消费：P0 + P1</text>
+  <text x="1419.0" y="207.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="middle">维护 Group A Offset (P0=4, P1=3)</text>
+  <text x="1419.0" y="222.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="middle">单分区严禁同组多实例并发消费</text>
+  <rect x="1260.0" y="266.0" width="318.0" height="96.0" rx="8" ry="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2" />
+  <text x="1419.0" y="295.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="middle">Consumer A2</text>
+  <text x="1419.0" y="310.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="middle">独占消费：P2</text>
+  <text x="1419.0" y="324.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="middle">维护 Group A Offset (P2=2)</text>
+  <text x="1419.0" y="339.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#581c87" text-anchor="middle">保分区内消费顺序、简化位点管理</text>
+  <rect x="1242.0" y="400.0" width="354.0" height="262.0" rx="8" ry="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5" />
+  <text x="1256.0" y="421.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#155e75" text-anchor="start">Consumer Group B（数仓审计 · 组间广播）</text>
+  <rect x="1260.0" y="444.0" width="318.0" height="114.0" rx="8" ry="8" fill="#cffafe" stroke="#0e7490" stroke-width="2" />
+  <text x="1419.0" y="482.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#164e63" text-anchor="middle">Consumer B1</text>
+  <text x="1419.0" y="497.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#164e63" text-anchor="middle">独立全量消费：P0 + P1 + P2</text>
+  <text x="1419.0" y="511.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#164e63" text-anchor="middle">维护 Group B 独立 Offset (2, 1, 1)</text>
+  <text x="1419.0" y="526.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#164e63" text-anchor="middle">与 Group A 互不干扰、独立控速回溯</text>
+  <rect x="1260.0" y="574.0" width="318.0" height="72.0" rx="8" ry="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="1419.0" y="606.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#155e75" text-anchor="middle">Commit Log 持久化保留（非阅后即焚）</text>
+  <text x="1419.0" y="620.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#155e75" text-anchor="middle">按时间/容量保留日志，支撑多组重复订阅</text>
+  <path d="M 1056.0 172.0 L 1154.0 172.0 L 1154.0 182.0 L 1260.0 182.0" fill="none" stroke="#7e22ce" stroke-width="2" />
+  <polygon points="1260.0,182.0 1249.5,187.0 1249.5,177.0" fill="#7e22ce" />
+  <path d="M 1154.0 172.0 L 1198.0 172.0 L 1198.0 476.0 L 1260.0 476.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="1260.0,476.0 1249.6,481.0 1249.6,471.0" fill="#0891b2" />
+  <path d="M 1056.0 366.0 L 1174.0 366.0 L 1174.0 214.0 L 1260.0 214.0" fill="none" stroke="#7e22ce" stroke-width="2" />
+  <polygon points="1260.0,214.0 1249.5,219.0 1249.5,209.0" fill="#7e22ce" />
+  <path d="M 1174.0 366.0 L 1198.0 366.0 L 1198.0 502.0 L 1260.0 502.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="1260.0,502.0 1249.6,507.0 1249.6,497.0" fill="#0891b2" />
+  <path d="M 1056.0 560.0 L 1166.0 560.0 L 1166.0 314.0 L 1260.0 314.0" fill="none" stroke="#7e22ce" stroke-width="2" />
+  <polygon points="1260.0,314.0 1249.5,319.0 1249.5,309.0" fill="#7e22ce" />
+  <path d="M 1166.0 560.0 L 1198.0 560.0 L 1198.0 528.0 L 1260.0 528.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="1260.0,528.0 1249.6,533.0 1249.6,523.0" fill="#0891b2" />
+  <text x="1176.0" y="121.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#6b21a8" text-anchor="middle">Pull</text>
+  <text x="1176.0" y="135.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#6b21a8" text-anchor="middle">拉取</text>
+  <rect x="40.0" y="724.0" width="1576.0" height="114.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="747.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#92400e" text-anchor="start">KRaft Controller 元数据协调层（Kafka 2.8+ 内置 Raft 共识，彻底去除外部 ZooKeeper）</text>
+  <rect x="60.0" y="760.0" width="480.0" height="62.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="300.0" y="787.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">Controller Quorum 仲裁组（Active + Standby）</text>
+  <text x="300.0" y="801.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">基于内置 Raft 共识持久化 __cluster_metadata 事件日志，热备毫秒级切主</text>
+  <rect x="570.0" y="760.0" width="496.0" height="62.0" rx="8" ry="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="818.0" y="787.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">元数据与容灾中枢职责</text>
+  <text x="818.0" y="801.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">维护 Broker 存活、Topic/Partition 分布，监控 ISR 变化并主持新 Leader 选举</text>
+  <rect x="1096.0" y="760.0" width="500.0" height="62.0" rx="8" ry="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="1346.0" y="787.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">客户端与 Broker 路由同步</text>
+  <text x="1346.0" y="801.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">Broker 定期拉取元数据增量更新；Producer / Consumer 自动感知 Leader 迁移</text>
+  <path d="M 177.0 724.0 L 177.0 682.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="177.0,682.0 182.0,692.4 172.0,692.4" fill="#d97706" />
+  <text x="188.0" y="704.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" text-anchor="start">拉取路由元数据</text>
+  <path d="M 759.0 724.0 L 759.0 682.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="759.0,682.0 764.0,692.4 754.0,692.4" fill="#d97706" />
+  <polygon points="759.0,724.0 754.0,713.6 764.0,713.6" fill="#d97706" />
+  <text x="770.0" y="704.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" text-anchor="start">心跳 / ISR 变更 / Leader 选举指令</text>
+  <path d="M 1419.0 724.0 L 1419.0 682.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="1419.0,682.0 1424.0,692.4 1414.0,692.4" fill="#d97706" />
+  <text x="1430.0" y="704.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" text-anchor="start">感知分区与 Leader 变更</text>
+  <rect x="40.0" y="854.0" width="1576.0" height="56.0" rx="8" ry="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="828.0" y="885.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="middle">⚠ 架构设计铁律：读写集中 Leader 避免主从读旧数据（2.4+ 支持 Follower 就近读，写仍归 Leader）；Partition 非越多越好，过多会放大 FD、元数据、Rebalance 耗时与发送端内存碎片。</text>
 </svg>

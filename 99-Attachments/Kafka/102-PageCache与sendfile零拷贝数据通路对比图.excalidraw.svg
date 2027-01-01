@@ -1,40 +1,190 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 940.0 485.0" width="940.0" height="485.0">
-<rect x="10.0" y="-10.0" width="940.0" height="485.0" fill="#ffffff"/>
-<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">传统 read/write (4次拷贝) vs Kafka sendfile 零拷贝 (2次DMA拷贝)</text>
-<rect x="40.0" y="70.0" width="880.0" height="170.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="54.0" y="94.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#b91c1c" text-anchor="start">传统方式：read() + write()（4 次上下文切换 + 4 次拷贝）</text>
-<rect x="65.0" y="125.0" width="140.0" height="65.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-<text x="135.0" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">磁盘文件</text>
-<rect x="265.0" y="125.0" width="171.0" height="65.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-<text x="350.5" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">内核 PageCache</text>
-<rect x="485.0" y="125.0" width="175.0" height="65.0" rx="8" ry="8" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
-<text x="572.5" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">用户态 JVM 缓冲</text>
-<rect x="705.0" y="125.0" width="187.0" height="65.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-<text x="798.5" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Socket 缓冲/网卡</text>
-<path d="M 205.0 157.5 L 265.0 157.5" fill="none" stroke="#dc2626" stroke-width="2"/>
-<polygon points="265.0,157.5 256.6,162.9 256.6,152.1" fill="#dc2626"/>
-<text x="235.0" y="145.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#dc2626" text-anchor="middle">DMA</text>
-<path d="M 436.0 157.5 L 485.0 157.5" fill="none" stroke="#b91c1c" stroke-width="2"/>
-<polygon points="485.0,157.5 476.6,162.9 476.6,152.1" fill="#b91c1c"/>
-<text x="460.5" y="145.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#b91c1c" text-anchor="middle">CPU</text>
-<path d="M 660.0 157.5 L 705.0 157.5" fill="none" stroke="#b91c1c" stroke-width="2"/>
-<polygon points="705.0,157.5 696.6,162.9 696.6,152.1" fill="#b91c1c"/>
-<text x="682.5" y="145.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#b91c1c" text-anchor="middle">CPU+DMA</text>
-<rect x="40.0" y="275.0" width="880.0" height="170.0" rx="8" ry="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="54.0" y="299.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#15803d" text-anchor="start">Kafka 零拷贝：sendfile() + SG-DMA（2 次上下文切换 + 0 次 CPU 拷贝）</text>
-<rect x="65.0" y="330.0" width="140.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="135.0" y="367.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">磁盘文件</text>
-<rect x="320.0" y="330.0" width="200.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="420.0" y="357.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">内核 PageCache</text>
-<text x="420.0" y="377.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">(OS 异步刷盘)</text>
-<rect x="680.0" y="330.0" width="180.0" height="65.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
-<text x="770.0" y="357.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">网卡 (SG-DMA)</text>
-<text x="770.0" y="377.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">直接发送</text>
-<path d="M 205.0 362.5 L 320.0 362.5" fill="none" stroke="#16a34a" stroke-width="2"/>
-<polygon points="320.0,362.5 311.6,367.9 311.6,357.1" fill="#16a34a"/>
-<text x="262.5" y="350.9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#16a34a" text-anchor="middle">1. DMA 拷贝</text>
-<path d="M 520.0 362.5 L 680.0 362.5" fill="none" stroke="#15803d" stroke-width="2"/>
-<polygon points="680.0,362.5 671.6,367.9 671.6,357.1" fill="#15803d"/>
-<text x="600.0" y="350.9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#15803d" text-anchor="middle">2. DMA 直接拷贝</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -8 1618 930" width="1618" height="930">
+  <rect x="14" y="-8" width="1618" height="930" fill="#ffffff" />
+  <text x="40.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21.5" fill="#0f172a" text-anchor="start">Kafka 高吞吐底层密码：PageCache + sendfile 零拷贝、磁盘顺序写与端到端批量压缩</text>
+  <rect x="40.0" y="62.0" width="890.0" height="834.0" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="85.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e293b" text-anchor="start">① 消费端网络数据通路：传统 read+write vs Kafka sendfile + SG-DMA 零拷贝</text>
+  <rect x="58.0" y="100.0" width="854.0" height="296.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
+  <text x="74.0" y="123.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#991b1b" text-anchor="start">传统路径：read() + write() — 4 次数据拷贝（2 DMA + 2 CPU）· 4 次上下文切换</text>
+  <path d="M 74.0 224.0 L 896.0 224.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <rect x="76.0" y="208.0" width="152.0" height="32.0" rx="8" ry="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+  <text x="152.0" y="227.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">用户态 / 内核态边界</text>
+  <text x="76.0" y="162.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#b91c1c" text-anchor="start">用户态 (JVM)</text>
+  <text x="76.0" y="260.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569" text-anchor="start">内核态 (OS / 硬件)</text>
+  <rect x="366.0" y="136.0" width="246.0" height="58.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="489.0" y="160.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#7f1d1d" text-anchor="middle">用户态 JVM 缓冲区</text>
+  <text x="489.0" y="176.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#7f1d1d" text-anchor="middle">（read 拷入 → write 拷出）</text>
+  <rect x="76.0" y="282.0" width="126.0" height="66.0" rx="8" ry="8" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+  <text x="139.0" y="311.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155" text-anchor="middle">磁盘文件</text>
+  <text x="139.0" y="326.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155" text-anchor="middle">Disk (.log)</text>
+  <rect x="268.0" y="282.0" width="162.0" height="66.0" rx="8" ry="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="349.0" y="311.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#7c2d12" text-anchor="middle">内核 PageCache</text>
+  <text x="349.0" y="326.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#7c2d12" text-anchor="middle">（页缓存）</text>
+  <rect x="544.0" y="282.0" width="166.0" height="66.0" rx="8" ry="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="627.0" y="311.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#7c2d12" text-anchor="middle">Socket 缓冲区</text>
+  <text x="627.0" y="326.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#7c2d12" text-anchor="middle">（内核发送队列）</text>
+  <rect x="774.0" y="282.0" width="118.0" height="66.0" rx="8" ry="8" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+  <text x="833.0" y="311.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155" text-anchor="middle">网卡</text>
+  <text x="833.0" y="326.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155" text-anchor="middle">NIC</text>
+  <path d="M 202.0 315.0 L 268.0 315.0" fill="none" stroke="#64748b" stroke-width="2" />
+  <polygon points="268.0,315.0 257.5,320.0 257.5,310.0" fill="#64748b" />
+  <text x="235.0" y="303.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b" text-anchor="middle">① DMA</text>
+  <path d="M 392.0 282.0 L 392.0 194.0" fill="none" stroke="#dc2626" stroke-width="2.5" />
+  <polygon points="392.0,194.0 397.2,204.8 386.8,204.8" fill="#dc2626" />
+  <text x="382.0" y="241.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#dc2626" text-anchor="end">② CPU 拷贝 1</text>
+  <text x="382.0" y="255.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#dc2626" text-anchor="end">(read 切 2 次)</text>
+  <path d="M 586.0 194.0 L 586.0 282.0" fill="none" stroke="#dc2626" stroke-width="2.5" />
+  <polygon points="586.0,282.0 580.8,271.2 591.2,271.2" fill="#dc2626" />
+  <text x="596.0" y="241.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#dc2626" text-anchor="start">③ CPU 拷贝 2</text>
+  <text x="596.0" y="255.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#dc2626" text-anchor="start">(write 切 2 次)</text>
+  <path d="M 710.0 315.0 L 774.0 315.0" fill="none" stroke="#64748b" stroke-width="2" />
+  <polygon points="774.0,315.0 763.5,320.0 763.5,310.0" fill="#64748b" />
+  <text x="742.0" y="303.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b" text-anchor="middle">④ DMA</text>
+  <text x="485.0" y="376.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#b91c1c" text-anchor="middle">痛点：消息仅原样转发却往返经过 JVM，白耗 2 次 CPU 拷贝与 4 次态切换，且易撑爆堆内存引发 GC</text>
+  <rect x="58.0" y="412.0" width="854.0" height="348.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="74.0" y="435.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#166534" text-anchor="start">Kafka 零拷贝：FileChannel.transferTo()（sendfile + SG-DMA）— 0 次 CPU 拷贝 · 仅 2 次切换</text>
+  <path d="M 74.0 522.0 L 896.0 522.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <rect x="76.0" y="506.0" width="152.0" height="32.0" rx="8" ry="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+  <text x="152.0" y="525.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">用户态 / 内核态边界</text>
+  <text x="76.0" y="472.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#15803d" text-anchor="start">用户态 (JVM)</text>
+  <text x="76.0" y="558.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#15803d" text-anchor="start">内核态 (OS / 硬件)</text>
+  <rect x="252.0" y="448.0" width="364.0" height="48.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="434.0" y="475.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#14532d" text-anchor="middle">Kafka Broker 调用 transferTo() / sendfile()</text>
+  <text x="756.0" y="466.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle">仅触发系统调用</text>
+  <text x="756.0" y="480.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle">消息字节全程不进 JVM</text>
+  <path d="M 464.0 496.0 L 464.0 566.0" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="464.0,566.0 459.0,555.6 469.0,555.6" fill="#16a34a" />
+  <text x="476.0" y="541.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#16a34a" text-anchor="start">sendfile() 仅 2 次切换</text>
+  <rect x="262.0" y="542.0" width="174.0" height="24.0" rx="4" ry="4" fill="#d1fae5" stroke="#059669" stroke-width="1" />
+  <text x="349.0" y="557.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#065f46" text-anchor="middle">⚡ 热读直中内存，0 磁盘读</text>
+  <rect x="76.0" y="574.0" width="126.0" height="68.0" rx="8" ry="8" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+  <text x="139.0" y="604.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">磁盘文件</text>
+  <text x="139.0" y="619.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">Disk (.log)</text>
+  <rect x="268.0" y="574.0" width="162.0" height="68.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="349.0" y="604.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">内核 PageCache</text>
+  <text x="349.0" y="619.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">（物理页缓存）</text>
+  <rect x="544.0" y="574.0" width="166.0" height="68.0" rx="8" ry="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <text x="627.0" y="597.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#065f46" text-anchor="middle">Socket 缓冲区</text>
+  <text x="627.0" y="611.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#065f46" text-anchor="middle">仅存 fd / 偏移与长度</text>
+  <text x="627.0" y="625.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#065f46" text-anchor="middle">（无字节数据拷贝）</text>
+  <rect x="774.0" y="574.0" width="118.0" height="68.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+  <text x="833.0" y="604.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">网卡</text>
+  <text x="833.0" y="619.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">NIC (SG-DMA)</text>
+  <path d="M 202.0 608.0 L 268.0 608.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="268.0,608.0 257.5,613.0 257.5,603.0" fill="#16a34a" />
+  <text x="235.0" y="580.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#16a34a" text-anchor="middle">① DMA</text>
+  <text x="235.0" y="593.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#16a34a" text-anchor="middle">(冷读)</text>
+  <path d="M 430.0 608.0 L 544.0 608.0" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6,4" />
+  <polygon points="544.0,608.0 533.5,613.0 533.5,603.0" fill="#059669" />
+  <text x="487.0" y="598.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#059669" text-anchor="middle">仅传描述符</text>
+  <path d="M 710.0 608.0 L 774.0 608.0" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="774.0,608.0 763.6,613.0 763.6,603.0" fill="#059669" />
+  <text x="742.0" y="597.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#059669" text-anchor="middle">按址读</text>
+  <path d="M 349.0 642.0 L 349.0 694.0 L 833.0 694.0 L 833.0 642.0" fill="none" stroke="#15803d" stroke-width="3" />
+  <polygon points="833.0,642.0 838.3,653.0 827.7,653.0" fill="#15803d" />
+  <text x="591.0" y="682.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">② SG-DMA (Scatter-Gather) 直接从 PageCache 搬运数据至网卡（0 次 CPU 拷贝）</text>
+  <rect x="76.0" y="712.0" width="816.0" height="36.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="484.0" y="733.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#92400e" text-anchor="middle">⚠ 边界退化说明：一旦开启 SSL/TLS 链路加密，Broker 必须在用户态完成加解密，sendfile 零拷贝失效并退化为普通拷贝路径。</text>
+  <rect x="58.0" y="774.0" width="854.0" height="104.0" rx="8" ry="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="74.0" y="814.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e3a8a" text-anchor="start">核心设计取舍：为什么把缓存交给 OS PageCache，且放弃每条同步 fsync？</text>
+  <text x="74.0" y="829.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e3a8a" text-anchor="start">• 避开 JVM GC 噩梦：海量消息若放 JVM 堆内会引发剧烈 Full GC STW；交给 OS 托管后，Broker 重启热数据仍驻留 PageCache</text>
+  <text x="74.0" y="844.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#1e3a8a" text-anchor="start">• 集群多副本替代单机 fsync：同步刷盘会打爆磁盘 IOPS；生产依赖 replication.factor&gt;=3 + acks=all + min.insync.replicas&gt;=2 兜底防丢</text>
+  <rect x="956.0" y="62.0" width="650.0" height="834.0" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="972.0" y="85.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e293b" text-anchor="start">② 另外两大高吞吐支柱：磁盘顺序追加写 &amp; 端到端批量压缩</text>
+  <rect x="974.0" y="100.0" width="614.0" height="376.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="990.0" y="123.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#1e3a8a" text-anchor="start">支柱一：磁盘顺序写（Append-Only）+ PageCache 异步刷盘</text>
+  <text x="992.0" y="146.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#b91c1c" text-anchor="start">传统随机写（磁头频繁寻道 / SSD 写放大）</text>
+  <rect x="992.0" y="158.0" width="56.0" height="30.0" rx="4" ry="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
+  <text x="1020.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#991b1b" text-anchor="middle">寻道</text>
+  <rect x="1052.0" y="158.0" width="56.0" height="30.0" rx="4" ry="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="1080.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#991b1b" text-anchor="middle"></text>
+  <rect x="1112.0" y="158.0" width="56.0" height="30.0" rx="4" ry="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
+  <text x="1140.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#991b1b" text-anchor="middle">寻道</text>
+  <rect x="1172.0" y="158.0" width="56.0" height="30.0" rx="4" ry="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="1200.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#991b1b" text-anchor="middle"></text>
+  <rect x="1232.0" y="158.0" width="56.0" height="30.0" rx="4" ry="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="1260.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#991b1b" text-anchor="middle"></text>
+  <rect x="1292.0" y="158.0" width="56.0" height="30.0" rx="4" ry="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
+  <text x="1320.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#991b1b" text-anchor="middle">寻道</text>
+  <rect x="1352.0" y="158.0" width="56.0" height="30.0" rx="4" ry="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="1380.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#991b1b" text-anchor="middle"></text>
+  <rect x="1412.0" y="158.0" width="56.0" height="30.0" rx="4" ry="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
+  <text x="1440.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#991b1b" text-anchor="middle">寻道</text>
+  <text x="1476.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#dc2626" text-anchor="start">慢 · 随机 I/O</text>
+  <text x="992.0" y="216.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#15803d" text-anchor="start">Kafka Segment 顺序追加写（仅尾部 Append，吞吐媲美甚至超内存随机写）</text>
+  <rect x="992.0" y="228.0" width="68.0" height="34.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1026.0" y="248.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle">Off 0</text>
+  <rect x="1062.0" y="228.0" width="68.0" height="34.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1096.0" y="248.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle">Off 1</text>
+  <rect x="1132.0" y="228.0" width="68.0" height="34.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1166.0" y="248.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle">Off 2</text>
+  <rect x="1202.0" y="228.0" width="68.0" height="34.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1236.0" y="248.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle">Off 3</text>
+  <rect x="1272.0" y="228.0" width="68.0" height="34.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1306.0" y="248.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle">Off 4</text>
+  <rect x="1342.0" y="228.0" width="68.0" height="34.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1376.0" y="248.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle">Off 5</text>
+  <path d="M 1416.0 245.0 L 1460.0 245.0" fill="none" stroke="#15803d" stroke-width="2.2" />
+  <polygon points="1460.0,245.0 1449.4,250.1 1449.4,239.9" fill="#15803d" />
+  <text x="1466.0" y="247.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#15803d" text-anchor="start">尾部追加</text>
+  <rect x="992.0" y="290.0" width="148.0" height="66.0" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="1066.0" y="319.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">Producer 写入</text>
+  <text x="1066.0" y="333.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">批量追加字节流</text>
+  <rect x="1204.0" y="290.0" width="174.0" height="66.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="1291.0" y="319.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">写入 OS PageCache</text>
+  <text x="1291.0" y="333.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">即返回写入成功</text>
+  <rect x="1442.0" y="290.0" width="130.0" height="66.0" rx="8" ry="8" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="1507.0" y="319.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="middle">磁盘 .log</text>
+  <text x="1507.0" y="333.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155" text-anchor="middle">顺序落盘</text>
+  <path d="M 1140.0 323.0 L 1204.0 323.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="1204.0,323.0 1193.5,328.0 1193.5,318.0" fill="#2563eb" />
+  <text x="1172.0" y="311.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#2563eb" text-anchor="middle">顺序写</text>
+  <path d="M 1378.0 323.0 L 1442.0 323.0" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="1442.0,323.0 1431.6,328.0 1431.6,318.0" fill="#64748b" />
+  <text x="1410.0" y="311.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">异步 flush</text>
+  <rect x="992.0" y="378.0" width="580.0" height="80.0" rx="8" ry="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="1008.0" y="407.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="start">• 省去机械盘寻道与旋转等待，同时显著降低 SSD 擦写放大</text>
+  <text x="1008.0" y="421.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="start">• 顺序布局天然契合 OS 预读（Read-ahead）与后台脏页批量回写调度</text>
+  <text x="1008.0" y="435.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="start">• Consumer 追最新进度时直接命中 PageCache，全程纯内存交付</text>
+  <rect x="974.0" y="496.0" width="614.0" height="382.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+  <text x="990.0" y="519.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#92400e" text-anchor="start">支柱二：端到端批量压缩（Batching + LZ4 / Zstd / Snappy / Gzip）</text>
+  <rect x="992.0" y="536.0" width="580.0" height="86.0" rx="6" ry="6" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="1006.0" y="556.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#92400e" text-anchor="start">① Producer 端：RecordAccumulator 攒批后整批压缩</text>
+  <rect x="1006.0" y="576.0" width="50.0" height="32.0" rx="4" ry="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="1031.0" y="595.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">Msg1</text>
+  <rect x="1060.0" y="576.0" width="50.0" height="32.0" rx="4" ry="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="1085.0" y="595.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">Msg2</text>
+  <rect x="1114.0" y="576.0" width="50.0" height="32.0" rx="4" ry="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="1139.0" y="595.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">Msg3</text>
+  <rect x="1168.0" y="576.0" width="50.0" height="32.0" rx="4" ry="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="1193.0" y="595.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">Msg4</text>
+  <path d="M 1226.0 592.0 L 1280.0 592.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="1280.0,592.0 1269.5,597.0 1269.5,587.0" fill="#d97706" />
+  <text x="1253.0" y="581.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#d97706" text-anchor="middle">压缩</text>
+  <rect x="1286.0" y="572.0" width="268.0" height="40.0" rx="8" ry="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text x="1420.0" y="595.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="middle">Compressed ProducerBatch (LZ4/Zstd)</text>
+  <path d="M 1282.0 622.0 L 1282.0 660.0" fill="none" stroke="#d97706" stroke-width="2" />
+  <polygon points="1282.0,660.0 1277.0,649.5 1287.0,649.5" fill="#d97706" />
+  <text x="1294.0" y="641.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" text-anchor="start">合并小包 RTT · 成倍节省网络带宽</text>
+  <rect x="992.0" y="660.0" width="580.0" height="68.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1282.0" y="690.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">② Broker 端：原封不动压缩态落盘（PageCache / .log）并经 sendfile 零拷贝转发</text>
+  <text x="1282.0" y="704.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Broker 零解压开销，磁盘空间与集群内部副本同步带宽同步骤降</text>
+  <path d="M 1282.0 728.0 L 1282.0 766.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1282.0,766.0 1277.0,755.5 1287.0,755.5" fill="#16a34a" />
+  <text x="1294.0" y="747.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#15803d" text-anchor="start">压缩态字节流直达消费端</text>
+  <rect x="992.0" y="766.0" width="580.0" height="86.0" rx="6" ry="6" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5" />
+  <text x="1006.0" y="786.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#581c87" text-anchor="start">③ Consumer 端：拉取完整压缩 Batch 后本地解压还原</text>
+  <rect x="1006.0" y="804.0" width="240.0" height="36.0" rx="8" ry="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+  <text x="1126.0" y="825.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="middle">Compressed Batch</text>
+  <path d="M 1246.0 822.0 L 1302.0 822.0" fill="none" stroke="#7e22ce" stroke-width="2" />
+  <polygon points="1302.0,822.0 1291.5,827.0 1291.5,817.0" fill="#7e22ce" />
+  <text x="1274.0" y="811.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#7e22ce" text-anchor="middle">解压</text>
+  <rect x="1308.0" y="806.0" width="58.0" height="32.0" rx="4" ry="4" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5" />
+  <text x="1337.0" y="825.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#581c87" text-anchor="middle">Msg1</text>
+  <rect x="1371.0" y="806.0" width="58.0" height="32.0" rx="4" ry="4" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5" />
+  <text x="1400.0" y="825.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#581c87" text-anchor="middle">Msg2</text>
+  <rect x="1434.0" y="806.0" width="58.0" height="32.0" rx="4" ry="4" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5" />
+  <text x="1463.0" y="825.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#581c87" text-anchor="middle">Msg3</text>
+  <rect x="1497.0" y="806.0" width="58.0" height="32.0" rx="4" ry="4" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5" />
+  <text x="1526.0" y="825.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#581c87" text-anchor="middle">Msg4</text>
 </svg>

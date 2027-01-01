@@ -1,23 +1,178 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 1027.0 380.0" width="1027.0" height="380.0">
-<rect x="10.0" y="-10.0" width="1027.0" height="380.0" fill="#ffffff"/>
-<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">ISR 副本同步、HW/LEO 边界与 Leader Epoch 精准截断</text>
-<rect x="40.0" y="80.0" width="447.0" height="70.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="263.5" y="110.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Leader 副本：LEO = 6，HW = 4</text>
-<text x="263.5" y="130.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">[0, 1, 2, 3] (已提交可见) | [4, 5] (未同步)</text>
-<rect x="40.0" y="180.0" width="420.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="250.0" y="207.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Follower 1 (ISR)：LEO = 4</text>
-<text x="250.0" y="227.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">已同步 [0, 1, 2, 3]，决定当前 HW = 4</text>
-<rect x="40.0" y="275.0" width="420.0" height="65.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-<text x="250.0" y="302.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Follower 2 (OSR)：同步超时被踢出 ISR</text>
-<text x="250.0" y="322.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">不参与 acks=all 与 HW 计算</text>
-<rect x="590.0" y="110.0" width="417.0" height="180.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-<text x="798.5" y="165.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Leader Epoch &lt;epoch, startOffset&gt;</text>
-<text x="798.5" y="185.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle"></text>
-<text x="798.5" y="205.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">1. 副本重启不再盲目按旧 HW 截断</text>
-<text x="798.5" y="225.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">2. 向新 Leader 发 OffsetsForLeaderEpoch</text>
-<text x="798.5" y="245.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">3. 按任期精准截断，消除丢数与不一致</text>
-<path d="M 487.0 115.0 L 590.0 170.0" fill="none" stroke="#2563eb" stroke-width="2"/>
-<polygon points="590.0,170.0 580.0,170.7 585.1,161.3" fill="#2563eb"/>
-<text x="538.5" y="130.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#2563eb" text-anchor="middle">acks=all &amp; min.isr&gt;=2</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -8 1632 964" width="1632" height="964">
+  <rect x="14" y="-8" width="1632" height="964" fill="#ffffff" />
+  <text x="40.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21.5" fill="#0f172a" text-anchor="start">Kafka 消息可靠性基石：ACK / ISR 动态机制、HW 与 LEO 标尺及 Leader Epoch 精准截断</text>
+  <rect x="40.0" y="62.0" width="1580.0" height="464.0" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="85.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e293b" text-anchor="start">① 复制进度标尺（HW / LEO）、ISR 动态踢出与回归、acks + min.insync.replicas 协同防丢</text>
+  <rect x="58.0" y="102.0" width="442.0" height="404.0" rx="8" ry="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="74.0" y="124.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">Producer 写入确认策略（acks 三档分流）</text>
+  <rect x="76.0" y="140.0" width="406.0" height="48.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="279.0" y="167.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">Producer 发送消息批次（追加至 Leader Offset 4, 5）</text>
+  <rect x="76.0" y="206.0" width="406.0" height="62.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
+  <text x="92.0" y="233.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#991b1b" text-anchor="start">acks = 0（发后即忘）</text>
+  <text x="92.0" y="247.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#991b1b" text-anchor="start">不等任何 Broker 确认 → 吞吐最高，网络闪断即丢数</text>
+  <rect x="76.0" y="282.0" width="406.0" height="70.0" rx="8" ry="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="92.0" y="306.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#92400e" text-anchor="start">acks = 1（旧版默认）</text>
+  <text x="92.0" y="320.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#92400e" text-anchor="start">仅 Leader 写入本地 PageCache 即返回成功</text>
+  <text x="92.0" y="334.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#92400e" text-anchor="start">若 Follower 未拉取前 Leader 宕机 → 数据永久丢失</text>
+  <rect x="76.0" y="366.0" width="406.0" height="124.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="92.0" y="410.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#14532d" text-anchor="start">acks = all (-1) + min.insync.replicas &gt;= 2（生产推荐）</text>
+  <text x="92.0" y="424.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#14532d" text-anchor="start">• 必须等待当前 ISR 所有副本同步落入 PageCache 才返回 ACK</text>
+  <text x="92.0" y="438.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#14532d" text-anchor="start">• 若 ISR 副本数 &lt; 2，直接拒写抛 NotEnoughReplicasException</text>
+  <text x="92.0" y="452.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#14532d" text-anchor="start">• 防止 ISR 缩容至仅剩 Leader 时暗中退化为 acks=1</text>
+  <rect x="564.0" y="102.0" width="1038.0" height="404.0" rx="8" ry="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" />
+  <text x="580.0" y="124.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#14532d" text-anchor="start">AR（Assigned Replicas）= ISR + OSR 副本日志偏移标尺</text>
+  <path d="M 482.0 164.0 L 532.0 164.0 L 532.0 224.0 L 582.0 224.0" fill="none" stroke="#2563eb" stroke-width="2.2" />
+  <polygon points="582.0,224.0 571.4,229.1 571.4,218.9" fill="#2563eb" />
+  <text x="532.0" y="153.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d4ed8" text-anchor="middle">写入</text>
+  <path d="M 582.0 305.0 L 532.0 305.0 L 532.0 428.0 L 482.0 428.0" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6,4" />
+  <polygon points="482.0,428.0 492.4,423.0 492.4,433.0" fill="#16a34a" />
+  <text x="532.0" y="277.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#15803d" text-anchor="middle">ISR 写齐</text>
+  <text x="532.0" y="290.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#15803d" text-anchor="middle">返回 ACK</text>
+  <rect x="756.0" y="138.0" width="306.0" height="30.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+  <text x="909.0" y="156.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">消费者可见区（Offset &lt; HW，已提交）</text>
+  <rect x="1074.0" y="138.0" width="150.0" height="30.0" rx="4" ry="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" />
+  <text x="1149.0" y="156.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#9a3412" text-anchor="middle">未提交（不可见）</text>
+  <rect x="582.0" y="194.0" width="156.0" height="54.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="660.0" y="217.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">Leader (Broker 1)</text>
+  <text x="660.0" y="231.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e3a8a" text-anchor="middle">[ISR 成员]</text>
+  <rect x="756.0" y="198.0" width="72.0" height="46.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="792.0" y="224.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Off 0</text>
+  <rect x="834.0" y="198.0" width="72.0" height="46.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="870.0" y="224.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Off 1</text>
+  <rect x="912.0" y="198.0" width="72.0" height="46.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="948.0" y="224.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Off 2</text>
+  <rect x="990.0" y="198.0" width="72.0" height="46.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1026.0" y="224.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Off 3</text>
+  <rect x="1068.0" y="198.0" width="72.0" height="46.0" rx="4" ry="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+  <text x="1104.0" y="224.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#9a3412" text-anchor="middle">Off 4</text>
+  <rect x="1146.0" y="198.0" width="72.0" height="46.0" rx="4" ry="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+  <text x="1182.0" y="224.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#9a3412" text-anchor="middle">Off 5</text>
+  <rect x="1248.0" y="200.0" width="108.0" height="42.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="1302.0" y="224.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e3a8a" text-anchor="middle">LEO = 6</text>
+  <text x="1368.0" y="223.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1e40af" text-anchor="start">下一条待写入 Offset</text>
+  <rect x="582.0" y="278.0" width="156.0" height="54.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="660.0" y="301.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Follower 1 (Broker 2)</text>
+  <text x="660.0" y="315.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">[ISR 成员]</text>
+  <rect x="756.0" y="282.0" width="72.0" height="46.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="792.0" y="308.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Off 0</text>
+  <rect x="834.0" y="282.0" width="72.0" height="46.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="870.0" y="308.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Off 1</text>
+  <rect x="912.0" y="282.0" width="72.0" height="46.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="948.0" y="308.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Off 2</text>
+  <rect x="990.0" y="282.0" width="72.0" height="46.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1026.0" y="308.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Off 3</text>
+  <rect x="1068.0" y="282.0" width="72.0" height="46.0" rx="4" ry="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1104.0" y="308.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">待同步</text>
+  <rect x="1146.0" y="282.0" width="72.0" height="46.0" rx="4" ry="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1182.0" y="308.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">待同步</text>
+  <rect x="1248.0" y="284.0" width="108.0" height="42.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="1302.0" y="308.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="middle">LEO = 4</text>
+  <text x="1368.0" y="299.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#15803d" text-anchor="start">ISR 最小 LEO</text>
+  <text x="1368.0" y="313.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#15803d" text-anchor="start">决定当前 HW 推进</text>
+  <rect x="582.0" y="362.0" width="156.0" height="54.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="660.0" y="385.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#991b1b" text-anchor="middle">Follower 2 (Broker 3)</text>
+  <text x="660.0" y="399.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#991b1b" text-anchor="middle">[OSR 掉队]</text>
+  <rect x="756.0" y="366.0" width="72.0" height="46.0" rx="4" ry="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="792.0" y="392.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Off 0</text>
+  <rect x="834.0" y="366.0" width="72.0" height="46.0" rx="4" ry="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="870.0" y="392.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Off 1</text>
+  <rect x="912.0" y="366.0" width="72.0" height="46.0" rx="4" ry="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="948.0" y="392.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#b91c1c" text-anchor="middle">落后</text>
+  <rect x="990.0" y="366.0" width="72.0" height="46.0" rx="4" ry="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1026.0" y="392.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#b91c1c" text-anchor="middle">落后</text>
+  <rect x="1068.0" y="366.0" width="72.0" height="46.0" rx="4" ry="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1104.0" y="392.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#b91c1c" text-anchor="middle">落后</text>
+  <rect x="1146.0" y="366.0" width="72.0" height="46.0" rx="4" ry="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1182.0" y="392.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#b91c1c" text-anchor="middle">落后</text>
+  <rect x="1248.0" y="358.0" width="336.0" height="68.0" rx="8" ry="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="1264.0" y="381.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#991b1b" text-anchor="start">LEO = 2（已移出 ISR，不阻塞 HW）</text>
+  <text x="1264.0" y="395.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#991b1b" text-anchor="start">超 replica.lag.time.max.ms (30s) 踢入 OSR</text>
+  <text x="1264.0" y="409.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#991b1b" text-anchor="start">追上最新进度后自动重新加入 ISR</text>
+  <path d="M 1068.0 174.0 L 1068.0 444.0" fill="none" stroke="#dc2626" stroke-width="2.8" stroke-dasharray="6,4" />
+  <rect x="924.0" y="446.0" width="288.0" height="44.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="1068.0" y="471.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#7f1d1d" text-anchor="middle">HW (High Watermark) = min(ISR LEO) = 4</text>
+  <rect x="582.0" y="446.0" width="322.0" height="44.0" rx="8" ry="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3" />
+  <text x="743.0" y="464.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#155e75" text-anchor="middle">Consumer 只能消费 Offset 0 ~ 3</text>
+  <text x="743.0" y="478.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#155e75" text-anchor="middle">HW 之后数据未写齐 ISR，对外不可见</text>
+  <rect x="1248.0" y="446.0" width="336.0" height="44.0" rx="8" ry="8" fill="#f8fafc" stroke="#475569" stroke-width="1.3" />
+  <text x="1416.0" y="464.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">unclean.leader.election.enable = false</text>
+  <text x="1416.0" y="477.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">ISR 全挂时严禁 OSR 上位，宁可用性降级不丢数</text>
+  <rect x="40.0" y="546.0" width="1580.0" height="384.0" rx="8" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="569.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e293b" text-anchor="start">② 副本重启 / 切主日志截断演进：旧版纯靠 HW 盲截断隐患 vs Leader Epoch 精准截断（Kafka 0.11+）</text>
+  <rect x="58.0" y="586.0" width="754.0" height="326.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
+  <text x="74.0" y="608.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#991b1b" text-anchor="start">旧方案缺陷：纯按本地 HW 截断 → 「误删丢失」与「副本分歧」</text>
+  <rect x="74.0" y="624.0" width="722.0" height="126.0" rx="8" ry="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="86.0" y="642.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="start">隐患 1：数据丢失（HW 更新慢半拍，重启按旧 HW 误截断）</text>
+  <rect x="88.0" y="662.0" width="186.0" height="74.0" rx="8" ry="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+  <text x="181.0" y="688.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7c2d12" text-anchor="middle">Follower B 已拉取 m2</text>
+  <text x="181.0" y="702.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7c2d12" text-anchor="middle">[m1][m2] · LEO=2</text>
+  <text x="181.0" y="716.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7c2d12" text-anchor="middle">但本地 HW=1 滞后未更新</text>
+  <rect x="322.0" y="662.0" width="204.0" height="74.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="424.0" y="688.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="middle">B 宕机重启</text>
+  <text x="424.0" y="702.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="middle">按旧 HW=1 盲目截断</text>
+  <text x="424.0" y="716.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="middle">刚同步的 [m2] 被误删!</text>
+  <rect x="574.0" y="662.0" width="208.0" height="74.0" rx="8" ry="8" fill="#fef2f2" stroke="#991b1b" stroke-width="1.5" />
+  <text x="678.0" y="688.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="middle">恰逢切主 B 选为新 Leader</text>
+  <text x="678.0" y="702.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="middle">旧 Leader A 重连后反按 B 截断</text>
+  <text x="678.0" y="716.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="middle">结果：m2 在集群永久丢失</text>
+  <path d="M 274.0 699.0 L 322.0 699.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="322.0,699.0 311.5,704.0 311.5,694.0" fill="#dc2626" />
+  <path d="M 526.0 699.0 L 574.0 699.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="574.0,699.0 563.5,704.0 563.5,694.0" fill="#dc2626" />
+  <rect x="74.0" y="766.0" width="722.0" height="130.0" rx="8" ry="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="86.0" y="784.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="start">隐患 2：副本数据不一致（新旧 Leader 同 HW 却写入不同消息）</text>
+  <rect x="88.0" y="804.0" width="212.0" height="78.0" rx="8" ry="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="194.0" y="832.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155" text-anchor="middle">旧 Leader A 宕机前</text>
+  <text x="194.0" y="846.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155" text-anchor="middle">本地 [m1(0)][m2_A(1)]</text>
+  <text x="194.0" y="860.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155" text-anchor="middle">未同步即挂，本地 HW=1</text>
+  <rect x="344.0" y="804.0" width="198.0" height="78.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="443.0" y="832.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">新 Leader B 上位</text>
+  <text x="443.0" y="846.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">写入新消息 [m2_B(1)]</text>
+  <text x="443.0" y="860.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">推进集群 HW=2</text>
+  <rect x="586.0" y="804.0" width="196.0" height="78.0" rx="8" ry="8" fill="#fee2e2" stroke="#991b1b" stroke-width="1.8" />
+  <text x="684.0" y="832.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="middle">A 重启见本地 HW=1 不截断</text>
+  <text x="684.0" y="846.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="middle">同 Offset=1 存 m2_A vs m2_B</text>
+  <text x="684.0" y="860.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7f1d1d" text-anchor="middle">结果：副本内容永久分歧!</text>
+  <path d="M 300.0 843.0 L 344.0 843.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="344.0,843.0 333.5,848.0 333.5,838.0" fill="#dc2626" />
+  <path d="M 542.0 843.0 L 586.0 843.0" fill="none" stroke="#dc2626" stroke-width="2" />
+  <polygon points="586.0,843.0 575.5,848.0 575.5,838.0" fill="#dc2626" />
+  <rect x="838.0" y="586.0" width="764.0" height="326.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="854.0" y="608.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#166534" text-anchor="start">新方案：Leader Epoch（&lt;epoch 任期号, startOffset&gt;）精准截断对齐</text>
+  <rect x="856.0" y="624.0" width="728.0" height="78.0" rx="6" ry="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" />
+  <text x="870.0" y="644.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#15803d" text-anchor="start">Leader Epoch Checkpoint 持久化映射表（每次切主 Epoch 严格单调递增）：</text>
+  <rect x="870.0" y="660.0" width="200.0" height="32.0" rx="4" ry="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="970.0" y="679.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1e3a8a" text-anchor="middle">Epoch=0 | StartOffset=0</text>
+  <path d="M 1070.0 676.0 L 1120.0 676.0" fill="none" stroke="#16a34a" stroke-width="1.8" />
+  <polygon points="1120.0,676.0 1109.6,681.0 1109.6,671.0" fill="#16a34a" />
+  <rect x="1120.0" y="660.0" width="200.0" height="32.0" rx="4" ry="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1220.0" y="679.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">Epoch=1 | StartOffset=1</text>
+  <path d="M 1320.0 676.0 L 1370.0 676.0" fill="none" stroke="#16a34a" stroke-width="1.8" />
+  <polygon points="1370.0,676.0 1359.6,681.0 1359.6,671.0" fill="#16a34a" />
+  <rect x="1370.0" y="660.0" width="200.0" height="32.0" rx="4" ry="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+  <text x="1470.0" y="679.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#134e4a" text-anchor="middle">Epoch=2 | StartOffset=4</text>
+  <rect x="856.0" y="722.0" width="202.0" height="108.0" rx="8" ry="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" />
+  <text x="957.0" y="758.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">① 副本重启 / 切主恢复</text>
+  <text x="957.0" y="772.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">不再盲目按本地 HW 截断</text>
+  <text x="957.0" y="786.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">携带自身最新 LeaderEpoch</text>
+  <text x="957.0" y="800.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">向新 Leader 发起核对</text>
+  <rect x="1114.0" y="722.0" width="212.0" height="108.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1220.0" y="758.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">② 发送 OffsetsForLeaderEpoch</text>
+  <text x="1220.0" y="772.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">向新 Leader 查询该 Epoch</text>
+  <text x="1220.0" y="786.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">在集群中的合法末端 Offset</text>
+  <text x="1220.0" y="800.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">精准定位分歧起点</text>
+  <rect x="1382.0" y="722.0" width="202.0" height="108.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8" />
+  <text x="1483.0" y="758.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">③ 按返回位点精准截断</text>
+  <text x="1483.0" y="772.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">• 保留已合法同步的消息</text>
+  <text x="1483.0" y="786.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">• 剔除旧任期未同步脏数据</text>
+  <text x="1483.0" y="800.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">• 根治丢失与分歧隐患</text>
+  <path d="M 1058.0 776.0 L 1114.0 776.0" fill="none" stroke="#16a34a" stroke-width="2.2" />
+  <polygon points="1114.0,776.0 1103.4,781.1 1103.4,770.9" fill="#16a34a" />
+  <text x="1086.0" y="763.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#16a34a" text-anchor="middle">查询</text>
+  <path d="M 1326.0 776.0 L 1382.0 776.0" fill="none" stroke="#16a34a" stroke-width="2.2" />
+  <polygon points="1382.0,776.0 1371.4,781.1 1371.4,770.9" fill="#16a34a" />
+  <text x="1354.0" y="763.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#16a34a" text-anchor="middle">返回</text>
+  <rect x="856.0" y="848.0" width="728.0" height="48.0" rx="8" ry="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+  <text x="1220.0" y="875.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.8" fill="#14532d" text-anchor="middle">★ 生产高可靠黄金组合：replication.factor = 3  +  acks = all  +  min.insync.replicas = 2  +  unclean.leader.election = false</text>
 </svg>
