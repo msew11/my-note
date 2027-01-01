@@ -1,28 +1,171 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 1010.0 320.0" width="1010.0" height="320.0">
-<rect x="10.0" y="-10.0" width="1010.0" height="320.0" fill="#ffffff"/>
-<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">集群元数据架构演进：ZooKeeper 模式 vs KRaft 共识模式</text>
-<rect x="40.0" y="70.0" width="410.0" height="210.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="54.0" y="94.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#b91c1c" text-anchor="start">早期 ZooKeeper 模式（双系统）</text>
-<rect x="65.0" y="120.0" width="171.0" height="70.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-<text x="150.5" y="150.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">ZooKeeper 集群</text>
-<text x="150.5" y="170.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Watch 异步通知</text>
-<rect x="260.0" y="120.0" width="179.0" height="70.0" rx="8" ry="8" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
-<text x="349.5" y="150.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Controller</text>
-<text x="349.5" y="170.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">切换需全量拉取慢</text>
-<path d="M 236.0 155.0 L 260.0 155.0" fill="none" stroke="#dc2626" stroke-width="2"/>
-<polygon points="260.0,155.0 251.6,160.4 251.6,149.6" fill="#dc2626"/>
-<rect x="490.0" y="70.0" width="500.0" height="210.0" rx="8" ry="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="504.0" y="94.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#15803d" text-anchor="start">KRaft 模式（Kafka 3.3+ / 4.0 唯一）</text>
-<rect x="515.0" y="120.0" width="205.0" height="70.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="617.5" y="150.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Controller Quorum</text>
-<text x="617.5" y="170.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Raft 日志实时热备</text>
-<rect x="760.0" y="120.0" width="215.0" height="70.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
-<text x="867.5" y="150.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">__cluster_metadata</text>
-<text x="867.5" y="170.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">毫秒级切换/百万分区</text>
-<path d="M 720.0 155.0 L 760.0 155.0" fill="none" stroke="#16a34a" stroke-width="2"/>
-<polygon points="760.0,155.0 751.6,160.4 751.6,149.6" fill="#16a34a"/>
-<path d="M 439.0 155.0 L 515.0 155.0" fill="none" stroke="#475569" stroke-width="2"/>
-<polygon points="515.0,155.0 506.6,160.4 506.6,149.6" fill="#475569"/>
-<text x="477.0" y="143.3" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#475569" text-anchor="middle">演进</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -8 1652 942" width="1652" height="942">
+  <rect x="14" y="-8" width="1652" height="942" fill="#ffffff" />
+  <text x="40.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21.5" fill="#0f172a" text-anchor="start" font-weight="600">Kafka 集群元数据架构演进：ZooKeeper 双系统模式 vs KRaft 内置共识机制</text>
+  <rect x="40.0" y="58.0" width="744.0" height="690.0" rx="8" ry="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="80.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#991b1b" text-anchor="start" font-weight="600">① ZooKeeper 双系统模式（Kafka 2.x 及以前 · 强依赖外部集群）</text>
+  <rect x="64.0" y="100.0" width="696.0" height="136.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" />
+  <text x="80.0" y="121.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.2" fill="#92400e" text-anchor="start" font-weight="600">外部独立 ZooKeeper 集群（双套部署、监控与安全体系）</text>
+  <rect x="82.0" y="138.0" width="114.0" height="80.0" rx="5" ry="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+  <text x="139.0" y="174.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="middle" font-weight="600">ZK Node 1</text>
+  <text x="139.0" y="188.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="middle" font-weight="600">(Leader)</text>
+  <rect x="208.0" y="138.0" width="114.0" height="80.0" rx="5" ry="5" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="265.0" y="174.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="middle">ZK Node 2</text>
+  <text x="265.0" y="188.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="middle">(Follower)</text>
+  <rect x="334.0" y="138.0" width="114.0" height="80.0" rx="5" ry="5" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="391.0" y="174.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="middle">ZK Node 3</text>
+  <text x="391.0" y="188.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="middle">(Follower)</text>
+  <rect x="466.0" y="136.0" width="276.0" height="84.0" rx="8" ry="8" fill="#ffffff" stroke="#b45309" stroke-width="1.8" />
+  <text x="484.0" y="167.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">ZNode 元数据树（外置状态）</text>
+  <text x="484.0" y="181.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• /controller（抢占选举）</text>
+  <text x="484.0" y="195.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• /brokers/ids &amp; /topics &amp; ISR</text>
+  <path d="M 196.0 236.0 L 196.0 342.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="196.0,342.0 191.0,331.5 201.0,331.5" fill="#2563eb" />
+  <polygon points="196.0,236.0 201.0,246.5 191.0,246.5" fill="#2563eb" />
+  <text x="80.0" y="281.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#1d4ed8" text-anchor="start">抢占 /controller 选主</text>
+  <text x="80.0" y="295.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#1d4ed8" text-anchor="start">读写元数据</text>
+  <path d="M 542.0 236.0 L 542.0 294.0 L 310.0 294.0 L 310.0 342.0" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+  <polygon points="310.0,342.0 305.0,331.5 315.0,331.5" fill="#dc2626" />
+  <path d="M 542.0 294.0 L 542.0 342.0" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+  <polygon points="542.0,342.0 537.0,331.5 547.0,331.5" fill="#dc2626" />
+  <path d="M 542.0 294.0 L 682.0 294.0 L 682.0 342.0" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+  <polygon points="682.0,342.0 677.0,331.5 687.0,331.5" fill="#dc2626" />
+  <rect x="336.0" y="246.0" width="412.0" height="32.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="542.0" y="265.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#991b1b" text-anchor="middle" font-weight="600">⚠ Watch 异步通知风暴：大规模抖动易致元数据不一致</text>
+  <rect x="64.0" y="342.0" width="696.0" height="220.0" rx="8" ry="8" fill="#ffffff" stroke="#475569" stroke-width="1.6" />
+  <text x="80.0" y="363.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.2" fill="#1e293b" text-anchor="start" font-weight="600">Kafka Broker 集群（Active Controller 寄生于某台 Broker）</text>
+  <rect x="82.0" y="380.0" width="276.0" height="114.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="100.0" y="419.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">Active Controller（Broker 1）</text>
+  <text x="100.0" y="433.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• 单点持有全量内存元数据</text>
+  <text x="100.0" y="447.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• 监听 ZK Watch 事件变更</text>
+  <text x="100.0" y="460.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• RPC 推送元数据至各 Broker</text>
+  <path d="M 358.0 437.0 L 436.0 437.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="436.0,437.0 425.5,442.0 425.5,432.0" fill="#2563eb" />
+  <text x="397.0" y="409.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#1d4ed8" text-anchor="middle">RPC 推送</text>
+  <text x="397.0" y="423.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#1d4ed8" text-anchor="middle">元信息</text>
+  <rect x="436.0" y="380.0" width="144.0" height="52.0" rx="5" ry="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="508.0" y="402.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e293b" text-anchor="middle">Broker 2</text>
+  <text x="508.0" y="416.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e293b" text-anchor="middle">接收 RPC 同步</text>
+  <rect x="596.0" y="380.0" width="144.0" height="52.0" rx="5" ry="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="668.0" y="402.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e293b" text-anchor="middle">Broker 3</text>
+  <text x="668.0" y="416.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e293b" text-anchor="middle">接收 RPC 同步</text>
+  <rect x="436.0" y="444.0" width="304.0" height="50.0" rx="5" ry="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="588.0" y="472.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e293b" text-anchor="middle">Broker 4 ... Broker N（被动接收控制器推送）</text>
+  <text x="82.0" y="524.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#b91c1c" text-anchor="start" font-weight="600">核心瓶颈：分区达 ~20 万时，ZK Watch 通知与全量节点元数据读写急剧恶化</text>
+  <rect x="64.0" y="580.0" width="696.0" height="148.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4" />
+  <text x="80.0" y="600.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#991b1b" text-anchor="start" font-weight="600">⚡ Active Controller 宕机切换链路：全量拉取重建（秒 ~ 分钟级停滞）</text>
+  <rect x="82.0" y="618.0" width="198.0" height="92.0" rx="8" ry="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+  <text x="181.0" y="653.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#991b1b" text-anchor="middle">1. 原 Active 宕机</text>
+  <text x="181.0" y="667.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#991b1b" text-anchor="middle">/controller 临时节点</text>
+  <text x="181.0" y="680.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#991b1b" text-anchor="middle">超时失效触发重选</text>
+  <rect x="312.0" y="618.0" width="198.0" height="92.0" rx="8" ry="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+  <text x="411.0" y="653.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#991b1b" text-anchor="middle">2. 新选出 Controller</text>
+  <text x="411.0" y="667.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#991b1b" text-anchor="middle">从 ZK 全量拉取全部</text>
+  <text x="411.0" y="680.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#991b1b" text-anchor="middle">Topic / 分区 / ISR</text>
+  <rect x="542.0" y="618.0" width="198.0" height="92.0" rx="8" ry="8" fill="#fecaca" stroke="#b91c1c" stroke-width="2" />
+  <text x="641.0" y="653.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#7f1d1d" text-anchor="middle">3. 重建内存视图</text>
+  <text x="641.0" y="667.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#7f1d1d" text-anchor="middle">数十万分区耗时分钟级</text>
+  <text x="641.0" y="680.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#7f1d1d" text-anchor="middle">期间元数据变更停滞</text>
+  <path d="M 280.0 664.0 L 312.0 664.0" fill="none" stroke="#dc2626" stroke-width="1.8" />
+  <polygon points="312.0,664.0 301.6,669.0 301.6,659.0" fill="#dc2626" />
+  <path d="M 510.0 664.0 L 542.0 664.0" fill="none" stroke="#dc2626" stroke-width="1.8" />
+  <polygon points="542.0,664.0 531.6,669.0 531.6,659.0" fill="#dc2626" />
+  <path d="M 796.0 404.0 L 884.0 404.0" fill="none" stroke="#16a34a" stroke-width="3" />
+  <polygon points="884.0,404.0 873.0,409.3 873.0,398.7" fill="#16a34a" />
+  <text x="840.0" y="352.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#15803d" text-anchor="middle">架构演进</text>
+  <text x="840.0" y="366.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#15803d" text-anchor="middle">Kafka 3.3+</text>
+  <text x="840.0" y="380.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#15803d" text-anchor="middle">4.0 唯一模式</text>
+  <rect x="896.0" y="58.0" width="744.0" height="690.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="912.0" y="80.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#14532d" text-anchor="start" font-weight="600">② KRaft 单一集群共识模式（Kafka 3.3+ 生产就绪 / Kafka 4.0 唯一模式 · 零外部依赖）</text>
+  <rect x="920.0" y="100.0" width="696.0" height="272.0" rx="8" ry="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6" />
+  <text x="936.0" y="121.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.2" fill="#14532d" text-anchor="start" font-weight="600">内置 Controller Quorum（Raft 仲裁组 · 支持独立部署或混合部署）</text>
+  <rect x="938.0" y="134.0" width="218.0" height="102.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="956.0" y="167.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="start">Active Controller</text>
+  <text x="956.0" y="181.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="start">（Raft Leader）</text>
+  <text x="956.0" y="195.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="start">• 处理全部元数据写请求</text>
+  <text x="956.0" y="208.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="start">• 维护 HW 与 Epoch</text>
+  <path d="M 1156.0 185.0 L 1210.0 185.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="1210.0,185.0 1199.5,190.0 1199.5,180.0" fill="#2563eb" />
+  <text x="1183.0" y="157.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#1d4ed8" text-anchor="middle">追加</text>
+  <text x="1183.0" y="170.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#1d4ed8" text-anchor="middle">事件</text>
+  <rect x="1210.0" y="134.0" width="388.0" height="102.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+  <text x="1222.0" y="150.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#1e3a8a" text-anchor="start" font-weight="600">__cluster_metadata（单分区内部事件日志）</text>
+  <rect x="1224.0" y="164.0" width="114.0" height="34.0" rx="5" ry="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+  <text x="1281.0" y="177.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#78350f" text-anchor="middle">Snapshot 快照</text>
+  <text x="1281.0" y="190.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#78350f" text-anchor="middle">截断旧日志</text>
+  <rect x="1346.0" y="164.0" width="56.0" height="34.0" rx="5" ry="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="1374.0" y="184.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#1e3a8a" text-anchor="middle">Ev 1</text>
+  <rect x="1408.0" y="164.0" width="56.0" height="34.0" rx="5" ry="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="1436.0" y="184.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#1e3a8a" text-anchor="middle">Ev 2</text>
+  <rect x="1470.0" y="164.0" width="56.0" height="34.0" rx="5" ry="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="1498.0" y="184.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#1e3a8a" text-anchor="middle">Ev 3</text>
+  <rect x="1532.0" y="164.0" width="54.0" height="34.0" rx="5" ry="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1559.0" y="184.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#14532d" text-anchor="middle">Ev 4</text>
+  <text x="1224.0" y="217.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#1e40af" text-anchor="start">定期生成 Snapshot 截断历史 Raft 日志，加速重启回放</text>
+  <path d="M 1360.0 236.0 L 1360.0 286.0 L 1092.0 286.0 L 1092.0 304.0" fill="none" stroke="#0d9488" stroke-width="1.9" />
+  <polygon points="1092.0,304.0 1087.0,293.6 1097.0,293.6" fill="#0d9488" />
+  <path d="M 1360.0 286.0 L 1440.0 286.0 L 1440.0 304.0" fill="none" stroke="#0d9488" stroke-width="1.9" />
+  <polygon points="1440.0,304.0 1435.0,293.6 1445.0,293.6" fill="#0d9488" />
+  <rect x="1026.0" y="246.0" width="488.0" height="28.0" rx="8" ry="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4" />
+  <text x="1270.0" y="263.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#134e4a" text-anchor="middle" font-weight="600">Follower 主动 Pull 拉取增量 Raft 日志（非标准 Raft Push）</text>
+  <rect x="938.0" y="304.0" width="316.0" height="54.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8" />
+  <text x="1096.0" y="327.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#134e4a" text-anchor="middle">Standby Controller 1（Follower）</text>
+  <text x="1096.0" y="340.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#134e4a" text-anchor="middle">本地磁盘 + 内存实时热备全量元数据</text>
+  <rect x="1282.0" y="304.0" width="316.0" height="54.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8" />
+  <text x="1440.0" y="327.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#134e4a" text-anchor="middle">Standby Controller 2（Follower）</text>
+  <text x="1440.0" y="340.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#134e4a" text-anchor="middle">本地磁盘 + 内存实时热备全量元数据</text>
+  <path d="M 1046.0 372.0 L 1046.0 440.0" fill="none" stroke="#2563eb" stroke-width="1.9" />
+  <polygon points="1046.0,440.0 1041.0,429.6 1051.0,429.6" fill="#2563eb" />
+  <path d="M 1268.0 372.0 L 1268.0 440.0" fill="none" stroke="#2563eb" stroke-width="1.9" />
+  <polygon points="1268.0,440.0 1263.0,429.6 1273.0,429.6" fill="#2563eb" />
+  <path d="M 1490.0 372.0 L 1490.0 440.0" fill="none" stroke="#2563eb" stroke-width="1.9" />
+  <polygon points="1490.0,440.0 1485.0,429.6 1495.0,429.6" fill="#2563eb" />
+  <rect x="960.0" y="390.0" width="616.0" height="30.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+  <text x="1268.0" y="408.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#1e3a8a" text-anchor="middle" font-weight="600">Broker 主动 Pull 拉取增量元数据事件 + Snapshot（告别 Watch 异步风暴）</text>
+  <rect x="920.0" y="440.0" width="696.0" height="122.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+  <text x="936.0" y="461.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.2" fill="#1e3a8a" text-anchor="start" font-weight="600">Kafka Broker 节点群（仅维护本地增量元数据缓存 · 专注业务吞吐）</text>
+  <rect x="938.0" y="476.0" width="208.0" height="72.0" rx="8" ry="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" />
+  <text x="1042.0" y="501.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">Broker 1</text>
+  <text x="1042.0" y="515.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">本地热备元数据缓存</text>
+  <text x="1042.0" y="529.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">专注消息读写服务</text>
+  <rect x="1164.0" y="476.0" width="208.0" height="72.0" rx="8" ry="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" />
+  <text x="1268.0" y="501.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">Broker 2</text>
+  <text x="1268.0" y="515.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">本地热备元数据缓存</text>
+  <text x="1268.0" y="529.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">专注消息读写服务</text>
+  <rect x="1390.0" y="476.0" width="208.0" height="72.0" rx="8" ry="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" />
+  <text x="1494.0" y="501.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">Broker N</text>
+  <text x="1494.0" y="515.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">本地热备元数据缓存</text>
+  <text x="1494.0" y="529.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">专注消息读写服务</text>
+  <rect x="920.0" y="580.0" width="696.0" height="148.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6,4" />
+  <text x="936.0" y="600.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#14532d" text-anchor="start" font-weight="600">★ Active Controller 宕机切换链路：Standby 内存实时热备（毫秒级无缝接管）</text>
+  <rect x="938.0" y="618.0" width="198.0" height="92.0" rx="8" ry="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1037.0" y="653.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">1. 原 Active 宕机</text>
+  <text x="1037.0" y="667.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">Quorum 通过 Raft</text>
+  <text x="1037.0" y="680.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">迅速选出新 Leader</text>
+  <rect x="1168.0" y="618.0" width="198.0" height="92.0" rx="8" ry="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1267.0" y="653.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">2. Standby 直接上位</text>
+  <text x="1267.0" y="667.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">内存早已通过 Pull</text>
+  <text x="1267.0" y="680.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">实时热备全量元数据</text>
+  <rect x="1398.0" y="618.0" width="198.0" height="92.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+  <text x="1497.0" y="653.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">3. 毫秒级无缝接管</text>
+  <text x="1497.0" y="667.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">无需全量拉取重建</text>
+  <text x="1497.0" y="680.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#14532d" text-anchor="middle">集群元数据零停滞</text>
+  <path d="M 1136.0 664.0 L 1168.0 664.0" fill="none" stroke="#16a34a" stroke-width="1.8" />
+  <polygon points="1168.0,664.0 1157.6,669.0 1157.6,659.0" fill="#16a34a" />
+  <path d="M 1366.0 664.0 L 1398.0 664.0" fill="none" stroke="#16a34a" stroke-width="1.8" />
+  <polygon points="1398.0,664.0 1387.6,669.0 1387.6,659.0" fill="#16a34a" />
+  <rect x="40.0" y="766.0" width="1600.0" height="142.0" rx="8" ry="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="788.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#312e81" text-anchor="start" font-weight="600">③ 核心架构指标对照（ZooKeeper 模式 vs KRaft 共识模式）</text>
+  <rect x="62.0" y="804.0" width="500.0" height="88.0" rx="8" ry="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8" />
+  <text x="80.0" y="837.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#312e81" text-anchor="start">外部依赖与运维成本</text>
+  <text x="80.0" y="851.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#312e81" text-anchor="start">• ZK 模式：强依赖独立 ZooKeeper（双系统割裂）</text>
+  <text x="80.0" y="865.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#312e81" text-anchor="start">• KRaft 模式：零外部依赖，单一集群统一治理</text>
+  <rect x="590.0" y="804.0" width="500.0" height="88.0" rx="8" ry="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" />
+  <text x="608.0" y="837.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="start">集群分区规模上限</text>
+  <text x="608.0" y="851.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="start">• ZK 模式：约 20 万分区遇瓶颈（Watch 通知风暴）</text>
+  <text x="608.0" y="865.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="start">• KRaft 模式：可支撑百万级分区（增量事件 + 快照）</text>
+  <rect x="1118.0" y="804.0" width="500.0" height="88.0" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+  <text x="1136.0" y="837.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1e3a8a" text-anchor="start">Controller 故障切主耗时</text>
+  <text x="1136.0" y="851.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1e3a8a" text-anchor="start">• ZK 模式：秒级 ~ 分钟级（全量加载 ZK 重建内存）</text>
+  <text x="1136.0" y="865.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1e3a8a" text-anchor="start">• KRaft 模式：毫秒级（Standby 内存实时热备接管）</text>
 </svg>

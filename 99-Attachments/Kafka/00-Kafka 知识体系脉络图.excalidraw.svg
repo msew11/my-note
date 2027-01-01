@@ -1,72 +1,105 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.0 -10.0 1230.0 525.0" width="1230.0" height="525.0">
-<rect x="0.0" y="-10.0" width="1230.0" height="525.0" fill="#ffffff"/>
-<text x="40.0" y="40.9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22" fill="#0f172a" text-anchor="start">Kafka 知识体系核心因果脉络</text>
-<rect x="30.0" y="65.0" width="260.0" height="420.0" rx="8" ry="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="44.0" y="89.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#1d4ed8" text-anchor="start">01 核心架构与存储引擎</text>
-<rect x="55.0" y="115.0" width="210.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="160.0" y="142.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Partition 物理分片</text>
-<text x="160.0" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">局部有序与水平扩展</text>
-<rect x="55.0" y="225.0" width="210.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="160.0" y="252.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">顺序写 + PageCache</text>
-<text x="160.0" y="272.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">sendfile 零拷贝</text>
-<rect x="55.0" y="335.0" width="232.0" height="65.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-<text x="171.0" y="362.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Segment 稀疏索引</text>
-<text x="171.0" y="382.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Delete 与 Compaction</text>
-<path d="M 160.0 180.0 L 160.0 225.0" fill="none" stroke="#2563eb" stroke-width="2"/>
-<polygon points="160.0,225.0 154.6,216.6 165.4,216.6" fill="#2563eb"/>
-<path d="M 160.0 290.0 L 171.0 335.0" fill="none" stroke="#2563eb" stroke-width="2"/>
-<polygon points="171.0,335.0 163.8,328.1 174.2,325.5" fill="#2563eb"/>
-<rect x="330.0" y="65.0" width="270.0" height="420.0" rx="8" ry="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="344.0" y="89.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#15803d" text-anchor="start">02 生产者链路与可靠性</text>
-<rect x="355.0" y="115.0" width="220.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="465.0" y="142.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">双线程批量发送</text>
-<text x="465.0" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">RecordAccumulator</text>
-<rect x="355.0" y="225.0" width="237.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="473.5" y="252.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">ACK + ISR + HW/LEO</text>
-<text x="473.5" y="272.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Leader Epoch 精准截断</text>
-<rect x="355.0" y="335.0" width="220.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="465.0" y="362.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">PID/SeqNum 幂等性</text>
-<text x="465.0" y="382.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">2PC 事务消息</text>
-<path d="M 465.0 180.0 L 473.5 225.0" fill="none" stroke="#16a34a" stroke-width="2"/>
-<polygon points="473.5,225.0 466.7,217.7 477.2,215.7" fill="#16a34a"/>
-<path d="M 473.5 290.0 L 465.0 335.0" fill="none" stroke="#16a34a" stroke-width="2"/>
-<polygon points="465.0,335.0 461.3,325.7 471.8,327.7" fill="#16a34a"/>
-<rect x="640.0" y="65.0" width="270.0" height="420.0" rx="8" ry="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="654.0" y="89.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#b45309" text-anchor="start">03 消费者组与投递语义</text>
-<rect x="665.0" y="115.0" width="220.0" height="65.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-<text x="775.0" y="142.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Consumer Group</text>
-<text x="775.0" y="162.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">分区排他与分配策略</text>
-<rect x="665.0" y="225.0" width="220.0" height="65.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-<text x="775.0" y="252.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Rebalance 协议</text>
-<text x="775.0" y="272.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">CooperativeSticky</text>
-<rect x="665.0" y="335.0" width="264.0" height="65.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-<text x="797.0" y="362.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">Offset 提交时机</text>
-<text x="797.0" y="382.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">At-least / Exactly-once</text>
-<path d="M 775.0 180.0 L 775.0 225.0" fill="none" stroke="#d97706" stroke-width="2"/>
-<polygon points="775.0,225.0 769.6,216.6 780.4,216.6" fill="#d97706"/>
-<path d="M 775.0 290.0 L 797.0 335.0" fill="none" stroke="#d97706" stroke-width="2"/>
-<polygon points="797.0,335.0 788.5,329.8 798.1,325.1" fill="#d97706"/>
-<rect x="950.0" y="65.0" width="250.0" height="420.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="964.0" y="89.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#b91c1c" text-anchor="start">04 集群治理与排障</text>
-<rect x="970.0" y="145.0" width="213.0" height="75.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-<text x="1076.5" y="177.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">元数据演进</text>
-<text x="1076.5" y="197.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">ZooKeeper → KRaft</text>
-<rect x="970.0" y="295.0" width="210.0" height="75.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-<text x="1075.0" y="327.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">线上四大故障实战</text>
-<text x="1075.0" y="347.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">积压/重复/乱序/丢失</text>
-<path d="M 1076.5 220.0 L 1075.0 295.0" fill="none" stroke="#dc2626" stroke-width="2"/>
-<polygon points="1075.0,295.0 1069.8,286.5 1080.5,286.7" fill="#dc2626"/>
-<path d="M 265.0 147.5 L 355.0 147.5" fill="none" stroke="#475569" stroke-width="2"/>
-<polygon points="355.0,147.5 346.6,152.9 346.6,142.1" fill="#475569"/>
-<text x="310.0" y="135.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#475569" text-anchor="middle">批量写入</text>
-<path d="M 265.0 257.5 L 355.0 257.5" fill="none" stroke="#475569" stroke-width="2"/>
-<polygon points="355.0,257.5 346.6,262.9 346.6,252.1" fill="#475569"/>
-<text x="310.0" y="245.8" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#475569" text-anchor="middle">需副本容灾</text>
-<path d="M 575.0 367.5 L 665.0 367.5" fill="none" stroke="#475569" stroke-width="2"/>
-<polygon points="665.0,367.5 656.6,372.9 656.6,362.1" fill="#475569"/>
-<text x="620.0" y="355.9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#475569" text-anchor="middle">端到端语义</text>
-<path d="M 885.0 257.5 L 970.0 332.5" fill="none" stroke="#475569" stroke-width="2"/>
-<polygon points="970.0,332.5 960.1,330.9 967.2,322.9" fill="#475569"/>
-<text x="927.5" y="283.4" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#475569" text-anchor="middle">抖动排查</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 -8 1736 1004" width="1736" height="1004">
+  <rect x="6" y="-8" width="1736" height="1004" fill="#ffffff" />
+  <text x="84.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21.5" fill="#0f172a" text-anchor="start" font-weight="600">Kafka 知识体系脉络图：从分区顺序存储到高可靠分布式消息引擎</text>
+  <rect x="84.0" y="64.0" width="764.0" height="368.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="100.0" y="86.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#92400e" text-anchor="start" font-weight="600">核心架构与存储引擎</text>
+  <rect x="106.0" y="106.0" width="334.0" height="132.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="124.0" y="154.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">架构全景与分区副本模型</text>
+  <text x="124.0" y="168.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• Topic 逻辑分类 · Partition 物理有序分片</text>
+  <text x="124.0" y="182.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• Leader 专责读写 · Follower 异步拉取容灾</text>
+  <text x="124.0" y="195.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• 消费者组内互斥消费、组间发布订阅广播</text>
+  <rect x="492.0" y="106.0" width="334.0" height="132.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="510.0" y="154.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">顺序写、PageCache 与零拷贝</text>
+  <text x="510.0" y="168.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• Append-Only 磁盘顺序写 + OS 异步刷盘</text>
+  <text x="510.0" y="182.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• sendfile + SG-DMA 绕过 JVM 0 次拷贝</text>
+  <text x="510.0" y="195.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• 端到端批量压缩（LZ4 / Zstd）降带宽 IO</text>
+  <rect x="106.0" y="290.0" width="720.0" height="120.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="124.0" y="332.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">Segment 物理结构、稀疏索引与清理压实</text>
+  <text x="124.0" y="346.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• 1GB 分段 + 每 4KB 建稀疏索引（相对 Offset 4B + Position 4B），mmap 常驻内存极速二分</text>
+  <text x="124.0" y="360.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• .timeindex 支持按时间戳回溯定位；Delete 策略整段 unlink（O(1) 零磁盘碎片）</text>
+  <text x="124.0" y="373.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350f" text-anchor="start">• Log Compaction 按 Key 保留最新版本与 Tombstone 墓碑清理（支撑 __consumer_offsets）</text>
+  <rect x="952.0" y="64.0" width="764.0" height="368.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="968.0" y="86.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e3a8a" text-anchor="start" font-weight="600">生产者链路与可靠性</text>
+  <rect x="974.0" y="106.0" width="720.0" height="120.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+  <text x="992.0" y="148.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">消息可靠性基石：ACK、ISR、HW/LEO 与 Leader Epoch</text>
+  <text x="992.0" y="162.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• acks=all + min.insync.replicas&gt;=2 协同防丢；超 replica.lag.time.max.ms 动态踢出 OSR</text>
+  <text x="992.0" y="176.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• HW = min(ISR LEO) 划定消费者可见边界，unclean.leader.election.enable=false 严禁脏选</text>
+  <text x="992.0" y="189.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• Leader Epoch &lt;epoch, startOffset&gt; 替代旧 HW 盲截断，根治切主丢数与副本数据分歧</text>
+  <rect x="974.0" y="278.0" width="334.0" height="132.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+  <text x="992.0" y="326.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">Producer 双线程发送与内存池</text>
+  <text x="992.0" y="340.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• Main 线程拦截/序列化/黏性分区入缓冲</text>
+  <text x="992.0" y="354.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• RecordAccumulator 队列 + 32MB BufferPool</text>
+  <text x="992.0" y="367.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• Sender 线程按 Broker 聚合 NIO 批量发送</text>
+  <rect x="1360.0" y="278.0" width="334.0" height="132.0" rx="8" ry="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+  <text x="1378.0" y="326.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">幂等性与跨分区事务两阶段提交</text>
+  <text x="1378.0" y="340.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">• 单分区幂等：&lt;PID, Partition, SeqNum&gt; 去重</text>
+  <text x="1378.0" y="354.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">• TransactionCoordinator + 2PC 写 Marker</text>
+  <text x="1378.0" y="367.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">• Epoch++ 僵尸隔离 · LSO 守护 read_committed</text>
+  <rect x="84.0" y="526.0" width="764.0" height="368.0" rx="8" ry="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="100.0" y="548.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#134e4a" text-anchor="start" font-weight="600">消费者组与投递语义</text>
+  <rect x="106.0" y="568.0" width="720.0" height="120.0" rx="8" ry="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+  <text x="124.0" y="610.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">Offset 提交时机与端到端投递语义（At-least-once 与 Exactly-once）</text>
+  <text x="124.0" y="624.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">• 自动提交 5s 定时器既可能丢消息又可能重复；生产必须关闭并手动 commitAsync + commitSync 兜底</text>
+  <text x="124.0" y="638.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">• Kafka → Kafka 流计算通过事务 + sendOffsetsToTransaction 原子绑定 __consumer_offsets 实现原生 EOS</text>
+  <text x="124.0" y="651.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">• Kafka → 外部 DB（MySQL 等）落地为 At-least-once + 下游唯一键/状态机/同库事务表幂等</text>
+  <rect x="106.0" y="740.0" width="334.0" height="132.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8" />
+  <text x="124.0" y="788.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">消费者组与分区分配策略演进</text>
+  <text x="124.0" y="802.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">• 单分区组内排他消费，并发上限 = 分区数</text>
+  <text x="124.0" y="816.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">• Range 多 Topic 倾斜 → RoundRobin 拉平</text>
+  <text x="124.0" y="829.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">• Sticky 保稳态 → CooperativeSticky 消 STW</text>
+  <rect x="492.0" y="740.0" width="334.0" height="132.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8" />
+  <text x="510.0" y="788.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">Rebalance 协议与增量协作优化</text>
+  <text x="510.0" y="802.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">• FindCoordinator → Join → Sync → Heartbeat</text>
+  <text x="510.0" y="816.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">• CooperativeSticky 两轮增量释分不断流</text>
+  <text x="510.0" y="829.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">• Static Membership + poll 调优防线上抖动</text>
+  <rect x="952.0" y="526.0" width="764.0" height="368.0" rx="8" ry="8" fill="#fff1f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="968.0" y="548.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#991b1b" text-anchor="start" font-weight="600">集群治理与线上排障</text>
+  <rect x="974.0" y="568.0" width="720.0" height="120.0" rx="8" ry="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+  <text x="992.0" y="610.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0c4a6e" text-anchor="start">集群元数据架构演进：从 ZooKeeper 到 KRaft 共识机制</text>
+  <text x="992.0" y="624.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0c4a6e" text-anchor="start">• 摆脱外部 ZK 双系统与 Watch 异步通知风暴，打破 ~20 万分区上限迈向百万级分区</text>
+  <text x="992.0" y="638.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0c4a6e" text-anchor="start">• 内置 Controller Quorum 将元数据写入 __cluster_metadata 单分区事件日志并定期 Snapshot 截断</text>
+  <text x="992.0" y="651.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0c4a6e" text-anchor="start">• Standby Controller 与 Broker 主动 Pull 增量热备，Active 宕机后毫秒级无缝切主</text>
+  <rect x="974.0" y="740.0" width="720.0" height="132.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="992.0" y="788.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#991b1b" text-anchor="start">线上典型故障排查实战（积压、重复、乱序与丢失闭环）</text>
+  <text x="992.0" y="802.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#991b1b" text-anchor="start">• 消息积压：排查 Lag 与消费耗时 → 扩容分区 / 异步化 / 临时多分区 Topic 轻量转发泄洪</text>
+  <text x="992.0" y="816.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#991b1b" text-anchor="start">• 重复与乱序：定位重试未幂等、Rebalance 假死或多线程破坏分区序，落地下游幂等与单键顺序</text>
+  <text x="992.0" y="829.9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#991b1b" text-anchor="start">• 数据丢失：串联 Producer(acks=all) / Broker(min.isr+禁脏选) / Consumer(禁自动提交) 全链路防线</text>
+  <path d="M 440.0 172.0 L 492.0 172.0" fill="none" stroke="#2563eb" stroke-width="2.4" />
+  <polygon points="492.0,172.0 481.3,177.1 481.3,166.9" fill="#2563eb" />
+  <text x="466.0" y="141.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#1d4ed8" text-anchor="middle">主线①</text>
+  <text x="466.0" y="154.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#1d4ed8" text-anchor="middle">追加写</text>
+  <path d="M 659.0 238.0 L 659.0 290.0" fill="none" stroke="#2563eb" stroke-width="2.4" />
+  <polygon points="659.0,290.0 653.9,279.3 664.1,279.3" fill="#2563eb" />
+  <text x="672.0" y="265.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#1d4ed8" text-anchor="start">主线① 分段索引与零拷贝落盘</text>
+  <path d="M 826.0 166.0 L 974.0 166.0" fill="none" stroke="#16a34a" stroke-width="2.4" />
+  <polygon points="974.0,166.0 963.3,171.1 963.3,160.9" fill="#16a34a" />
+  <text x="900.0" y="137.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#15803d" text-anchor="middle">主线② 异步刷盘</text>
+  <text x="900.0" y="151.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#15803d" text-anchor="middle">副本容灾兜底</text>
+  <path d="M 1141.0 278.0 L 1141.0 226.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="1141.0,226.0 1146.0,236.5 1136.0,236.5" fill="#16a34a" />
+  <text x="1154.0" y="253.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#15803d" text-anchor="start">acks=all 写入副本集</text>
+  <path d="M 1308.0 344.0 L 1360.0 344.0" fill="none" stroke="#7c3aed" stroke-width="2.4" />
+  <polygon points="1360.0,344.0 1349.3,349.1 1349.3,338.9" fill="#7c3aed" />
+  <text x="1334.0" y="315.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#6d28d9" text-anchor="middle">重试</text>
+  <text x="1334.0" y="328.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#6d28d9" text-anchor="middle">防重</text>
+  <path d="M 1527.0 410.0 L 1527.0 476.0 L 659.0 476.0 L 659.0 568.0" fill="none" stroke="#7c3aed" stroke-width="2.4" />
+  <polygon points="659.0,568.0 653.9,557.3 664.1,557.3" fill="#7c3aed" />
+  <text x="1095.0" y="462.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#6d28d9" text-anchor="middle">主线③ 幂等与 2PC 事务配合消费端手动提交 / 业务幂等，闭环端到端投递语义</text>
+  <path d="M 106.0 172.0 L 38.0 172.0 L 38.0 806.0 L 106.0 806.0" fill="none" stroke="#dc2626" stroke-width="2.4" />
+  <polygon points="106.0,806.0 95.3,811.1 95.3,800.9" fill="#dc2626" />
+  <text x="54.0" y="476.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#b91c1c" text-anchor="start">主线④ Partition 互斥消费规则 → 决定消费者组并发上限</text>
+  <path d="M 440.0 806.0 L 492.0 806.0" fill="none" stroke="#dc2626" stroke-width="2.4" />
+  <polygon points="492.0,806.0 481.3,811.1 481.3,800.9" fill="#dc2626" />
+  <text x="466.0" y="775.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#b91c1c" text-anchor="middle">触发</text>
+  <text x="466.0" y="788.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#b91c1c" text-anchor="middle">重平衡</text>
+  <path d="M 826.0 806.0 L 974.0 806.0" fill="none" stroke="#dc2626" stroke-width="2.4" />
+  <polygon points="974.0,806.0 963.3,811.1 963.3,800.9" fill="#dc2626" />
+  <text x="900.0" y="775.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#b91c1c" text-anchor="middle">主线④ 抖动积压</text>
+  <text x="900.0" y="789.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#b91c1c" text-anchor="middle">收敛线上排障</text>
+  <path d="M 1334.0 688.0 L 1334.0 740.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" />
+  <polygon points="1334.0,740.0 1328.9,729.4 1339.1,729.4" fill="#dc2626" />
+  <text x="1348.0" y="715.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#b91c1c" text-anchor="start">百万分区元数据底座与切主故障排查</text>
+  <rect x="84.0" y="918.0" width="1632.0" height="52.0" rx="8" ry="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5" />
+  <text x="900.0" y="947.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.6" fill="#1e293b" text-anchor="middle" font-weight="600">全库四条因果主线：  ① 蓝线：高吞吐与顺序存储线   |   ② 绿线：异步刷盘与副本容灾线   |   ③ 紫线：端到端语义与乱序防重线   |   ④ 红线：水平扩展、Rebalance 治理与排障闭环</text>
 </svg>

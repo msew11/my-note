@@ -1,35 +1,129 @@
 <!-- svg-source:excalidraw -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.0 -10.0 1040.0 410.0" width="1040.0" height="410.0">
-<rect x="10.0" y="-10.0" width="1040.0" height="410.0" fill="#ffffff"/>
-<text x="40.0" y="39.0" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#0f172a" text-anchor="start">Eager 全局停顿 vs CooperativeSticky 增量两轮重平衡</text>
-<rect x="40.0" y="70.0" width="860.0" height="130.0" rx="8" ry="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="54.0" y="94.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#b91c1c" text-anchor="start">传统 Eager 模式（Stop-The-World）</text>
-<rect x="65.0" y="115.0" width="220.0" height="60.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-<text x="175.0" y="140.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">1. 所有 Consumer</text>
-<text x="175.0" y="160.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">全部放弃手中分区</text>
-<rect x="340.0" y="115.0" width="274.0" height="60.0" rx="8" ry="8" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
-<text x="477.0" y="140.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">2. JoinGroup + SyncGroup</text>
-<text x="477.0" y="160.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">全组停摆等待重分</text>
-<rect x="645.0" y="115.0" width="220.0" height="60.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-<text x="755.0" y="140.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">3. 恢复消费</text>
-<text x="755.0" y="160.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">易引发积压与重复</text>
-<path d="M 285.0 145.0 L 340.0 145.0" fill="none" stroke="#dc2626" stroke-width="2"/>
-<polygon points="340.0,145.0 331.6,150.4 331.6,139.6" fill="#dc2626"/>
-<path d="M 614.0 145.0 L 645.0 145.0" fill="none" stroke="#dc2626" stroke-width="2"/>
-<polygon points="645.0,145.0 636.6,150.4 636.6,139.6" fill="#dc2626"/>
-<rect x="40.0" y="230.0" width="980.0" height="140.0" rx="8" ry="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="54.0" y="254.2" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#15803d" text-anchor="start">CooperativeSticky 模式（增量两轮协作）</text>
-<rect x="65.0" y="275.0" width="263.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="196.5" y="302.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">第 1 轮：仅释放待迁移分区</text>
-<text x="196.5" y="322.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">其余分区全程正常消费</text>
-<rect x="360.0" y="275.0" width="245.0" height="65.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-<text x="482.5" y="302.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">第 2 轮：只针对释放分区</text>
-<text x="482.5" y="322.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">重新分配给新成员</text>
-<rect x="655.0" y="275.0" width="286.0" height="65.0" rx="8" ry="8" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
-<text x="798.0" y="302.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">配合 Static Membership</text>
-<text x="798.0" y="322.7" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle">group.instance.id 免重平衡</text>
-<path d="M 328.0 307.5 L 360.0 307.5" fill="none" stroke="#16a34a" stroke-width="2"/>
-<polygon points="360.0,307.5 351.6,312.9 351.6,302.1" fill="#16a34a"/>
-<path d="M 605.0 307.5 L 655.0 307.5" fill="none" stroke="#15803d" stroke-width="2"/>
-<polygon points="655.0,307.5 646.6,312.9 646.6,302.1" fill="#15803d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -8 1652 1082" width="1652" height="1082">
+  <rect x="14" y="-8" width="1652" height="1082" fill="#ffffff" />
+  <text x="40.0" y="37.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21.5" fill="#0f172a" text-anchor="start" font-weight="600">Kafka Rebalance 机制：四步协议、Eager 全局 STW vs CooperativeSticky 增量协作与防抖动护栏</text>
+  <rect x="40.0" y="58.0" width="1084.0" height="246.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="80.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#1e3a8a" text-anchor="start" font-weight="600">① GroupCoordinator 与客户端四步协议交互（hash(group.id) % __consumer_offsets 分区数 定位 Coordinator）</text>
+  <rect x="66.0" y="100.0" width="220.0" height="106.0" rx="8" ry="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" />
+  <text x="176.0" y="142.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#1e3a8a" text-anchor="middle">1. FindCoordinator</text>
+  <text x="176.0" y="156.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#1e3a8a" text-anchor="middle">启动向任意 Broker 询问</text>
+  <text x="176.0" y="170.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#1e3a8a" text-anchor="middle">所属 Coordinator 地址</text>
+  <rect x="336.0" y="100.0" width="220.0" height="106.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+  <text x="446.0" y="142.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#1e3a8a" text-anchor="middle">2. JoinGroup</text>
+  <text x="446.0" y="156.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#1e3a8a" text-anchor="middle">全员发送入组请求</text>
+  <text x="446.0" y="170.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#1e3a8a" text-anchor="middle">首个成员当选 Group Leader</text>
+  <rect x="606.0" y="100.0" width="220.0" height="106.0" rx="8" ry="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+  <text x="716.0" y="142.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#312e81" text-anchor="middle">3. SyncGroup</text>
+  <text x="716.0" y="156.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#312e81" text-anchor="middle">客户端 Leader 算分配方案</text>
+  <text x="716.0" y="170.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#312e81" text-anchor="middle">经 Coordinator 广播全员</text>
+  <rect x="876.0" y="100.0" width="220.0" height="106.0" rx="8" ry="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="986.0" y="142.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#14532d" text-anchor="middle">4. Heartbeat</text>
+  <text x="986.0" y="156.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#14532d" text-anchor="middle">进入正常消费阶段</text>
+  <text x="986.0" y="170.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#14532d" text-anchor="middle">后台每 3s 发心跳保活</text>
+  <path d="M 286.0 153.0 L 336.0 153.0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <polygon points="336.0,153.0 325.5,158.0 325.5,148.0" fill="#2563eb" />
+  <text x="311.0" y="142.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#2563eb" text-anchor="middle">入组</text>
+  <path d="M 556.0 153.0 L 606.0 153.0" fill="none" stroke="#4f46e5" stroke-width="2" />
+  <polygon points="606.0,153.0 595.5,158.0 595.5,148.0" fill="#4f46e5" />
+  <text x="581.0" y="142.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#4f46e5" text-anchor="middle">成员表</text>
+  <path d="M 826.0 153.0 L 876.0 153.0" fill="none" stroke="#16a34a" stroke-width="2" />
+  <polygon points="876.0,153.0 865.5,158.0 865.5,148.0" fill="#16a34a" />
+  <text x="851.0" y="142.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#16a34a" text-anchor="middle">开消费</text>
+  <rect x="66.0" y="224.0" width="1030.0" height="62.0" rx="8" ry="8" fill="#ffffff" stroke="#6366f1" stroke-width="1.8" stroke-dasharray="6,4" />
+  <text x="84.0" y="251.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#312e81" text-anchor="start">为什么由客户端 Group Leader 计算分区方案，而非 Broker（Coordinator）直接计算？</text>
+  <text x="84.0" y="265.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#312e81" text-anchor="start">答：解耦与扩展性——Broker 无需感知五花八门的自定义 PartitionAssignor 策略，客户端可热插拔算法，Broker 仅负责中转广播。</text>
+  <rect x="1144.0" y="58.0" width="496.0" height="246.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1160.0" y="80.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#92400e" text-anchor="start" font-weight="600">② Rebalance 五大触发条件</text>
+  <rect x="1164.0" y="98.0" width="456.0" height="82.0" rx="8" ry="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8" />
+  <text x="1182.0" y="128.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="start">1. 组成员数变化：新成员加入 / 退出 / 宕机</text>
+  <text x="1182.0" y="142.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="start">2. 订阅 Topic 变化：正则匹配到新增 Topic</text>
+  <text x="1182.0" y="156.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="start">3. 分区数变化：运维扩容订阅 Topic 的 Partition</text>
+  <rect x="1164.0" y="190.0" width="456.0" height="46.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="1182.0" y="216.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#991b1b" text-anchor="start">4. 心跳超时：超 session.timeout.ms (45s) 无心跳 → 判死</text>
+  <rect x="1164.0" y="244.0" width="456.0" height="46.0" rx="8" ry="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="1182.0" y="270.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#991b1b" text-anchor="start">5. 消费假死：poll() 间隔超 max.poll.interval.ms (5min)</text>
+  <rect x="40.0" y="322.0" width="1600.0" height="488.0" rx="8" ry="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="344.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#0f172a" text-anchor="start" font-weight="600">③ 消费时间轴甘特对比：Eager 全局 STW 停摆 vs CooperativeSticky 两轮增量协作（场景：新成员 C3 加入消费 P0~P5）</text>
+  <rect x="62.0" y="360.0" width="1556.0" height="204.0" rx="8" ry="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+  <text x="78.0" y="381.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.4" fill="#991b1b" text-anchor="start" font-weight="600">Eager 模式（传统一刀切 · Range / RoundRobin / Sticky）：全员同步撤销分区 → 整片红色 STW 真空停摆</text>
+  <text x="380.0" y="402.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#15803d" text-anchor="middle" font-weight="600">稳定消费期</text>
+  <text x="840.0" y="402.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#b91c1c" text-anchor="middle" font-weight="600">⚡ C3 加入 → 全局 STW 停顿真空区（全员零消费，大集群停摆数十秒）</text>
+  <text x="1355.0" y="402.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#15803d" text-anchor="middle" font-weight="600">全量重分后恢复消费</text>
+  <path d="M 562.0 410.0 L 562.0 552.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4" />
+  <path d="M 1118.0 410.0 L 1118.0 552.0" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6,4" />
+  <rect x="80.0" y="416.0" width="118.0" height="36.0" rx="5" ry="5" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+  <text x="139.0" y="437.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1e293b" text-anchor="middle" font-weight="600">Consumer C1</text>
+  <rect x="212.0" y="416.0" width="344.0" height="36.0" rx="5" ry="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="384.0" y="437.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">持续消费：P0, P1, P2</text>
+  <rect x="568.0" y="416.0" width="544.0" height="36.0" rx="5" ry="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.8" />
+  <text x="840.0" y="437.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#991b1b" text-anchor="middle">❌ 强制 Revoke 全部 P0, P1, P2 — 停止拉取等待全量重分</text>
+  <rect x="1124.0" y="416.0" width="472.0" height="36.0" rx="5" ry="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1360.0" y="437.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">恢复消费：P0, P1</text>
+  <rect x="80.0" y="462.0" width="118.0" height="36.0" rx="5" ry="5" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+  <text x="139.0" y="483.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1e293b" text-anchor="middle" font-weight="600">Consumer C2</text>
+  <rect x="212.0" y="462.0" width="344.0" height="36.0" rx="5" ry="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="384.0" y="483.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">持续消费：P3, P4, P5</text>
+  <rect x="568.0" y="462.0" width="544.0" height="36.0" rx="5" ry="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.8" />
+  <text x="840.0" y="483.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#991b1b" text-anchor="middle">❌ 强制 Revoke 全部 P3, P4, P5 — 停止拉取等待全量重分</text>
+  <rect x="1124.0" y="462.0" width="472.0" height="36.0" rx="5" ry="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1360.0" y="483.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">恢复消费：P3, P4</text>
+  <rect x="80.0" y="508.0" width="118.0" height="36.0" rx="5" ry="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="139.0" y="529.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1e3a8a" text-anchor="middle" font-weight="600">Consumer C3 (新)</text>
+  <rect x="212.0" y="508.0" width="344.0" height="36.0" rx="5" ry="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="384.0" y="529.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b" text-anchor="middle">尚未加入</text>
+  <rect x="568.0" y="508.0" width="544.0" height="36.0" rx="5" ry="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="840.0" y="529.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#78350f" text-anchor="middle">发起 JoinGroup → 等待全组撤销与 SyncGroup 广播</text>
+  <rect x="1124.0" y="508.0" width="472.0" height="36.0" rx="5" ry="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="1360.0" y="529.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle">接管并消费：P2, P5</text>
+  <rect x="62.0" y="580.0" width="1556.0" height="216.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" />
+  <text x="78.0" y="601.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.4" fill="#14532d" text-anchor="start" font-weight="600">CooperativeSticky 模式（增量两轮协作 · 消除全局 STW）：仅局部释放待迁移分区，其余绿色条全程不断流</text>
+  <text x="364.0" y="620.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#15803d" text-anchor="middle" font-weight="600">稳定消费期</text>
+  <text x="744.0" y="620.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#b45309" text-anchor="middle" font-weight="600">第 1 轮：仅通知释放待迁移分区 P2 / P5（其余持续消费）</text>
+  <text x="1284.0" y="620.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#15803d" text-anchor="middle" font-weight="600">第 2 轮：仅将释放的 P2 / P5 增量分配给 C3 并恢复平衡</text>
+  <path d="M 520.0 628.0 L 520.0 784.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4" />
+  <path d="M 968.0 628.0 L 968.0 784.0" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6,4" />
+  <rect x="80.0" y="634.0" width="118.0" height="46.0" rx="5" ry="5" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+  <text x="139.0" y="660.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1e293b" text-anchor="middle" font-weight="600">Consumer C1</text>
+  <rect x="212.0" y="634.0" width="1384.0" height="24.0" rx="5" ry="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8" />
+  <text x="904.0" y="649.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle" font-weight="600">★ P0, P1 全程连续消费不断流（零停顿 · 零 STW！）</text>
+  <rect x="212.0" y="660.0" width="302.0" height="20.0" rx="5" ry="5" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5" />
+  <text x="363.0" y="673.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#166534" text-anchor="middle">P2 正常消费</text>
+  <rect x="526.0" y="660.0" width="436.0" height="20.0" rx="5" ry="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="744.0" y="673.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#78350f" text-anchor="middle">仅短暂 Revoke 释放 P2（提交 P2 位点后交出）</text>
+  <rect x="974.0" y="660.0" width="622.0" height="20.0" rx="5" ry="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1285.0" y="673.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#64748b" text-anchor="middle">P2 已移交 C3（C1 专注稳态消费 P0, P1）</text>
+  <rect x="80.0" y="690.0" width="118.0" height="46.0" rx="5" ry="5" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+  <text x="139.0" y="716.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1e293b" text-anchor="middle" font-weight="600">Consumer C2</text>
+  <rect x="212.0" y="690.0" width="1384.0" height="24.0" rx="5" ry="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8" />
+  <text x="904.0" y="705.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532d" text-anchor="middle" font-weight="600">★ P3, P4 全程连续消费不断流（零停顿 · 零 STW！）</text>
+  <rect x="212.0" y="716.0" width="302.0" height="20.0" rx="5" ry="5" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5" />
+  <text x="363.0" y="729.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#166534" text-anchor="middle">P5 正常消费</text>
+  <rect x="526.0" y="716.0" width="436.0" height="20.0" rx="5" ry="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="744.0" y="729.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.4" fill="#78350f" text-anchor="middle">仅短暂 Revoke 释放 P5（提交 P5 位点后交出）</text>
+  <rect x="974.0" y="716.0" width="622.0" height="20.0" rx="5" ry="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1285.0" y="729.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#64748b" text-anchor="middle">P5 已移交 C3（C2 专注稳态消费 P3, P4）</text>
+  <rect x="80.0" y="746.0" width="118.0" height="36.0" rx="5" ry="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="139.0" y="767.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#1e3a8a" text-anchor="middle" font-weight="600">Consumer C3 (新)</text>
+  <rect x="212.0" y="746.0" width="302.0" height="36.0" rx="5" ry="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="363.0" y="767.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b" text-anchor="middle">尚未加入</text>
+  <rect x="526.0" y="746.0" width="436.0" height="36.0" rx="5" ry="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="744.0" y="767.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="middle">第 1 轮汇报空集合，等待 C1 / C2 局部释放 P2, P5</text>
+  <rect x="974.0" y="746.0" width="622.0" height="36.0" rx="5" ry="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8" />
+  <text x="1285.0" y="767.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#14532d" text-anchor="middle" font-weight="600">★ 第 2 轮增量接管 P2, P5 并立即开始消费</text>
+  <rect x="40.0" y="828.0" width="1600.0" height="166.0" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="56.0" y="850.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#5b21b6" text-anchor="start" font-weight="600">④ 生产防抖动护栏（独立于 CooperativeSticky 协议之外的运维与参数治理三板斧）</text>
+  <rect x="62.0" y="866.0" width="500.0" height="112.0" rx="8" ry="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" />
+  <text x="80.0" y="911.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">1. Static Membership 静态成员（独立机制 · 发布免 Rebalance）</text>
+  <text x="80.0" y="925.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">• 为实例配置固定 group.instance.id + 调大 session.timeout.ms</text>
+  <text x="80.0" y="939.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#4c1d95" text-anchor="start">• 滚动发布短暂重启在窗口内重连，原分区直接归还，零 Rebalance</text>
+  <rect x="590.0" y="866.0" width="500.0" height="112.0" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+  <text x="608.0" y="911.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">2. poll 与超时参数调优（区分“真死”与“处理慢”）</text>
+  <text x="608.0" y="925.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• 调小 max.poll.records（默认 500 → 50~100）控单批耗时</text>
+  <text x="608.0" y="939.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1e3a8a" text-anchor="start">• 调大 max.poll.interval.ms（默认 5min → 10min）防误踢</text>
+  <rect x="1118.0" y="866.0" width="500.0" height="112.0" rx="8" ry="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.8" />
+  <text x="1136.0" y="911.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">3. 重 IO 剥离 poll() 主线程（防止拉取节奏卡死）</text>
+  <text x="1136.0" y="925.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">• 严禁在 poll() 主线程直接执行慢 SQL / 外部长超时 HTTP</text>
+  <text x="1136.0" y="939.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#134e4a" text-anchor="start">• 耗时逻辑交独立业务线程池异步执行，并配合手动提交防重防丢</text>
+  <rect x="40.0" y="1008.0" width="1600.0" height="40.0" rx="8" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+  <text x="840.0" y="1031.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.4" fill="#1e293b" text-anchor="middle" font-weight="600">线上铁律：Rebalance 期间最易触发重复消费（未提交 Offset 丢失）与消息积压；生产标配 = CooperativeSticky + Static Membership + 合理批大小</text>
 </svg>
