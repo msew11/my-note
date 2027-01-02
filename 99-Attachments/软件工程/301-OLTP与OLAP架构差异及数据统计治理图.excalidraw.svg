@@ -1,0 +1,90 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 960" width="1680" height="960">
+  <rect x="0" y="0" width="1680" height="960" fill="#ffffff" />
+  <text x="36.0" y="40.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">OLTP 与 OLAP 架构本质差异及数据统计五大核心治理支柱</text>
+  <rect x="36.0" y="72.0" width="560.0" height="412.0" rx="10" ry="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="52.0" y="97.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#1e40af" text-anchor="start">OLTP 在线事务处理（高并发短事务）</text>
+  <rect x="58.0" y="118.0" width="516.0" height="122.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.0" />
+  <text x="74.0" y="165.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="start">行存布局（Row Store）与负载特征</text>
+  <text x="74.0" y="182.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#1e3a8a" text-anchor="start">• 高 QPS 点查/随机增删改，单次触达几行，追求强 ACID 与低延迟</text>
+  <text x="74.0" y="199.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#1e3a8a" text-anchor="start">• 整行字段连续存放 → 主键读写整条记录仅需极少磁盘 I/O</text>
+  <rect x="58.0" y="260.0" width="516.0" height="202.0" rx="8" ry="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.0" />
+  <text x="74.0" y="330.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#991b1b" text-anchor="start">严禁直连业务主库跑重型统计（四大连锁故障）</text>
+  <text x="74.0" y="347.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#991b1b" text-anchor="start">• 缓冲池污染：冷历史页挤出热业务页，交易退化为磁盘随机读</text>
+  <text x="74.0" y="364.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#991b1b" text-anchor="start">• CPU 与连接耗尽：长聚合占满连接池导致线上短事务全面超时</text>
+  <text x="74.0" y="381.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#991b1b" text-anchor="start">• MVCC 长视图：钉住旧快照阻碍 Undo 回收，引发存储膨胀劣化</text>
+  <text x="74.0" y="398.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#991b1b" text-anchor="start">• I/O 队列争抢：全表顺扫阻塞事务日志（WAL）刷盘提交</text>
+  <rect x="656.0" y="72.0" width="368.0" height="412.0" rx="10" ry="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="672.0" y="97.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#92400e" text-anchor="start">物理隔离与同步边界</text>
+  <rect x="678.0" y="126.0" width="324.0" height="146.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.0" />
+  <text x="694.0" y="176.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#78350f" text-anchor="start">单向物理隔离通道</text>
+  <text x="694.0" y="193.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 专用分析只读从库（与在线读分离）</text>
+  <text x="694.0" y="211.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• CDC / Binlog 准实时同步流</text>
+  <text x="694.0" y="228.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 离线定时批量抽取（ETL/ELT）</text>
+  <rect x="678.0" y="304.0" width="324.0" height="152.0" rx="8" ry="8" fill="#ffffff" stroke="#d97706" stroke-width="2.0" />
+  <text x="694.0" y="357.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#78350f" text-anchor="start">即席查询安全阀与预聚合</text>
+  <text x="694.0" y="374.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 强控最大时间跨度与返回行数</text>
+  <text x="694.0" y="392.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 慢 SQL 超时自动查杀防扫穿</text>
+  <text x="694.0" y="409.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 高频固定报表走预聚合汇总表</text>
+  <path d="M 596.0 198.0 L 656.0 198.0" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round" />
+  <polygon points="656.0,198.0 646.0,203.0 646.0,193.0" fill="#d97706" />
+  <text x="626.0" y="181.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#d97706" text-anchor="middle">同步</text>
+  <path d="M 1024.0 198.0 L 1084.0 198.0" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linejoin="round" />
+  <polygon points="1084.0,198.0 1074.0,203.0 1074.0,193.0" fill="#0d9488" />
+  <text x="1054.0" y="181.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#0d9488" text-anchor="middle">入仓</text>
+  <rect x="1084.0" y="72.0" width="560.0" height="412.0" rx="10" ry="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="1100.0" y="97.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#115e59" text-anchor="start">OLAP 在线分析处理（大范围多维聚合）</text>
+  <rect x="1106.0" y="118.0" width="516.0" height="122.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.0" />
+  <text x="1122.0" y="165.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#115e59" text-anchor="start">列存布局（Column Store）与负载特征</text>
+  <text x="1122.0" y="182.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#115e59" text-anchor="start">• 低并发大范围扫描（百万~百亿行），通常仅读 3~5 个分析列</text>
+  <text x="1122.0" y="199.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#115e59" text-anchor="start">• 批量追加写入（Append-Only）+ 宽表/星型模型减少大表 Join</text>
+  <rect x="1106.0" y="260.0" width="516.0" height="202.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.0" />
+  <text x="1122.0" y="330.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#14532d" text-anchor="start">列存三大核心加速机理与设计取舍</text>
+  <text x="1122.0" y="347.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 列裁剪（Column Pruning）：只读目标列，省去 90% 无效 I/O</text>
+  <text x="1122.0" y="364.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 超高压缩比：同列同类型用字典/RLE 编码，压缩率达 5~10 倍</text>
+  <text x="1122.0" y="381.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 向量化执行：连续数组契合 CPU 缓存与 SIMD 并行批处理</text>
+  <text x="1122.0" y="398.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 核心权衡：单行随机修改代价极高，不承担 OLTP 事务写入</text>
+  <path d="M 840.0 484.0 L 840.0 536.0" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="840.0,536.0 835.0,526.0 845.0,526.0" fill="#475569" />
+  <path d="M 1364.0 484.0 L 1364.0 536.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="1364.0,536.0 1359.0,526.0 1369.0,526.0" fill="#0d9488" />
+  <rect x="36.0" y="536.0" width="1608.0" height="342.0" rx="10" ry="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="52.0" y="561.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">数据统计工程五大核心治理支柱（管住隔离、口径、时间、重算与生命周期）</text>
+  <rect x="58.0" y="586.0" width="296.0" height="268.0" rx="8" ry="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.0" />
+  <text x="74.0" y="680.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="start">1. 读写隔离与分层数仓</text>
+  <text x="74.0" y="697.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#1e3a8a" text-anchor="start">• 物理隔离保护业务主库</text>
+  <text x="74.0" y="714.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#1e3a8a" text-anchor="start">• ODS→DWD→DWS→ADS</text>
+  <text x="74.0" y="732.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#1e3a8a" text-anchor="start">  分层承载明细与汇总</text>
+  <text x="74.0" y="749.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#1e3a8a" text-anchor="start">• Ad-hoc 强制超时限流</text>
+  <text x="74.0" y="766.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#1e3a8a" text-anchor="start">• 固定看板读预聚合表</text>
+  <rect x="375.0" y="586.0" width="296.0" height="268.0" rx="8" ry="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.0" />
+  <text x="391.0" y="680.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#115e59" text-anchor="start">2. 指标单一事实源</text>
+  <text x="391.0" y="697.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#115e59" text-anchor="start">• SSOT 下沉数仓公共层</text>
+  <text x="391.0" y="714.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#115e59" text-anchor="start">• 统一测试号/退款规则</text>
+  <text x="391.0" y="732.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#115e59" text-anchor="start">• 杜绝多处拷贝粘贴 SQL</text>
+  <text x="391.0" y="749.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#115e59" text-anchor="start">• 建指标词典与口径版本</text>
+  <text x="391.0" y="766.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#115e59" text-anchor="start">• 口径变更显式标生效日</text>
+  <rect x="692.0" y="586.0" width="296.0" height="268.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2.0" />
+  <text x="708.0" y="680.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#78350f" text-anchor="start">3. 时间窗口与时区边界</text>
+  <text x="708.0" y="697.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 按事件时间而非落库时间</text>
+  <text x="708.0" y="714.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 底层统一 UTC 时间戳</text>
+  <text x="708.0" y="732.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 显式声明业务切分时区</text>
+  <text x="708.0" y="749.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 禁依赖宿主机默认时区</text>
+  <text x="708.0" y="766.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#78350f" text-anchor="start">• 用 IANA 库防夏令时坑</text>
+  <rect x="1009.0" y="586.0" width="296.0" height="268.0" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.0" />
+  <text x="1025.0" y="680.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#4c1d95" text-anchor="start">4. 迟到数据与幂等重算</text>
+  <text x="1025.0" y="697.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#4c1d95" text-anchor="start">• 容忍弱网补报与跨天冲正</text>
+  <text x="1025.0" y="714.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#4c1d95" text-anchor="start">• 严禁增量累加防翻倍</text>
+  <text x="1025.0" y="732.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#4c1d95" text-anchor="start">• 按日分区原子覆盖替换</text>
+  <text x="1025.0" y="749.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#4c1d95" text-anchor="start">• 重跑 N 次结果完全一致</text>
+  <text x="1025.0" y="766.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#4c1d95" text-anchor="start">• 默认自动回刷 T-1~T-3</text>
+  <rect x="1326.0" y="586.0" width="296.0" height="268.0" rx="8" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.0" />
+  <text x="1342.0" y="680.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#14532d" text-anchor="start">5. 精度治理与冷热归档</text>
+  <text x="1342.0" y="697.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 禁 FLOAT 累加防漂移</text>
+  <text x="1342.0" y="714.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 全程 DECIMAL/整型分</text>
+  <text x="1342.0" y="732.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 仅终端展示层统一舍入</text>
+  <text x="1342.0" y="749.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 热 SSD / 温压缩 / 冷归档</text>
+  <text x="1342.0" y="766.3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#14532d" text-anchor="start">• 历史明细列式存对象存储</text>
+  <rect x="36.0" y="896.0" width="1608.0" height="44.0" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.0" stroke-dasharray="6,4" />
+  <text x="840.0" y="921.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">架构底线：OLTP 优化单行随机事务，OLAP 优化批量顺序聚合；即便 HTAP 系统底层仍靠行列双副本物理隔离，统计工程必须建立全链路治理闭环</text>
+</svg>
