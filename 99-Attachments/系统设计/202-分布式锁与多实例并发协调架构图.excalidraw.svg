@@ -1,0 +1,84 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 -8 1576 792" width="1576" height="792">
+  <rect x="12" y="-8" width="1576" height="792" fill="#ffffff" />
+  <text x="40.0" y="39.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">分布式锁与多实例并发协调架构图：四层漏斗与 Fencing 防护</text>
+  <rect x="40.0" y="64.0" width="1520.0" height="198.0" rx="10" ry="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="89.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#1e40af" text-anchor="start">一、无状态多实例并发协调漏斗（职责严格正交：控速率 → 削重复 → 保互斥 → 守底线）</text>
+  <rect x="64.0" y="114.0" width="290.0" height="124.0" rx="8" ry="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+  <text x="82.0" y="152.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e293b" text-anchor="start">① 入口限流层</text>
+  <text x="82.0" y="170.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b" text-anchor="start">网关令牌桶（容可控突发）</text>
+  <text x="82.0" y="188.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b" text-anchor="start">Redis 滑动窗口（消边界毛刺）</text>
+  <text x="82.0" y="206.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b" text-anchor="start">职责：控速率，保护系统不死</text>
+  <rect x="416.0" y="114.0" width="300.0" height="124.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="434.0" y="152.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#78350f" text-anchor="start">② 无状态多实例 + 前置去重</text>
+  <text x="434.0" y="170.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">LB 分发至 Pod-1 / Pod-2 / Pod-3</text>
+  <text x="434.0" y="188.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">本地锁彼此隔离失效</text>
+  <text x="434.0" y="206.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">Redis SET NX 快速挡短窗重放</text>
+  <rect x="778.0" y="114.0" width="344.0" height="124.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="796.0" y="152.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start">③ 分布式锁协调层</text>
+  <text x="796.0" y="170.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">外置共享状态协调多步临界区</text>
+  <text x="796.0" y="188.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">Redisson RLock（AP 高吞吐）</text>
+  <text x="796.0" y="206.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">ZK / etcd 锁（CP 强一致共识）</text>
+  <rect x="1184.0" y="114.0" width="352.0" height="124.0" rx="8" ry="8" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+  <text x="1202.0" y="152.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#065f46" text-anchor="start">④ 存储层终局兜底</text>
+  <text x="1202.0" y="170.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#065f46" text-anchor="start">DB 唯一索引 UNIQUE KEY</text>
+  <text x="1202.0" y="188.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#065f46" text-anchor="start">原子条件更新 / 状态机 CAS</text>
+  <text x="1202.0" y="206.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#065f46" text-anchor="start">Fencing Token 围栏校验（保不错）</text>
+  <path d="M 354.0 176.0 L 416.0 176.0" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="416.0,176.0 405.5,181.0 405.5,171.0" fill="#2563eb" />
+  <path d="M 716.0 176.0 L 778.0 176.0" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="778.0,176.0 767.5,181.0 767.5,171.0" fill="#2563eb" />
+  <path d="M 1122.0 176.0 L 1184.0 176.0" fill="none" stroke="#059669" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="1184.0,176.0 1173.5,181.0 1173.5,171.0" fill="#059669" />
+  <rect x="40.0" y="290.0" width="1520.0" height="224.0" rx="10" ry="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="315.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#115e59" text-anchor="start">二、生产级分布式锁核心原语与工程红线</text>
+  <rect x="64.0" y="338.0" width="466.0" height="154.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+  <text x="82.0" y="382.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#115e59" text-anchor="start">1. 原子互斥占锁 + 归属校验解锁</text>
+  <text x="82.0" y="400.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 加锁：SET key ownerToken NX PX 30000 单指令原子完成</text>
+  <text x="82.0" y="418.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">  （杜绝 SETNX 与 EXPIRE 拆开导致崩溃死锁）</text>
+  <text x="82.0" y="436.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 解锁：Lua 原子校验 GET == ownerToken 后再 DEL</text>
+  <text x="82.0" y="454.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">  （杜绝业务超时后误删其他实例刚获取的锁）</text>
+  <rect x="568.0" y="338.0" width="466.0" height="154.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+  <text x="586.0" y="382.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#115e59" text-anchor="start">2. Watchdog 自动续期与可重入</text>
+  <text x="586.0" y="400.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• Redisson 默认 30s TTL，后台线程每 10s 自动续期</text>
+  <text x="586.0" y="418.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 节点断电时看门狗随进程消亡，最多 30s 自动释放</text>
+  <text x="586.0" y="436.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 避坑：显式传 leaseTime 会关闭看门狗，须传 -1</text>
+  <text x="586.0" y="454.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• Hash 计数支持同线程可重入 + waitTime 超时快速失败</text>
+  <rect x="1072.0" y="338.0" width="464.0" height="154.0" rx="8" ry="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+  <text x="1090.0" y="382.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#881337" text-anchor="start">3. 锁粒度拆分与事务嵌套红线</text>
+  <text x="1090.0" y="400.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="start">• 最小实体粒度（如 lock:account:{id}），严禁全局大锁</text>
+  <text x="1090.0" y="418.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="start">• 多锁按全局固定序加锁（min → max），打破循环等待</text>
+  <text x="1090.0" y="436.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="start">• 红线：锁必须包在 @Transactional 事务外层！</text>
+  <text x="1090.0" y="454.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="start">  （锁在事务内会导致 COMMIT 前提前解锁，他节点读旧值）</text>
+  <rect x="40.0" y="542.0" width="1520.0" height="214.0" rx="10" ry="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="567.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#92400e" text-anchor="start">三、极端故障防御：JVM Full GC 停顿穿帮与 Fencing Token（围栏令牌）根治链路</text>
+  <rect x="64.0" y="592.0" width="310.0" height="140.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="82.0" y="638.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#78350f" text-anchor="start">Step 1：实例 A 持锁停顿</text>
+  <text x="82.0" y="656.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">锁服务颁发 token = 33</text>
+  <text x="82.0" y="674.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">实例 A 触发 40s Full GC（STW）</text>
+  <text x="82.0" y="692.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">业务线程与看门狗同时冻结</text>
+  <rect x="444.0" y="592.0" width="310.0" height="140.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="462.0" y="638.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start">Step 2：租约到期与新主写入</text>
+  <text x="462.0" y="656.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">第 30s 锁过期，实例 B 抢锁成功</text>
+  <text x="462.0" y="674.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">锁服务递增颁发 token = 34</text>
+  <text x="462.0" y="692.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">实例 B 将数据与 token=34 落库</text>
+  <rect x="824.0" y="592.0" width="310.0" height="140.0" rx="8" ry="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+  <text x="842.0" y="638.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#881337" text-anchor="start">Step 3：僵尸节点苏醒迟到写</text>
+  <text x="842.0" y="656.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="start">第 40s 实例 A 从 GC 恢复</text>
+  <text x="842.0" y="674.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="start">毫不知情锁已失效，携带旧</text>
+  <text x="842.0" y="692.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="start">token = 33 向存储层发起覆盖写</text>
+  <rect x="1204.0" y="592.0" width="332.0" height="140.0" rx="8" ry="8" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+  <text x="1222.0" y="638.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#065f46" text-anchor="start">Step 4：存储层围栏精准拦杀</text>
+  <text x="1222.0" y="656.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#065f46" text-anchor="start">校验 WHERE fencing_token &lt; 33</text>
+  <text x="1222.0" y="674.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#065f46" text-anchor="start">当前已记录 34，条件不满足！</text>
+  <text x="1222.0" y="692.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#065f46" text-anchor="start">直接拒绝迟到旧写，守住一致性</text>
+  <path d="M 374.0 662.0 L 444.0 662.0" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="444.0,662.0 433.5,667.0 433.5,657.0" fill="#d97706" />
+  <text x="409.0" y="649.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#d97706" text-anchor="middle">30s过期</text>
+  <path d="M 754.0 662.0 L 824.0 662.0" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="824.0,662.0 813.5,667.0 813.5,657.0" fill="#e11d48" />
+  <text x="789.0" y="649.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#e11d48" text-anchor="middle">40s苏醒</text>
+  <path d="M 1134.0 662.0 L 1204.0 662.0" fill="none" stroke="#059669" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="1204.0,662.0 1193.5,667.0 1193.5,657.0" fill="#059669" />
+  <text x="1169.0" y="649.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#059669" text-anchor="middle">围栏拦截</text>
+</svg>

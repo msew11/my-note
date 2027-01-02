@@ -1,0 +1,74 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 -8 1516 816" width="1516" height="816">
+  <rect x="12" y="-8" width="1516" height="816" fill="#ffffff" />
+  <text x="40.0" y="39.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">幂等性设计原理与四大实现机制：f(f(x)) = f(x)</text>
+  <rect x="40.0" y="66.0" width="1460.0" height="186.0" rx="10" ry="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="91.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#92400e" text-anchor="start">一、为什么分布式系统必然产生重复请求（At-Least-Once 现实）</text>
+  <rect x="60.0" y="108.0" width="868.0" height="128.0" rx="10" ry="10" fill="#fefce8" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="78.0" y="130.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#b45309" text-anchor="start">三类典型重复流量来源</text>
+  <rect x="76.0" y="138.0" width="260.0" height="86.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="206.0" y="166.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#78350f" text-anchor="middle">客户端弱网重试</text>
+  <text x="206.0" y="184.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">响应延迟或丢包触发</text>
+  <text x="206.0" y="202.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">SDK / 用户重复提交</text>
+  <rect x="364.0" y="138.0" width="260.0" height="86.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="494.0" y="166.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#78350f" text-anchor="middle">MQ 至少一次投递</text>
+  <text x="494.0" y="184.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">位点未提交前宕机或</text>
+  <text x="494.0" y="202.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">Rebalance 引发重投</text>
+  <rect x="652.0" y="138.0" width="260.0" height="86.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="782.0" y="166.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#78350f" text-anchor="middle">外部异步回调重推</text>
+  <text x="782.0" y="184.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">未收到 SUCCESS 回执</text>
+  <text x="782.0" y="202.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="middle">按指数退避持续重发</text>
+  <rect x="1030.0" y="118.0" width="444.0" height="108.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="1048.0" y="157.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start">核心前提：源头赋予全局幂等键（Idempotency Key）</text>
+  <text x="1048.0" y="175.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 业务自然唯一键（如 channel + tradeNo）</text>
+  <text x="1048.0" y="193.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 服务端预发令牌 Token / 调用方会话 requestId</text>
+  <path d="M 928.0 172.0 L 1030.0 172.0" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="1030.0,172.0 1019.5,177.0 1019.5,167.0" fill="#d97706" />
+  <text x="979.0" y="157.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#d97706" text-anchor="middle">携带同一键</text>
+  <rect x="40.0" y="294.0" width="1460.0" height="272.0" rx="10" ry="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="319.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#1e40af" text-anchor="start">二、服务端四类通用幂等实现机制与分层协同</text>
+  <rect x="68.0" y="344.0" width="316.0" height="134.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+  <text x="86.0" y="378.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#115e59" text-anchor="start">① 天然幂等操作</text>
+  <text x="86.0" y="396.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 绝对值覆盖写（SET k = X）</text>
+  <text x="86.0" y="414.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• HTTP PUT / DELETE 删除</text>
+  <text x="86.0" y="432.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 无相对增量副作用</text>
+  <text x="86.0" y="450.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 零额外去重存储开销</text>
+  <rect x="426.0" y="344.0" width="316.0" height="134.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="444.0" y="378.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start">② 幂等键 + 去重存储</text>
+  <text x="444.0" y="396.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• Redis SET NX EX 高并发挡板</text>
+  <text x="444.0" y="414.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 同库事务专用去重表落盘</text>
+  <text x="444.0" y="432.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 禁止先 SELECT 再 INSERT</text>
+  <text x="444.0" y="450.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 缓存失效须下沉 DB 兜底</text>
+  <rect x="784.0" y="344.0" width="316.0" height="134.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="802.0" y="378.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start">③ DB 唯一索引约束</text>
+  <text x="802.0" y="396.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 业务表 UNIQUE KEY 强兜底</text>
+  <text x="802.0" y="414.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 依赖 InnoDB 原子冲突检测</text>
+  <text x="802.0" y="432.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 捕获 DuplicateKey 查原单</text>
+  <text x="802.0" y="450.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 资金与资产安全的持久化底线</text>
+  <rect x="1142.0" y="344.0" width="330.0" height="134.0" rx="8" ry="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+  <text x="1160.0" y="378.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#4c1d95" text-anchor="start">④ 状态机 CAS 条件守卫</text>
+  <text x="1160.0" y="396.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#4c1d95" text-anchor="start">• UPDATE ... WHERE status = old</text>
+  <text x="1160.0" y="414.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#4c1d95" text-anchor="start">• 仅 affectedRows == 1 放行</text>
+  <text x="1160.0" y="432.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#4c1d95" text-anchor="start">• 零额外去重表、天然防乱序</text>
+  <text x="1160.0" y="450.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#4c1d95" text-anchor="start">• 适用于既有单据生命周期推进</text>
+  <path d="M 1252.0 226.0 L 1252.0 294.0" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="1252.0,294.0 1247.0,283.5 1257.0,283.5" fill="#2563eb" />
+  <text x="1236.0" y="276.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#2563eb" text-anchor="end">服务端按业务形态匹配判重机制</text>
+  <rect x="68.0" y="500.0" width="1404.0" height="48.0" rx="8" ry="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+  <text x="770.0" y="527.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#115e59" text-anchor="middle">统一响应契约：首次执行原子落盘生效  |  命中已成功记录 → 返回原成功结果（止住上游重试）  |  处理中 / 超时未知 → 保留中间态转状态机与查单收敛</text>
+  <rect x="40.0" y="602.0" width="1460.0" height="178.0" rx="10" ry="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="627.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#9f1239" text-anchor="start">三、正交概念边界：为什么并发互斥 / 串行化不等价于幂等性</text>
+  <rect x="68.0" y="650.0" width="610.0" height="108.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="86.0" y="689.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#78350f" text-anchor="start">并发控制手段（锁 / Actor 邮箱串行）</text>
+  <text x="86.0" y="707.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">• 作用窗口：仅覆盖单次执行期间，防止同一时刻多线程交错改状态</text>
+  <text x="86.0" y="725.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">• 失效盲区：第 1 次执行完释放锁或出队后，迟到重试会被当成新请求再次扣款</text>
+  <rect x="862.0" y="650.0" width="610.0" height="108.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="880.0" y="689.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start">幂等性语义目标（幂等键 / 唯一约束 / 状态机）</text>
+  <text x="880.0" y="707.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 作用窗口：覆盖完整业务有效周期，跨时间识别同一业务意图</text>
+  <text x="880.0" y="725.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 正确分层：外层先做幂等判重挡掉重复请求，内层再用并发控制协调资源竞争</text>
+  <path d="M 678.0 704.0 L 862.0 704.0" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6,4" />
+  <polygon points="862.0,704.0 851.5,709.0 851.5,699.0" fill="#e11d48" />
+  <polygon points="678.0,704.0 688.5,699.0 688.5,709.0" fill="#e11d48" />
+  <text x="770.0" y="671.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#9f1239" text-anchor="middle">≠ 正交维度</text>
+  <text x="770.0" y="687.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#9f1239" text-anchor="middle">手段不能替代目标</text>
+</svg>

@@ -1,0 +1,85 @@
+<!-- svg-source:excalidraw -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 -8 1576 902" width="1576" height="902">
+  <rect x="12" y="-8" width="1576" height="902" fill="#ffffff" />
+  <text x="40.0" y="39.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">并发控制机制全景对比：从进程内锁到高并发原子脚本</text>
+  <rect x="40.0" y="64.0" width="1520.0" height="144.0" rx="10" ry="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="89.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#9f1239" text-anchor="start">一、共享状态竞争根源：Read-Modify-Write（先查后改）竞态缝隙</text>
+  <rect x="68.0" y="110.0" width="420.0" height="76.0" rx="8" ry="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+  <text x="278.0" y="142.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#881337" text-anchor="middle">并发读到同一旧快照（MVCC 快照读不加锁）</text>
+  <text x="278.0" y="160.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="middle">请求 A/B 同时读到 stock = 1，双双通过 &gt;= 1 校验</text>
+  <rect x="560.0" y="110.0" width="390.0" height="76.0" rx="8" ry="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+  <text x="755.0" y="142.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#881337" text-anchor="middle">先后写回造成覆盖丢失 / 扣成负数</text>
+  <text x="755.0" y="160.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#881337" text-anchor="middle">1 份库存卖出 2 次，余额被扣穿</text>
+  <rect x="1022.0" y="110.0" width="510.0" height="76.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+  <text x="1277.0" y="133.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#115e59" text-anchor="middle">并发控制第一性原理</text>
+  <text x="1277.0" y="151.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="middle">消灭「读取校验」与「修改写回」之间的并发时间缝隙</text>
+  <text x="1277.0" y="169.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="middle">或通过冲突检测拒绝过期写入</text>
+  <path d="M 488.0 148.0 L 560.0 148.0" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="560.0,148.0 549.5,153.0 549.5,143.0" fill="#e11d48" />
+  <text x="524.0" y="135.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#e11d48" text-anchor="middle">竞态穿仓</text>
+  <path d="M 950.0 148.0 L 1022.0 148.0" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="1022.0,148.0 1011.5,153.0 1011.5,143.0" fill="#0f766e" />
+  <text x="986.0" y="135.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#0f766e" text-anchor="middle">治理本质</text>
+  <rect x="40.0" y="236.0" width="1520.0" height="556.0" rx="10" ry="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="58.0" y="261.2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#1e40af" text-anchor="start">二、六类主流并发控制手段全景谱系（按部署范围、冲突假设与吞吐演进）</text>
+  <rect x="68.0" y="282.0" width="444.0" height="42.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="290.0" y="306.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">层级 A：进程内与数据库行锁（强一致 · 低~中吞吐）</text>
+  <rect x="578.0" y="282.0" width="444.0" height="42.0" rx="8" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="800.0" y="306.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#78350f" text-anchor="middle">层级 B：无锁冲突检测与单线程串行（特定拓扑优势）</text>
+  <rect x="1088.0" y="282.0" width="444.0" height="42.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+  <text x="1310.0" y="306.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#115e59" text-anchor="middle">层级 C：内存原子脚本 + 异步削峰（万~十万级 QPS）</text>
+  <path d="M 512.0 303.0 L 578.0 303.0" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="578.0,303.0 567.5,308.0 567.5,298.0" fill="#475569" />
+  <path d="M 1022.0 303.0 L 1088.0 303.0" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="1088.0,303.0 1077.5,308.0 1077.5,298.0" fill="#475569" />
+  <rect x="68.0" y="344.0" width="444.0" height="124.0" rx="8" ry="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+  <text x="86.0" y="382.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start">① 单机互斥锁（synchronized / ReentrantLock）</text>
+  <text x="86.0" y="400.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 机制：Monitor / AQS 阻塞队列，保护单 JVM 临界区</text>
+  <text x="86.0" y="418.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 优点：无网络 I/O、延迟极低</text>
+  <text x="86.0" y="436.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 局限：无状态多实例集群下跨节点彻底失效</text>
+  <rect x="68.0" y="490.0" width="444.0" height="128.0" rx="8" ry="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+  <text x="86.0" y="530.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start">② 数据库悲观锁（SELECT ... FOR UPDATE）</text>
+  <text x="86.0" y="548.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 机制：InnoDB 当前读加排他行锁 X 锁直至 COMMIT</text>
+  <text x="86.0" y="566.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 优点：强一致，适合锁定后执行多表复杂计算</text>
+  <text x="86.0" y="584.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 局限：持锁跨多次 RTT，高并发极易打爆连接池</text>
+  <rect x="68.0" y="640.0" width="444.0" height="128.0" rx="8" ry="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="86.0" y="680.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start">③ 数据库原子条件更新（WHERE stock &gt;= n）</text>
+  <text x="86.0" y="698.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 机制：单条 SQL 融合当前读加锁、条件校验与扣减</text>
+  <text x="86.0" y="716.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 优点：中小并发首选，省一次 RTT，无版本误杀</text>
+  <text x="86.0" y="734.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e3a8a" text-anchor="start">• 局限：受单机热点行锁队列上限约束（百~千 TPS）</text>
+  <rect x="578.0" y="344.0" width="444.0" height="198.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="596.0" y="401.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#78350f" text-anchor="start">④ 乐观锁版本号 CAS（WHERE version = v）</text>
+  <text x="596.0" y="419.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">• 机制：先快照读 version，提交时校验版本并递增</text>
+  <text x="596.0" y="437.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">• 适用：读多写少、防止整行多字段并发覆盖丢失</text>
+  <text x="596.0" y="455.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">• 高冲突陷阱：100 请求同时读到旧版本，99 个即便</text>
+  <text x="596.0" y="473.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">  库存充足也全部失败；自旋重试会引发读/写放大活锁</text>
+  <text x="596.0" y="491.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">• 结论：热点数值扣减优先选 ③ 条件更新</text>
+  <rect x="578.0" y="566.0" width="444.0" height="202.0" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="596.0" y="625.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#78350f" text-anchor="start">⑤ 单线程与 Actor 串行化（无锁顺序执行）</text>
+  <text x="596.0" y="643.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">• 载体：Akka Actor 邮箱 / Netty EventLoop / Redis</text>
+  <text x="596.0" y="661.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">• 机制：共享状态归属单一逻辑实体，消息排队顺序处理</text>
+  <text x="596.0" y="679.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">• 优点：零锁竞争、无上下文切换，实体内天然强一致</text>
+  <text x="596.0" y="697.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">• 边界：依赖有状态固定路由；跨节点全局爆款热点</text>
+  <text x="596.0" y="715.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#78350f" text-anchor="start">  超过单核极限时，仍须分片或外置原子存储</text>
+  <rect x="1088.0" y="344.0" width="444.0" height="134.0" rx="8" ry="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
+  <text x="1106.0" y="387.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#115e59" text-anchor="start">⑥ Redis + Lua 原子脚本预扣减</text>
+  <text x="1106.0" y="405.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 单线程事件循环原子执行：限购校验 + 余额检查 + 扣减</text>
+  <text x="1106.0" y="423.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 单次 RTT 消除组合命令竞态，支撑万~十万级 QPS</text>
+  <text x="1106.0" y="441.4" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 极端热点：库存分桶 Key + 本地内存售罄标记</text>
+  <rect x="1088.0" y="514.0" width="444.0" height="108.0" rx="8" ry="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
+  <text x="1106.0" y="553.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#115e59" text-anchor="start">MQ 异步削峰落库 + DB 底线兜底</text>
+  <text x="1106.0" y="571.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 预扣成功后发异步消息，消费者按 DB 承载匀速落库</text>
+  <text x="1106.0" y="589.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#115e59" text-anchor="start">• 落库坚持执行 WHERE stock &gt;= n 兜底主从切换风险</text>
+  <rect x="1088.0" y="658.0" width="444.0" height="110.0" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+  <text x="1106.0" y="698.6" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#4c1d95" text-anchor="start">少卖（库存泄漏）与回补闭环</text>
+  <text x="1106.0" y="716.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#4c1d95" text-anchor="start">• 发 MQ 失败即时回补 + 超时关单状态机释放预占库存</text>
+  <text x="1106.0" y="734.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#4c1d95" text-anchor="start">• 准实时对账核验「总配额 - 有效单」校准库存差额</text>
+  <path d="M 1310.0 478.0 L 1310.0 514.0" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="1310.0,514.0 1305.0,503.5 1315.0,503.5" fill="#0d9488" />
+  <text x="1324.0" y="499.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#0d9488" text-anchor="start">异步投递</text>
+  <path d="M 1310.0 622.0 L 1310.0 658.0" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="1310.0,658.0 1305.0,647.5 1315.0,647.5" fill="#7c3aed" />
+  <text x="1324.0" y="643.1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#7c3aed" text-anchor="start">异常回补</text>
+  <rect x="40.0" y="818.0" width="1520.0" height="48.0" rx="8" ry="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+  <text x="800.0" y="845.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#115e59" text-anchor="middle">核心工程口诀：热点行 UPDATE 置事务末步（压缩 2PL 持锁）  |  高冲突扣减用条件更新不用 version  |  外层幂等判重，内层并发控制  |  跨步多实例临界区升级分布式锁</text>
+</svg>
